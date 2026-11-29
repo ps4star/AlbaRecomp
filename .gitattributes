@@ -1,0 +1,6 @@
+*.exe binary
+/AlbaRecompLauncher_linux binary
+/AlbaRecompLauncher_linux_arm64 binary
+*.ttf binary
+*.sh text eol=lf
+*.odin text eol=lf

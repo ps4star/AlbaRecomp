@@ -29,7 +29,7 @@ import "shared:iv_system/ren"
 import ui "shared:iv_ui"
 
 // the Boosters' keys in the game (ovr_game.c bst_keys), shown under the switch while it is on
-BOOST_KEYS := [7][2]string {
+FF13_BOOST_KEYS := [7][2]string {
 	{"F1", "Game speed: 1x, 2x, 4x, 8x, then back to 1x"},
 	{"F2", "Max stats on / off: in battle 99,999 HP and 9,999 Strength and Magic"},
 	{"F3", "Max gil on / off: 999,999,999 gil; your own gil comes back when off"},
@@ -65,10 +65,13 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	_, rest = ui.cut_top(rest, px(g, 8))
 	row_h := px(g, 50)
 	label_w, ctrl_w := px(g, 230), px(g, 270)
-	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 4 + 3 + (settings.boost ? 1 + len(BOOST_KEYS) : 1) // (Boosters: the switch, and with it on the keys; Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 4; Button Icons: 3)
+	boost_keys := boost_key_list()
+	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 4 + 3 + (settings.boost ? 1 + len(boost_keys) : 1) // (Boosters: the switch, and with it on the keys; Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 4; Button Icons: 3)
+	nsect := 6
+	when ALBA {nrows = 2 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 2} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
 	// the card as tall as its rows; taller than the tab, it fills the tab and scrolls (the wheel over it, or its scroll
 	// bar), as the Options tab does
-	total := px(g, 4) + 6 * px(g, 34) + 5 * px(g, 18) + nrows * row_h + px(g, 16)
+	total := px(g, 4) + nsect * px(g, 34) + (nsect - 1) * px(g, 18) + nrows * row_h + px(g, 16)
 	oc := rest
 	if total <= rest.h {oc, _ = ui.cut_top(rest, total)}
 	card(g, oc)
@@ -126,6 +129,28 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		row^ += row_h
 		return
 	}
+	when ALBA {
+		// (XIII-2: the 4K GUI mod and the HD switch; FF13's languages, cutscene colors, save folders, HD Project and button icons are not this game's)
+		section(g, oi, &row, &first, "HD Textures")
+		{
+			gui := hd_gui_ready()
+			importing := running && task.name == "HD Textures"
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "4K GUI:")
+			gw := px(g, 80)
+			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - px(g, 8), ctrl.h}, gui ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			if button(g, {ctrl.x + ctrl.w - gw, ctrl.y, gw, ctrl.h}, "Get") {hd_gui_open_page()}
+			gmsg := "Get downloads the mod's ZIP (Nexus Mods: HD Fonts and GUI, standalone version); Import ZIP… unpacks its textures (about 0.6 GB) beside the game's"
+			if importing {
+				sync.mutex_lock(&task.mutex)
+				gmsg = fmt.tprintf("Importing: %s", task.status)
+				sync.mutex_unlock(&task.mutex)
+			} else if gui {gmsg = fmt.tprintf("Imported from %s (%s files): 4K fonts, menus, maps and portraits", hd_info("archive", gui = true), hd_info("files", gui = true))}
+			note_text(g, gmsg, note, importing ? ACCENT : DIM)
+			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "HD Textures:")
+			if on, ch := toggle(g, ctrl, gui && settings.hd_on, active && gui); ch && gui {settings.hd_on = on; changed = true}
+			note_text(g, !gui ? "Import the 4K GUI mod first" : settings.hd_on ? "The game uses the 4K GUI textures" : "The game's own textures", note, DIM)
+		}
+	} else {
 	names := LANGUAGES
 	section(g, oi, &row, &first, "Language")
 	{
@@ -259,13 +284,14 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		}
 		note_text(g, fnote, note, DIM)
 	}
+	} // (when ALBA)
 	section(g, oi, &row, &first, "Boosters")
 	{ // (for a quicker or easier playthrough: XRC_BOOST=1 in the .cfg; in the game F1-F4 turn each booster on and off -- ovr_game.c)
 		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Boosters:")
 		if on, ch := toggle(g, ctrl, settings.boost, active); ch {settings.boost = on; changed = true}
 		note_text(g, settings.boost ? "In the game these keys turn each one on and off (all start off; the state shows at the top left):" : "Off: F1-F4 and F8-F10 do what the game makes them do", note, DIM)
 		if settings.boost {
-			for k in BOOST_KEYS {
+			for k in boost_keys {
 				kc, kn := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, k[0])
 				label(g, g.font, k[1], {kc.x, kc.y, kc.w + kn.w + px(g, 16), kc.h}, TEXT)
 			}

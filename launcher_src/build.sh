@@ -38,7 +38,7 @@ if ! command -v wslpath > /dev/null 2>&1 || ! command -v cmd.exe > /dev/null 2>&
 	exit 1
 fi
 cd "$(dirname "$0")/.." || exit 1
-GEN=${LAUNCHER_GEN:-build/gen22} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+GEN=${LAUNCHER_GEN:-build/gen23} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
 # (ff13decomp2's tools: the bundle packer, the glibc sysroots and the ARM64 linker -- FF13DECOMP)
 FF=${FF13DECOMP:-$HOME/proj/ff13decomp2}
 # the translated bink2w32.dll (XIII-2's cutscenes): its pages and table beside the game's; the runtime's xrc_bink_dll.c
@@ -73,7 +73,7 @@ for T in $TARGETS; do
 	rsync -a --delete --exclude bundle.bin launcher/ "$STAGE/launcher/" || exit 1
 	rsync -a --delete shared/ "$STAGE/shared/" || exit 1
 	if [ -z "${LAUNCHER_NO_BUNDLE:-}" ] || [ ! -f "$STAGE/launcher/bundle.bin" ]; then
-		for f in $GEN/xrc_table.c $GEN/match/match_table.c third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/alba.profdata \
+		for f in $GEN/xrc_table.c $GEN/match/match_table.c build/steamhelper.exe build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/alba.profdata \
 			third_party/appimage/runtime-x86_64 third_party/appimage/runtime-aarch64 $FF/build/bundle.exe; do
 			[ -f "$f" ] || { echo "launcher: $f is missing (build it first)"; exit 1; }
 		done
@@ -88,6 +88,7 @@ for T in $TARGETS; do
 			"$(M third_party/vulkan/include)=vulkan/include" \
 			"$(M third_party/appimage)=appimage" \
 			"$(M build/pgo/alba.profdata)=pgo/alba.profdata" \
+			"$(M build/steamhelper.exe)=tools/steamhelper.exe" "$(M build/steamhelper_linux_x64)=tools/steamhelper_linux_x64" \
 			${SDLW:+"$(M $SDLW/libSDL2.a)=sdl2/libSDL2.a" "$(M $SDLW/README-SDL.txt)=sdl2/README-SDL.txt"} || exit 1
 		# each block compressed by xz (LZMA, its dictionary the whole block), cached by its contents in build/bundle_cache:
 		# the targets share most blocks (the translated code), and a rebuild compresses only the blocks that changed

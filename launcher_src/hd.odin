@@ -34,7 +34,7 @@ HD_NEEDS_BYTES :: u64(25e9) // (free space an import needs while it runs: the ZI
 // the "HD Fonts and GUI" mod (Dendonflo's, Nexus Mods 67): its hd_textures/ folder (hash_database.txt and the .dds files)
 // unpacked into the same HD folder; the runtime swaps textures by their contents as the mod's version.dll does
 // (hle_d3d9.c hdt_*). One switch: HD Textures On uses every HD pack installed.
-HD_GUI_URL :: "https://www.nexusmods.com/finalfantasy13/mods/67"
+HD_GUI_URL :: "https://www.nexusmods.com/finalfantasyxiii2/mods/40?tab=files&file_id=150" // (XIII-2's: Nexus Mods 40, the standalone version)
 HD_GUI_MARKER :: "albarecomp_hd_gui.txt"
 
 // the HD folder made by an import ("" if none: nothing imported) -- the HD Project's archives and/or the GUI mod's
@@ -935,7 +935,7 @@ hd_import_any :: proc(t: ^Task, path: string) {
 		return
 	}
 	if entries, ok := zip_entries(f, context.temp_allocator); ok {
-		if bb_is_mod(entries[:]) {defer os.close(f); bb_import(t, path, f, entries[:]); return} // (Better Button Icons: buttons.odin)
+		when !ALBA {if bb_is_mod(entries[:]) {defer os.close(f); bb_import(t, path, f, entries[:]); return}} // (Better Button Icons: buttons.odin)
 		for e in entries {
 			if strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), "hd_textures/hash_database.txt") {
 				defer os.close(f)
@@ -947,6 +947,11 @@ hd_import_any :: proc(t: ^Task, path: string) {
 		}
 	}
 	os.close(f)
+	when ALBA { 	// (XIII-2: only the 4K GUI mod -- the HD Project and the button icons are FF13's)
+		logf(t, "%s is not the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (it has no hd_textures/hash_database.txt). Get its ZIP with Get, from %s.", filepath.base(path), HD_GUI_URL)
+		t.failed = true
+		return
+	}
 	hd_import_task(t, path) // (the HD Project's ZIP, or not a mod at all: it says which)
 }
 

@@ -313,8 +313,10 @@ draw_window :: proc(g: ^Gui, w: ^platform.Window) {
 	bar, rest := ui.cut_top(body, px(g, 40))
 	lang_r: ui.Rect
 	lang_r, bar = ui.cut_right(bar, px(g, 190), px(g, 12))
-	when ALBA { 	// (AlbaRecomp v1: Home and Options -- the Cross-Compile and Features & Mods tabs are FF13's: alba.odin)
-		tab = tabs(g, bar, {"Home", "Options"}, tab == .Options ? 1 : 0) == 1 ? .Options : .Home
+	when ALBA { 	// (AlbaRecomp: Home, Options and Features & Mods -- XIII-2's own -- the Cross-Compile tab is FF13's: alba.odin)
+		amap := [3]Tab{.Home, .Options, .Features}
+		asel := tab == .Options ? 1 : tab == .Features ? 2 : 0
+		tab = amap[tabs(g, bar, {"Home", "Options", "Features & Mods"}, asel)]
 	} else {
 		tab = Tab(tabs(g, bar, {"Home", "Cross-Compile", "Options", "Features & Mods"}, int(tab)))
 	}
@@ -830,14 +832,13 @@ draw_options :: proc(g: ^Gui, r: ui.Rect) {
 	}
 	// ---- Steam (host_steam.c -- Windows: the achievements helper; Linux x86-64 and macOS: the player's steamclient.so /
 	// .dylib; Linux ARM64: an x86-64 helper through FEX / Box64; the overlay on Windows and Linux x86-64 only)
-	when !ALBA {
-		section(g, oi, &row, "Steam")
-		// Steam Integration: achievements and the overlay (XRC_NO_STEAM=1 in its .cfg when off: no Build needed)
-		{
-			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Steam Integration:")
-			if on, ch := toggle(g, ctrl, !settings.steam_off, active); ch {settings.steam_off = !on; changed = true; game_changed = true}
-			note_text(g, settings.steam_off ? "No achievements or cloud saves; Steam does not show the game as running" : STEAM_NOTE, note, DIM)
-		}
+	// (XIII-2 too since v3: its sgw.dll is FF13's design -- 31 achievements, ff13_2-NN.dat cloud saves: alba.odin)
+	section(g, oi, &row, "Steam")
+	// Steam Integration: achievements and the overlay (XRC_NO_STEAM=1 in its .cfg when off: no Build needed)
+	{
+		_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Steam Integration:")
+		if on, ch := toggle(g, ctrl, !settings.steam_off, active); ch {settings.steam_off = !on; changed = true; game_changed = true}
+		note_text(g, settings.steam_off ? "No achievements or cloud saves; Steam does not show the game as running" : STEAM_NOTE, note, DIM)
 	}
 	// ---- Performance
 	section(g, oi, &row, "Performance")

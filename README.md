@@ -61,9 +61,36 @@ A **Build** compiles only what changed since the last one, so a second Build is 
 
 ## Status
 
-This is the first release. The whole game is translated and runs on Windows. It has been played from the start through the opening: the Valhalla battle against Chaos Bahamut and the scenes that follow, with Bink cutscenes, sound and controllers. Much of the rest of the game hasn't been played on the port yet, so please report anything that goes wrong (with the game's `AlbaRecomp.log`, beside it).
+The whole game is translated and runs on Windows. It has been played from the start through the opening and into New Bodhum: the Valhalla battle against Chaos Bahamut, the scenes that follow and the first battles on the beach, with Bink cutscenes, sound and controllers. Much of the rest of the game hasn't been played on the port yet, so please report anything that goes wrong (with the game's `AlbaRecomp.log`, beside it).
 
-Not in this first release (they are FINAL FANTASY XIII features of WhiteRecomp's launcher that haven't been brought over yet): ultrawide and 16:10, HDR, frame rates over 60, TAA / FSR / DLSS, the HD texture import, Steam achievements, the Steam overlay and Steam Cloud saves (your saves stay in the launcher's data folder, in `cdrive`), and the Cross-Compile tab.
+Not in this release yet (they are FINAL FANTASY XIII features of WhiteRecomp's launcher that haven't been brought over): ultrawide and 16:10, HDR, frame rates over 60, TAA / FSR / DLSS and the Cross-Compile tab.
+
+## Built-in fixes
+
+Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with nothing to turn on. AlbaRecomp replaces the game's faulty shaders with its own versions:
+
+- **Depth of field:** the blur in the field and in battle is a smooth, round blur instead of a blocky one. The Valhalla opening is fixed the same way.
+- **Cutscene depth of field:** only the background is blurred. Characters in the foreground stay sharp, and their colours no longer smear into the blurred background around them.
+- **Shadows** of cut-out leaves and foliage (palm trees, plants) have their proper shapes instead of solid blocks.
+- **Rain** no longer looks too thick or distorts the picture too strongly.
+
+## Features & Mods
+
+### HD Textures (4K GUI)
+
+**4K GUI:** the HD Fonts and GUI mod ([Nexus Mods](https://www.nexusmods.com/finalfantasyxiii2/mods/40?tab=files&file_id=150)) replaces the game's text, menus and battle HUD with high-resolution versions. **Get** opens its download page; download the **(STANDALONE VERSION) HD Fonts and GUI** ZIP, then press **Import ZIP…** and pick it. The launcher unpacks only the textures (about 0.6 GB) into `alba_data_hd` in the game folder; nothing of the mod runs. **HD Textures** then turns them on or off, with no rebuild. The mod's shader fixes are not taken from it: AlbaRecomp has its own (see Built-in fixes).
+
+### Boosters
+
+**Boosters** (Off by default) adds these keys to the game. Each one switches on and off while you play, and its state shows at the top left for a few seconds:
+
+| Key | Booster |
+| --- | --- |
+| F1 | Game speed: 1x, 2x, 4x, 8x, then back to 1x |
+| F2 | Invincible party: your party takes no damage |
+| F3 | Max gil: 999,999,999 gil; your own gil comes back when you switch it off |
+| F4 | One-hit kills |
+| F8 | Max CP: 999,999 CP for every character, and Crystarium nodes cost nothing; your own CP (still earned) comes back when you switch it off |
 
 ## macOS
 
@@ -106,11 +133,15 @@ The **Options** tab is saved between sessions.
 ### Audio & Controls
 
 - **Audio:** **On** (default), or **Off**: no sound and no audio processing at all.
-- **Gamepad Scanning:** any controller SDL2 knows (Xbox, PlayStation, Switch and most others) is presented to the game as an Xbox 360 controller. **Every 2 seconds** (default) finds a controller plugged in while you play; **Once** only uses those connected when the game starts.
+- **Gamepad Scanning:** any controller SDL2 knows (Xbox, PlayStation, Switch and most others) is presented to the game as an Xbox 360 controller. **Every 2 seconds** (default) finds a controller plugged in while you play; **Once** only uses those connected when the game starts. A controller SDL2 has no layout for is given a standard one (left stick, right stick, triggers, face buttons and D-pad) instead of being ignored, and the game's log lists every controller found.
 
 ### Cutscenes
 
 **Play** (default) or **Auto-skip** every cutscene.
+
+### Steam
+
+**Steam Integration:** **On** (default) while Steam is running: achievements unlock on your Steam account, the Steam overlay works (Shift+Tab, and the achievement pop-ups), Steam and Discord show you playing FINAL FANTASY XIII-2, and your saves are kept in step with Steam Cloud. Saves newer in the cloud are copied in when the game starts; saves you make are uploaded. A save it replaces is kept in `save_cloud_backup`, beside the save folder. A save copied by hand into Steam's own save folder (`Steam\userdata\<id>\292140\remote`) is picked up too, even with Steam closed. **Off:** none of this; your saves stay in the launcher's data folder, in `cdrive`. It takes effect the next time you start the game, with no rebuild.
 
 ### Performance
 

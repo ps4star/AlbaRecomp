@@ -54,6 +54,7 @@ subtitle_for_game :: proc(k: int) -> string {return subtitle_id(k) if k < subtit
 
 // the tab's scroll position, and its scroll bar's drag (grab: the mouse's offset in the thumb)
 feat_scroll: int
+feat_h: int // (the rows' height as drawn last frame: the card's height and its scroll range -- 0: not drawn yet)
 feat_drag: bool
 feat_grab: int
 
@@ -71,7 +72,9 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	when ALBA {nrows = 3 + 4 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 3} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
 	// the card as tall as its rows; taller than the tab, it fills the tab and scrolls (the wheel over it, or its scroll
 	// bar), as the Options tab does
-	total := px(g, 4) + nsect * px(g, 34) + (nsect - 1) * px(g, 18) + nrows * row_h + px(g, 16)
+	// (measured: the height the rows took last frame -- a count kept by hand fell behind the sections added since; the count
+	// only for the first frame)
+	total := feat_h > 0 ? feat_h + px(g, 16) : px(g, 4) + nsect * px(g, 34) + (nsect - 1) * px(g, 18) + nrows * row_h + px(g, 16)
 	oc := rest
 	if total <= rest.h {oc, _ = ui.cut_top(rest, total)}
 	card(g, oc)
@@ -336,6 +339,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			}
 		}
 	}
+	feat_h = row
 	if changed {
 		save_settings()
 		gdir := game_out_dir()

@@ -129,7 +129,7 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 		if !strings.has_suffix(l, "/") && hd_zip_wanted(l) {zip_keep[l] = true}
 	}
 	hd_work_clean(h.work, zip_keep)
-	if os.make_directory_all(h.out) != nil {logf(t, "Cannot make %s.", h.out); t.failed = true; return}
+	if !make_dirs(h.out) {logf(t, "Cannot make %s.", h.out); t.failed = true; return}
 	{ // (room: the ZIP's textures (5 GB), white_img unpacked and packed again, each zone's archive copied, unpacked and the
 		// changed ones kept -- about 30 GB at the most, less what an earlier import already unpacked)
 		have_b: u64 = 0

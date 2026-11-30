@@ -88,7 +88,7 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 
 ### Boosters
 
-**Boosters** (Off by default) adds these keys to the game. Each one switches on and off while you play, and its state shows at the top left for a few seconds:
+**Boosters** (Off by default) adds these keys to the game. Each one switches on and off while you play, and its state shows at the top left for a few seconds. F1 opens the in-game options menu; press F1 again in it for Game Speed (the other keys work there too, and the boosters have rows in it):
 
 | Key | Booster |
 | --- | --- |
@@ -98,7 +98,7 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 | F4 | One-hit kills |
 | F8 | Max CP: 999,999 CP for every character, and Crystarium nodes cost nothing; your own CP (still earned) comes back when you switch it off |
 
-On Android, with the on-screen touch controls showing, a small **Boosters** button sits at the bottom centre of the screen: it opens a menu with one row per booster (tap a row to switch it) and **Back**. With a game controller, press **LB and RB together** to open the same menu: up and down (the d-pad or the left stick) move the highlight, **A** switches the highlighted booster (or closes the menu on **Back**), and **B**, Back, Start or LB and RB together again close it. While it is open the game gets nothing from the controller.
+On Android, the **OPTIONS** button and **LB and RB together** on a controller open the in-game options menu, which has the boosters' rows: tap one, or choose it and press **A**, to switch it. See [In-game options menu](#in-game-options-menu).
 
 ## macOS
 
@@ -111,10 +111,18 @@ macOS support has not been run on a Mac yet. Reports of what works and what does
 
 ## Options
 
-The **Options** tab is saved between sessions.
+The options are saved between sessions, on two tabs:
 
-- **Build options:** most options change how the game is compiled, so they take effect the next time you press **Build**.
-- **Game options:** **Resolution**, **Window Scaling**, **Start Fullscreen**, **Graphics** and **Pipeline Build Threads** are passed to the game when it starts. They take effect the next time you start the game, with no rebuild.
+- **Game Options:** almost everything. These are passed to the game when it starts, so they take effect the next time you start the game, with no rebuild. Most of them can also be changed while you play, in the in-game options menu (see below).
+- **Build Options:** only what changes how the game is compiled: **Compiler**, **Optimization Level**, **Profile-Guided Optimization**, **Link-Time Optimization**, **Experimental Optimizations** and **Debug & Profile Tools**. After changing one, the Home tab's button reads **Build to Run**: it builds the game again, then starts it.
+
+### In-game options menu
+
+Press **F1** in the game to open a menu of the game options and change them while you play. **Up** and **Down** choose a row, **Left** and **Right** (or **Enter** and **Space**) change it, and **Escape** or **Backspace** close the menu. While it is open the game gets no keys. Changes apply at once, except the few marked with **\***, which apply the next time you start the game: turning **HDR** on or off, and switching **Anti-Aliasing** to or from FSR 3.1, FSR 4, DLSS or MSAA. Each change is saved to the game's settings, and the launcher picks it up the next time it starts or when the game exits.
+
+The menu has Display (fullscreen, stretch, HDR brightness), Graphics (frame rate, anti-aliasing, anisotropic filtering, effects resolution), Audio (sound on or off, music, sound effect and voice volumes), Controls (mouse sensitivity, gamepad scanning) and Cutscenes (skipping, colours, brightness, contrast, saturation). With **Boosters** on, their rows are in it too, and **F1** to **F4** and **F8** still press them while the menu is open.
+
+On Android, tap the **OPTIONS** button at the bottom centre of the screen (shown with the touch controls), or press **LB and RB together** on a controller. Tap a row to change it (tap its left third to step back), drag to scroll, and tap outside the menu to close it. On a controller, the d-pad or left stick moves and changes, **A** changes, and **B**, Back, Start or LB and RB again close it.
 
 ### Display
 
@@ -151,6 +159,7 @@ The temporal methods are new on FINAL FANTASY XIII-2: please report anything tha
 ### Audio & Controls
 
 - **Audio:** **On** (default), or **Off**: no sound and no audio processing at all.
+- **Mouse Sensitivity:** how fast the camera turns with the mouse, from **20%** to **400%** (**100%**, the default, is the game's own speed). The pointer in menus is not affected. On Android it sets how fast the camera turns when you drag on the right side of the touch screen. Also in the in-game menu (Controls).
 - **Gamepad Scanning:** any controller SDL2 knows (Xbox, PlayStation, Switch and most others) is presented to the game as an Xbox 360 controller. **Every 2 seconds** (default) finds a controller plugged in while you play; **Once** only uses those connected when the game starts. A controller SDL2 has no layout for is given a standard one (left stick, right stick, triggers, face buttons and D-pad) instead of being ignored, and the game's log lists every controller found.
 
 ### Cutscenes

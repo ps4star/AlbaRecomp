@@ -983,3 +983,31 @@ Mouse Sensitivity:
 	マウス感度:
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	マウスでのカメラの速さ（Android: タッチ画面の右側）
+Console DLC
+	コンソール版DLC
+Mega Patch (DLC):
+	Mega Patch (DLC):
+Console DLC:
+	コンソール版DLC:
+Import ZIP… takes the console versions' DLC (costumes and weapons) from the Final Fantasy XIII-2 Mega Patch's ZIP -- nothing else of it
+	「ZIP をインポート…」で Final Fantasy XIII-2 Mega Patch の ZIP からコンソール版のDLC（衣装と武器）だけを取り込みます
+Imported from %s; the game's own files are unchanged
+	%s からインポート済み。ゲーム本体のファイルは変更されません
+Import the Mega Patch first
+	先に Mega Patch をインポートしてください
+The console versions' DLC costumes and weapons are in the game
+	コンソール版のDLC衣装と武器がゲームに入ります
+The PC version's content only
+	PC版の内容のみ
+Vibration:
+	振動:
+The controller vibrates when the party is hit and when its attacks land
+	パーティが攻撃を受けたときと、攻撃が命中したときにコントローラーが振動します
+No controller vibration
+	コントローラーは振動しません
+Cutscene Blur:
+	イベントシーンのぼかし:
+Cutscenes blur their backgrounds as the game made them
+	イベントシーンは本来どおり背景をぼかします
+Cutscenes are drawn sharp: no depth of field or blur
+	イベントシーンをくっきり表示します（被写界深度・ぼかしなし）

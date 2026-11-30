@@ -323,6 +323,14 @@ android_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string) -> bo
 	list := make([dynamic]Zip_Entry, context.temp_allocator)
 	append(&list, Zip_Entry{name = "AndroidManifest.xml", data = manifest, align = 4}, Zip_Entry{name = "resources.arsc", data = arsc, align = 4})
 	apk_add_dir(&list, pjoin({src, "res"}, context.temp_allocator), "res") // (the launcher icon: compiled with the table)
+	if settings.megapatch && mp_ready() { 	// (Features & Mods > Console DLC: the files made from the install's archives, as assets/mods/ -- the app copies them out, xrc_android.c mods_from_apk)
+		md := data_path("mods_android")
+		mlog := strings.builder_make(context.temp_allocator)
+		if mp_make(md, false, &mlog) {
+			apk_add_dir(&list, md, "assets/mods")
+			logf(t, "Console DLC: in the APK.")
+		} else if strings.builder_len(mlog) > 0 {logf(t, "%s", strings.trim_space(strings.to_string(mlog)))}
+	}
 	append(&list, Zip_Entry{name = "assets/AlbaRecomp.cfg", data = cfg.buf[:], align = 4}, Zip_Entry{name = "lib/arm64-v8a/libmain.so", data = so, align = 16384})
 	entries := list[:]
 	set_status(t, 0.96, "Writing the APK")

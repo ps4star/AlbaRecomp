@@ -975,3 +975,31 @@ Mouse Sensitivity:
 	Чувствительность мыши:
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	Скорость камеры при управлении мышью (Android: правая часть сенсорного экрана)
+Console DLC
+	DLC консольных версий
+Mega Patch (DLC):
+	Mega Patch (DLC):
+Console DLC:
+	DLC консолей:
+Import ZIP… takes the console versions' DLC (costumes and weapons) from the Final Fantasy XIII-2 Mega Patch's ZIP -- nothing else of it
+	«Импортировать ZIP…» берёт из ZIP-архива Final Fantasy XIII-2 Mega Patch только DLC консольных версий (костюмы и оружие)
+Imported from %s; the game's own files are unchanged
+	Импортировано из %s; файлы игры не изменяются
+Import the Mega Patch first
+	Сначала импортируйте Mega Patch
+The console versions' DLC costumes and weapons are in the game
+	DLC-костюмы и оружие консольных версий есть в игре
+The PC version's content only
+	Только содержимое версии для ПК
+Vibration:
+	Вибрация:
+The controller vibrates when the party is hit and when its attacks land
+	Контроллер вибрирует, когда отряд получает удар и когда его атаки попадают
+No controller vibration
+	Без вибрации контроллера
+Cutscene Blur:
+	Размытие в катсценах:
+Cutscenes blur their backgrounds as the game made them
+	Катсцены размывают фон, как задумано в игре
+Cutscenes are drawn sharp: no depth of field or blur
+	Катсцены отображаются чётко: без глубины резкости и размытия

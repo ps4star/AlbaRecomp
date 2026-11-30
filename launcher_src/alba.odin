@@ -23,7 +23,7 @@ ALBA_GAME_ARGS :: " -FullScreenMode=Disable"
 
 // the Boosters' keys in XIII-2 (ovr_alba_boost.c), shown under the switch while it is on
 ALBA_BOOST_KEYS := [5][2]string {
-	{"F1", "Game speed: 1x, 2x, 4x, 8x, then back to 1x"},
+	{"F1", "Game speed: 1x to 8x in steps of 0.25x (F1 opens the menu, F1 again picks the slider, Left / Right change it)"},
 	{"F2", "Invincible party on / off: your party takes no damage"},
 	{"F3", "Max gil on / off: 999,999,999 gil; your own gil comes back when off"},
 	{"F4", "One-hit kills on / off"},
@@ -59,8 +59,18 @@ alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	fmt.sbprintf(b, "XRC_VK_PIPE_THREADS=%d\n", android ? s.pipe_threads : pipe_threads())
 	// Features & Mods: the 4K GUI textures (this computer's folder: not for a cross-compiled game) and the Boosters
 	if spec.cross == nil && hd_ready() {hd_cfg_line(b)} // (the FF XIII-2 HD mod's archives and/or the 4K GUI textures: one folder, one switch)
+	mp_cfg_line(b, spec) // (Features & Mods > Console DLC: megapatch.odin -- this computer's folder, a Linux ARM64 build's own)
 	if s.boost {fmt.sbprintf(b, "XRC_BOOST=1\n")}
 	// Options > FPS over 60 (and Uncapped: the display's rate): a 60 build, the rate here -- ovr_alba.c alba_rate; every screen at it
 	if s.fps == FPS_VSYNC {fmt.sbprintf(b, "XRC_FPS=vsync\n")} else if s.fps > 60 {fmt.sbprintf(b, "XRC_FPS=%d\n", s.fps)}
+	// Options (read by the game as it starts, or live through the F1 menu; until 2026-11-30 XIII-2 never had these written --
+	// cfg_game_lines' are XIII's): Audio, Gamepad Scanning, Cutscenes Auto-skip, Mouse Sensitivity, Vibration (ovr_alba_boost.c
+	// alba_m_damage -> hle_dinput.c xrc_vibrate), Cutscene Blur (hle_d3d9.c cut_sharp_for)
+	if !s.audio {fmt.sbprintf(b, "XRC_NO_AUDIO=1\n")}
+	if s.pad_once {fmt.sbprintf(b, "XRC_PAD_ONCE=1\n")}
+	if s.skip_movies || movie_files() == .None {fmt.sbprintf(b, "XRC_SKIP_MOVIES=1\n")}
+	if s.mouse_sens != 100 {fmt.sbprintf(b, "XRC_MOUSE_SENS=%d\n", s.mouse_sens)}
+	if !s.vibration {fmt.sbprintf(b, "XRC_VIBRATION=0\n")}
+	if !s.cutscene_blur {fmt.sbprintf(b, "XRC_CUTSCENE_BLUR=0\n")}
 	input_map_cfg_lines(b, s) // (Input Map: XRC_PAD_MAP / XRC_KEY_MAP -- inputmap.odin)
 }

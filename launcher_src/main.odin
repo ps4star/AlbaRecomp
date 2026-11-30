@@ -864,6 +864,13 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			}
 			note_text(g, "The camera's speed with a mouse (Android: the right side of the touch screen)", {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
 		}
+		// Vibration: the controller's motors on the game's events (the party hit, the party's hits landing): XRC_VIBRATION=0
+		// in the .cfg when Off (no Build; hle_dinput.c xrc_vibrate). Also in the game's F1 menu
+		{
+			_, c2, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Vibration:")
+			if on, ch := toggle(g, c2, settings.vibration, active); ch {settings.vibration = on; changed = true; game_changed = true}
+			note_text(g, settings.vibration ? "The controller vibrates when the party is hit and when its attacks land" : "No controller vibration", note, DIM)
+		}
 		// Gamepad Scanning
 		{
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Gamepad Scanning:")
@@ -901,6 +908,14 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			if n, ch := dropdown(g, "cutscenes", ctrl, names, movie_skip() ? 1 : 0, active = active && mf != .None); ch {settings.skip_movies = n == 1; changed = true; game_changed = true}
 			note_text(g, mf == .None ? "No cutscene files to play" : "Hover for how cutscenes work", note, DIM)
 			tooltip_zone(g, "cutscenes", whole, CUTSCENE_TIP)
+		}
+		// Cutscene Blur: Off -- the real-time cutscenes' depth of field (and XIII's screen blur) not drawn: the scene stays
+		// sharp. XRC_CUTSCENE_BLUR=0 in the .cfg (no Build; XIII: ovr_game.c pfx_dof_on / pfx_blur_on, XIII-2: hle_d3d9.c
+		// cut_sharp_for). Also in the game's F1 menu
+		{
+			_, c2, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Cutscene Blur:")
+			if on, ch := toggle(g, c2, settings.cutscene_blur, active); ch {settings.cutscene_blur = on; changed = true; game_changed = true}
+			note_text(g, settings.cutscene_blur ? "Cutscenes blur their backgrounds as the game made them" : "Cutscenes are drawn sharp: no depth of field or blur", note, DIM)
 		}
 		// ---- Steam (host_steam.c -- Windows: the achievements helper; Linux x86-64 and macOS: the player's steamclient.so /
 		// .dylib; Linux ARM64: an x86-64 helper through FEX / Box64; the overlay on Windows and Linux x86-64 only)

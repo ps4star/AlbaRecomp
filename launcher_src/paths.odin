@@ -98,6 +98,8 @@ Settings :: struct {
 	vulkan:          bool, // Graphics Driver: Vulkan, the default (else Direct3D 9, Windows only)
 	skip_movies:     bool, // Cutscenes: Auto-skip
 	movie_bink:      bool, // Cutscene Files: Bink2 (the game's .wmp files through its translated bink2w32.dll: XRC_MOVIES=bink in the .cfg), else MP4
+	vibration:       bool, // Options > Audio & Controls > Vibration: On (default; Off: XRC_VIBRATION=0 in the .cfg -- hle_dinput.c xrc_vibrate)
+	cutscene_blur:   bool, // Options > Cutscenes > Cutscene Blur: On (default; Off: XRC_CUTSCENE_BLUR=0 in the .cfg -- the real-time cutscenes' depth of field and blur off)
 	pad_once:        bool, // Gamepad Scanning: Once (-DXRC_PAD_ONCE); else every 2 seconds
 	pipe_threads:    int, // Pipeline Build Threads: the renderer's pipeline builders (XRC_VK_PIPE_THREADS in the .cfg; 0: the best, options.odin)
 	resolution:      int, // Resolution: an index into RESOLUTIONS (options.odin) -- the game's -Width= / -Height=
@@ -126,6 +128,7 @@ Settings :: struct {
 	subs:            int,  // Features & Mods > Subtitles & UI: an index of SUBTITLE_IDS (features.odin; XRC_LANGUAGE), 0 = English
 	save_dirs:       [dynamic]string, // Features & Mods > Save Folders: more folders whose .dat saves the game takes in (XRC_SAVE_DIRS; host_steam.c)
 	hd_on:           bool, // Features & Mods > HD Textures: On (XRC_HD_DIR in the .cfg: hd.odin), once a ZIP has been imported
+	megapatch:       bool, // Features & Mods > Console DLC: On (XRC_MOD_DIR: megapatch.odin), once the Mega Patch's ZIP has been imported
 	button_icons:    bool, // Features & Mods > Better Button Icons: On (XRC_BUTTON_ICONS in the .cfg: buttons.odin), once the mod is imported
 	force_buttons:   int,  // Features & Mods > Force Console Buttons: 0 Auto (by the controllers), 1 Keyboard, 2 Generic Buttons (the game's own), 3 PS Buttons, 4 XB Buttons (XRC_FORCE_BUTTONS; hle_d3d9.c bbi_*)
 	movie_colors_orig: bool, // Features & Mods > Cutscene Colors: Original, the retail look (XRC_MOVIE_COLORS=original); else Corrected, the default (hle_d3d9.c movie_shader_colors)
@@ -147,6 +150,8 @@ Settings :: struct {
 settings := Settings {
 	opt_level       = 1,
 	audio           = true,
+	cutscene_blur   = true,
+	vibration       = true,
 	fps             = 60,
 	vulkan          = true,
 	graphics        = GRAPHICS_FANCY,
@@ -193,6 +198,10 @@ load_settings :: proc() {
 			if n_ok && n >= 0 && n <= 3 {settings.opt_level = n}
 		case "audio":
 			settings.audio = v != "0"
+		case "cutscene_blur":
+			settings.cutscene_blur = v != "0"
+		case "vibration":
+			settings.vibration = v != "0"
 		case "tools":
 			settings.tools = v == "1"
 		case "profiler":
@@ -268,6 +277,8 @@ load_settings :: proc() {
 			for id, k in SUBTITLE_IDS {if v == id {settings.subs = k}}
 		case "hd":
 			settings.hd_on = n_ok && n == 1
+		case "megapatch":
+			settings.megapatch = n_ok && n == 1
 		case "button_icons":
 			settings.button_icons = v == "1"
 		case "force_buttons":
@@ -321,6 +332,8 @@ settings_text :: proc() -> string {
 	if t := pad_map_text(settings); t != "" {fmt.sbprintf(&b, "pad_map %s\n", t)}
 	if t := key_map_text(settings); t != "" {fmt.sbprintf(&b, "key_map %s\n", t)}
 	fmt.sbprintf(&b, "pad_once %d\n", settings.pad_once ? 1 : 0)
+	fmt.sbprintf(&b, "cutscene_blur %d\n", settings.cutscene_blur ? 1 : 0)
+	fmt.sbprintf(&b, "vibration %d\n", settings.vibration ? 1 : 0)
 	fmt.sbprintf(&b, "pipe_threads %d\n", settings.pipe_threads)
 	keys := GRAPHICS_KEYS
 	fmt.sbprintf(&b, "graphics %s\n", keys[clamp(settings.graphics, 0, GRAPHICS_CUSTOM)])
@@ -347,6 +360,7 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "subtitles %s\n", subtitle_id(settings.subs))
 	for d in settings.save_dirs {fmt.sbprintf(&b, "save_dir %s\n", d)}
 	fmt.sbprintf(&b, "hd %d\n", settings.hd_on ? 1 : 0)
+	fmt.sbprintf(&b, "megapatch %d\n", settings.megapatch ? 1 : 0)
 	fmt.sbprintf(&b, "button_icons %d\n", settings.button_icons ? 1 : 0)
 	fmt.sbprintf(&b, "force_buttons %s\n", FORCE_BUTTON_IDS[clamp(settings.force_buttons, 0, len(FORCE_BUTTON_IDS) - 1)])
 	fmt.sbprintf(&b, "cross_target %s\n", settings.cross_target)

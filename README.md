@@ -72,7 +72,8 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 - **Depth of field:** the blur in the field and in battle is a smooth, round blur instead of a blocky one. The Valhalla opening is fixed the same way.
 - **Cutscene depth of field:** only the background is blurred. Characters in the foreground stay sharp, and their colours no longer smear into the blurred background around them.
 - **Shadows** of cut-out leaves and foliage (palm trees, plants) have their proper shapes instead of solid blocks.
-- **Rain** no longer looks too thick or distorts the picture too strongly.
+- **Rain** no longer looks too thick or distorts the picture too strongly: its streaks fade out with distance, and the rain streak texture is shifted as Krisan Thyme's **Leviathan's Tears** mod shifts it, so the streaks show much less (done in AlbaRecomp itself: nothing of the mod is needed).
+- **Movie edges:** above 720p the original game leaves a thin line of wrong pixels along the right and bottom edges of the movies (the picture is placed for 1280 x 720 and its edge pixels read past the picture). AlbaRecomp fits the movies to whole pixels at your resolution and keeps those edge pixels inside the picture.
 
 ## Features & Mods
 
@@ -82,17 +83,21 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 
 **4K GUI:** the HD Fonts and GUI mod ([Nexus Mods](https://www.nexusmods.com/finalfantasyxiii2/mods/40?tab=files&file_id=150)) replaces the game's text, menus and battle HUD with high-resolution versions. **Get** opens its download page; download the **(STANDALONE VERSION) HD Fonts and GUI** ZIP, then press **Import ZIP…** and pick it. The launcher unpacks only the textures (about 0.6 GB) into `alba_data_hd` in the game folder; nothing of the mod runs. **HD Textures** then turns them on or off, with no rebuild. The mod's shader fixes are not taken from it: AlbaRecomp has its own (see Built-in fixes).
 
+### Console DLC
+
+**Mega Patch (DLC):** the console versions' DLC (the extra costumes and weapons, Classic Serah included) from Krisan Thyme's **Console Content Patch** (v2.0.1), which is also in the **Final Fantasy XIII2 Mega fix pack** ZIP. Download the ZIP, then press **Import ZIP…** and pick it. Only the DLC is taken from it: the pack's other mods are not used (AlbaRecomp has its own rain fix, see Built-in fixes). The launcher applies the patch to copies of the files it needs, in memory, for the English and Japanese voices both. It keeps only the DLC files (about 12 MB) and serves them to the game next to its own archives, so your game files are not changed and nothing of the mod runs. The patch was made for the Steam version: with other game files the import says so and stops. **Console DLC** then turns it on or off, with no rebuild; it works with the HD textures too. Cross-compiled builds take it along: a Linux ARM64 build in its `mods` folder, and an Android APK carries it inside (Build the APK again after importing).
+
 ### Cutscenes
 
 **Cutscene Colors:** **Corrected** (default) shows the Bink cutscenes with their full range of colour, as they were made; **Original** shows them as the PC release does (dark scenes crushed to black, bright ones blown out). **Brightness**, **Contrast** and **Saturation** (percent; 100 as is) adjust the cutscenes' picture. They take effect the next time the game starts, with no Build needed.
 
 ### Boosters
 
-**Boosters** (Off by default) adds these keys to the game. Each one switches on and off while you play, and its state shows at the top left for a few seconds. F1 opens the in-game options menu; press F1 again in it for Game Speed (the other keys work there too, and the boosters have rows in it):
+**Boosters** (Off by default) adds these keys to the game. Each one switches on and off while you play, and its state shows at the top left for a few seconds. F1 opens the in-game options menu; press F1 again in it to go to the Game Speed slider (the other keys work there too, and the boosters have rows in it):
 
 | Key | Booster |
 | --- | --- |
-| F1 | Game speed: 1x, 2x, 4x, 8x, then back to 1x |
+| F1 | Game speed: a slider from 1x to 8x in steps of 0.25x (in the in-game menu, Left and Right change it) |
 | F2 | Invincible party: your party takes no damage |
 | F3 | Max gil: 999,999,999 gil; your own gil comes back when you switch it off |
 | F4 | One-hit kills |
@@ -120,7 +125,7 @@ The options are saved between sessions, on two tabs:
 
 Press **F1** in the game to open a menu of the game options and change them while you play. **Up** and **Down** choose a row, **Left** and **Right** (or **Enter** and **Space**) change it, and **Escape** or **Backspace** close the menu. While it is open the game gets no keys. Changes apply at once, except the few marked with **\***, which apply the next time you start the game: turning **HDR** on or off, and switching **Anti-Aliasing** to or from FSR 3.1, FSR 4, DLSS or MSAA. Each change is saved to the game's settings, and the launcher picks it up the next time it starts or when the game exits.
 
-The menu has Display (fullscreen, stretch, HDR brightness), Graphics (frame rate, anti-aliasing, anisotropic filtering, effects resolution), Audio (sound on or off, music, sound effect and voice volumes), Controls (mouse sensitivity, gamepad scanning) and Cutscenes (skipping, colours, brightness, contrast, saturation). With **Boosters** on, their rows are in it too, and **F1** to **F4** and **F8** still press them while the menu is open.
+The menu has Display (fullscreen, stretch, HDR brightness), Graphics (frame rate, anti-aliasing, anisotropic filtering, effects resolution), Audio (sound on or off, music, sound effect and voice volumes), Controls (mouse sensitivity, vibration, gamepad scanning) and Cutscenes (skipping, blur, colours, brightness, contrast, saturation). With **Boosters** on, their rows are in it too, and **F1** to **F4** and **F8** still press them while the menu is open.
 
 On Android, tap the **OPTIONS** button at the bottom centre of the screen (shown with the touch controls), or press **LB and RB together** on a controller. Tap a row to change it (tap its left third to step back), drag to scroll, and tap outside the menu to close it. On a controller, the d-pad or left stick moves and changes, **A** changes, and **B**, Back, Start or LB and RB again close it.
 
@@ -160,11 +165,14 @@ The temporal methods are new on FINAL FANTASY XIII-2: please report anything tha
 
 - **Audio:** **On** (default), or **Off**: no sound and no audio processing at all.
 - **Mouse Sensitivity:** how fast the camera turns with the mouse, from **20%** to **400%** (**100%**, the default, is the game's own speed). The pointer in menus is not affected. On Android it sets how fast the camera turns when you drag on the right side of the touch screen. Also in the in-game menu (Controls).
+- **Vibration:** the PC version never vibrates a controller. With **On** (default) the game does, as the console versions did: a pulse when a party member is hit (stronger and longer the more of their HP it takes) and a light tick when the party's attacks land. It works with any controller that has motors and that SDL2 knows; on Android, with each connected controller's own vibration (the phone itself does not vibrate). **Off:** no vibration. No Build needed; also in the in-game menu (Controls).
 - **Gamepad Scanning:** any controller SDL2 knows (Xbox, PlayStation, Switch and most others) is presented to the game as an Xbox 360 controller. **Every 2 seconds** (default) finds a controller plugged in while you play; **Once** only uses those connected when the game starts. A controller SDL2 has no layout for is given a standard one (left stick, right stick, triggers, face buttons and D-pad) instead of being ignored, and the game's log lists every controller found.
 
 ### Cutscenes
 
 **Play** (default) or **Auto-skip** every cutscene.
+
+**Cutscene Blur:** **On** (default) keeps the real-time cutscenes' depth of field (AlbaRecomp's fixed version: only the background blurs). **Off** draws them sharp, with no depth of field at all. The field and battle depth of field are not affected. No Build needed; also in the in-game menu (Cutscenes), where it changes at once.
 
 ### Steam
 
@@ -212,3 +220,4 @@ The launcher's sources are in [`launcher_src/`](launcher_src/). It's written in 
 ## Thanks
 
 - Everyone who tested and reported on [WhiteRecomp](https://github.com/ps4star/WhiteRecomp): AlbaRecomp runs on the same runtime.
+- Krisan Thyme, for the **Console Content Patch** (its DLC files are what Mega Patch (DLC) imports) and **Leviathan's Tears** (whose rain texture change AlbaRecomp's own rain fix makes the same way).

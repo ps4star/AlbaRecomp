@@ -993,3 +993,31 @@ Mouse Sensitivity:
 	鼠标灵敏度:
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	使用鼠标时的镜头速度（Android：触摸屏的右侧）
+Console DLC
+	主机版DLC
+Mega Patch (DLC):
+	Mega Patch (DLC):
+Console DLC:
+	主机版DLC:
+Import ZIP… takes the console versions' DLC (costumes and weapons) from the Final Fantasy XIII-2 Mega Patch's ZIP -- nothing else of it
+	“导入 ZIP…”只从 Final Fantasy XIII-2 Mega Patch 的 ZIP 中取用主机版 DLC（服装与武器）
+Imported from %s; the game's own files are unchanged
+	已从 %s 导入；游戏本身的文件不会被修改
+Import the Mega Patch first
+	请先导入 Mega Patch
+The console versions' DLC costumes and weapons are in the game
+	游戏中加入了主机版的 DLC 服装与武器
+The PC version's content only
+	仅 PC 版的内容
+Vibration:
+	振动:
+The controller vibrates when the party is hit and when its attacks land
+	队伍受到攻击时以及攻击命中时，手柄会振动
+No controller vibration
+	手柄不振动
+Cutscene Blur:
+	过场动画模糊:
+Cutscenes blur their backgrounds as the game made them
+	过场动画按原样模糊背景
+Cutscenes are drawn sharp: no depth of field or blur
+	过场动画清晰显示：无景深、无模糊

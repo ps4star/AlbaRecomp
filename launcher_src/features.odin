@@ -14,8 +14,8 @@
 //     Brightness, Contrast, Saturation  sliders, percent (100 = as is): XRC_MOVIE_BRIGHTNESS / _CONTRAST / _SATURATION, folded
 //                 into the movie shader's rows when the game starts (hle_d3d9.c movie_shader_colors)
 //   Boosters    one switch: XRC_BOOST=1 (overrides/Final Fantasy XIII/ovr_game.c). In the game, F1-F4 and F8 then turn
-//               each booster on and off (all off at the start; the keys are not the game's then): F1 game speed 1x, 2x, 4x,
-//               8x; F2 max stats (the party's battle HP, Strength and Magic); F3 max gil (999,999,999, the real gil put
+//               each booster on and off (all off at the start; the keys are not the game's then): F1 game speed 1x..8x by 0.25x (an F1 menu slider);
+//               F2 max stats (the party's battle HP, Strength and Magic); F3 max gil (999,999,999, the real gil put
 //               back when off); F4 one-hit kills; F8 max CP (every character at 999,999; the real CP, still
 //               earned, put back when off). Each change shows the boosters' states at the top left for a moment.
 package launcher
@@ -30,7 +30,7 @@ import ui "shared:iv_ui"
 
 // the Boosters' keys in the game (ovr_game.c bst_keys), shown under the switch while it is on
 FF13_BOOST_KEYS := [7][2]string {
-	{"F1", "Game speed: 1x, 2x, 4x, 8x, then back to 1x"},
+	{"F1", "Game speed: 1x to 8x in steps of 0.25x (F1 opens the menu, F1 again picks the slider, Left / Right change it)"},
 	{"F2", "Max stats on / off: in battle 99,999 HP and 9,999 Strength and Magic"},
 	{"F3", "Max gil on / off: 999,999,999 gil; your own gil comes back when off"},
 	{"F4", "One-hit kills on / off"},
@@ -162,6 +162,24 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			if on, ch := toggle(g, ctrl, ready && settings.hd_on, active && ready); ch && ready {settings.hd_on = on; changed = true}
 			packs := proj && gui ? "the FF XIII-2 HD and the 4K GUI textures" : proj ? "the FF XIII-2 HD textures and models" : "the 4K GUI textures"
 			note_text(g, !ready ? "Import an HD mod first" : settings.hd_on ? fmt.tprintf("The game uses %s", packs) : "The game's own textures", note, DIM)
+		}
+		// (the Mega Patch's ZIP: only its Console Content Patch -- the console versions' DLC -- is taken; megapatch.odin)
+		section(g, oi, &row, &first, "Console DLC")
+		{
+			ready := mp_ready()
+			importing := running && sync.atomic_load(&mp_running)
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Mega Patch (DLC):")
+			if button(g, ctrl, ready ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			msg := "Import ZIP… takes the console versions' DLC (costumes and weapons) from the Final Fantasy XIII-2 Mega Patch's ZIP -- nothing else of it"
+			if importing {
+				sync.mutex_lock(&task.mutex)
+				msg = fmt.tprintf("Importing: %s", task.status)
+				sync.mutex_unlock(&task.mutex)
+			} else if ready {msg = fmt.tprintf("Imported from %s; the game's own files are unchanged", mp_info("zip"))}
+			note_text(g, msg, note, importing ? ACCENT : DIM)
+			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Console DLC:")
+			if on, ch := toggle(g, ctrl, ready && settings.megapatch, active && ready); ch && ready {settings.megapatch = on; changed = true}
+			note_text(g, !ready ? "Import the Mega Patch first" : settings.megapatch ? "The console versions' DLC costumes and weapons are in the game" : "The PC version's content only", note, DIM)
 		}
 		// (XIII-2 movies: its own Bink 2 videos, the same movie shader as FF13's -- corrected by default: hle_d3d9.c movie_shader_colors)
 		section(g, oi, &row, &first, "Cutscenes")

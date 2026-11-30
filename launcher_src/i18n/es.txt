@@ -979,3 +979,31 @@ Mouse Sensitivity:
 	Sensibilidad del ratón:
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	Velocidad de la cámara con el ratón (Android: el lado derecho de la pantalla táctil)
+Console DLC
+	DLC de consola
+Mega Patch (DLC):
+	Mega Patch (DLC):
+Console DLC:
+	DLC de consola:
+Import ZIP… takes the console versions' DLC (costumes and weapons) from the Final Fantasy XIII-2 Mega Patch's ZIP -- nothing else of it
+	Importar ZIP… toma del ZIP del Final Fantasy XIII-2 Mega Patch el DLC de las versiones de consola (trajes y armas) -- nada más de él
+Imported from %s; the game's own files are unchanged
+	Importado de %s; los archivos del juego no se modifican
+Import the Mega Patch first
+	Importa primero el Mega Patch
+The console versions' DLC costumes and weapons are in the game
+	Los trajes y armas DLC de las versiones de consola están en el juego
+The PC version's content only
+	Solo el contenido de la versión de PC
+Vibration:
+	Vibración:
+The controller vibrates when the party is hit and when its attacks land
+	El mando vibra cuando el grupo recibe un golpe y cuando sus ataques aciertan
+No controller vibration
+	Sin vibración del mando
+Cutscene Blur:
+	Desenfoque en escenas:
+Cutscenes blur their backgrounds as the game made them
+	Las escenas desenfocan el fondo, como en el juego original
+Cutscenes are drawn sharp: no depth of field or blur
+	Las escenas se ven nítidas: sin profundidad de campo ni desenfoque

@@ -977,3 +977,31 @@ Mouse Sensitivity:
 	마우스 감도:
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	마우스 사용 시 카메라 속도 (Android: 터치 화면의 오른쪽)
+Console DLC
+	콘솔판 DLC
+Mega Patch (DLC):
+	Mega Patch (DLC):
+Console DLC:
+	콘솔판 DLC:
+Import ZIP… takes the console versions' DLC (costumes and weapons) from the Final Fantasy XIII-2 Mega Patch's ZIP -- nothing else of it
+	ZIP 가져오기…는 Final Fantasy XIII-2 Mega Patch의 ZIP에서 콘솔판 DLC(의상과 무기)만 가져옵니다
+Imported from %s; the game's own files are unchanged
+	%s에서 가져옴. 게임 원본 파일은 바뀌지 않습니다
+Import the Mega Patch first
+	먼저 Mega Patch를 가져오세요
+The console versions' DLC costumes and weapons are in the game
+	콘솔판 DLC 의상과 무기가 게임에 들어갑니다
+The PC version's content only
+	PC판 콘텐츠만
+Vibration:
+	진동:
+The controller vibrates when the party is hit and when its attacks land
+	파티가 공격받을 때와 공격이 적중할 때 컨트롤러가 진동합니다
+No controller vibration
+	컨트롤러 진동 없음
+Cutscene Blur:
+	컷신 흐림 효과:
+Cutscenes blur their backgrounds as the game made them
+	컷신이 원래대로 배경을 흐리게 표시합니다
+Cutscenes are drawn sharp: no depth of field or blur
+	컷신을 선명하게 표시합니다(피사계 심도·흐림 없음)

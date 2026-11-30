@@ -103,6 +103,7 @@ apply_android_preset :: proc() {
 	settings.shadow_res = ANDROID_SHADOW_RES
 	settings.aa_taa = false
 	settings.aa_fsr = false
+	settings.aa_fsr4 = false
 	settings.aa_dlss = false
 	settings.aa_fxaa = true
 	settings.aa_quality = 1
@@ -316,6 +317,7 @@ graphics_apply :: proc() {
 	settings.aa_fxaa = true
 	settings.aa_taa = false
 	settings.aa_fsr = false
+	settings.aa_fsr4 = false
 	settings.aa_dlss = false
 	settings.aa_quality = p[settings.graphics].aa_quality
 }
@@ -337,7 +339,7 @@ game_args :: proc(s: Settings = settings) -> string {
 	if r.w != 1280 || r.h != 720 {args = fmt.tprintf("%s -Width=%d -Height=%d", args, r.w, r.h)}
 	if s.voice_jp && !ALBA {args = fmt.tprintf("%s -VoiceJPMode", args)} // (Japanese voices: the retail launcher's argument -- features.odin)
 	when ALBA {
-		if res_aspect(clamp(s.resolution, 0, len(res) - 1)) != ASPECT_16_9 {args = fmt.tprintf("-Shadow=%d -MSAA=%d", s.shadow_res == 0 ? 512 : s.shadow_res, msaa)} // (16:9 only: alba.odin)
+		// (every aspect ratio: XIII-2's other shapes are the runtime's -- ovr_alba_wide.c)
 		args = strings.concatenate({args, ALBA_GAME_ARGS}, context.temp_allocator)
 	}
 	return args

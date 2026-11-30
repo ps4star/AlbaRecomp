@@ -126,6 +126,10 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	if own := data_path("ffmpeg"); x == nil && ffdir == own {append(&rt_flags, "-I", pjoin({own, "include"}, context.temp_allocator))}
 	append(&rt_flags, "-DXRC_VULKAN", "-I", pjoin({src, "vulkan", "include"}, context.temp_allocator))
 	if x != nil && x.android {append(&rt_flags, "-I", pjoin({spec.sysroot, "glue"}, context.temp_allocator))} // (android_native_app_glue.h)
+	// AMD FSR 4 (Anti-alias Method "FSR 4"): AMD's DLLs fetched (fsr4.odin) for the .cfg to name; otherwise FSR 3.1
+	if settings.aa_fsr4 && FSR4_PLATFORM && x == nil {
+		if fsr4_fetch(t) {logf(t, "FSR 4: AMD FidelityFX SDK %s DLLs in %s (AMD's license: license.md there)", FSR4_VER, fsr4_dir())} else {logf(t, "FSR 4: AMD's files could not be fetched: FSR 3.1 instead -- Build again to retry.")}
+	}
 	// NVIDIA DLSS (Anti-alias Method "DLSS 4.5"): NVIDIA's files fetched (dlss.odin), the runtime compiled with it;
 	// otherwise built without it (the .cfg's XRC_TAA=1 then)
 	dlss := false

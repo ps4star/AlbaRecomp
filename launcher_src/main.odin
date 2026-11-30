@@ -110,6 +110,7 @@ Tab :: enum {
 	Cross,
 	Options,
 	Features,
+	Input, // (Input Map: inputmap.odin)
 }
 tab: Tab
 confirm_discard: bool
@@ -265,6 +266,8 @@ main :: proc() {
 	task_start("Checking", check_all_task)
 
 	ctx: input.Context(Signal)
+	input_ctx = &ctx // (the Input Map tab's Remap a Key…)
+	defer input_ctx = nil
 	// The frame rate: 60 a second for a second after anything happened (input, a window event, a task running, a dialog
 	// open), else 20. The renderer's present does not hold the loop back everywhere: Vulkan's MAILBOX mode (taken
 	// when offered: Mesa on Linux does) returns at once, and the launcher drew as fast as it could (70% of the CPU).
@@ -313,13 +316,8 @@ draw_window :: proc(g: ^Gui, w: ^platform.Window) {
 	bar, rest := ui.cut_top(body, px(g, 40))
 	lang_r: ui.Rect
 	lang_r, bar = ui.cut_right(bar, px(g, 190), px(g, 12))
-	when ALBA { 	// (AlbaRecomp: Home, Options and Features & Mods -- XIII-2's own -- the Cross-Compile tab is FF13's: alba.odin)
-		amap := [3]Tab{.Home, .Options, .Features}
-		asel := tab == .Options ? 1 : tab == .Features ? 2 : 0
-		tab = amap[tabs(g, bar, {"Home", "Options", "Features & Mods"}, asel)]
-	} else {
-		tab = Tab(tabs(g, bar, {"Home", "Cross-Compile", "Options", "Features & Mods"}, int(tab)))
-	}
+	// (AlbaRecomp too since v4: Linux ARM64 and Android ARM64 from the bundle's cross/ -- cross.odin, alba.odin)
+	tab = Tab(tabs(g, bar, {"Home", "Cross-Compile", "Options", "Features & Mods", "Input Map"}, int(tab)))
 	lang_dropdown(g, {lang_r.x, lang_r.y + px(g, 4), lang_r.w, px(g, 32)})
 	_, rest = ui.cut_top(rest, px(g, 16))
 	switch tab {
@@ -331,6 +329,8 @@ draw_window :: proc(g: ^Gui, w: ^platform.Window) {
 		draw_cross(g, rest)
 	case .Features:
 		draw_features(g, w, rest)
+	case .Input:
+		draw_input_map(g, rest)
 	}
 	if update_dialog < 0 {update_dialog = built_game_file() != "" && build_stale() ? 1 : 0}
 	if update_dialog == 1 && !confirm_discard {draw_update(g)}
@@ -607,7 +607,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect) {
 	section(g, oi, &row, "Display")
 	// Aspect Ratio: which group of RESOLUTIONS the Resolution dropdown below shows (not saved: the resolution's own;
 	// picking one moves the resolution into that group -- res_for_aspect)
-	when !ALBA {
+	{
 		_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Aspect Ratio:")
 		asp := res_aspect(clamp(settings.resolution, 0, len(RESOLUTIONS) - 1))
 		an := ASPECT_NAMES
@@ -630,7 +630,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect) {
 			append(&names, i == RES_DEFAULT ? fmt.tprintf("%d x %d (Default)", r.w, r.h) : fmt.tprintf("%d x %d", r.w, r.h))
 		}
 		if n, ch := dropdown(g, "resolution", ctrl, names[:], sel, active = active); ch {settings.resolution = idx[n]; changed = true; game_changed = true}
-		note_text(g, asp == ASPECT_ULTRAWIDE ? "Ultrawide: in the game, F5 / F6 widen / narrow the field of view, F7 resets it; no Build needed" : cur == RES_DEFAULT ? "What the game renders at; the window can be resized; no Build needed" : cur < RES_DEFAULT ? "Lower is faster on the GPU, less sharp; the window can be resized; no Build needed" : "Higher costs GPU time; the window can be resized; no Build needed", note, DIM)
+		note_text(g, asp == ASPECT_ULTRAWIDE ? (ALBA ? "Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed" : "Ultrawide: in the game, F5 / F6 widen / narrow the field of view, F7 resets it; no Build needed") : cur == RES_DEFAULT ? "What the game renders at; the window can be resized; no Build needed" : cur < RES_DEFAULT ? "Lower is faster on the GPU, less sharp; the window can be resized; no Build needed" : "Higher costs GPU time; the window can be resized; no Build needed", note, DIM)
 	}
 	// Window Scaling: the picture in a window of another shape than 16:9 (XRC_STRETCH in its .cfg: no Build needed)
 	{
@@ -680,7 +680,6 @@ draw_options :: proc(g: ^Gui, r: ui.Rect) {
 		names := []string{"30", "60", "Uncapped (VSync)", "120", "144", "165", "240"}
 		sel := 1
 		for f, k in fps {if settings.fps == f {sel = k}}
-		when ALBA {names = names[:2]; sel = min(sel, 1)} // (XIII-2: 30 or 60 -- the over-60 logic step is FF13's: alba.odin)
 		if n, ch := dropdown(g, "fps", ctrl, names, sel, active = active); ch {settings.fps = fps[n]; changed = true}
 		// (over 60: the game logic at that rate, each update a shorter step -- XRC_FPS in the .cfg, ovr_game.c fl_rate;
 		// Uncapped: the display's refresh rate, with VSync on)
@@ -723,11 +722,24 @@ draw_options :: proc(g: ^Gui, r: ui.Rect) {
 	if custom {
 		_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Anti-alias Method:", IND)
 		// (FSR off Windows: build_game.odin fsr_so_build; DLSS: dlss.odin, Windows / Linux x86-64)
-		names := DLSS_PLATFORM ? []string{"MSAA", "FXAA (Default)", "TAA", "FSR 3.1", "DLSS 4.5 (NVIDIA)"} : ODIN_OS == .Windows || ODIN_OS == .Linux ? []string{"MSAA", "FXAA (Default)", "TAA", "FSR 3.1"} : []string{"MSAA", "FXAA (Default)", "TAA"}
-		aa_sel := settings.aa_dlss && DLSS_PLATFORM ? 4 : settings.aa_fsr && (ODIN_OS == .Windows || ODIN_OS == .Linux) ? 3 : settings.aa_taa ? 2 : settings.aa_fxaa ? 1 : 0
-		when ALBA {names = names[:2]; aa_sel = min(aa_sel, 1)} // (XIII-2 v1: MSAA or FXAA -- the temporal ones not tried on it yet: alba.odin)
-		if n, ch := dropdown(g, "aa_method", ctrl, names, aa_sel, active = active); ch {settings.aa_fxaa = n >= 1; settings.aa_taa = n >= 2; settings.aa_fsr = n == 3; settings.aa_dlss = n == 4; changed = true; game_changed = true}
-		note_text(g, settings.aa_dlss && DLSS_PLATFORM ? "NVIDIA DLSS 4.5 at native resolution (RTX GPUs; Build downloads NVIDIA's files; TAA elsewhere)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 at native resolution (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 at native resolution (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs", note, DIM)
+		// (FSR 4: fsr4.odin, Windows)
+		Aa_M :: enum {MSAA, FXAA, TAA, FSR, FSR4, DLSS}
+		AA_NAMES := [Aa_M]string{.MSAA = "MSAA", .FXAA = "FXAA (Default)", .TAA = "TAA", .FSR = "FSR 3.1", .FSR4 = "FSR 4 (AMD)", .DLSS = "DLSS 4.5 (NVIDIA)"}
+		ms := make([dynamic]Aa_M, context.temp_allocator)
+		append(&ms, Aa_M.MSAA, Aa_M.FXAA, Aa_M.TAA)
+		if ODIN_OS == .Windows || ODIN_OS == .Linux {append(&ms, Aa_M.FSR)}
+		if FSR4_PLATFORM {append(&ms, Aa_M.FSR4)}
+		if DLSS_PLATFORM {append(&ms, Aa_M.DLSS)}
+		names := make([]string, len(ms), context.temp_allocator)
+		cur := settings.aa_dlss && DLSS_PLATFORM ? Aa_M.DLSS : settings.aa_fsr4 && FSR4_PLATFORM ? Aa_M.FSR4 : settings.aa_fsr && (ODIN_OS == .Windows || ODIN_OS == .Linux) ? Aa_M.FSR : settings.aa_taa ? Aa_M.TAA : settings.aa_fxaa ? Aa_M.FXAA : Aa_M.MSAA
+		sel := 0
+		for m, i in ms {names[i] = AA_NAMES[m]; if m == cur {sel = i}}
+		if n, ch := dropdown(g, "aa_method", ctrl, names, sel, active = active); ch {
+			m := ms[n]
+			settings.aa_fxaa = m >= .FXAA; settings.aa_taa = m >= .TAA; settings.aa_fsr = m == .FSR || m == .FSR4; settings.aa_fsr4 = m == .FSR4; settings.aa_dlss = m == .DLSS
+			changed = true; game_changed = true
+		}
+		note_text(g, settings.aa_dlss && DLSS_PLATFORM ? "NVIDIA DLSS 4.5 at native resolution (RTX GPUs; Build downloads NVIDIA's files; TAA elsewhere)" : settings.aa_fsr4 && FSR4_PLATFORM ? "AMD FSR 4 at native resolution (the Radeons AMD supports; Build downloads AMD's files; FSR 3.1 on other GPUs)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 at native resolution (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 at native resolution (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs", note, DIM)
 	}
 	if custom && !settings.aa_taa {
 		_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Anti-alias Quality:", IND)

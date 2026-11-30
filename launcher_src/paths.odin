@@ -101,6 +101,7 @@ Settings :: struct {
 	aa_taa:          bool, // Anti-alias Method: TAA (XRC_TAA=1 in the .cfg, -MSAA=0; over aa_fxaa) -- vk_taa.h
 	aa_fsr:          bool, // Anti-alias Method: FSR 3.1 (Windows: XRC_FSR=1, XRC_FSR_DLL its tools/ copy; Linux + Linux ARM64 builds: XRC_FSR=1, the .so beside the game; with aa_taa: TAA elsewhere) -- vk_fsr.h
 	aa_dlss:         bool, // Anti-alias Method: DLSS 4.5 (Windows / Linux x86-64: the Build fetches NVIDIA's files, dlss.odin; with aa_taa: XRC_DLSS=1 + XRC_TAA=1) -- vk_dlss_rt.h
+	aa_fsr4:         bool, // Anti-alias Method: FSR 4 (Windows; with aa_fsr: the Build downloads AMD's SDK 2.4 DLLs, fsr4.odin; XRC_FSR=4 + XRC_FSR4_DLL) -- vk_fsr.h
 	aa_quality:      int, // Anti-alias Quality: 1 (off), 2, 4, 8
 	experimental:    bool, // Experimental Optimizations: -DXRC_EXPERIMENTAL
 	lto:             bool, // Link-Time Optimization: -flto
@@ -128,6 +129,8 @@ Settings :: struct {
 	vol_music:        int, // Options > Audio & Controls: Music / Sound Effects / Voices volume, percent 0..100 (100: the game's own mix):
 	vol_sfx:          int, // XRC_VOL_MUSIC / XRC_VOL_SFX / XRC_VOL_VOICE in the .cfg (hle_xaudio2.c cat_volume: the game's sound categories;
 	vol_voice:        int, // read at start, no Build)
+	pad_map:          [16]u8, // Input Map > Controller: the game's input k from the controller's button pad_map[k] - 1 (0: its own; inputmap.odin)
+	key_map:          [256]u8, // Input Map > Keyboard: the key p (SDL scancode) acts as the game's key key_map[p] (0: itself)
 	boost:            bool, // Features & Mods > Boosters: F1-F4, F8 in the game turn each booster on and off (XRC_BOOST=1; ovr_game.c)
 	cross_target:    string, // the Cross-Compile tab's Target (cross.odin: a Cross_Target key; "": the first)
 	cross_cpu:       string, // its CPU (-mcpu=; "": the target's first, generic)
@@ -208,6 +211,10 @@ load_settings :: proc() {
 			if n_ok && n >= 50 && n <= 150 {settings.movie_contrast = n}
 		case "movie_saturation":
 			if n_ok && n >= 0 && n <= 200 {settings.movie_saturation = n}
+		case "pad_map":
+			pad_map_parse(v)
+		case "key_map":
+			key_map_parse(v)
 		case "boost":
 			settings.boost = v == "1"
 		case "pad_once":
@@ -268,7 +275,7 @@ load_settings :: proc() {
 		case "msaa": // (before version 3: MSAA only; Off kept, any other the new default, FXAA 4x)
 			if version < 3 && n_ok && n == 0 {settings.aa_quality = 1}
 		case "aa_method":
-			if version >= 3 {settings.aa_fxaa = v == "fxaa"; settings.aa_fsr = v == "fsr"; settings.aa_dlss = v == "dlss" && DLSS_PLATFORM; settings.aa_taa = v == "taa" || settings.aa_fsr || v == "dlss"; if settings.aa_taa {settings.aa_fxaa = true}}
+			if version >= 3 {settings.aa_fxaa = v == "fxaa"; settings.aa_fsr = v == "fsr" || v == "fsr4"; settings.aa_fsr4 = v == "fsr4"; settings.aa_dlss = v == "dlss" && DLSS_PLATFORM; settings.aa_taa = v == "taa" || settings.aa_fsr || v == "dlss"; if settings.aa_taa {settings.aa_fxaa = true}}
 		case "aa_quality":
 			if version >= 3 && n_ok && (n == 1 || n == 2 || n == 4 || n == 8) {settings.aa_quality = n}
 		case "graphics":
@@ -301,6 +308,8 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "movie_brightness %d\nmovie_contrast %d\nmovie_saturation %d\n", settings.movie_brightness, settings.movie_contrast, settings.movie_saturation)
 	fmt.sbprintf(&b, "vol_music %d\nvol_sfx %d\nvol_voice %d\n", settings.vol_music, settings.vol_sfx, settings.vol_voice)
 	fmt.sbprintf(&b, "boost %d\n", settings.boost ? 1 : 0)
+	if t := pad_map_text(settings); t != "" {fmt.sbprintf(&b, "pad_map %s\n", t)}
+	if t := key_map_text(settings); t != "" {fmt.sbprintf(&b, "key_map %s\n", t)}
 	fmt.sbprintf(&b, "pad_once %d\n", settings.pad_once ? 1 : 0)
 	fmt.sbprintf(&b, "pipe_threads %d\n", settings.pipe_threads)
 	keys := GRAPHICS_KEYS
@@ -311,7 +320,7 @@ settings_text :: proc() -> string {
 		fmt.sbprintf(&b, "resolution %dx%d\n", r.w, r.h)
 	}
 	fmt.sbprintf(&b, "shadow_res %d\n", settings.shadow_res)
-	fmt.sbprintf(&b, "aa_method %s\n", settings.aa_dlss ? "dlss" : settings.aa_fsr ? "fsr" : settings.aa_taa ? "taa" : settings.aa_fxaa ? "fxaa" : "msaa")
+	fmt.sbprintf(&b, "aa_method %s\n", settings.aa_dlss ? "dlss" : settings.aa_fsr4 ? "fsr4" : settings.aa_fsr ? "fsr" : settings.aa_taa ? "taa" : settings.aa_fxaa ? "fxaa" : "msaa")
 	fmt.sbprintf(&b, "aa_quality %d\n", settings.aa_quality)
 	fmt.sbprintf(&b, "experimental %d\n", settings.experimental ? 1 : 0)
 	fmt.sbprintf(&b, "lto %d\n", settings.lto ? 1 : 0)

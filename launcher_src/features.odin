@@ -68,7 +68,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	boost_keys := boost_key_list()
 	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 4 + 3 + (settings.boost ? 1 + len(boost_keys) : 1) // (Boosters: the switch, and with it on the keys; Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 4; Button Icons: 3)
 	nsect := 6
-	when ALBA {nrows = 2 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 2} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
+	when ALBA {nrows = 3 + 4 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 3} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
 	// the card as tall as its rows; taller than the tab, it fills the tab and scrolls (the wheel over it, or its scroll
 	// bar), as the Options tab does
 	total := px(g, 4) + nsect * px(g, 34) + (nsect - 1) * px(g, 18) + nrows * row_h + px(g, 16)
@@ -134,21 +134,60 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		section(g, oi, &row, &first, "HD Textures")
 		{
 			gui := hd_gui_ready()
+			proj := hd_project_ready()
 			importing := running && task.name == "HD Textures"
-			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "4K GUI:")
 			gw := px(g, 80)
+			// (the FF XIII-2 HD mod's ZIP: hd2.odin replays its install on copies)
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "FF XIII-2 HD:")
+			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - px(g, 8), ctrl.h}, proj ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			if button(g, {ctrl.x + ctrl.w - gw, ctrl.y, gw, ctrl.h}, "Get") {hd_open_page()}
+			pmsg := "Get downloads the mod's ZIP (Nexus Mods: FF XIII-2 HD); Import ZIP… puts its textures and models beside the game's (about 30 GB free needed while it runs)"
+			if importing {
+				sync.mutex_lock(&task.mutex)
+				pmsg = fmt.tprintf("Importing: %s", task.status)
+				sync.mutex_unlock(&task.mutex)
+			} else if proj {pmsg = fmt.tprintf("Imported from %s (%s textures); the game's own files are unchanged", hd_info("zip"), hd_info("textures"))}
+			note_text(g, pmsg, note, importing ? ACCENT : DIM)
+			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "4K GUI:")
 			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - px(g, 8), ctrl.h}, gui ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
 			if button(g, {ctrl.x + ctrl.w - gw, ctrl.y, gw, ctrl.h}, "Get") {hd_gui_open_page()}
 			gmsg := "Get downloads the mod's ZIP (Nexus Mods: HD Fonts and GUI, standalone version); Import ZIP… unpacks its textures (about 0.6 GB) beside the game's"
-			if importing {
-				sync.mutex_lock(&task.mutex)
-				gmsg = fmt.tprintf("Importing: %s", task.status)
-				sync.mutex_unlock(&task.mutex)
-			} else if gui {gmsg = fmt.tprintf("Imported from %s (%s files): 4K fonts, menus, maps and portraits", hd_info("archive", gui = true), hd_info("files", gui = true))}
-			note_text(g, gmsg, note, importing ? ACCENT : DIM)
+			if gui {gmsg = fmt.tprintf("Imported from %s (%s files): 4K fonts, menus, maps and portraits", hd_info("archive", gui = true), hd_info("files", gui = true))}
+			note_text(g, gmsg, note, DIM)
 			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "HD Textures:")
-			if on, ch := toggle(g, ctrl, gui && settings.hd_on, active && gui); ch && gui {settings.hd_on = on; changed = true}
-			note_text(g, !gui ? "Import the 4K GUI mod first" : settings.hd_on ? "The game uses the 4K GUI textures" : "The game's own textures", note, DIM)
+			ready := gui || proj
+			if on, ch := toggle(g, ctrl, ready && settings.hd_on, active && ready); ch && ready {settings.hd_on = on; changed = true}
+			packs := proj && gui ? "the FF XIII-2 HD and the 4K GUI textures" : proj ? "the FF XIII-2 HD textures and models" : "the 4K GUI textures"
+			note_text(g, !ready ? "Import an HD mod first" : settings.hd_on ? fmt.tprintf("The game uses %s", packs) : "The game's own textures", note, DIM)
+		}
+		// (XIII-2 movies: its own Bink 2 videos, the same movie shader as FF13's -- corrected by default: hle_d3d9.c movie_shader_colors)
+		section(g, oi, &row, &first, "Cutscenes")
+		{ // (the movies' YUV -> RGB: hle_d3d9.c movie_shader_colors -- the retail port reads FF13's full-range Bink videos as limited range)
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Cutscene Colors:")
+			colors := [2]string{"Corrected", "Original"}
+			if n, ch := dropdown(g, "movie_colors", ctrl, colors[:], settings.movie_colors_orig ? 1 : 0, active = active); ch {settings.movie_colors_orig = n == 1; changed = true}
+			note_text(g, settings.movie_colors_orig ? "As the PC release shows them: dark scenes crushed to black, bright ones blown out" : "The cutscenes' full color range, as encoded: detail kept in dark and bright scenes", note, DIM)
+			// the picture: percent, 100 = as is (XRC_MOVIE_BRIGHTNESS / _CONTRAST / _SATURATION, read when the game starts); saved when
+			// the slider is let go
+			Adj :: struct {name, id, tip: string, v: ^int, lo, hi: int}
+			adjs := [3]Adj{
+				{"Brightness:", "movie_brightness", "Cutscene brightness (a gain: black stays black)", &settings.movie_brightness, 50, 150},
+				{"Contrast:", "movie_contrast", "Cutscene contrast, about mid-gray", &settings.movie_contrast, 50, 150},
+				{"Saturation:", "movie_saturation", "Cutscene color strength (0%: black and white)", &settings.movie_saturation, 0, 200},
+			}
+			for a in adjs {
+				c2, n2 := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, a.name)
+				v, _, done := slider(g, a.id, c2, a.v^, a.lo, a.hi, active)
+				a.v^ = v
+				if done {changed = true}
+				label(g, g.font, fmt.tprintf("%d%%", v), {n2.x, n2.y, px(g, 56), n2.h}, TEXT)
+				bx := n2.x + px(g, 60)
+				if v != 100 {
+					if button(g, {bx, n2.y + (n2.h - px(g, 28)) / 2, px(g, 80), px(g, 28)}, "Reset", active) {a.v^ = 100; changed = true}
+					bx += px(g, 92)
+				}
+				note_text(g, a.tip, {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
+			}
 		}
 	} else {
 	names := LANGUAGES

@@ -62,7 +62,7 @@ cross_targets := []Cross_Target {
 			{"cortex-a76", "2019 and later flagships (Cortex-A76)"},
 			{"cortex-x1", "2021 and later flagships (Cortex-X1)"},
 		},
-		note = "Android 10 or newer, 64-bit ARM, Vulkan: an APK to install (no cutscenes yet)",
+		note = "Android 10 or newer, 64-bit ARM, Vulkan: an APK to install",
 		android = true,
 	},
 }
@@ -142,7 +142,7 @@ cross_write_extras :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string, appimag
 	cfg_game_lines(&b, {cross = x})
 	if os.write_entire_file(pjoin({dir, GAME_NAME + ".cfg"}, context.temp_allocator), b.buf[:]) != nil {return false}
 	_ = os.make_directory_all(pjoin({dir, "cdrive"}, context.temp_allocator))
-	if x.key == "linux_arm64" {fsr_so_write(dir, "aarch64")} // (FSR 3.1: build_game.odin fsr_so_write)
+	if x.key == "linux_arm64" && !ALBA {fsr_so_write(dir, "aarch64")} // (FSR 3.1: build_game.odin fsr_so_write -- not offered for XIII-2, not in its bundle)
 	if x.key == "linux_arm64" { 	// (Steam's x86-64 helper, beside the game: src/runtime/host_steam.c looks there)
 		if h, hok := bundle_read(STEAMHELPER_LINUX, context.temp_allocator); hok {
 			hp := pjoin({dir, "steamhelper_linux_x64"}, context.temp_allocator)
@@ -159,7 +159,7 @@ cross_write_extras :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string, appimag
 	fmt.sbprintf(&r, "  2. Put your FINAL FANTASY XIII-2 folder (the one with alba_data in it) inside it, named \"FINAL FANTASY XIII-2\",\n")
 	fmt.sbprintf(&r, "     or link it there:   ln -s \"/path/to/FINAL FANTASY XIII-2\" \"FINAL FANTASY XIII-2\"\n")
 	fmt.sbprintf(&r, "     (or change XRC_GAME_DIR and XRC_EXE in %s.cfg to where it is).\n", GAME_NAME)
-	fmt.sbprintf(&r, "     Converted cutscenes (alba_data/movie/*.mp4) come with it: convert them on a Windows PC first.\n")
+	fmt.sbprintf(&r, "     Cutscenes play from the game's own movie files (Bink 2): nothing to convert.\n")
 	fmt.sbprintf(&r, "  3. Run ./%s  (it needs Vulkan graphics drivers and SDL2: e.g. sudo apt install libsdl2-2.0-0 mesa-vulkan-drivers,\n", GAME_NAME)
 	fmt.sbprintf(&r, "     and OpenSSL 3, which every current distribution has).\n\n")
 	if x.key == "linux_arm64" {
@@ -193,7 +193,7 @@ cross_write_appimage :: proc(t: ^Task, x: ^Cross_Target, dir, exe: string) -> bo
 	fmt.sbprintf(&r, "  2. Put your FINAL FANTASY XIII-2 folder (the one with alba_data in it) next to it, named \"FINAL FANTASY XIII-2\",\n")
 	fmt.sbprintf(&r, "     or link it there:   ln -s \"/path/to/FINAL FANTASY XIII-2\" \"FINAL FANTASY XIII-2\"\n")
 	fmt.sbprintf(&r, "     (or start it with XRC_GAME_DIR set to where it is).\n")
-	fmt.sbprintf(&r, "     Converted cutscenes (alba_data/movie/*.mp4) come with it: convert them on a Windows PC first.\n")
+	fmt.sbprintf(&r, "     Cutscenes play from the game's own movie files (Bink 2): nothing to convert.\n")
 	fmt.sbprintf(&r, "  3. chmod +x %s, then run ./%s\n", name, name)
 	fmt.sbprintf(&r, "     It needs Vulkan graphics drivers and SDL2 (e.g. sudo apt install libsdl2-2.0-0 mesa-vulkan-drivers),\n")
 	fmt.sbprintf(&r, "     OpenSSL 3, and FUSE 2 to open AppImages (sudo apt install libfuse2, or libfuse2t64). Without FUSE:\n")

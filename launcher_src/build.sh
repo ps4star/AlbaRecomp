@@ -74,7 +74,9 @@ for T in $TARGETS; do
 	rsync -a --delete shared/ "$STAGE/shared/" || exit 1
 	if [ -z "${LAUNCHER_NO_BUNDLE:-}" ] || [ ! -f "$STAGE/launcher/bundle.bin" ]; then
 		for f in $GEN/xrc_table.c $GEN/match/match_table.c build/steamhelper.exe build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/alba.profdata \
-			third_party/appimage/runtime-x86_64 third_party/appimage/runtime-aarch64 $FF/build/bundle.exe; do
+			third_party/appimage/runtime-x86_64 third_party/appimage/runtime-aarch64 $FF/build/bundle.exe \
+			$FF/build/arm64_tools/sysroot_min/usr/lib/aarch64-linux-gnu/libc.so third_party/ffmpeg/lib/linux_arm64/libavcodec.a \
+			$FF/build/android_sysroot/sysroot/glue/android_native_app_glue.c build/android_apk/AndroidManifest.xml; do
 			[ -f "$f" ] || { echo "launcher: $f is missing (build it first)"; exit 1; }
 		done
 		BLK="$STAGE/bundle_blocks"
@@ -88,7 +90,11 @@ for T in $TARGETS; do
 			"$(M third_party/vulkan/include)=vulkan/include" \
 			"$(M third_party/appimage)=appimage" \
 			"$(M build/pgo/alba.profdata)=pgo/alba.profdata" \
+			"$(M $FF/third_party/ffx_dll/amd_fidelityfx_vk.dll)=tools/amd_fidelityfx_vk.dll" "$(M $FF/third_party/ffx_dll/LICENSE.txt)=tools/amd_fidelityfx-LICENSE.txt" \
+			"$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_x86_64.so)=tools/libamd_fidelityfx_vk_x86_64.so" "$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_aarch64.so)=tools/libamd_fidelityfx_vk_aarch64.so" \
 			"$(M build/steamhelper.exe)=tools/steamhelper.exe" "$(M build/steamhelper_linux_x64)=tools/steamhelper_linux_x64" \
+			"$(M $FF/build/arm64_tools/sysroot_min)=cross/linux_arm64/sysroot" "$(M third_party/ffmpeg/lib/linux_arm64)=cross/linux_arm64/ffmpeg/lib" \
+			"$(M $FF/build/android_sysroot/sysroot)=cross/android_arm64/sysroot" "$(M build/android_apk)=cross/android_arm64/apk" \
 			${SDLW:+"$(M $SDLW/libSDL2.a)=sdl2/libSDL2.a" "$(M $SDLW/README-SDL.txt)=sdl2/README-SDL.txt"} || exit 1
 		# each block compressed by xz (LZMA, its dictionary the whole block), cached by its contents in build/bundle_cache:
 		# the targets share most blocks (the translated code), and a rebuild compresses only the blocks that changed

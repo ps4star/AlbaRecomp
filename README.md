@@ -63,7 +63,7 @@ A **Build** compiles only what changed since the last one, so a second Build is 
 
 The whole game is translated and runs on Windows. It has been played from the start through the opening and into New Bodhum: the Valhalla battle against Chaos Bahamut, the scenes that follow and the first battles on the beach, with Bink cutscenes, sound and controllers. Much of the rest of the game hasn't been played on the port yet, so please report anything that goes wrong (with the game's `AlbaRecomp.log`, beside it).
 
-Not in this release yet (they are FINAL FANTASY XIII features of WhiteRecomp's launcher that haven't been brought over): ultrawide and 16:10, HDR, frame rates over 60, TAA / FSR / DLSS and the Cross-Compile tab.
+Not in this release yet (a FINAL FANTASY XIII feature of WhiteRecomp's launcher that hasn't been brought over): HDR.
 
 ## Built-in fixes
 
@@ -76,9 +76,15 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 
 ## Features & Mods
 
-### HD Textures (4K GUI)
+### HD Textures
+
+**FF XIII-2 HD:** the FF XIII-2 HD mod ([Nexus Mods](https://www.nexusmods.com/finalfantasyxiii2/mods/1)) replaces the game's textures and character models with high-resolution ones. **Get** opens its download page; download its ZIP, then press **Import ZIP…** and pick it. The launcher does what the mod's own installer does, on copies of the game's archives, and puts the result in `alba_data_hd` in the game folder: your game files are not changed. It needs about 30 GB free while it runs and takes a while. The mod's tools are Windows programs: on Linux and macOS they run through Wine.
 
 **4K GUI:** the HD Fonts and GUI mod ([Nexus Mods](https://www.nexusmods.com/finalfantasyxiii2/mods/40?tab=files&file_id=150)) replaces the game's text, menus and battle HUD with high-resolution versions. **Get** opens its download page; download the **(STANDALONE VERSION) HD Fonts and GUI** ZIP, then press **Import ZIP…** and pick it. The launcher unpacks only the textures (about 0.6 GB) into `alba_data_hd` in the game folder; nothing of the mod runs. **HD Textures** then turns them on or off, with no rebuild. The mod's shader fixes are not taken from it: AlbaRecomp has its own (see Built-in fixes).
+
+### Cutscenes
+
+**Cutscene Colors:** **Corrected** (default) shows the Bink cutscenes with their full range of colour, as they were made; **Original** shows them as the PC release does (dark scenes crushed to black, bright ones blown out). **Brightness**, **Contrast** and **Saturation** (percent; 100 as is) adjust the cutscenes' picture. They take effect the next time the game starts, with no Build needed.
 
 ### Boosters
 
@@ -91,6 +97,8 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 | F3 | Max gil: 999,999,999 gil; your own gil comes back when you switch it off |
 | F4 | One-hit kills |
 | F8 | Max CP: 999,999 CP for every character, and Crystarium nodes cost nothing; your own CP (still earned) comes back when you switch it off |
+
+On Android, with the on-screen touch controls showing, a small **Boosters** button sits at the bottom centre of the screen: it opens a menu with one row per booster (tap a row to switch it) and **Back**. With a game controller, press **LB and RB together** to open the same menu: up and down (the d-pad or the left stick) move the highlight, **A** switches the highlighted booster (or closes the menu on **Back**), and **B**, Back, Start or LB and RB together again close it. While it is open the game gets nothing from the controller.
 
 ## macOS
 
@@ -110,10 +118,11 @@ The **Options** tab is saved between sessions.
 
 ### Display
 
-- **Resolution:** the resolution the game renders at, passed to the game as `-Width=W -Height=H`: 854 x 480, 960 x 540, **1280 x 720** (default), 1600 x 900, 1920 x 1080, 2560 x 1440, 3200 x 1800 or 3840 x 2160. Higher is sharper and costs more GPU time. The game's window can be resized or maximized, and **F11** switches fullscreen on and off; the picture is scaled to fit the window with its shape kept.
+- **Aspect Ratio:** which shape of resolutions the list below offers: **16:9** (the game's own), **16:10**, **Ultrawide** (21:9 and 32:9) or **4:3**. At other shapes than 16:9 the 3D view fills the whole screen (wider at ultrawide, taller at 16:10 and 4:3), while the menus and the battle HUD keep their 16:9 shape in the middle; cutscene movies keep theirs, with bars. No Build needed. `XRC_ULTRAWIDE=0` in `AlbaRecomp.cfg` gives the retail game's stretched picture at any shape.
+- **Resolution:** the resolution the game renders at, passed to the game as `-Width=W -Height=H`, from the list for the chosen Aspect Ratio (16:9: 854 x 480 up to 3840 x 2160, **1280 x 720** by default; 16:10: 1200 x 750 up to 3840 x 2400; ultrawide: 2560 x 1080, 3440 x 1440, 3840 x 1600, 5120 x 2160, 3840 x 1080, 5120 x 1440 and more; 4:3: 960 x 720 up to 2880 x 2160). Higher is sharper and costs more GPU time. The game's window can be resized or maximized, and **F11** switches fullscreen on and off; the picture is scaled to fit the window with its shape kept.
 - **Window Scaling:** **Fit** (default) keeps the picture's 16:9 shape, with black bars in a window of another shape. **Stretch** fills the whole window.
 - **Start Fullscreen:** **On** opens the game in borderless fullscreen; **F11** still switches. **Off** (default) opens a window.
-- **FPS:** the frame rate cap, **30** or **60** (default).
+- **FPS:** the frame rate cap: **30**, **60** (default), **Uncapped (VSync)** (your display's refresh rate) or **120**, **144**, **165** or **240** (for a display at least that fast). Every screen of the game runs at it, the ones the game itself runs at 30 too (the Paradigm Pack's bestiary, the Datalog). The game's speed stays right at any rate. No Build needed.
 - **Graphics Driver:** **Vulkan**, the port's own renderer.
 
 ### Graphics
@@ -128,7 +137,16 @@ The **Options** tab is saved between sessions.
 | Ultrafancy | 8192 x 8192 | 8x FXAA |
 | Custom | As set below | As set below |
 
-**Custom** shows **Shadow Resolution** (passed to the game as `-Shadow=N`; **Off** draws no shadow maps at all), **Anti-alias Method** (**FXAA**, a cheap filter on the 3D image that leaves the HUD sharp, or the game's own **MSAA**, `-MSAA=N`) and **Anti-alias Quality** (1x, 2x, 4x or 8x). **Anisotropic Filtering** (On by default) keeps ground and walls sharp at a distance.
+**Custom** shows **Shadow Resolution** (passed to the game as `-Shadow=N`; **Off** draws no shadow maps at all), **Anti-alias Method** and **Anti-alias Quality** (1x, 2x, 4x or 8x, for FXAA and MSAA). The Anti-alias Methods, as in WhiteRecomp:
+
+- **FXAA** (default): a cheap filter on the 3D image that leaves the HUD sharp.
+- **MSAA:** the game's own multisampling, `-MSAA=N`.
+- **TAA:** temporal anti-aliasing: each frame blended with the ones before it, smoothing edges and shimmer better than FXAA at a small cost. Not on Android.
+- **FSR 3.1:** AMD's FidelityFX Super Resolution 3.1 as native-resolution anti-aliasing (no upscaling). Windows and Linux.
+- **FSR 4 (AMD):** AMD's FSR 4 at native resolution, on Windows. With this option on, **Build** downloads AMD's FidelityFX SDK 2.4 Vulkan files (about 36 MB, from AMD's own GitHub repository, under AMD's license; checked, and kept for later Builds). FSR 4 runs on the Radeon GPUs AMD's files support it on; elsewhere the game uses FSR 3.1 from the same files, and its log says which.
+- **DLSS 4.5 (NVIDIA):** NVIDIA's DLAA (DLSS at native resolution) on NVIDIA RTX GPUs, Windows and Linux x86-64. With this option on, **Build** downloads NVIDIA's DLSS files (from NVIDIA's own GitHub repository, under NVIDIA's license) and builds the game with DLSS; on a GPU that can't run it, the game uses TAA.
+
+The temporal methods are new on FINAL FANTASY XIII-2: please report anything that looks wrong with them. **Anisotropic Filtering** (On by default) keeps ground and walls sharp at a distance.
 
 ### Audio & Controls
 
@@ -157,6 +175,18 @@ The **Options** tab is saved between sessions.
 - **Debug & Profile Tools:** **Off** (default): the game prints nothing and opens no console window. **On:** a console window with logs, an FPS counter, stack traces on crashes and the `XRC_` diagnostic switches.
 
 Every Build also uses `-march=native` (the game is compiled for your own CPU) and fast math minus the parts that change results, as WhiteRecomp does.
+
+## Cross-Compile
+
+The **Cross-Compile** tab builds the game for another kind of computer, with the Options tab's options, as WhiteRecomp's does: **Linux ARM64** (a Raspberry Pi 5, an ARM laptop) or **Android ARM64** (phones, tablets, handhelds; Android 10 or newer with Vulkan). It needs Clang and LLVM's linker (lld). The Android build is an APK the launcher writes and signs itself (keep `android_key.bin` and `android_cert.der` in its data folder: Android updates the app only when it's signed by the same key); copy your `FINAL FANTASY XIII-2` folder to the device's internal storage or a microSD card, install the APK and allow access to your files. It has on-screen touch controls, which hide when you use a game controller. **Use Android Preset** sets the options for a phone. The output folder's `README.txt` has the steps.
+
+## Input Map
+
+The **Input Map** tab changes which controller button or key presses each of the game's inputs. It is read when the game starts, so no Build is needed.
+
+- **Controller:** one row for each of the game's controller inputs, each showing the button on your controller that presses it. Pick another button to change it; two inputs never share a button (picking one that's taken swaps the two). **Reset Controller** puts every button back.
+- **Keyboard:** **Remap a Key…**, then press the key you want to use, then the game's key it should act as. Each remapped key gets a row with **Undo**; **Reset Keyboard** puts every key back.
+- The game's on-screen prompts keep showing its own buttons and keys.
 
 ## What the download contains
 

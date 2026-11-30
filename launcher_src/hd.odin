@@ -27,7 +27,7 @@ import "rar5"
 import "shared:iv_system/ren"
 import ui "shared:iv_ui"
 
-HD_URL :: "https://www.nexusmods.com/finalfantasy13/mods/17"
+HD_URL :: "https://www.nexusmods.com/finalfantasyxiii2/mods/1" when ALBA else "https://www.nexusmods.com/finalfantasy13/mods/17"
 HD_DIR_NAME :: "alba_data_hd"
 HD_MARKER :: "albarecomp_hd.txt"
 HD_NEEDS_BYTES :: u64(25e9) // (free space an import needs while it runs: the ZIP's textures, the game's archives unpacked and the new ones)
@@ -328,7 +328,7 @@ hd_single :: proc(code: string) -> (cat: string, ok: bool) {
 @(private = "file")
 HD_PC_SIZES := [][3]int{{201, 794339, 2130264}, {202, 886815, 2410136}, {203, 777069, 2128868}, {204, 714859, 2326632}, {205, 719745, 2164820}, {206, 830980, 2288372}}
 
-@(private = "file")
+// (hd2.odin too)
 Hd :: struct {
 	t:      ^Task,
 	work:   string, // the mod's folder (what the batch files' %~dp0 is)
@@ -337,10 +337,11 @@ Hd :: struct {
 	wine:   string, // (Linux, macOS)
 	log:    ^os.File,
 	failed: bool,
+	tools:  string, // (the tools folder in work: "" SupportFiles -- the XIII-2 HD ZIP spells it supportfiles)
 }
 
 // a path for the tools' command line: as given (relative, with \), or an absolute one as the tools see it
-@(private = "file")
+// (hd2.odin too)
 hw :: proc(p: string) -> string {
 	when ODIN_OS == .Windows {
 		s, _ := strings.replace_all(p, "/", "\\", context.temp_allocator)
@@ -349,16 +350,16 @@ hw :: proc(p: string) -> string {
 		return win_path(p)
 	}
 }
-@(private = "file")
+// (hd2.odin too)
 hlog :: proc(h: ^Hd, f: string, args: ..any) {
 	if h.log != nil {_, _ = os.write_string(h.log, fmt.tprintf(f, ..args)); _, _ = os.write_string(h.log, "\n")}
 }
 
 // one of the mod's tools (SupportFiles/<exe>), run in dir (the work folder or one inside it); its exit code as the
 // batch files' %ERRORLEVEL% sees it (signed)
-@(private = "file")
-hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "") -> (code: int, ok: bool) {
-	prog := pjoin({h.work, "SupportFiles", exe}, context.temp_allocator)
+// (hd2.odin too)
+hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "", capture: ^strings.Builder = nil) -> (code: int, ok: bool) {
+	prog := pjoin({h.work, h.tools != "" ? h.tools : "SupportFiles", exe}, context.temp_allocator)
 	cmd := make([dynamic]string, context.temp_allocator)
 	when ODIN_OS == .Windows {
 		append(&cmd, prog)
@@ -380,6 +381,7 @@ hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "") -> (code:
 	code = int(i32(u32(c & 0xffffffff)))
 	hlog(h, "> %s %s  [%s]\n%s(exit %d)", exe, strings.join(args, " ", context.temp_allocator), dir != "" ? dir : h.work, strings.to_string(out), code)
 	if !started {logf(h.t, "Cannot run %s.", exe); h.failed = true}
+	if capture != nil {strings.write_string(capture, strings.to_string(out))}
 	return code, started
 }
 // ff13tool -i: one file into an archive (the batch files' LOADMODELFILE / LOADMISCFILE)
@@ -389,13 +391,13 @@ hd_inject :: proc(h: ^Hd, filelist, archive, file, dir: string) -> bool {
 	return ok
 }
 
-@(private = "file")
+// (hd2.odin too)
 copy_into :: proc(h: ^Hd, src, dst: string) -> bool {
 	_ = os.make_directory_all(filepath.dir(dst))
 	if os.copy_file(dst, src) != nil {logf(h.t, "Cannot copy %s to %s (is there room?).", src, dst); h.failed = true; return false}
 	return true
 }
-@(private = "file")
+// (hd2.odin too)
 move_into :: proc(h: ^Hd, src, dst: string) -> bool {
 	_ = os.make_directory_all(filepath.dir(dst))
 	_ = os.remove(dst)
@@ -405,7 +407,7 @@ move_into :: proc(h: ^Hd, src, dst: string) -> bool {
 	return true
 }
 // every file under src whose name ends with one of exts, copied to the same place under dst (robocopy /S)
-@(private = "file")
+// (hd2.odin too)
 copy_tree :: proc(h: ^Hd, src, dst: string, exts: []string) -> bool {
 	list, err := os.read_all_directory_by_path(src, context.temp_allocator)
 	if err != nil {return true}
@@ -420,7 +422,7 @@ copy_tree :: proc(h: ^Hd, src, dst: string, exts: []string) -> bool {
 	return true
 }
 // src's folders made again under dst, without files (robocopy /e /xf *)
-@(private = "file")
+// (hd2.odin too)
 mirror_dirs :: proc(src, dst: string) {
 	_ = os.make_directory_all(dst)
 	list, err := os.read_all_directory_by_path(src, context.temp_allocator)
@@ -428,13 +430,13 @@ mirror_dirs :: proc(src, dst: string) {
 	for e in list {if e.type == .Directory {mirror_dirs(e.fullpath, pjoin({dst, e.name}, context.temp_allocator))}}
 }
 // a folder's files deleted, its folders kept (del /q /s)
-@(private = "file")
+// (hd2.odin too)
 clear_files :: proc(dir: string) {
 	list, err := os.read_all_directory_by_path(dir, context.temp_allocator)
 	if err != nil {return}
 	for e in list {if e.type == .Directory {clear_files(e.fullpath)} else {_ = os.remove(e.fullpath)}}
 }
-@(private = "file")
+// (hd2.odin too)
 subdirs :: proc(dir: string) -> []string {
 	out := make([dynamic]string, context.temp_allocator)
 	if list, err := os.read_all_directory_by_path(dir, context.temp_allocator); err == nil {
@@ -445,7 +447,7 @@ subdirs :: proc(dir: string) -> []string {
 }
 
 // a tool's result as the installer reads it: FFXIII_ModelsHD 0 = done; either tool 1..1000 = that many textures
-@(private = "file")
+// (hd2.odin too)
 hd_success :: proc(models: bool, code: int) -> bool {return (models && code == 0) || (code > 0 && code <= 1000)}
 
 hd_import_task :: proc(t: ^Task, zip_path: string) {
@@ -936,6 +938,7 @@ hd_import_any :: proc(t: ^Task, path: string) {
 	}
 	if entries, ok := zip_entries(f, context.temp_allocator); ok {
 		when !ALBA {if bb_is_mod(entries[:]) {defer os.close(f); bb_import(t, path, f, entries[:]); return}} // (Better Button Icons: buttons.odin)
+		when ALBA {if hd2_is_mod(entries[:]) {defer os.close(f); hd2_import_task(t, path, f, entries[:]); return}} // (the FF XIII-2 HD mod: hd2.odin)
 		for e in entries {
 			if strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), "hd_textures/hash_database.txt") {
 				defer os.close(f)
@@ -947,8 +950,8 @@ hd_import_any :: proc(t: ^Task, path: string) {
 		}
 	}
 	os.close(f)
-	when ALBA { 	// (XIII-2: only the 4K GUI mod -- the HD Project and the button icons are FF13's)
-		logf(t, "%s is not the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (it has no hd_textures/hash_database.txt). Get its ZIP with Get, from %s.", filepath.base(path), HD_GUI_URL)
+	when ALBA { 	// (XIII-2: the FF XIII-2 HD mod (above) and the 4K GUI mod -- the FF13 HD Project and the button icons are FF13's)
+		logf(t, "%s is neither the FF XIII-2 HD mod (%s) nor the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s). Get their ZIPs with Get.", filepath.base(path), HD_URL, HD_GUI_URL)
 		t.failed = true
 		return
 	}

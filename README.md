@@ -4,7 +4,7 @@ Extremely optimized re-compilation of FF13-2 currently targeting x64 Windows, x6
 
 AlbaRecomp builds a native port of **FINAL FANTASY XIII-2** on your own computer. It uses your own Steam version of the game to do this. It is the sister project of [WhiteRecomp](https://github.com/ps4star/WhiteRecomp) (FINAL FANTASY XIII), built with the same translator, runtime and launcher.
 
-If you're having issues (rendering, slowdowns) with the recomp, please join the Discord and message me: https://discord.gg/FHpmpnBJC
+Official Discord: https://discord.gg/FHpmpnBJC
 
 The core translation component (XRC; x86 -> C translator+re-compiler) is open source! It lives at https://github.com/ps4star/XRC
 

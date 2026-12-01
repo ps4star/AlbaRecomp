@@ -261,7 +261,6 @@ mp_region :: proc(t: ^Task, r: string, ri: int, lp, ap, xlp, xip, work: string) 
 
 // ---------------------------------------------------------------------------------------------- the game's files
 
-@(private = "file")
 Mp_Change :: struct {
 	code:        u32,
 	by_code:     bool, // (else by path)
@@ -271,7 +270,6 @@ Mp_Change :: struct {
 }
 
 // the file the game opens for alba_data/<rel>: HD Textures' copy when hd and it has one, else the install's
-@(private = "file")
 mp_game_file :: proc(rel: string, hd: bool) -> string {
 	if hd {
 		if d := hd_dir(); d != "" {if p := pjoin({d, rel}, context.temp_allocator); file_exists(p) {return p}}
@@ -293,22 +291,26 @@ mp_file_key :: proc(b: ^strings.Builder, p: string) {
 mp_make :: proc(dir: string, hd: bool, log: ^strings.Builder) -> bool {
 	manifest := pjoin({dir, "xrc_mods.txt"}, context.temp_allocator)
 	keyf := pjoin({dir, "xrc_mods.key"}, context.temp_allocator)
-	if !settings.megapatch || !mp_ready() || settings.game_dir == "" {_ = os.remove(manifest); _ = os.remove(keyf); return false}
+	mp_on := settings.megapatch && mp_ready()
+	_, tl_on := tl_chosen() // (Features & Mods > Language > Translation: translation.odin, translation_alba.odin)
+	if (!mp_on && !tl_on) || settings.game_dir == "" {_ = os.remove(manifest); _ = os.remove(keyf); return false}
 	src := mp_src_dir()
-	Pair :: struct {list, arc: string, scr: bool, r: string}
+	Pair :: struct {list, arc: string, scr: bool, r: string, mp: bool}
 	pairs := make([dynamic]Pair, context.temp_allocator)
 	key := strings.builder_make(context.temp_allocator)
-	fmt.sbprintf(&key, "megapatch 1 hd %v\n", hd)
+	fmt.sbprintf(&key, "megapatch 2 hd %v mp %v\n", hd, mp_on)
+	tl_cache_key(&key)
 	for r in ([2]string{"u", "c"}) {
 		for scr in ([2]bool{false, true}) {
 			list_rel := fmt.tprintf(scr ? "sys/filelist_scr%s.win32.bin" : "sys/filelist%s.win32.bin", r)
 			arc_rel := fmt.tprintf(scr ? "sys/white_scr%s.win32.bin" : "sys/white_img%s.win32.bin", r)
 			from := pjoin({src, scr ? "wdbpack.bin" : fmt.tprintf("dlc_img_%s.bin", r)})
-			if !file_exists(from) || !file_exists(mp_game_file(list_rel, hd)) || !file_exists(mp_game_file(arc_rel, hd)) {continue}
-			append(&pairs, Pair{list_rel, arc_rel, scr, r})
+			use_mp := mp_on && file_exists(from)
+			if (!use_mp && !tl_on) || !file_exists(mp_game_file(list_rel, hd)) || !file_exists(mp_game_file(arc_rel, hd)) {continue}
+			append(&pairs, Pair{list_rel, arc_rel, scr, r, use_mp})
 			mp_file_key(&key, mp_game_file(list_rel, hd))
 			mp_file_key(&key, mp_game_file(arc_rel, hd))
-			mp_file_key(&key, from)
+			if use_mp {mp_file_key(&key, from)}
 		}
 	}
 	if len(pairs) == 0 {_ = os.remove(manifest); _ = os.remove(keyf); return false}
@@ -316,9 +318,12 @@ mp_make :: proc(dir: string, hd: bool, log: ^strings.Builder) -> bool {
 	_ = os.remove(manifest)
 	_ = os.remove(keyf)
 	m := strings.builder_make(context.temp_allocator)
+	tl: Tl_Text
+	if tl_on {tl, tl_on = tl_load(log)}
 	for p in pairs {
 		changes := make([dynamic]Mp_Change, context.temp_allocator)
-		if p.scr {
+		if !p.mp {
+		} else if p.scr {
 			data, err := os.read_entire_file(pjoin({src, "wdbpack.bin"}), context.temp_allocator)
 			if err != nil {fmt.sbprintf(log, "Mega Patch (DLC): cannot read its wdbpack.bin: import the ZIP again\n"); return false}
 			append(&changes, Mp_Change{path = MP_WDB, size = u64(len(data)), csize = u64(len(data)), data = data}) // (stored as it is: as the game's own uncompressed entries)
@@ -337,6 +342,8 @@ mp_make :: proc(dir: string, hd: bool, log: ^strings.Builder) -> bool {
 				append(&changes, Mp_Change{code = u32(code), by_code = true, path = f[4], size = size, csize = csize, data = pack[at:][:csize]})
 			}
 		}
+		if tl_on && !tl_mp_changes(log, &tl, p.list, p.arc, hd, &changes) {return false}
+		if len(changes) == 0 {continue}
 		if !mp_archive(log, &m, dir, p.list, p.arc, hd, changes[:]) {return false}
 	}
 	if strings.builder_len(m) == 0 {return false}
@@ -372,7 +379,7 @@ mp_archive :: proc(log, m: ^strings.Builder, dir, list_rel, arc_rel: string, hd:
 			found = true
 			break
 		}
-		if !found {fmt.sbprintf(log, "Mega Patch (DLC): %s has no entry %s (%08x): not the game's\n", lp, ch.path, ch.code); return false}
+		if !found {fmt.sbprintf(log, "Mega Patch (DLC) / translation: %s has no entry %s (%08x): not the game's\n", lp, ch.path, ch.code); return false}
 		append(&ext, ..ch.data)
 	}
 	nl, berr := fl2_build(&l)
@@ -389,11 +396,14 @@ mp_archive :: proc(log, m: ^strings.Builder, dir, list_rel, arc_rel: string, hd:
 	return true
 }
 
+// the game-data mods folder is made: the Console DLC on, or a translation chosen
+mp_wanted :: proc() -> bool {_, tl := tl_chosen(); return (settings.megapatch && mp_ready()) || tl}
+
 // the .cfg's XRC_MOD_DIR: this computer's game (HD Textures' copies as the base when on); a Linux ARM64 cross build's
 // folder: its own mods/ (cross_write_extras makes it: mp_make there, no HD), named relative to the .cfg
 mp_cfg_line :: proc(b: ^strings.Builder, spec: Build_Spec) {
 	if spec.cross != nil {
-		if !spec.cross.android && settings.megapatch && mp_ready() {fmt.sbprintf(b, "XRC_MOD_DIR=mods\n")}
+		if !spec.cross.android && mp_wanted() {fmt.sbprintf(b, "XRC_MOD_DIR=mods\n")}
 		return
 	}
 	log := strings.builder_make(context.temp_allocator)

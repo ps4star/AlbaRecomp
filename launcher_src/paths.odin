@@ -125,6 +125,7 @@ Settings :: struct {
 	aniso:           bool, // Anisotropic Filtering: On, the default (XRC_VK_ANISO=16 in the .cfg); else Off: the game's own (vk_d3d9.c)
 	steam_off:       bool, // Steam Integration: Off (XRC_NO_STEAM=1 in the .cfg); else On, the default (host_steam.c; every desktop system)
 	voice_jp:        bool, // Features & Mods > Voice: Japanese (the game's -VoiceJPMode); else English
+	translation:     string, // Features & Mods > Language > Translation: an imported pack's folder (translation.odin), "" none
 	subs:            int,  // Features & Mods > Subtitles & UI: an index of SUBTITLE_IDS (features.odin; XRC_LANGUAGE), 0 = English
 	save_dirs:       [dynamic]string, // Features & Mods > Save Folders: more folders whose .dat saves the game takes in (XRC_SAVE_DIRS; host_steam.c)
 	hd_on:           bool, // Features & Mods > HD Textures: On (XRC_HD_DIR in the .cfg: hd.odin), once a ZIP has been imported
@@ -272,6 +273,8 @@ load_settings :: proc() {
 			settings.steam_off = v == "1"
 		case "voice":
 			settings.voice_jp = v == "japanese"
+		case "translation":
+			settings.translation = strings.clone(v)
 		case "subtitles":
 			settings.subs = 0
 			for id, k in SUBTITLE_IDS {if v == id {settings.subs = k}}
@@ -358,6 +361,7 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "steam_off %d\n", settings.steam_off ? 1 : 0)
 	fmt.sbprintf(&b, "voice %s\n", settings.voice_jp ? "japanese" : "english")
 	fmt.sbprintf(&b, "subtitles %s\n", subtitle_id(settings.subs))
+	if settings.translation != "" {fmt.sbprintf(&b, "translation %s\n", settings.translation)}
 	for d in settings.save_dirs {fmt.sbprintf(&b, "save_dir %s\n", d)}
 	fmt.sbprintf(&b, "hd %d\n", settings.hd_on ? 1 : 0)
 	fmt.sbprintf(&b, "megapatch %d\n", settings.megapatch ? 1 : 0)

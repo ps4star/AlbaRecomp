@@ -46,6 +46,23 @@ FF=${FF13DECOMP:-$HOME/proj/ff13decomp2}
 [ -f "$GEN/src/page_1000.c" ] || sh tools/xrc_bink_gen.sh "$GEN/src" || { echo "build.sh: could not translate bink2w32.dll into $GEN/src" >&2; exit 1; }
 ODIN=${ODIN:-/mnt/c/Users/psivstar/Documents/git/odin/odin.exe}
 ODIN_ROOT=$(dirname "$ODIN")
+# The version in the window title (launcher/version.odin): the GitHub release these launchers are published as and
+# its commit. LAUNCHER_VERSION (the release's tag) and LAUNCHER_COMMIT (its short commit); unset, both from the
+# release repo (LAUNCHER_REPO) as pushed (origin/main): the tag that is exactly there, else <the newest tag>-dev, and
+# that commit. A release's launchers are built after its sources are pushed, with LAUNCHER_VERSION=<tag>
+# (launcher/publish.sh checks each launcher's tag and commit)
+WINGIT="/mnt/c/Program Files/Git/cmd/git.exe"
+RREPO=${LAUNCHER_REPO:-/mnt/c/Users/psivstar/Documents/proj/AlbaRecomp-repo}
+rgit() { (cd "$RREPO" 2>/dev/null && "$WINGIT" "$@" 2>/dev/null | tr -d '\r'); }
+LV=${LAUNCHER_VERSION:-}
+[ -n "$LV" ] || LV=$(rgit describe --tags --exact-match origin/main)
+[ -n "$LV" ] || { LV=$(rgit describe --tags --abbrev=0 origin/main); LV=${LV:+$LV-dev}; }
+LV=${LV:-dev}
+LC=${LAUNCHER_COMMIT:-$(rgit rev-parse --short=7 origin/main)}
+case "$LV" in *[!A-Za-z0-9._+-]*) echo "launcher: LAUNCHER_VERSION '$LV': letters, digits and . _ + - only" >&2; exit 1 ;; esac
+VDEF="-define:LAUNCHER_VERSION=$LV"
+[ -z "$LC" ] || VDEF="$VDEF -define:LAUNCHER_COMMIT=g$LC"
+echo "launcher: version $LV${LC:+ ($LC)}"
 TARGETS=windows
 case "${1:-}" in
 windows | linux | linux_arm64 | macos) TARGETS=$1; shift ;;
@@ -73,7 +90,7 @@ for T in $TARGETS; do
 	rsync -a --delete --exclude bundle.bin launcher/ "$STAGE/launcher/" || exit 1
 	rsync -a --delete shared/ "$STAGE/shared/" || exit 1
 	if [ -z "${LAUNCHER_NO_BUNDLE:-}" ] || [ ! -f "$STAGE/launcher/bundle.bin" ]; then
-		for f in $GEN/xrc_table.c $GEN/match/match_table.c build/steamhelper.exe build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/alba.profdata \
+		for f in $GEN/xrc_table.c $GEN/match/match_table.c $FF/build/bink2mp4.exe build/steamhelper.exe build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/alba.profdata \
 			third_party/appimage/runtime-x86_64 third_party/appimage/runtime-aarch64 $FF/build/bundle.exe \
 			$FF/build/arm64_tools/sysroot_min/usr/lib/aarch64-linux-gnu/libc.so third_party/ffmpeg/lib/linux_arm64/libavcodec.a \
 			$FF/build/android_sysroot/sysroot/glue/android_native_app_glue.c build/android_apk/AndroidManifest.xml; do
@@ -92,7 +109,8 @@ for T in $TARGETS; do
 			"$(M build/pgo/alba.profdata)=pgo/alba.profdata" \
 			"$(M $FF/third_party/ffx_dll/amd_fidelityfx_vk.dll)=tools/amd_fidelityfx_vk.dll" "$(M $FF/third_party/ffx_dll/LICENSE.txt)=tools/amd_fidelityfx-LICENSE.txt" \
 			"$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_x86_64.so)=tools/libamd_fidelityfx_vk_x86_64.so" "$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_aarch64.so)=tools/libamd_fidelityfx_vk_aarch64.so" \
-			"$(M build/steamhelper.exe)=tools/steamhelper.exe" "$(M build/steamhelper_linux_x64)=tools/steamhelper_linux_x64" \
+			"$(M $FF/build/bink2mp4.exe)=tools/bink2mp4.exe" "$(M build/steamhelper.exe)=tools/steamhelper.exe" "$(M build/steamhelper_linux_x64)=tools/steamhelper_linux_x64" \
+			${FFEXE:+"$(M $FFEXE/ffmpeg.exe)=$FFDST/ffmpeg.exe" "$(M $FFEXE/LICENSE)=$FFDST/ffmpeg-LICENSE.txt" "$(M $FFEXE/README.txt)=$FFDST/ffmpeg-README.txt"} \
 			"$(M $FF/build/arm64_tools/sysroot_min)=cross/linux_arm64/sysroot" "$(M third_party/ffmpeg/lib/linux_arm64)=cross/linux_arm64/ffmpeg/lib" \
 			"$(M $FF/build/android_sysroot/sysroot)=cross/android_arm64/sysroot" "$(M build/android_apk)=cross/android_arm64/apk" \
 			${SDLW:+"$(M $SDLW/libSDL2.a)=sdl2/libSDL2.a" "$(M $SDLW/README-SDL.txt)=sdl2/README-SDL.txt"} || exit 1
@@ -112,7 +130,7 @@ for T in $TARGETS; do
 	fi
 	case $T in
 	windows)
-		(cd "$STAGE" && "$ODIN" build launcher -out:AlbaRecompLauncher_windows.exe -collection:shared=shared -subsystem:windows -o:speed "$@") || exit 1
+		(cd "$STAGE" && "$ODIN" build launcher -out:AlbaRecompLauncher_windows.exe -collection:shared=shared -subsystem:windows -o:speed $VDEF "$@") || exit 1
 		cp "$STAGE/AlbaRecompLauncher_windows.exe" build/AlbaRecompLauncher_windows.exe
 		ls -la build/AlbaRecompLauncher_windows.exe
 		;;
@@ -128,7 +146,7 @@ for T in $TARGETS; do
 			done
 		fi
 		rm -f "$STAGE/albarecomp_linux.o"
-		(cd "$STAGE" && "$ODIN" build launcher -out:albarecomp_linux.o -collection:shared=shared -target:linux_amd64 -build-mode:obj -o:speed "$@") || exit 1
+		(cd "$STAGE" && "$ODIN" build launcher -out:albarecomp_linux.o -collection:shared=shared -target:linux_amd64 -build-mode:obj -o:speed $VDEF "$@") || exit 1
 		$XCC -o build/AlbaRecompLauncher_linux "$STAGE/albarecomp_linux.o" "$STB/stb_truetype.a" "$STB/stb_rect_pack.a" "$STB/stb_image.a" \
 			-lm -ldl -lpthread || exit 1
 		glibc_check build/AlbaRecompLauncher_linux
@@ -157,7 +175,7 @@ for T in $TARGETS; do
 			done
 		fi
 		rm -f "$STAGE/albarecomp_linux_arm64.o"
-		(cd "$STAGE" && "$ODIN" build launcher -out:albarecomp_linux_arm64.o -collection:shared=shared -target:linux_arm64 -build-mode:obj -o:speed "$@") || exit 1
+		(cd "$STAGE" && "$ODIN" build launcher -out:albarecomp_linux_arm64.o -collection:shared=shared -target:linux_arm64 -build-mode:obj -o:speed $VDEF "$@") || exit 1
 		$XLD -o build/AlbaRecompLauncher_linux_arm64 "$STAGE/albarecomp_linux_arm64.o" "$STB/stb_truetype.a" "$STB/stb_rect_pack.a" "$STB/stb_image.a" \
 			-lm -ldl -lpthread || exit 1
 		glibc_check build/AlbaRecompLauncher_linux_arm64

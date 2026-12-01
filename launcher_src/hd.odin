@@ -1003,6 +1003,7 @@ hd_import_any :: proc(t: ^Task, path: string) {
 		when !ALBA {if bb_is_mod(entries[:]) {defer os.close(f); bb_import(t, path, f, entries[:]); return}} // (Better Button Icons: buttons.odin)
 		when ALBA {if hd2_is_mod(entries[:]) {defer os.close(f); hd2_import_task(t, path, f, entries[:]); return}} // (the FF XIII-2 HD mod: hd2.odin)
 		when ALBA {if mp_is_mod(entries[:]) {defer os.close(f); mp_import(t, path, f, entries[:]); return}} // (the Mega Patch's console DLC: megapatch.odin)
+		if tl_is_pack(entries[:]) {defer os.close(f); tl_import(t, path, f, entries[:]); return} // (a translation pack: translation.odin)
 		for e in entries {
 			if strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), "hd_textures/hash_database.txt") {
 				defer os.close(f)

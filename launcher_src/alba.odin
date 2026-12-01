@@ -1,12 +1,12 @@
 // AlbaRecomp: the AlbaRecomp launcher (renamed by tools/launcher_rename.sh + tools/launcher_alba.diff) for FINAL FANTASY XIII-2. What is FF13's own
-// is hidden here (ALBA): the Cross-Compile tab; on Features & Mods FF13's rows (HD Project, button icons, Japanese voices,
-// subtitle languages, save folders) -- XIII-2's tab has the FF XIII-2 HD mod (hd2.odin), the 4K GUI mod (HD Fonts and GUI, Nexus Mods 40,
-// imported from its ZIP: hd.odin; the runtime swaps textures by content, hle_d3d9.c hdt_*) and the Boosters (XIII-2's own
-// keys: ALBA_BOOST_KEYS, overrides/Final Fantasy XIII-2/ovr_alba_boost.c); Convert / Discard Movies (XIII-2's cutscenes
-// are Bink 2 in alba_data/movie's archives, played through the game's own bink2w32.dll),
-// HDR and the temporal anti-aliasing (not tried on XIII-2 yet), the minimap
-// shape, effects resolution, the volume sliders (FF13's sound categories) and the Memory choice (Steam
-// Integration is shown since v3: XIII-2's sgw.dll is the same design as FF13's). The .cfg (alba_cfg_lines)
+// is hidden here (ALBA): the Cross-Compile tab; on Features & Mods FF13's rows (HD Project, button icons, save folders)
+// -- XIII-2's tab has the FF XIII-2 HD mod (hd2.odin), the 4K GUI mod (HD Fonts and GUI, Nexus Mods 40,
+// imported from its ZIP: hd.odin; the runtime swaps textures by content, hle_d3d9.c hdt_*), the Language section (its
+// own voice and text languages: features.odin) and the Boosters (XIII-2's own keys: ALBA_BOOST_KEYS, overrides/Final
+// Fantasy XIII-2/ovr_alba_boost.c); HDR and the temporal anti-aliasing (not tried on XIII-2 yet), the minimap shape,
+// effects resolution and the Memory choice (Steam Integration is shown since v3: XIII-2's sgw.dll is the same design as
+// FF13's). Since 12-01: Convert / Discard Movies (movies.odin: XIII-2's cutscenes are Bink 2 in archives, alba_data/movie
+// and a few in alba_data/zone) and the volume sliders (XIII-2's sound engine's categories: ovr_alba.c alba_bus_volumes). The .cfg (alba_cfg_lines)
 // carries only what XIII-2 uses. The 4K GUI mod's shader fixes are not imported: AlbaRecomp has its own, always on
 // (hle_d3d9.c shader_fix, tools/shader_fixes). 2026-11-29. Since 11-30: every aspect ratio (overrides/Final Fantasy XIII-2/
 // ovr_alba_wide.c), FPS over 60 (ovr_alba.c alba_rate), the Cutscenes section (movie colors), the XIII-2 HD mod.
@@ -36,8 +36,18 @@ boost_key_list :: proc() -> [][2]string {
 
 alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	fmt.sbprintf(b, "XRC_GAME_ARGS=%s\n", game_args(s))
-	fmt.sbprintf(b, "XRC_LANGUAGE=english\n")
-	if movie_files() == .Bink {fmt.sbprintf(b, "XRC_MOVIES=bink\n")} // (the game's Bink 2 cutscenes through its translated bink2w32.dll)
+	fmt.sbprintf(b, "XRC_LANGUAGE=%s\n", tl_language(s, subtitle_for_game(s.subs))) // (Features & Mods > Language: the text -- or the Translation's, translation.odin; the voices are -VoiceJPMode in XRC_GAME_ARGS)
+	// Options > Audio & Controls: Music / Sound Effects / Voices, percent (the sound engine's category volumes: ovr_alba.c)
+	if s.vol_music != 100 {fmt.sbprintf(b, "XRC_VOL_MUSIC=%d\n", s.vol_music)}
+	if s.vol_sfx != 100 {fmt.sbprintf(b, "XRC_VOL_SFX=%d\n", s.vol_sfx)}
+	if s.vol_voice != 100 {fmt.sbprintf(b, "XRC_VOL_VOICE=%d\n", s.vol_voice)}
+	// Cutscene Files: Bink2 (the game's own cutscenes through its translated bink2w32.dll) or MP4 (Convert Movies'; one without
+	// its MP4 still plays from Bink2: hle_bink.c)
+	switch movie_files() {
+	case .Bink: fmt.sbprintf(b, "XRC_MOVIES=bink\n")
+	case .MP4: fmt.sbprintf(b, "XRC_MOVIES=mp4\n")
+	case .None:
+	}
 	// Features & Mods > Cutscenes: Cutscene Colors (Original: the retail limited-range look) and the picture, percent
 	if s.movie_colors_orig {fmt.sbprintf(b, "XRC_MOVIE_COLORS=original\n")}
 	if s.movie_brightness != 100 {fmt.sbprintf(b, "XRC_MOVIE_BRIGHTNESS=%d\n", s.movie_brightness)}

@@ -71,13 +71,10 @@ refresh_game :: proc(t: ^Task) {
 		g.edition = edition
 		g.ok = ok
 		g.why = strings.clone(why)
-		if ok && ALBA {
-			// (XIII-2: its cutscenes in alba_data/movie's archives, Bink 2, played through the game's own bink2w32.dll)
-			g.has_bink = file_exists(pjoin({filepath.dir(game_exe(settings.game_dir)), "bink2w32.dll"}, context.temp_allocator))
-		} else if ok {
+		if ok { 	// (XIII-2: its cutscenes in archives -- alba_data/movie, and a few in alba_data/zone: movies.odin)
 			for m in list_movies(settings.game_dir) {
 				if !m.stub && !m.discarded {g.to_convert += m.missing} // (cutscenes: a movie file can hold several)
-				if !m.stub && !m.discarded {g.has_bink = true}
+				if !m.stub && !m.discarded && !m.embedded {g.has_bink = true} // (the zone archives: a few cutscenes, never discarded)
 				if m.missing < len(m.streams) {g.has_mp4 = true}
 			}
 			// (Bink2 plays them through the game's own bink2w32.dll, beside its exe)
@@ -123,6 +120,7 @@ log_scroll: int // lines up from the end
 frame_wheel: int // this frame's wheel steps
 game_running: bool // the game started by Run is running (game_windows.odin / game_posix.odin: start_game)
 played_last: bool // (game_running when last drawn: cfg_import as it ends)
+tl_cli_a, tl_cli_b: string // (--export-text / --import-translation / --translation's arguments)
 run_after_build: bool // (Build to Run: its Build succeeded -- draw_home starts the game)
 
 // the built game beside the launcher (build_game.odin), "" if there is none yet
@@ -250,6 +248,43 @@ main :: proc() {
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
 		}
+		if a == "--convert" || a == "--discard" { 	// (the Home tab's Convert Movies / Discard Movies, without a window)
+			task_start("Checking", check_all_task)
+			thread_join_task()
+			if a == "--convert" {task_start("Convert Movies", proc(t: ^Task) {convert_task(t); refresh_game(t)})} else {task_start("Discard Movies", proc(t: ^Task) {discard_task(t); refresh_game(t)})}
+			last := ""
+			for sync.atomic_load(&task.running) {
+				sync.mutex_lock(&task.mutex)
+				if task.status != last {last = strings.clone(task.status); fmt.println(last)}
+				sync.mutex_unlock(&task.mutex)
+				time.sleep(2 * time.Second)
+			}
+			for l in task.log {fmt.println(l)}
+			os.exit(task.failed ? 1 : 0)
+		}
+		if a == "--export-text" || a == "--import-translation" || a == "--translation" { 	// (translation packs without a window --
+			// translation.odin: --export-text LANG DIR, --import-translation ZIP-or-folder, --translation FOLDER ("" none: the
+			// game's own text); the built game's .cfg then written again)
+			for b, i in os.args {if b == a {tl_cli_a = i + 1 < len(os.args) ? os.args[i + 1] : ""; tl_cli_b = i + 2 < len(os.args) ? os.args[i + 2] : ""}}
+			task_start("Checking", check_all_task)
+			thread_join_task()
+			switch a {
+			case "--export-text":
+				task_start("Export Text", proc(t: ^Task) {tl_export(t, tl_cli_a, tl_cli_b)})
+			case "--import-translation":
+				task_start("Translation", proc(t: ^Task) {if dir_exists(tl_cli_a) {tl_import_folder(t, tl_cli_a)} else {hd_import_any(t, tl_cli_a)}})
+			case:
+				settings.translation = strings.clone(tl_cli_a)
+				save_settings()
+				task_start("Translation", proc(t: ^Task) {
+					gdir := game_out_dir()
+					if file_exists(pjoin({gdir, GAME_NAME + ".cfg"}, context.temp_allocator)) {_ = write_cfg(gdir); logf(t, "%s written", pjoin({gdir, GAME_NAME + ".cfg"}, context.temp_allocator))}
+				})
+			}
+			thread_join_task()
+			for l in task.log {fmt.println(l)}
+			os.exit(task.failed ? 1 : 0)
+		}
 		if a == "--check" {
 			task_start("Checking", check_all_task)
 			thread_join_task()
@@ -262,7 +297,7 @@ main :: proc() {
 		}
 	}
 
-	win_desc := platform.Window_Desc{title = "AlbaRecomp", width = 1080, height = 760, min_width = 940, min_height = 640, background = [3]u8{WIN_BG.r, WIN_BG.g, WIN_BG.b}}
+	win_desc := platform.Window_Desc{title = launcher_title("AlbaRecomp"), width = 1080, height = 760, min_width = 940, min_height = 640, background = [3]u8{WIN_BG.r, WIN_BG.g, WIN_BG.b}}
 	app, ok := iv.open(win_desc)
 	when ODIN_OS != .Windows {
 		// (the reason in a dialog, a launcher started from a file manager has no terminal; SDL2 offered for installing
@@ -301,6 +336,7 @@ main :: proc() {
 	defer shaders_destroy(&app.renderer)
 
 	task_start("Checking", check_all_task)
+	release_check_start() // (a newer release on GitHub: release_check.odin)
 
 	ctx: input.Context(Signal)
 	input_ctx = &ctx // (the Input Map tab's Remap a Key…)
@@ -312,7 +348,7 @@ main :: proc() {
 	for !app.window.close_requested {
 		frame_start := time.tick_now()
 		win_events := iv.pump(app, &ctx)
-		if len(app.window.input) > 0 || win_events != {} || sync.atomic_load(&task.running) || confirm_discard || confirm_hd_discard || confirm_hd_uninstall || update_dialog == 1 || browser_is_open() {
+		if len(app.window.input) > 0 || win_events != {} || sync.atomic_load(&task.running) || confirm_discard || confirm_hd_discard || confirm_hd_uninstall || update_dialog == 1 || release_dialog == 1 || browser_is_open() {
 			last_active = frame_start
 		}
 		mx, my := input.mouse_position(&ctx)
@@ -323,7 +359,7 @@ main :: proc() {
 			no_compiler_dialog = len(compilers_get()) == 0 ? 1 : 2
 		}
 		pick_poll()
-		g.modal = confirm_discard || confirm_hd_discard || confirm_hd_uninstall || update_dialog == 1 || no_compiler_dialog == 1 || browser_is_open()
+		g.modal = confirm_discard || confirm_hd_discard || confirm_hd_uninstall || update_dialog == 1 || no_compiler_dialog == 1 || release_dialog == 1 || browser_is_open()
 		_, wy := input.wheel(&ctx)
 		frame_wheel = int(wy * 3)
 		if !g.modal {log_scroll = max(0, log_scroll + frame_wheel)}
@@ -377,6 +413,9 @@ draw_window :: proc(g: ^Gui, w: ^platform.Window) {
 	if confirm_hd_discard && !confirm_discard {draw_hd_discard_confirm(g)}
 	if confirm_hd_uninstall && !confirm_discard && !confirm_hd_discard {draw_hd_uninstall_confirm(g)}
 	if no_compiler_dialog == 1 {draw_no_compiler(g, w)}
+	// (a newer release on GitHub: once nothing else is asked)
+	if release_dialog != 1 && !g.modal && update_dialog != 1 && no_compiler_dialog != 1 && !confirm_discard && !confirm_hd_discard && !confirm_hd_uninstall {_ = release_dialog_wanted()}
+	if release_dialog == 1 {draw_release_dialog(g)}
 	if browser_is_open() {draw_browser(g, frame_wheel)}
 }
 
@@ -444,13 +483,9 @@ draw_home :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	conv_ok, conv_why := convert_possible() // (wine.odin: on Linux and macOS through Wine)
 	can_convert := !running && gs.ok && conv_ok && gs.to_convert > 0
 	can_discard := !running && gs.ok && gs.discardable > 0
-	when !ALBA { 	// (XIII-2's cutscenes: Bink 2 through its own bink2w32.dll, nothing to convert or discard -- alba.odin)
-		if button(g, disc_r, "Discard Movies", can_discard) {confirm_discard = true}
-		if button(g, conv_r, "Convert Movies", can_convert) {
-			task_start("Convert Movies", proc(t: ^Task) {convert_task(t); refresh_game(t)})
-		}
-	} else {
-		_, _, _, _ = disc_r, conv_r, can_discard, can_convert
+	if button(g, disc_r, "Discard Movies", can_discard) {confirm_discard = true}
+	if button(g, conv_r, "Convert Movies", can_convert) {
+		task_start("Convert Movies", proc(t: ^Task) {convert_task(t); refresh_game(t)})
 	}
 	if button(g, build_r, "Build", can_build, primary = true, f = g.bold) {
 		if built_game_file() != "" && build_stale() {update_dialog = 1} else {task_start("Build", proc(t: ^Task) {build_task(t)})} // (an older launcher's build: Clear Cache first -- draw_update)
@@ -588,7 +623,7 @@ draw_task :: proc(g: ^Gui, r: ui.Rect, running: bool) {
 
 // ---------------------------------------------------------------------------------------------- Options
 CUTSCENE_TIP :: "Play: each cutscene plays from the files Cutscene Files chooses. With MP4, a cutscene that has no MP4 yet is skipped (Convert Movies on the Home tab makes them all).\nAuto-skip: every cutscene is skipped (for replays and speedruns). They play again if you switch back (with a new Build)."
-MOVIE_FILES_TIP :: "FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (the .wmp files in alba_data/movie). Only the kinds your game folder has are offered.\n\nBink2: the game's own videos, played by its own Bink library (bink2w32.dll, translated like the game). Nothing to convert.\nMP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android). Discard Movies removes the .wmp files afterwards, leaving MP4 the only choice.\n\nNeither there (the .wmp files discarded or missing, and no MP4s): every cutscene is skipped. Have Steam re-install the game (or verify its files) to get them back."
+MOVIE_FILES_TIP :: "FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (in the movie archives of alba_data/movie, and a few in alba_data/zone). Only the kinds your game folder has are offered.\n\nBink2: the game's own videos, played by its own Bink library (bink2w32.dll, translated like the game). Nothing to convert.\nMP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 plays from Bink2. Discard Movies cuts the movie archives down afterwards, leaving MP4 the only choice for those.\n\nNeither there (the movie archives discarded or missing, and no MP4s): every cutscene is skipped. Have Steam verify the game's files to get them back."
 
 // the options' scroll position (pixels from the top) and its scroll bar's drag
 opt_scroll: [2]int // (per tab: [0] Game Options, [1] Build Options)
@@ -842,7 +877,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 		// Build). The game's sound categories (hle_xaudio2.c cat_volume): Music its music; Voices the speech, in battle, in the
 		// field and in the cutscenes' speech track; Sound Effects the rest (effects, menus, footsteps, surroundings). Saved when a
 		// slider is let go
-		when !ALBA {
+		{ // (XIII-2 too since 2026-12-01: its sound engine's category volumes -- overrides/Final Fantasy XIII-2/ovr_alba.c)
 			Vol :: struct {name, id, tip: string, v: ^int}
 			vols := [3]Vol{
 				{"Music:", "vol_music", "The soundtrack (and a cutscene's music and effects)", &settings.vol_music},
@@ -898,7 +933,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 		// Cutscene Files: MP4 or Bink2, each offered only if the game has those files (main.odin movie_files); none: grayed
 		// out, and every cutscene skipped (no Build needed to switch: XRC_MOVIES in the .cfg)
 		mf := movie_files()
-		when !ALBA {
+		{
 			whole, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Cutscene Files:")
 			gs := get_game()
 			kinds := make([dynamic]Movie_Files, context.temp_allocator)
@@ -1090,7 +1125,7 @@ draw_confirm :: proc(g: ^Gui, gs: Game_State) {
 	in_ := ui.inset_xy(box, px(g, 24), px(g, 22))
 	ren.draw_text(g.dl, g.big, tr("Discard the old movies?"), {in_.x, in_.y}, TEXT)
 	y := in_.y + g.big.line_height + px(g, 12)
-	text := fmt.tprintf("%d Bink movies (.wmp) that have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.", gs.discardable, f64(gs.free_bytes) / 1e9)
+	text := fmt.tprintf("%d Bink movie archives (alba_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.", gs.discardable, f64(gs.free_bytes) / 1e9)
 	if gs.kept > 0 {text = fmt.tprintf("%s %d movies without an MP4 are kept whole.", text, gs.kept)}
 	paragraph(g, g.font, text, {in_.x, y, in_.w, 0}, TEXT, px(g, 2))
 	btns := dialog_buttons(g, box)
@@ -1189,7 +1224,6 @@ Movie_Files :: enum {
 }
 movie_files :: proc() -> Movie_Files {
 	gs := get_game()
-	when ALBA {return !gs.checked || !gs.ok || gs.has_bink ? .Bink : .None} // (XIII-2: Bink 2 only -- alba.odin)
 	if !gs.checked || !gs.ok {return settings.movie_bink ? .Bink : .MP4}
 	if settings.movie_bink && gs.has_bink {return .Bink}
 	if gs.has_mp4 {return .MP4}

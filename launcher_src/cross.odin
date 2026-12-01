@@ -144,7 +144,7 @@ cross_write_extras :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string, appimag
 	_ = os.make_directory_all(pjoin({dir, "cdrive"}, context.temp_allocator))
 	if !x.android { 	// (Features & Mods > Console DLC: its files in mods/, the .cfg's XRC_MOD_DIR=mods -- megapatch.odin, from the install's archives)
 		log := strings.builder_make(context.temp_allocator)
-		if settings.megapatch && mp_ready() && !mp_make(pjoin({dir, "mods"}, context.temp_allocator), false, &log) {fmt.eprint(strings.to_string(log))}
+		if mp_wanted() && !mp_make(pjoin({dir, "mods"}, context.temp_allocator), false, &log) {fmt.eprint(strings.to_string(log))}
 	}
 	if x.key == "linux_arm64" && !ALBA {fsr_so_write(dir, "aarch64")} // (FSR 3.1: build_game.odin fsr_so_write -- not offered for XIII-2, not in its bundle)
 	if x.key == "linux_arm64" { 	// (Steam's x86-64 helper, beside the game: src/runtime/host_steam.c looks there)

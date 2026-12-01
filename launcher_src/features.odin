@@ -49,8 +49,20 @@ SUBTITLE_ASIA :: 6
 subtitle_id :: proc(k: int) -> string {ids := SUBTITLE_IDS; return ids[k] if k >= 0 && k < len(ids) else "english"}
 // the choices this game offers (Korean and Traditional Chinese with the Asian edition only)
 subtitle_count :: proc() -> int {return get_game().edition == "JP" ? len(SUBTITLE_IDS) : SUBTITLE_ASIA}
-// the language the game is given (XRC_LANGUAGE): an Asian-only one with another edition: English (its text is not there)
-subtitle_for_game :: proc(k: int) -> string {return subtitle_id(k) if k < subtitle_count() else "english"}
+// the text languages this game offers, as indices of SUBTITLE_IDS: XIII-2 English, French, German, Italian, Spanish -- the
+// Steam edition's data has no Japanese text (2026-12-01: with the game's language preset to Japanese it waits forever after
+// the opening movie; src/runtime/hle_system.c), nor Korean / Chinese
+subtitle_choices :: proc() -> []int {
+	@(static) alba := [5]int{0, 2, 3, 4, 5}
+	@(static) all := [8]int{0, 1, 2, 3, 4, 5, 6, 7}
+	when ALBA {return alba[:]} else {return all[:subtitle_count()]}
+}
+// the language the game is given (XRC_LANGUAGE): one this game does not offer (an Asian-only one with another edition,
+// Japanese text for XIII-2): English (its text is not there)
+subtitle_for_game :: proc(k: int) -> string {
+	for c in subtitle_choices() {if c == k {return subtitle_id(k)}}
+	return "english"
+}
 
 // the tab's scroll position, and its scroll bar's drag (grab: the mouse's offset in the thumb)
 feat_scroll: int
@@ -69,7 +81,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	boost_keys := boost_key_list()
 	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 4 + 3 + (settings.boost ? 1 + len(boost_keys) : 1) // (Boosters: the switch, and with it on the keys; Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 4; Button Icons: 3)
 	nsect := 6
-	when ALBA {nrows = 3 + 4 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 3} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
+	when ALBA {nrows = 2 + 3 + 4 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 4} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
 	// the card as tall as its rows; taller than the tab, it fills the tab and scrolls (the wheel over it, or its scroll
 	// bar), as the Options tab does
 	// (measured: the height the rows took last frame -- a count kept by hand fell behind the sections added since; the count
@@ -133,7 +145,29 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		return
 	}
 	when ALBA {
-		// (XIII-2: the 4K GUI mod and the HD switch; FF13's languages, cutscene colors, save folders, HD Project and button icons are not this game's)
+		// (XIII-2: its languages -- since 2026-12-01: the voices (the game's own -VoiceJPMode: the "c" archives) and the text --,
+		// the 4K GUI mod and the HD switch; FF13's save folders, HD Project and button icons are not this game's)
+		section(g, oi, &row, &first, "Language")
+		{
+			names := LANGUAGES
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Voice:")
+			if n, ch := dropdown(g, "voice", ctrl, names[:], settings.voice_jp ? 1 : 0, active = active); ch {settings.voice_jp = n == 1; changed = true}
+			note_text(g, "The spoken language, cutscenes included", note, DIM)
+		}
+		{
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Subtitles & UI:")
+			all := SUBTITLE_NAMES
+			ch_ix := subtitle_choices()
+			subs := make([]string, len(ch_ix), context.temp_allocator)
+			sel := 0
+			for c, k in ch_ix {subs[k] = all[c]; if c == settings.subs {sel = k}}
+			if n, ch := dropdown(g, "subtitles", ctrl, subs, sel, active = active && settings.translation == ""); ch {settings.subs = ch_ix[n]; changed = true}
+			note_text(g, settings.translation != "" ? "The Translation's below" : "The language of subtitles, menus and all other text", note, DIM)
+		}
+		{ // (Translation: an imported pack -- translation.odin)
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Translation:")
+			if tl_draw_row(g, w, ctrl, note, active) {changed = true}
+		}
 		section(g, oi, &row, &first, "HD Textures")
 		{
 			gui := hd_gui_ready()

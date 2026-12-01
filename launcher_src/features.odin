@@ -142,14 +142,17 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			gw := px(g, 80)
 			// (the FF XIII-2 HD mod's ZIP: hd2.odin replays its install on copies)
 			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "FF XIII-2 HD:")
-			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - px(g, 8), ctrl.h}, proj ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			uw := px(g, 110)
+			left := hd_project_installed() // (an import's files: finished, or a stopped one's kept to go on from)
+			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - uw - px(g, 16), ctrl.h}, proj ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			if button(g, {ctrl.x + ctrl.w - gw - uw - px(g, 8), ctrl.y, uw, ctrl.h}, "Uninstall", active && left) {hd_uninstall_open()}
 			if button(g, {ctrl.x + ctrl.w - gw, ctrl.y, gw, ctrl.h}, "Get") {hd_open_page()}
 			pmsg := "Get downloads the mod's ZIP (Nexus Mods: FF XIII-2 HD); Import ZIP… puts its textures and models beside the game's (about 30 GB free needed while it runs)"
 			if importing {
 				sync.mutex_lock(&task.mutex)
 				pmsg = fmt.tprintf("Importing: %s", task.status)
 				sync.mutex_unlock(&task.mutex)
-			} else if proj {pmsg = fmt.tprintf("Imported from %s (%s textures); the game's own files are unchanged", hd_info("zip"), hd_info("textures"))}
+			} else if proj {pmsg = fmt.tprintf("Imported from %s (%s textures); the game's own files are unchanged", hd_info("zip"), hd_info("textures"))} else if left {pmsg = "A stopped import's files are kept: Import ZIP… goes on from them, Uninstall deletes them"}
 			note_text(g, pmsg, note, importing ? ACCENT : DIM)
 			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "4K GUI:")
 			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - px(g, 8), ctrl.h}, gui ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}

@@ -87,7 +87,7 @@ mp_import :: proc(t: ^Task, path: string, f: ^os.File, entries: []Zip_Entry) {
 	root := strings.to_lower(filepath.dir(filepath.dir(x0.name)), context.temp_allocator)
 	wdb, has_wdb := mp_find(entries, MP_WDB, root)
 	if !has_wdb {wdb, has_wdb = mp_find(entries, MP_WDB)}
-	if !has_wdb || !zip_extract(f, wdb, pjoin({work, "wdbpack.bin"})) {logf(t, "Cannot unpack %s from the ZIP.", MP_WDB); t.failed = true; return}
+	if !has_wdb || !zip_extract(f, wdb, pjoin({work, "wdbpack.bin"})) {logf(t, "Cannot unpack %s from the ZIP: %s.", MP_WDB, zip_why()); t.failed = true; return}
 	regions := make([dynamic]string, context.temp_allocator)
 	total := 0
 	for r, ri in ([2]string{"u", "c"}) {
@@ -98,7 +98,7 @@ mp_import :: proc(t: ^Task, path: string, f: ^os.File, entries: []Zip_Entry) {
 		xi, ok2 := mp_find(entries, fmt.tprintf("white_img%s.win32.xdelta", r), root)
 		if !ok1 || !ok2 {logf(t, "The ZIP has no patch for the %s voices' archive: skipped.", r == "u" ? "English" : "Japanese"); continue}
 		xlp, xip := pjoin({work, filepath.base(xl.name)}), pjoin({work, filepath.base(xi.name)})
-		if !zip_extract(f, xl, xlp) || !zip_extract(f, xi, xip) {logf(t, "Cannot unpack the patch from the ZIP."); t.failed = true; return}
+		if !zip_extract(f, xl, xlp) || !zip_extract(f, xi, xip) {logf(t, "Cannot unpack the patch from the ZIP: %s.", zip_why()); t.failed = true; return}
 		n, ok := mp_region(t, r, ri, lp, ap, xlp, xip, work)
 		if !ok {t.failed = true; return}
 		_ = os.remove(xlp); _ = os.remove(xip)

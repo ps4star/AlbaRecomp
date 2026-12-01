@@ -1011,3 +1011,33 @@ Cutscenes blur their backgrounds as the game made them
 	イベントシーンは本来どおり背景をぼかします
 Cutscenes are drawn sharp: no depth of field or blur
 	イベントシーンをくっきり表示します（被写界深度・ぼかしなし）
+Uninstall
+	アンインストール
+A stopped import's files are kept: Import ZIP… goes on from them, Uninstall deletes them
+	中断したインポートのファイルが残っています：「ZIP をインポート…」はその続きから進め、「アンインストール」は削除します
+Uninstall the FF XIII-2 HD mod?
+	FF XIII-2 HD をアンインストールしますか？
+Everything the FF XIII-2 HD mod's import made is deleted (%.1f GB): its archives, the files it unpacked from the ZIP and its log. An import after this starts from nothing, as the first one did. The mod's ZIP itself is not touched.
+	FF XIII-2 HD のインポートで作成されたものをすべて削除します（%.1f GB）：アーカイブ、ZIP から展開したファイル、ログ。今後のインポートは初回と同じく最初から行われます。Mod の ZIP 自体には触れません。
+The 4K GUI textures stay.
+	4K GUI のテクスチャは残ります。
+The game's original archives were discarded: until you verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files), the game cannot start.
+	ゲームの元のアーカイブは破棄されています：Steam でゲームファイルを確認するまで（プロパティ > インストール済みファイル > ゲームファイルの整合性を確認）、ゲームは起動できません。
+Keep it
+	残す
+Uninstall FF XIII-2 HD
+	FF XIII-2 HD をアンインストール
+Uninstalled
+	アンインストール完了
+The FF XIII-2 HD mod is uninstalled: as if it had never been imported.
+	FF XIII-2 HD をアンインストールしました：一度もインポートしていない状態です。
+The 4K GUI textures were kept.
+	4K GUI のテクスチャは残しました。
+HD Textures is Off.
+	HD テクスチャはオフです。
+The game's original archives were discarded before: verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files) to get them back -- the game needs them, and so does an Import.
+	ゲームの元のアーカイブは以前に破棄されています：Steam でゲームファイルを確認して（プロパティ > インストール済みファイル > ゲームファイルの整合性を確認）元に戻してください。ゲームにもインポートにも必要です。
+Some files could not be deleted (see above): close the game and Uninstall again.
+	一部のファイルを削除できませんでした（上記参照）：ゲームを終了して、もう一度アンインストールしてください。
+There is nothing of the FF XIII-2 HD mod to uninstall.
+	アンインストールする FF XIII-2 HD のファイルはありません。

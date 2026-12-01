@@ -66,7 +66,7 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 - **Depth of field:** the blur in the field and in battle is a smooth, round blur instead of a blocky one. The Valhalla opening is fixed the same way.
 - **Cutscene depth of field:** only the background is blurred. Characters in the foreground stay sharp, and their colours no longer smear into the blurred background around them.
 - **Shadows** of cut-out leaves and foliage (palm trees, plants) have their proper shapes instead of solid blocks.
-- **Rain** no longer looks too thick or distorts the picture too strongly: its streaks fade out with distance, and the rain streak texture is shifted as Krisan Thyme's **Leviathan's Tears** mod shifts it, so the streaks show much less (done in AlbaRecomp itself: nothing of the mod is needed).
+- **Rain** falls in the world and no longer looks too thick or distorts the picture too strongly: the rain streak texture is shifted as Krisan Thyme's **Leviathan's Tears** mod shifts it, so the streaks show much less (done in AlbaRecomp itself: nothing of the mod is needed).
 - **Movie edges:** above 720p the original game leaves a thin line of wrong pixels along the right and bottom edges of the movies (the picture is placed for 1280 x 720 and its edge pixels read past the picture). AlbaRecomp fits the movies to whole pixels at your resolution and keeps those edge pixels inside the picture.
 
 ## Features & Mods

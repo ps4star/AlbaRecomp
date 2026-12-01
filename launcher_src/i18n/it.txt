@@ -987,3 +987,33 @@ Cutscenes blur their backgrounds as the game made them
 	Le scene sfocano lo sfondo, come nel gioco originale
 Cutscenes are drawn sharp: no depth of field or blur
 	Le scene sono nitide: niente profondità di campo né sfocatura
+Uninstall
+	Disinstalla
+A stopped import's files are kept: Import ZIP… goes on from them, Uninstall deletes them
+	I file di un'importazione interrotta sono conservati: «Importa ZIP…» riprende da essi, «Disinstalla» li elimina
+Uninstall the FF XIII-2 HD mod?
+	Disinstallare l'FF XIII-2 HD?
+Everything the FF XIII-2 HD mod's import made is deleted (%.1f GB): its archives, the files it unpacked from the ZIP and its log. An import after this starts from nothing, as the first one did. The mod's ZIP itself is not touched.
+	Tutto ciò che l'importazione dell'FF XIII-2 HD ha creato viene eliminato (%.1f GB): i suoi archivi, i file estratti dallo ZIP e il suo registro. Un'importazione successiva riparte da zero, come la prima. Lo ZIP della mod non viene toccato.
+The 4K GUI textures stay.
+	Le texture di 4K GUI restano.
+The game's original archives were discarded: until you verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files), the game cannot start.
+	Gli archivi originali del gioco sono stati scartati: finché non verifichi i file del gioco su Steam (Proprietà > File installati > Verifica integrità dei file di gioco), il gioco non può avviarsi.
+Keep it
+	Conservalo
+Uninstall FF XIII-2 HD
+	Disinstalla FF XIII-2 HD
+Uninstalled
+	Disinstallato
+The FF XIII-2 HD mod is uninstalled: as if it had never been imported.
+	L'FF XIII-2 HD è disinstallato: come se non fosse mai stato importato.
+The 4K GUI textures were kept.
+	Le texture di 4K GUI sono state conservate.
+HD Textures is Off.
+	Texture HD è disattivato.
+The game's original archives were discarded before: verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files) to get them back -- the game needs them, and so does an Import.
+	Gli archivi originali del gioco erano stati scartati: verifica i file del gioco su Steam (Proprietà > File installati > Verifica integrità dei file di gioco) per riaverli; servono al gioco e anche a un'importazione.
+Some files could not be deleted (see above): close the game and Uninstall again.
+	Alcuni file non sono stati eliminati (vedi sopra): chiudi il gioco e disinstalla di nuovo.
+There is nothing of the FF XIII-2 HD mod to uninstall.
+	Non c'è nulla dell'FF XIII-2 HD da disinstallare.

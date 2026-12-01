@@ -115,7 +115,7 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 		if !file_exists(pjoin({wine_prefix(), "system.reg"}, context.temp_allocator)) {
 			set_status(t, -1, "Setting up Wine (the first time: about a minute)")
 			_ = os.make_directory_all(wine_prefix())
-			if code, started := run(t, wine_cmd(h.wine, {"wineboot", "--init"}), mode = .Quiet); !started || code != 0 {logf(t, "Wine could not set up its folder (%s).", wine_prefix()); t.failed = true; return}
+			if code, started := run(t, wine_cmd(h.wine, {"wineboot", "--init"}), mode = .Quiet, timeout = WINE_SETUP_TIMEOUT); !started || code != 0 {logf(t, "Wine could not set up its folder (%s).", wine_prefix()); t.failed = true; return}
 		}
 	}
 
@@ -170,22 +170,32 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 			l := strings.to_lower(e.name, context.temp_allocator)
 			if !strings.has_suffix(l, "/") && hd_zip_wanted(l) {total += e.usize; nfiles += 1}
 		}
+		prog := Zip_Progress{t = t, what = "Unpacking the ZIP", files = nfiles, total = total, lo = 0, hi = 0.15}
 		for e in entries {
 			l := strings.to_lower(e.name, context.temp_allocator)
 			if strings.has_suffix(l, "/") || !hd_zip_wanted(l) {continue}
 			if strings.contains(e.name, "..") {logf(t, "The ZIP has a file outside its folder (%s): not the mod's ZIP.", e.name); t.failed = true; return}
 			if cancelled(t) {return}
 			n += 1
-			if n % 10 == 0 {set_status(t, 0.15 * f32(f64(done) / f64(max(total, 1))), "Unpacking the ZIP: %d of %d files (%.1f of %.1f GB)", n, nfiles, f64(done) / 1e9, f64(total) / 1e9)}
+			prog.n, prog.done, prog.name = n, done, e.name
+			zip_progress(&prog, 0, force = n == 1 || n == nfiles)
 			dest := pjoin({h.work, e.name}, context.temp_allocator)
-			if zip_have(e, dest) {skipped += 1} else if !zip_extract(f, e, dest) {logf(t, "Cannot unpack %s from the ZIP (is there room? is the ZIP whole?).", e.name); t.failed = true; return}
+			if zip_have(e, dest, &prog) {skipped += 1} else if !zip_extract(f, e, dest, &prog) {
+				if cancelled(t) {return}
+				logf(t, "Cannot unpack %s from the ZIP: %s.", e.name, zip_why())
+				t.failed = true
+				return
+			}
 			done += e.usize
 		}
+		set_status(t, 0.15, "Unpacked the ZIP: %d files (%.1f GB)", nfiles, f64(total) / 1e9)
+		logf(t, "Unpacked the ZIP: %d files.", nfiles)
 		if skipped > 0 {logf(t, "%d of the ZIP's %d files were already unpacked (an earlier import's): kept.", skipped, nfiles)}
 		hlog(&h, "ZIP: %d files, %d unpacked before", nfiles, skipped)
 	}
 	// (the tools run at all? -- Wine's 32-bit support)
 	{
+		set_status(t, 0.15, "Checking that the mod's tools run%s", ODIN_OS == .Windows ? "" : " (Wine)")
 		out := strings.builder_make(context.temp_allocator)
 		_, started := hd_tool(&h, "ff13tool.exe", {}, capture = &out)
 		if !started || !strings.contains(strings.to_lower(strings.to_string(out), context.temp_allocator), "ff13") {

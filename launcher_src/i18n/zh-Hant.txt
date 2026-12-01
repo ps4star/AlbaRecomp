@@ -1021,3 +1021,33 @@ Cutscenes blur their backgrounds as the game made them
 	過場動畫按原樣模糊背景
 Cutscenes are drawn sharp: no depth of field or blur
 	過場動畫清晰顯示：無景深、無模糊
+Uninstall
+	解除安裝
+A stopped import's files are kept: Import ZIP… goes on from them, Uninstall deletes them
+	已保留中斷的匯入的檔案：「匯入 ZIP…」會從它們繼續，「解除安裝」會刪除它們
+Uninstall the FF XIII-2 HD mod?
+	解除安裝 FF XIII-2 HD？
+Everything the FF XIII-2 HD mod's import made is deleted (%.1f GB): its archives, the files it unpacked from the ZIP and its log. An import after this starts from nothing, as the first one did. The mod's ZIP itself is not touched.
+	將刪除 FF XIII-2 HD 匯入所產生的一切（%.1f GB）：它的封存檔、從 ZIP 解壓的檔案和記錄檔。之後的匯入將像第一次一樣從頭開始。Mod 的 ZIP 本身不受影響。
+The 4K GUI textures stay.
+	4K GUI 的材質會保留。
+The game's original archives were discarded: until you verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files), the game cannot start.
+	遊戲的原始封存檔已被捨棄：在 Steam 中驗證遊戲檔案之前（內容 > 已安裝的檔案 > 驗證遊戲檔案完整性），遊戲無法啟動。
+Keep it
+	保留
+Uninstall FF XIII-2 HD
+	解除安裝 FF XIII-2 HD
+Uninstalled
+	已解除安裝
+The FF XIII-2 HD mod is uninstalled: as if it had never been imported.
+	FF XIII-2 HD 已解除安裝：如同從未匯入過。
+The 4K GUI textures were kept.
+	已保留 4K GUI 的材質。
+HD Textures is Off.
+	高解析度材質已關閉。
+The game's original archives were discarded before: verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files) to get them back -- the game needs them, and so does an Import.
+	遊戲的原始封存檔之前已被捨棄：請在 Steam 中驗證遊戲檔案（內容 > 已安裝的檔案 > 驗證遊戲檔案完整性）以還原它們——遊戲需要它們，匯入也需要。
+Some files could not be deleted (see above): close the game and Uninstall again.
+	部分檔案無法刪除（見上文）：請關閉遊戲後再次解除安裝。
+There is nothing of the FF XIII-2 HD mod to uninstall.
+	沒有可解除安裝的 FF XIII-2 HD 檔案。

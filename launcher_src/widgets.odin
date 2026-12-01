@@ -8,6 +8,7 @@ import "core:math"
 import "core:strings"
 import "core:time"
 import "core:unicode/utf8"
+import input "shared:iv_input"
 import "shared:iv_system/platform"
 import "shared:iv_system/ren"
 import ui "shared:iv_ui"
@@ -79,9 +80,19 @@ inside :: proc(r: ui.Rect, p: [2]int) -> bool {return p.x >= r.x && p.y >= r.y &
 // can the controls being drawn take the mouse? (not under a dialog or an open list)
 live :: proc(g: ^Gui) -> bool {return (!g.modal || g.in_modal) && g.dd_open == ""}
 
+// The gamepad's cursor: every control a D-pad or a stick may reach submits its rectangle (iv_input/nav).
+nav_slider_id: int // the slider the gamepad turned last frame (0: none)
+nav_slider_dir: int
+nav_slider_seq: int // this frame's sliders, numbered in drawing order
+
+nav_add :: proc(r: ui.Rect, default := false) {
+	if input_ctx != nil {input.nav_rect(input_ctx, r, default)}
+}
+
 gui_begin :: proc(g: ^Gui) {
 	g.cursor = .Default
 	g.tip_seen = false
+	nav_slider_seq = 0
 	if g.dd_open == "" || !g.clicked {return}
 	// a click while a list is open: a choice, or it closes; either way nothing under it sees the click
 	box, item_h := dd_box(g)
@@ -234,6 +245,7 @@ paragraph :: proc(g: ^Gui, f: ^ren.Font, s: string, r: ui.Rect, c: ren.Color, ga
 button :: proc(g: ^Gui, r: ui.Rect, text: string, enabled := true, primary := false, f: ^ren.Font = nil, green := false) -> bool {
 	f := f if f != nil else g.font
 	ok := enabled && live(g)
+	if ok {nav_add(r, primary)}
 	hot := ok && inside(r, g.mouse)
 	rad := px(g, 4)
 	tc := TEXT
@@ -262,6 +274,7 @@ tabs :: proc(g: ^Gui, r: ui.Rect, names: []string, sel: int) -> int {
 		name := tr(name)
 		w := text_w(g.bold, name) + px(g, 28)
 		tab_r := ui.Rect{x, r.y, w, r.h - px(g, 4)}
+		if live(g) {nav_add(tab_r, i == sel)}
 		hot := live(g) && inside(tab_r, g.mouse)
 		if hot && i != sel {fill_round(g, ui.inset_xy(tab_r, 0, px(g, 3)), px(g, 4), ren.Color{0, 0, 0, 10})}
 		label(g, i == sel ? g.bold : g.font, name, tab_r, i == sel || hot ? TEXT : DIM, center = true)
@@ -286,6 +299,7 @@ dropdown :: proc(g: ^Gui, id: string, r: ui.Rect, items: []string, sel: int, ena
 		g.dd_result_id = ""
 	}
 	ok := active && live(g)
+	if ok {nav_add(r)}
 	hot := ok && inside(r, g.mouse)
 	open := g.dd_open == id
 	rad := px(g, 4)
@@ -335,6 +349,7 @@ draw_dd_list :: proc(g: ^Gui) {
 	for s, i in g.dd_items {
 		ir := dd_item_rect(g, box, item_h, i)
 		ok := g.dd_enabled[i]
+		if ok {nav_add(ir, i == g.dd_sel)}
 		hot := ok && inside(ir, g.mouse)
 		if hot || i == g.dd_sel {fill_round(g, ui.inset_xy(ir, 0, px(g, 2)), px(g, 4), hot ? ren.Color{0, 0, 0, 14} : ren.Color{0, 0, 0, 8})}
 		if i == g.dd_sel {fill_round(g, {ir.x, ir.y + ir.h / 2 - px(g, 8), px(g, 3), px(g, 16)}, px(g, 2), ACCENT)}
@@ -349,6 +364,7 @@ toggle :: proc(g: ^Gui, r: ui.Rect, on: bool, active := true) -> (bool, bool) {
 	track := ui.Rect{r.x, r.y + (r.h - th) / 2, tw, th}
 	zone := ui.Rect{r.x, r.y, tw + px(g, 12) + max(text_w(g.font, tr("Off")), text_w(g.font, tr("On"))), r.h}
 	ok := active && live(g)
+	if ok {nav_add(zone)}
 	hot := ok && inside(zone, g.mouse)
 	kd := hot ? px(g, 14) : px(g, 12) // (the knob grows under the mouse)
 	if on {
@@ -379,8 +395,14 @@ slider :: proc(g: ^Gui, id: string, r: ui.Rect, v, lo, hi: int, active := true) 
 			nv = lo + int(t * f32(hi - lo) + 0.5)
 		} else {g.drag_id = ""; done = true}
 	}
+	nav_slider_seq += 1
+	if ok && nav_slider_id == nav_slider_seq {
+		nv = clamp(nv + nav_slider_dir * max(1, (hi - lo) / 50), lo, hi)
+		done = true
+	}
 	f := clamp(f32(nv - lo) / f32(max(hi - lo, 1)), 0, 1)
 	kx := track.x + int(f * f32(track.w))
+	if ok {input.nav_slider(input_ctx, r, nav_slider_seq, f32(kx))}
 	round_box(g, track, th / 2, !active ? DIS_FILL : BTN_HOT, !active ? DIS_BORDER : BTN_BORDER)
 	if active && kx - track.x >= th {fill_round(g, {track.x, track.y, kx - track.x, th}, th / 2, hot || g.drag_id == id ? ACCENT_HOT : ACCENT)}
 	circle(g, kx, track.y + th / 2, hot || g.drag_id == id ? kd + px(g, 2) : kd, !active ? FAINT : ACCENT)

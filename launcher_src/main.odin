@@ -25,6 +25,7 @@ import "core:strings"
 import "core:sync"
 import "core:time"
 import input "shared:iv_input"
+import cursor "shared:iv_input/cursor"
 import iv "shared:iv_system"
 import "shared:iv_system/platform"
 import "shared:iv_system/ren"
@@ -306,6 +307,7 @@ main :: proc() {
 	for !app.window.close_requested {
 		frame_start := time.tick_now()
 		win_events := iv.pump(app, &ctx)
+		input.nav_begin(&ctx, {f32(app.window.size.x), f32(app.window.size.y)})
 		if len(app.window.input) > 0 || win_events != {} || sync.atomic_load(&task.running) || confirm_discard || confirm_hd_discard || update_dialog == 1 || browser_is_open() {
 			last_active = frame_start
 		}
@@ -313,6 +315,16 @@ main :: proc() {
 		g.mouse = {int(mx), int(my)}
 		g.clicked = input.mouse_pressed(&ctx, .Left)
 		g.down = input.mouse_down(&ctx, .Left)
+		if input.nav_active(&ctx) {
+			at := input.nav_position(&ctx)
+			g.mouse = {int(at.x), int(at.y)}
+			g.clicked, g.down = false, false
+			if p := input.nav_pad(&ctx); p >= 0 {
+				s := input.pad_state(&ctx, p, .Face_Down)
+				g.clicked = .Pressed in s
+				g.down = .Down in s
+			}
+		}
 		if no_compiler_dialog == 0 && sync.atomic_load(&deps_checked) && !sync.atomic_load(&task.running) {
 			no_compiler_dialog = len(compilers_get()) == 0 ? 1 : 2
 		}
@@ -329,6 +341,9 @@ main :: proc() {
 		gui_begin(&g)
 		draw_window(&g, app.window)
 		gui_end(&g)
+		_ = input.update_nav(&ctx, f32(time.duration_seconds(time.tick_since(frame_start))))
+		nav_slider_id, nav_slider_dir, _ = input.nav_slider_step(&ctx)
+		cursor.draw(&ctx, g.dl, 1)
 		ren.end_frame(&app.renderer)
 		free_all(context.temp_allocator)
 		period := time.tick_since(last_active) < time.Second ? 16667 * time.Microsecond : 50 * time.Millisecond

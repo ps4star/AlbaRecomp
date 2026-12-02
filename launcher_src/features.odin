@@ -52,8 +52,12 @@ subtitle_count :: proc() -> int {return get_game().edition == "JP" ? len(SUBTITL
 // the text languages this game offers, as indices of SUBTITLE_IDS: XIII-2 English, French, German, Italian, Spanish -- the
 // Steam edition's data has no Japanese text (2026-12-01: with the game's language preset to Japanese it waits forever after
 // the opening movie; src/runtime/hle_system.c), nor Korean / Chinese
+// The Asian ("JP") edition: English, Japanese, Korean, Traditional Chinese -- what its region keeps (the game's 00407b00:
+// any other becomes English there)
 subtitle_choices :: proc() -> []int {
 	@(static) alba := [5]int{0, 2, 3, 4, 5}
+	@(static) alba_asia := [4]int{0, 1, 6, 7}
+	when ALBA {if get_game().edition == "JP" {return alba_asia[:]}}
 	@(static) all := [8]int{0, 1, 2, 3, 4, 5, 6, 7}
 	when ALBA {return alba[:]} else {return all[:subtitle_count()]}
 }
@@ -150,8 +154,10 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		{
 			names := LANGUAGES
 			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Voice:")
-			if n, ch := dropdown(g, "voice", ctrl, names[:], settings.voice_jp ? 1 : 0, active = active); ch {settings.voice_jp = n == 1; changed = true}
-			note_text(g, "The spoken language, cutscenes included", note, DIM)
+			// (the Asian edition ignores -VoiceJPMode: its voices are its data's -- the game's 00c07c9e)
+			asia := get_game().edition == "JP"
+			if n, ch := dropdown(g, "voice", ctrl, names[:], settings.voice_jp ? 1 : 0, active = active && !asia); ch {settings.voice_jp = n == 1; changed = true}
+			note_text(g, asia ? "The Asian edition chooses its voices itself" : "The spoken language, cutscenes included", note, DIM)
 		}
 		{
 			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Subtitles & UI:")

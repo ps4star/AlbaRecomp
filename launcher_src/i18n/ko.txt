@@ -593,8 +593,8 @@ Game folder
 	게임 폴더
 The North America / Europe edition of the game.
 	북미/유럽판 게임입니다.
-The Asian edition of the game: Space confirms in menus (Enter does not), and it has Japanese voices only.
-	아시아판 게임입니다: 메뉴에서 Space로 결정하며(Enter 아님), 음성은 일본어만 있습니다.
+The Asian edition of the game: it chooses its voices itself, and its text can be English, Japanese, Korean or Traditional Chinese.
+	게임의 아시아판입니다: 음성은 게임이 직접 정하며, 텍스트는 영어, 일본어, 한국어 또는 번체 중국어로 할 수 있습니다.
 Requirements
 	요구 사항
 Check again
@@ -1035,3 +1035,5 @@ Some files could not be deleted (see above): close the game and Uninstall again.
 	일부 파일을 삭제하지 못했습니다(위 참조): 게임을 닫고 다시 제거하세요.
 There is nothing of the FF XIII-2 HD mod to uninstall.
 	제거할 FF XIII-2 HD 파일이 없습니다.
+The Asian edition chooses its voices itself
+	아시아판은 음성을 게임이 직접 정합니다

@@ -103,8 +103,10 @@ steam_manifest :: proc(game: string) -> string {
 // Whether exe is the version the bundled code needs. why: what is wrong.
 // Other editions of the same build, which the translated code runs as they are: their data hash (as xrc_data_hash, over
 // xrc_hash_ranges). The runtime has the same list (src/runtime/xrc_rt.c xrc_other_editions, with why).
-//   the region-locked Asian edition (Steam): the same code, one 16-byte edition key different
-OTHER_EDITIONS :: [0]u64{} // (XIII-2: one edition known -- alba.odin)
+//   the region-locked Asian edition (Steam; 2026-12-02, from the user's copy): the same build (PDB GUID, link time,
+//   sections, even .text), SteamStub's .bind added, and the 16-byte edition key at 022d8260 -- 00c07590 compares it with
+//   the keys at 022d8274 (-1), 022d824c (1: Asia) and 022d8238 (2: North America / Europe), the game reads it itself
+OTHER_EDITIONS :: [?]u64{0x194da7a026639d19}
 
 check_game_exe :: proc(exe: string) -> (ok: bool, why: string, edition: string) {
 	table, tok := bundle_read("gen/xrc_table.c", context.temp_allocator)

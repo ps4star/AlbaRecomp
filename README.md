@@ -46,7 +46,7 @@ A **Build** compiles only what changed since the last one, so a second Build is 
 
 ## Requirements
 
-- **FINAL FANTASY XIII-2 from Steam.** AlbaRecomp reads the game program (`ffxiii2img.exe`, which must be the current Steam version, unmodified) and all the game's files from your install. It uses the game's own movie decoder (`bink2w32.dll`) to play cutscenes. A patched `ffxiii2img.exe` is refused: have Steam restore it (Properties > Installed Files > Verify integrity of game files).
+- **FINAL FANTASY XIII-2 from Steam.** AlbaRecomp reads the game program (`ffxiii2img.exe`, which must be the current Steam version, unmodified) and all the game's files from your install. It uses the game's own movie decoder (`bink2w32.dll`) to play cutscenes. A patched `ffxiii2img.exe` is refused: have Steam restore it (Properties > Installed Files > Verify integrity of game files). Both Steam editions work: the North America / Europe one and the region-locked Asian one (the Home tab shows **EN** or **JP**). With the Asian edition, **Subtitles & UI** offers English, Japanese, Korean and Traditional Chinese (the languages that edition has), and the game picks its voices itself, so the **Voice** choice is greyed out.
 - **Clang** (the C compiler the game is built with).
   - On Windows: LLVM-MinGW, or MSYS2's Clang. Visual C++ can't build the game.
   - On Linux: `clang`, or GCC (`gcc`) if you prefer it.

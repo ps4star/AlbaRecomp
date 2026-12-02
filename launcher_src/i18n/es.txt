@@ -597,8 +597,8 @@ Game folder
 	Carpeta del juego
 The North America / Europe edition of the game.
 	La edición de Norteamérica / Europa del juego.
-The Asian edition of the game: Space confirms in menus (Enter does not), and it has Japanese voices only.
-	La edición asiática del juego: Space confirma en los menús (Enter no), y solo tiene voces en japonés.
+The Asian edition of the game: it chooses its voices itself, and its text can be English, Japanese, Korean or Traditional Chinese.
+	La edición asiática del juego: elige sus voces por sí misma, y su texto puede estar en inglés, japonés, coreano o chino tradicional.
 Requirements
 	Requisitos
 Check again
@@ -1037,3 +1037,5 @@ Some files could not be deleted (see above): close the game and Uninstall again.
 	Algunos archivos no se pudieron borrar (ver arriba): cierra el juego y vuelve a desinstalar.
 There is nothing of the FF XIII-2 HD mod to uninstall.
 	No hay nada del FF XIII-2 HD que desinstalar.
+The Asian edition chooses its voices itself
+	La edición asiática elige sus voces por sí misma

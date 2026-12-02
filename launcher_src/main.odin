@@ -307,6 +307,7 @@ main :: proc() {
 			thread_join_task()
 			for l in task.log {fmt.println(l)}
 			gs := get_game()
+			fmt.printfln("edition %s", gs.edition)
 			fmt.printfln("game ok %v, %d cutscenes to convert, %d discardable (%.1f GB), %d kept", gs.ok, gs.to_convert, gs.discardable, f64(gs.free_bytes) / 1e9, gs.kept)
 			for c in compilers_get() {fmt.printfln("compiler: %s (%s)%s", c.label, c.path, c.path == settings.compiler ? " -- chosen" : "")}
 			fmt.printfln("options: %v", runtime_option_flags())
@@ -615,7 +616,7 @@ draw_home :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		tag := ui.Rect{etx, l1.y + (l1.h - px(g, 20)) / 2, tw, px(g, 20)}
 		fill_round(g, tag, px(g, 4), ACCENT)
 		label(g, g.small, gs.edition, tag, ren.WHITE, center = true)
-		tooltip_zone(g, "edition", tag, gs.edition == "EN" ? "The North America / Europe edition of the game." : "The Asian edition of the game: Space confirms in menus (Enter does not), and it has Japanese voices only.")
+		tooltip_zone(g, "edition", tag, gs.edition == "EN" ? "The North America / Europe edition of the game." : "The Asian edition of the game: it chooses its voices itself, and its text can be English, Japanese, Korean or Traditional Chinese.")
 	}
 	loc := settings.game_dir != "" ? settings.game_dir : "not found"
 	if gs.checked && !gs.ok {loc = fmt.tprintf("%s — %s", loc, gs.why)}

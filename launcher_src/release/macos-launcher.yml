@@ -109,6 +109,9 @@ jobs:
           codesign --force --deep --sign - dist/AlbaRecomp.app
           rm -f dist/ff13-2-launcher-macos.zip
           ditto -c -k --keepParent dist/AlbaRecomp.app "$GITHUB_WORKSPACE/AlbaRecompLauncher_macos.zip"
+          # (RecompLauncher's recomplauncher.json beside the app, at the zip's top -- a tag from before it has none)
+          J="$GITHUB_WORKSPACE/repo/launcher_src/release/recomplauncher.json"
+          if [ -f "$J" ]; then cp "$J" recomplauncher.json && zip -j "$GITHUB_WORKSPACE/AlbaRecompLauncher_macos.zip" recomplauncher.json; fi
           ls -la "$GITHUB_WORKSPACE/AlbaRecompLauncher_macos.zip"
       - name: Upload
         run: gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber AlbaRecompLauncher_macos.zip

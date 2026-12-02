@@ -357,7 +357,7 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	_ = os.make_directory_all(data_path("cdrive"))
 	build_stamp(gdir, dlss_asked) // (main.odin: this launcher's build -- Run offers it)
 	logf(t, "Built %s", out_exe)
-	when ODIN_OS == .Darwin {_ = mac_app_install(t, out_exe, gdir)} // (~/Applications: the game started without the launcher -- mac_app.odin)
+	when ODIN_OS == .Darwin {if !recomplauncher() {_ = mac_app_install(t, out_exe, gdir)}} // (~/Applications: the game started without the launcher -- mac_app.odin; RecompLauncher starts it itself)
 	set_status(t, 1, "Built")
 }
 
@@ -393,6 +393,7 @@ GAME_NAME :: "AlbaRecomp"
 // signed .app, which nothing may be added to, and often in /Applications)
 game_out_dir :: proc() -> string {
 	when ODIN_OS == .Darwin {return data_path("game")}
+	if recomplauncher_data() != "" {_ = make_dirs(data_path("game")); return data_path("game")} // (RecompLauncher: in its data folder, never among the release's files)
 	d, err := os.get_executable_directory(context.temp_allocator)
 	if err != nil || d == "" {return data_path("game")}
 	return d

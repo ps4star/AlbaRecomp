@@ -27,6 +27,14 @@ start_game :: proc(exe, dir: string) -> bool {
 	}, self_cleanup = true)
 	return true
 }
+// the game started and waited for (RecompLauncher's Play: recomplauncher.odin): its exit code
+run_game_wait :: proc(exe, dir: string) -> (code: int, ok: bool) {
+	p, err := os.process_start({command = {exe}, working_dir = dir})
+	if err != nil {return 0, false}
+	st, werr := os.process_wait(p)
+	if werr != nil {return 1, true}
+	return st.exit_code, true
+}
 registry_steam_path :: proc() -> string {return ""}
 
 // a web page in the player's browser

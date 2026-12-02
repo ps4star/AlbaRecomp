@@ -384,7 +384,7 @@ cfg_import :: proc() {
 		k, _, v := strings.partition(l, "=")
 		kv[k] = v
 	}
-	{ // (only the keys the menu changed: XRC_MENU_KEYS -- none, nothing to take)
+	if !recomplauncher() { // (only the keys the menu changed: XRC_MENU_KEYS -- none, nothing to take. Under RecompLauncher every key: its game page edits the .cfg too, and a Build writes it again)
 		mk, ok := kv["XRC_MENU_KEYS"]
 		if !ok {return}
 		want := make(map[string]bool, 64, context.temp_allocator)

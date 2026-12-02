@@ -194,7 +194,7 @@ load_settings :: proc() {
 		case "game_dir":
 			settings.game_dir = strings.clone(v)
 		case "compiler":
-			settings.compiler = strings.clone(v)
+			settings.compiler = c_driver(v) // (a clang++ saved by an earlier launcher: the clang beside it -- deps.odin)
 		case "opt_level":
 			if n_ok && n >= 0 && n <= 3 {settings.opt_level = n}
 		case "audio":

@@ -238,6 +238,7 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 			args := make([dynamic]string, context.temp_allocator)
 			append(&args, j.cc)
 			append(&args, ..u.flags)
+			if is_cxx_driver(j.cc) {append(&args, "-x", "c")} // (a C++ driver with no C one beside it: the sources are C -- c_driver)
 			append(&args, "-c", u.src, "-o", u.obj)
 			out := strings.builder_make(context.temp_allocator)
 			_ = os.remove(u.obj)

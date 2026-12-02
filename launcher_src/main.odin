@@ -979,7 +979,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			for a in vols {
 				_, c2, n2 := next_row(g, oi, &row, row_h, label_w, ctrl_w, a.name)
 				on := active && settings.audio
-				v, _, done := slider(g, a.id, c2, a.v^, 0, 100, on)
+				v, _, done := slider(g, a.id, c2, a.v^, 0, 200, on) // (above 100: louder than the game's mix -- limited, hle_xaudio2.c)
 				a.v^ = v
 				if done {changed = true; game_changed = true}
 				label(g, g.font, fmt.tprintf("%d%%", v), {n2.x, n2.y, px(g, 56), n2.h}, on ? TEXT : FAINT)

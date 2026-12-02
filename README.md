@@ -125,6 +125,8 @@ Press **F1** in the game to open a menu of the game options and change them whil
 
 The menu has Display (fullscreen, stretch, HDR brightness), Graphics (frame rate, anti-aliasing, anisotropic filtering, effects resolution), Audio (sound on or off, music, sound effect and voice volumes), Controls (mouse sensitivity, vibration, gamepad scanning) and Cutscenes (skipping, blur, colours, brightness, contrast, saturation). With **Boosters** on, their rows are in it too, and **F1** to **F4** and **F8** still press them while the menu is open.
 
+The last row, **QUIT GAME**, closes the game. The first press only asks (**QUIT GAME? PRESS AGAIN TO QUIT**) and a second press quits; moving to another row or closing the menu cancels it. It is the same as closing the window: save first.
+
 On Android, tap the **OPTIONS** button at the bottom centre of the screen (shown with the touch controls), or press **LB and RB together** on a controller. Tap a row to change it (tap its left third to step back), drag to scroll, and tap outside the menu to close it. On a controller, the d-pad or left stick moves and changes, **A** changes, and **B**, Back, Start or LB and RB again close it.
 
 ### Display
@@ -162,6 +164,7 @@ The temporal methods are new on FINAL FANTASY XIII-2: please report anything tha
 ### Audio & Controls
 
 - **Audio:** **On** (default), or **Off**: no sound and no audio processing at all.
+- **Music**, **Sound Effects**, **Voices:** the volume of each, from **0%** to **200%** (**100%**, the default, is the game's own). Above 100% the sound is louder than the game makes it, up to 4 times at 200%, with a limiter that keeps the loudest moments from clipping. Also in the in-game menu (Audio), where a change applies at once.
 - **Mouse Sensitivity:** how fast the camera turns with the mouse, from **20%** to **400%** (**100%**, the default, is the game's own speed). The pointer in menus is not affected. On Android it sets how fast the camera turns when you drag on the right side of the touch screen. Also in the in-game menu (Controls).
 - **Vibration:** the PC version never vibrates a controller. With **On** (default) the game does, as the console versions did: a pulse when a party member is hit (stronger and longer the more of their HP it takes) and a light tick when the party's attacks land. It works with any controller that has motors and that SDL2 knows; on Android, with each connected controller's own vibration (the phone itself does not vibrate). **Off:** no vibration. No Build needed; also in the in-game menu (Controls).
 - **Gamepad Scanning:** any controller SDL2 knows (Xbox, PlayStation, Switch and most others) is presented to the game as an Xbox 360 controller. **Every 2 seconds** (default) finds a controller plugged in while you play; **Once** only uses those connected when the game starts. A controller SDL2 has no layout for is given a standard one (left stick, right stick, triggers, face buttons and D-pad) instead of being ignored, and the game's log lists every controller found.
@@ -193,7 +196,7 @@ Every Build also uses `-march=native` (the game is compiled for your own CPU) an
 
 ## Cross-Compile
 
-The **Cross-Compile** tab builds the game for another kind of computer, with the Options tab's options, as WhiteRecomp's does: **Linux ARM64** (a Raspberry Pi 5, an ARM laptop) or **Android ARM64** (phones, tablets, handhelds; Android 10 or newer with Vulkan). It needs Clang and LLVM's linker (lld). The Android build is an APK the launcher writes and signs itself (keep `android_key.bin` and `android_cert.der` in its data folder: Android updates the app only when it's signed by the same key); copy your `FINAL FANTASY XIII-2` folder to the device's internal storage or a microSD card, install the APK and allow access to your files. It has on-screen touch controls, which hide when you use a game controller. **Use Android Preset** sets the options for a phone. The output folder's `README.txt` has the steps.
+The **Cross-Compile** tab builds the game for another kind of computer, with the Options tab's options, as WhiteRecomp's does: **Linux ARM64** (a Raspberry Pi 5, an ARM laptop) or **Android ARM64** (phones, tablets, handhelds; Android 10 or newer with Vulkan). It needs Clang and LLVM's linker (lld). The Android build is an APK the launcher writes and signs itself (keep `android_key.bin` and `android_cert.der` in its data folder: Android updates the app only when it's signed by the same key); copy your `FINAL FANTASY XIII-2` folder to the device's internal storage or a microSD card, install the APK and allow access to your files. Until the game folder is found, the app shows a screen that says where the folder must go and whether it has access to your files (tap the screen to open that setting); it starts the game as soon as the folder is there. It has on-screen touch controls, which hide when you use a game controller. **Use Android Preset** sets the options for a phone. The output folder's `README.txt` has the steps.
 
 ## Input Map
 

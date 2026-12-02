@@ -138,7 +138,7 @@ Settings :: struct {
 	movie_brightness: int, // Features & Mods > Cutscenes: the movies' picture, percent (100 = as is): XRC_MOVIE_BRIGHTNESS 50..150,
 	movie_contrast:   int, // XRC_MOVIE_CONTRAST 50..150,
 	movie_saturation: int, // XRC_MOVIE_SATURATION 0..200 (hle_d3d9.c movie_shader_colors; read at start, no Build)
-	vol_music:        int, // Options > Audio & Controls: Music / Sound Effects / Voices volume, percent 0..100 (100: the game's own mix):
+	vol_music:        int, // Options > Audio & Controls: Music / Sound Effects / Voices volume, percent 0..200 (100: the game's own mix):
 	vol_sfx:          int, // XRC_VOL_MUSIC / XRC_VOL_SFX / XRC_VOL_VOICE in the .cfg (hle_xaudio2.c cat_volume: the game's sound categories;
 	vol_voice:        int, // read at start, no Build)
 	mouse_sens:       int, // Options > Audio & Controls > Mouse Sensitivity, percent 20..400 (100: the game's own): XRC_MOUSE_SENS (xrc_rt.c; Android: the touch camera)
@@ -220,11 +220,11 @@ load_settings :: proc() {
 		case "movie_colors":
 			settings.movie_colors_orig = v == "original"
 		case "vol_music":
-			if n_ok && n >= 0 && n <= 100 {settings.vol_music = n}
+			if n_ok && n >= 0 && n <= 200 {settings.vol_music = n}
 		case "vol_sfx":
-			if n_ok && n >= 0 && n <= 100 {settings.vol_sfx = n}
+			if n_ok && n >= 0 && n <= 200 {settings.vol_sfx = n}
 		case "vol_voice":
-			if n_ok && n >= 0 && n <= 100 {settings.vol_voice = n}
+			if n_ok && n >= 0 && n <= 200 {settings.vol_voice = n}
 		case "mouse_sens":
 			if n_ok && n >= 20 && n <= 400 {settings.mouse_sens = n}
 		case "movie_brightness":

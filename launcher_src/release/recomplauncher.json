@@ -98,17 +98,17 @@
     },
     {
       "id": "vol_music", "label": "Music Volume", "group": "Audio & Controls",
-      "slider": { "key": "XRC_VOL_MUSIC", "min": 0, "max": 100, "step": 5, "format": "%d" },
+      "slider": { "key": "XRC_VOL_MUSIC", "min": 0, "max": 200, "step": 5, "format": "%d" },
       "defaults": { "XRC_VOL_MUSIC": "100" }
     },
     {
       "id": "vol_sfx", "label": "Sound Effects Volume", "group": "Audio & Controls",
-      "slider": { "key": "XRC_VOL_SFX", "min": 0, "max": 100, "step": 5, "format": "%d" },
+      "slider": { "key": "XRC_VOL_SFX", "min": 0, "max": 200, "step": 5, "format": "%d" },
       "defaults": { "XRC_VOL_SFX": "100" }
     },
     {
       "id": "vol_voice", "label": "Voice Volume", "group": "Audio & Controls",
-      "slider": { "key": "XRC_VOL_VOICE", "min": 0, "max": 100, "step": 5, "format": "%d" },
+      "slider": { "key": "XRC_VOL_VOICE", "min": 0, "max": 200, "step": 5, "format": "%d" },
       "defaults": { "XRC_VOL_VOICE": "100" }
     },
     {

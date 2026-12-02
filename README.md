@@ -1,5 +1,7 @@
 # AlbaRecomp
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 Extremely optimized re-compilation of FF13-2 currently targeting x64 Windows, x64/ARM64 Linux and macOS.
 
 AlbaRecomp builds a native port of **FINAL FANTASY XIII-2** on your own computer. It uses your own Steam version of the game to do this. It is the sister project of [WhiteRecomp](https://github.com/ps4star/WhiteRecomp) (FINAL FANTASY XIII), built with the same translator, runtime and launcher.
@@ -23,6 +25,8 @@ Get the launcher for your system from the [Releases page](https://github.com/ps4
 | macOS 11 or newer (Apple silicon or Intel) | `AlbaRecompLauncher_macos.zip`: unzip it and open `AlbaRecomp.app`. It isn't signed, so the first time right-click it and choose **Open** (or run `xattr -dr com.apple.quarantine AlbaRecomp.app`). **Experimental and untested so far**: see [macOS](#macos). |
 
 Put the launcher in a folder of its own. **Build** creates the game beside it.
+
+The `AlbaRecomp-vN-windows-x64.zip`, `-linux-x64.tar.gz` and `-linux-arm64.tar.gz` files on the same page are these launchers packed for [RecompLauncher](https://recomplauncher.com), with its `recomplauncher.json`: there you pick your FINAL FANTASY XIII-2 folder, RecompLauncher has AlbaRecomp build the game, and Play starts it.
 
 ## Quick start
 

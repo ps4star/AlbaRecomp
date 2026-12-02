@@ -1,0 +1,135 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "AlbaRecomp",
+  "repo": "ps4star/AlbaRecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your FINAL FANTASY XIII-2 folder from Steam (the one with alba_data in it).",
+      "help": "In Steam: right-click FINAL FANTASY XIII-2, Manage, Browse local files. The game must stay installed: AlbaRecomp plays from it.",
+      "formats": [{ "type": "folder" }],
+      "check": { "file": "FFXiii2Launcher.exe" }
+    }
+  ],
+  "prepare": {
+    "program": ["AlbaRecompLauncher_windows.exe", "AlbaRecompLauncher_linux", "AlbaRecompLauncher_linux_arm64", "AlbaRecomp.app"],
+    "args": ["--prepare", "--game={input:game}"],
+    "label": "Building the game from your copy (a few minutes)",
+    "done": ["{data}/game/AlbaRecomp.build-id"],
+    "keeps_copy": true,
+    "options": [
+      {
+        "id": "compiler",
+        "label": "Install a C compiler if this PC has none (LLVM-MinGW)",
+        "note": "AlbaRecomp builds the game on your PC with Clang. Installed for your user only, with winget.",
+        "os": ["windows"],
+        "args": ["--install-compiler"],
+        "license": { "name": "LLVM-MinGW license", "url": "https://github.com/mstorsjo/llvm-mingw/blob/master/LICENSE.txt" }
+      }
+    ]
+  },
+  "start": {
+    "program": ["AlbaRecompLauncher_windows.exe", "AlbaRecompLauncher_linux", "AlbaRecompLauncher_linux_arm64", "AlbaRecomp.app"],
+    "args": ["--play"]
+  },
+  "saves": ["{data}/cdrive/Users/Player/AppData/Local/SquareEnix/FinalFantasyXIII-2/save"],
+  "folders": {
+    "game": [{ "path": "{data}/game" }],
+    "saves": [{ "path": "{data}/cdrive/Users/Player/AppData/Local/SquareEnix/FinalFantasyXIII-2/save" }],
+    "logs": [{ "path": "{data}/game" }]
+  },
+  "exit_codes": {
+    "3": "The game isn't built for this release yet. Press Set Up Again on its page.",
+    "4": "The built game couldn't be started. Press Set Up Again on its page to build it again."
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [{ "path": "{data}/game/AlbaRecomp.cfg" }]
+    }
+  ],
+  "settings": [
+    {
+      "id": "fullscreen", "label": "Start Fullscreen", "group": "Display",
+      "help": "Opens the game full screen. F11 switches in the game too.",
+      "choices": [
+        { "label": "Off", "set": { "XRC_FULLSCREEN": "0" } },
+        { "label": "On", "set": { "XRC_FULLSCREEN": "1" } }
+      ],
+      "defaults": { "XRC_FULLSCREEN": "0" }
+    },
+    {
+      "id": "stretch", "label": "Window Scaling", "group": "Display",
+      "help": "Fit keeps the picture's shape. Stretch fills the window.",
+      "choices": [
+        { "label": "Fit", "set": { "XRC_STRETCH": "0" } },
+        { "label": "Stretch", "set": { "XRC_STRETCH": "1" } }
+      ],
+      "defaults": { "XRC_STRETCH": "0" }
+    },
+    {
+      "id": "aniso", "label": "Anisotropic Filtering", "group": "Display",
+      "help": "Sharper textures on the ground at an angle.",
+      "choices": [
+        { "label": "Off", "set": { "XRC_VK_ANISO": "0" } },
+        { "label": "16x", "set": { "XRC_VK_ANISO": "16" } }
+      ],
+      "defaults": { "XRC_VK_ANISO": "0" }
+    },
+    {
+      "id": "skip_movies", "label": "Skip Cutscenes", "group": "Cutscenes",
+      "help": "Skips the movie cutscenes.",
+      "choices": [
+        { "label": "Off", "set": { "XRC_SKIP_MOVIES": "0" } },
+        { "label": "On", "set": { "XRC_SKIP_MOVIES": "1" } }
+      ],
+      "defaults": { "XRC_SKIP_MOVIES": "0" }
+    },
+    {
+      "id": "cutscene_blur", "label": "Cutscene Blur", "group": "Cutscenes",
+      "help": "The real-time cutscenes' depth of field. Off keeps them sharp.",
+      "choices": [
+        { "label": "On", "set": { "XRC_CUTSCENE_BLUR": "1" } },
+        { "label": "Off", "set": { "XRC_CUTSCENE_BLUR": "0" } }
+      ],
+      "defaults": { "XRC_CUTSCENE_BLUR": "1" }
+    },
+    {
+      "id": "vol_music", "label": "Music Volume", "group": "Audio & Controls",
+      "slider": { "key": "XRC_VOL_MUSIC", "min": 0, "max": 100, "step": 5, "format": "%d" },
+      "defaults": { "XRC_VOL_MUSIC": "100" }
+    },
+    {
+      "id": "vol_sfx", "label": "Sound Effects Volume", "group": "Audio & Controls",
+      "slider": { "key": "XRC_VOL_SFX", "min": 0, "max": 100, "step": 5, "format": "%d" },
+      "defaults": { "XRC_VOL_SFX": "100" }
+    },
+    {
+      "id": "vol_voice", "label": "Voice Volume", "group": "Audio & Controls",
+      "slider": { "key": "XRC_VOL_VOICE", "min": 0, "max": 100, "step": 5, "format": "%d" },
+      "defaults": { "XRC_VOL_VOICE": "100" }
+    },
+    {
+      "id": "mouse_sens", "label": "Mouse Sensitivity", "group": "Audio & Controls",
+      "help": "100 is the game's own.",
+      "slider": { "key": "XRC_MOUSE_SENS", "min": 20, "max": 400, "step": 10, "format": "%d" },
+      "defaults": { "XRC_MOUSE_SENS": "100" }
+    },
+    {
+      "id": "vibration", "label": "Vibration", "group": "Audio & Controls",
+      "help": "Controller rumble.",
+      "choices": [
+        { "label": "On", "set": { "XRC_VIBRATION": "1" } },
+        { "label": "Off", "set": { "XRC_VIBRATION": "0" } }
+      ],
+      "defaults": { "XRC_VIBRATION": "1" }
+    }
+  ],
+  "system": {
+    "windows": { "graphics": { "vulkan": "1.0" } },
+    "linux": { "glibc": "2.35", "graphics": { "vulkan": "1.0" } },
+    "macos": { "version": "11" }
+  }
+}

@@ -119,6 +119,7 @@ Settings :: struct {
 	memory_2gb:      bool, // Memory: 2 GB, as the original exe gets (XRC_GUEST_2GB=1 in the .cfg); else 4 GB
 	fx_full:         bool, // Effects Resolution: Full (XRC_VK_HALF_FX=0 in the .cfg); else Half, the default (vk_d3d9.c)
 	minimap_circle:  bool, // Minimap Shape: Circle (XRC_MINIMAP_CIRCLE=1 in the .cfg); else Default, the game's own tilted oval (hle_d3d9.c)
+	hud_adjusted:    bool, // HUD Layout: Adjusted (XRC_UW_HUD=1 in the .cfg) -- at other shapes than 16:9 the HUD moved toward the screen's edges; else Normal, the default: the HUD where it is at 16:9 (ovr_alba_wide.c mm_viewport; issue #60)
 	fullscreen:      bool, // Options > Display > Start Fullscreen: On (XRC_FULLSCREEN=1 in the .cfg): the window fullscreen from the start (F11 still toggles; vk_d3d9.c)
 	hdr:             bool, // Options > Display > HDR: On (XRC_HDR=1 in the .cfg): an HDR10 swap chain where the system offers one (vk_hdr.h)
 	hdr_peak:        int,  // its Peak Brightness, nits 400..4000 (XRC_HDR_PEAK)
@@ -271,6 +272,8 @@ load_settings :: proc() {
 			if n_ok && n >= 80 && n <= 400 {settings.hdr_paper = n}
 		case "minimap_circle":
 			settings.minimap_circle = v == "1"
+		case "hud_adjusted":
+			settings.hud_adjusted = v == "1"
 		case "aniso":
 			settings.aniso = v != "0"
 		case "steam_off":
@@ -362,6 +365,7 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "stretch %d\n", settings.stretch ? 1 : 0)
 	fmt.sbprintf(&b, "fx_full %d\n", settings.fx_full ? 1 : 0)
 	fmt.sbprintf(&b, "minimap_circle %d\n", settings.minimap_circle ? 1 : 0)
+	fmt.sbprintf(&b, "hud_adjusted %d\n", settings.hud_adjusted ? 1 : 0)
 	fmt.sbprintf(&b, "fullscreen %d\n", settings.fullscreen ? 1 : 0)
 	fmt.sbprintf(&b, "hdr %d\nhdr_peak %d\nhdr_paper %d\n", settings.hdr ? 1 : 0, settings.hdr_peak, settings.hdr_paper)
 	fmt.sbprintf(&b, "aniso %d\n", settings.aniso ? 1 : 0)

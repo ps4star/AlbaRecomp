@@ -1659,3 +1659,11 @@ The game's music tracks traded among the scenes (the fanfares and jingles stay)
 	Die Musikstücke des Spiels, getauscht unter den Szenen (Fanfaren und Jingles bleiben)
 Not applied:
 	Nicht angewendet:
+HUD Layout:
+	HUD-Anordnung:
+Adjusted
+	Angepasst
+Not 16:9: the minimap at the screen's top-right corner; no Build needed
+	Nicht 16:9: die Minikarte in der oberen rechten Bildschirmecke; kein Build nötig
+Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
+	Nicht 16:9: die Minikarte an ihrer 16:9-Position, beim übrigen HUD; kein Build nötig

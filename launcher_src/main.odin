@@ -1037,6 +1037,13 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			if n, ch := dropdown(g, "minimap_shape", ctrl, {"Default", "Circle"}, settings.minimap_circle ? 1 : 0, active = active); ch {settings.minimap_circle = n == 1; changed = true; game_changed = true}
 			note_text(g, settings.minimap_circle ? "The field minimap narrowed to a near circle; no Build needed" : "The game's own tilted oval minimap, as released", note, DIM)
 		}
+		// HUD Layout (issue #60): Normal -- at other shapes than 16:9 the HUD where it is at 16:9, with the rest of the UI;
+		// Adjusted -- moved toward the screen's edges (XRC_UW_HUD=1 in its .cfg: no Build needed; ovr_alba_wide.c mm_viewport). Also in the F1 menu
+		{
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "HUD Layout:")
+			if n, ch := dropdown(g, "hud_layout", ctrl, {"Normal", "Adjusted"}, settings.hud_adjusted ? 1 : 0, active = active); ch {settings.hud_adjusted = n == 1; changed = true; game_changed = true}
+			note_text(g, settings.hud_adjusted ? "Not 16:9: the minimap at the screen's top-right corner; no Build needed" : "Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed", note, DIM)
+		}
 		// ---- Audio & Controls
 		section(g, oi, &row, "Audio & Controls")
 		// Audio

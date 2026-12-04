@@ -1715,3 +1715,13 @@ The game's music tracks traded among the scenes (the fanfares and jingles stay)
 	ゲームの音楽を場面の間で入れ替え(ファンファーレとジングルはそのまま)
 Not applied:
 	適用されていません:
+HUD Layout:
+	HUDレイアウト：
+Normal
+	標準
+Adjusted
+	調整
+Not 16:9: the minimap at the screen's top-right corner; no Build needed
+	16:9以外：ミニマップを画面の右上隅に配置。ビルド不要
+Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
+	16:9以外：ミニマップは他のHUDと同じく16:9の位置。ビルド不要

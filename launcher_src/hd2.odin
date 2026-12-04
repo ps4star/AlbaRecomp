@@ -16,6 +16,7 @@ import "core:os"
 import "core:path/filepath"
 import "core:slice"
 import "core:strings"
+import "core:time"
 
 // the zones its install does (HD2Setup's COPYZONE list, FFXIII-2 HD.bat's MODZONE list: the same 15)
 @(private = "file")
@@ -297,7 +298,9 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 			if code_s == "" || code_s[0] == ';' {continue}
 			if cancelled(t) {return}
 			set_status(t, 0.6 + 0.05 * f32(models) / 70, "HD models: %s", code_s)
-			code, _ := hd_tool(&h, "FF XIII HD Models.exe", {"-s", fmt.tprintf("data\\%s.txt", code_s)})
+			// (one model takes seconds; the tool loops on one it cannot do -- n134 with the Steam data: 30 minutes of a stuck
+			// process, 2026-12-04 -- so 5 minutes at most: that model is left as the game's, as an error)
+			code, _ := hd_tool(&h, "FF XIII HD Models.exe", {"-s", fmt.tprintf("data\\%s.txt", code_s)}, timeout = 5 * time.Minute)
 			if h.failed {t.failed = true; return}
 			if code != 0 {errors += 1; hlog(&h, "Error %d with model %s", code, code_s); continue}
 			if !hd2_move_files(&h, pjoin({mod, "chr", li[0], code_s, "bin"}, context.temp_allocator), pjoin({unp, "chr", li[0], code_s, "bin"}, context.temp_allocator)) {t.failed = true; return}

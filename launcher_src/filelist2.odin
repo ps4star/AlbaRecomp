@@ -88,7 +88,10 @@ fl2_decrypt :: proc(file: []u8) -> ([]u8, string) {
 	fl2_crypt(&t, out[0x20:][:d + 8], false)
 	sum: u32
 	for i := 0; i < d; i += 4 {sum += u32(out[0x20 + i])}
-	if int(fl2_le32(out, 0x20 + d)) != d || fl2_le32(out, 0x20 + d + 4) != sum {delete(out); return nil, "a file list that does not decrypt (another game version?)"}
+	// (the trailer's size proves the key; its checksum is 0 in lists ffxiiicrypt -e encrypted -- the HD Project's white_img
+	// list, 2026-12-04 issue #16: the Console DLC was refused with HD Textures on -- and the game does not check it)
+	stored := fl2_le32(out, 0x20 + d + 4)
+	if int(fl2_le32(out, 0x20 + d)) != d || (stored != sum && stored != 0) {delete(out); return nil, "a file list that does not decrypt (another game version?)"}
 	return out, ""
 }
 

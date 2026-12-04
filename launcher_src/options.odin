@@ -117,6 +117,7 @@ apply_android_preset :: proc() {
 	settings.aa_quality = 1
 	settings.fx_full = false
 	settings.minimap_circle = false
+	settings.hud_adjusted = false
 	settings.hdr = false
 	settings.fullscreen = false
 	settings.aniso = false
@@ -398,6 +399,7 @@ cfg_import :: proc() {
 	if v, ok := kv["XRC_FULLSCREEN"]; ok {settings.fullscreen = flag(v)}
 	if v, ok := kv["XRC_STRETCH"]; ok {settings.stretch = flag(v)}
 	if v, ok := kv["XRC_MINIMAP_CIRCLE"]; ok {settings.minimap_circle = strings.trim_space(v) == "1"}
+	if v, ok := kv["XRC_UW_HUD"]; ok {settings.hud_adjusted = flag(v)}
 	if v, ok := kv["XRC_HDR"]; ok {settings.hdr = flag(v)}
 	if v, ok := kv["XRC_HDR_PEAK"]; ok {if n, nok := num(v); nok && n >= 400 && n <= 4000 {settings.hdr_peak = n}}
 	if v, ok := kv["XRC_HDR_PAPER"]; ok {if n, nok := num(v); nok && n >= 80 && n <= 400 {settings.hdr_paper = n}}

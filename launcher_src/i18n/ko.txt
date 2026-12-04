@@ -1695,3 +1695,13 @@ The game's music tracks traded among the scenes (the fanfares and jingles stay)
 	게임 음악을 장면끼리 교환(팡파르와 짧은 효과음악은 그대로)
 Not applied:
 	적용되지 않음:
+HUD Layout:
+	HUD 배치:
+Normal
+	보통
+Adjusted
+	조정
+Not 16:9: the minimap at the screen's top-right corner; no Build needed
+	16:9 이외: 미니맵을 화면 오른쪽 위 모서리에. 빌드 필요 없음
+Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
+	16:9 이외: 미니맵을 나머지 HUD와 함께 16:9 위치에. 빌드 필요 없음

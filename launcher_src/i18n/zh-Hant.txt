@@ -1727,3 +1727,13 @@ The game's music tracks traded among the scenes (the fanfares and jingles stay)
 	遊戲的音樂在場景之間互換(凱旋曲與短樂句不變)
 Not applied:
 	未套用：
+HUD Layout:
+	HUD 配置：
+Normal
+	標準
+Adjusted
+	調整
+Not 16:9: the minimap at the screen's top-right corner; no Build needed
+	非 16:9：小地圖位於螢幕右上角；不需要「建置」
+Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
+	非 16:9：小地圖與其餘 HUD 一起保持 16:9 位置；不需要「建置」

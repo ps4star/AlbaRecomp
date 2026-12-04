@@ -1689,3 +1689,13 @@ The game's music tracks traded among the scenes (the fanfares and jingles stay)
 	Музыкальные треки игры обмениваются между сценами (фанфары и джинглы остаются)
 Not applied:
 	Не применено:
+HUD Layout:
+	Расположение HUD:
+Normal
+	Обычное
+Adjusted
+	Изменённое
+Not 16:9: the minimap at the screen's top-right corner; no Build needed
+	Не 16:9: миникарта в правом верхнем углу экрана; сборка не нужна
+Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
+	Не 16:9: миникарта на месте, как при 16:9, вместе с остальным HUD; сборка не нужна

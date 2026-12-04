@@ -405,7 +405,7 @@ hlog :: proc(h: ^Hd, f: string, args: ..any) {
 // one of the mod's tools (SupportFiles/<exe>), run in dir (the work folder or one inside it); its exit code as the
 // batch files' %ERRORLEVEL% sees it (signed)
 // (hd2.odin too)
-hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "", capture: ^strings.Builder = nil) -> (code: int, ok: bool) {
+hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "", capture: ^strings.Builder = nil, timeout := HD_TOOL_TIMEOUT) -> (code: int, ok: bool) {
 	prog := pjoin({h.work, h.tools != "" ? h.tools : "SupportFiles", exe}, context.temp_allocator)
 	cmd := make([dynamic]string, context.temp_allocator)
 	when ODIN_OS == .Windows {
@@ -421,9 +421,9 @@ hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "", capture: 
 	c: int
 	started: bool
 	when ODIN_OS == .Windows {
-		c, started = run(h.t, cmd[:], dir = dir != "" ? dir : h.work, mode = .Quiet, capture = &out, timeout = HD_TOOL_TIMEOUT)
+		c, started = run(h.t, cmd[:], dir = dir != "" ? dir : h.work, mode = .Quiet, capture = &out, timeout = timeout)
 	} else { 	// (through a file, not a pipe: Wine's background processes would hold a pipe open -- run_to_file)
-		c, started = run_to_file(h.t, cmd[:], dir != "" ? dir : h.work, pjoin({h.work, ".tool_output.txt"}, context.temp_allocator), &out, timeout = HD_TOOL_TIMEOUT)
+		c, started = run_to_file(h.t, cmd[:], dir != "" ? dir : h.work, pjoin({h.work, ".tool_output.txt"}, context.temp_allocator), &out, timeout = timeout)
 	}
 	code = int(i32(u32(c & 0xffffffff)))
 	hlog(h, "> %s %s  [%s]\n%s(exit %d)", exe, strings.join(args, " ", context.temp_allocator), dir != "" ? dir : h.work, strings.to_string(out), code)

@@ -22,7 +22,7 @@ Get the launcher for your system from the [Releases page](https://github.com/ps4
 | Windows (64-bit) | `AlbaRecompLauncher_windows.exe` |
 | Linux (x86-64) | `AlbaRecompLauncher_linux` (run `chmod +x` on it first; less tested than Windows; needs glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36, SteamOS 3 and later) |
 | Linux (ARM64) | `AlbaRecompLauncher_linux_arm64` (run `chmod +x` on it first; glibc 2.35 or newer, as above; the least tested: it builds and runs the game on the ARM64 computer itself, which needs Clang, Vulkan drivers and SDL2) |
-| macOS 11 or newer (Apple silicon or Intel) | `AlbaRecompLauncher_macos.zip`: unzip it and open `AlbaRecomp.app`. It isn't signed, so the first time right-click it and choose **Open** (or run `xattr -dr com.apple.quarantine AlbaRecomp.app`). **Experimental and untested so far**: see [macOS](#macos). |
+| macOS 10.15 Catalina or newer on Intel, macOS 11 or newer on Apple silicon | `AlbaRecompLauncher_macos.zip`: unzip it and open `AlbaRecomp.app`. It isn't signed, so the first time right-click it and choose **Open** (or run `xattr -dr com.apple.quarantine AlbaRecomp.app`). **Experimental and untested so far**: see [macOS](#macos). |
 
 Put the launcher in a folder of its own. **Build** creates the game beside it.
 
@@ -140,6 +140,8 @@ On Android, tap the **OPTIONS** button at the bottom centre of the screen (shown
 
 ### Graphics
 
+**GPU** picks the graphics card the game draws with. **Auto** (the default) takes the best one, and shows its name: a dedicated graphics card always comes before a GPU built into the processor, and among GPUs of the same kind the one with the newest Vulkan version, the most features and extensions and the most video memory wins. So on a laptop with both, the game uses the dedicated card. Every GPU the computer has is listed by name; choose one to make the game use it whatever the others are. If the chosen GPU is gone later (an external GPU unplugged, a new card), the game takes the best one instead, and the row says so. The game's log lists every GPU with its score and says which one it took. No Build needed.
+
 **Graphics** is a preset for shadows and anti-aliasing:
 
 | Choice | Shadows | Anti-aliasing |
@@ -171,7 +173,7 @@ The temporal methods are new on FINAL FANTASY XIII-2: please report anything tha
 
 ### Cutscenes
 
-**Play** (default) or **Auto-skip** every cutscene.
+Every cutscene plays. To skip one, pause during it and choose to skip, as in the original game.
 
 **Cutscene Blur:** **On** (default) keeps the real-time cutscenes' depth of field (AlbaRecomp's fixed version: only the background blurs). **Off** draws them sharp, with no depth of field at all. The field and battle depth of field are not affected. No Build needed; also in the in-game menu (Cutscenes), where it changes at once.
 

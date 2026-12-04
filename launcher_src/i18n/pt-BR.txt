@@ -1031,3 +1031,651 @@ There is nothing of the FF XIII-2 HD mod to uninstall.
 	Não há nada do FF XIII-2 HD para desinstalar.
 The Asian edition chooses its voices itself
 	A edição asiática escolhe as vozes por conta própria
+Game speed: 1x to 8x in steps of 0.25x (F1 opens the menu, F1 again picks the slider, Left / Right change it)
+	Velocidade do jogo: de 1x a 8x em passos de 0,25x (F1 abre o menu, F1 de novo seleciona o controle deslizante, Esquerda / Direita o alteram)
+Max gil on / off: 999,999,999 gil; your own gil comes back when off
+	Gil máximo liga / desliga: 999.999.999 gil; seu próprio gil volta ao desligar
+One-hit kills on / off
+	Morte com um golpe liga / desliga
+%s, packed by mksquashfs
+	%s, empacotado pelo mksquashfs
+%s cannot be used: %s.
+	%s não pode ser usado: %s.
+%s system files: %s (%d files changed)
+	Arquivos de sistema de %s: %s (%d arquivos alterados)
+FSR 4: AMD FidelityFX SDK %s DLLs in %s (AMD's license: license.md there)
+	FSR 4: DLLs do AMD FidelityFX SDK %s em %s (licença da AMD: license.md ali)
+FSR 4: AMD's files could not be fetched: FSR 3.1 instead -- Build again to retry.
+	FSR 4: não foi possível baixar os arquivos da AMD: FSR 3.1 no lugar -- compile de novo para tentar outra vez.
+DLSS: not in this build: %s (TAA instead).
+	DLSS: fora desta build: %s (TAA no lugar).
+DLSS: not in this build (TAA instead): NVIDIA's files could not be fetched -- Build again to retry.
+	DLSS: fora desta build (TAA no lugar): não foi possível baixar os arquivos da NVIDIA -- compile de novo para tentar outra vez.
+DLSS: NVIDIA DLSS %s in this build (NVIDIA's license: %s)
+	DLSS: NVIDIA DLSS %s nesta build (licença da NVIDIA: %s)
+%s does not compile:
+	%s não compila:
+%s's system.win32.%s is %d bytes, not %d: not the version this launcher knows (v2.0). Get it with Get.
+	%s: o system.win32.%s tem %d bytes, não %d: não é a versão que este launcher conhece (v2.0). Obtenha-o com Obter.
+Cannot unpack %s from the ZIP: %s.
+	Não é possível extrair %s do ZIP: %s.
+system.win32.%s does not hold button icons where the launcher expects them.
+	system.win32.%s não contém ícones de botões onde o launcher espera.
+%s: the %s icons
+	%s: os ícones de %s
+Better Button Icons imported into %s. It is On: with no controller the game shows the keyboard's keys, with a PlayStation controller its buttons, with any other the Xbox 360 ones.
+	Ícones de botões melhorados importados em %s. Ativado: sem controle, o jogo mostra as teclas do teclado; com um controle de PlayStation, os botões dele; com qualquer outro, os do Xbox 360.
+Cross-Compile Settings
+	Configurações da compilação cruzada
+%s: GCC (the game is built with Clang here)
+	%s: GCC (aqui o jogo é compilado com Clang)
+%s (it has no H.264 encoder: it cannot convert the movies)
+	%s (não tem encoder H.264: não consegue converter os vídeos)
+Running: %s
+	Executando: %s
+(it asks for administrator permission first: answer that prompt -- it may be behind this window)
+	(primeiro ele pede permissão de administrador: responda a esse pedido -- ele pode estar atrás desta janela)
+(this can take several minutes: the download is large. Cancel stops it.)
+	(isso pode levar vários minutos: o download é grande. Cancelar o interrompe.)
+(this winget is older: trying again without --disable-interactivity)
+	(este winget é antigo: tentando de novo sem --disable-interactivity)
+Administrator permission was not given, so nothing was installed.
+	A permissão de administrador não foi concedida, então nada foi instalado.
+%s could not be started.
+	Não foi possível iniciar %s.
+The install failed: %s
+	A instalação falhou: %s
+It is already installed: looking for it again.
+	Já está instalado: procurando de novo.
+It is there anyway: found it.
+	Está lá mesmo assim: encontrado.
+The install finished, but the launcher still cannot find a working %s.
+	A instalação terminou, mas o launcher ainda não encontra um %s que funcione.
+%s It found: %s
+	%s Ele encontrou: %s
+%s did not finish in time and was stopped (no internet connection, a very slow download, or it waited for something). Try again, or install it yourself.
+	%s não terminou a tempo e foi interrompido (sem conexão com a internet, download muito lento ou ficou esperando algo). Tente de novo ou instale-o você mesmo.
+The disk is full: free some space (the compiler needs about 1 GB), then try again.
+	O disco está cheio: libere espaço (o compilador precisa de cerca de 1 GB) e tente de novo.
+The download failed: no internet connection, or a firewall, proxy or antivirus blocked it. Check the connection, then try again.
+	O download falhou: sem conexão com a internet, ou um firewall, proxy ou antivírus o bloqueou. Verifique a conexão e tente de novo.
+winget could not download LLVM-MinGW (no internet connection, or a firewall, proxy or antivirus blocked it). Try again, or install it yourself.
+	O winget não conseguiu baixar o LLVM-MinGW (sem conexão com a internet, ou um firewall, proxy ou antivírus o bloqueou). Tente de novo ou instale-o você mesmo.
+The downloaded file was damaged or changed on the way (its checksum is wrong) -- often an antivirus or proxy. Try again, or install it yourself.
+	O arquivo baixado foi danificado ou alterado no caminho (o checksum está errado) -- geralmente por um antivírus ou proxy. Tente de novo ou instale-o você mesmo.
+winget could not find the LLVM-MinGW package. Its package list may be out of date: in a terminal run  winget source update  then try again, or install it yourself.
+	O winget não encontrou o pacote LLVM-MinGW. A lista de pacotes dele pode estar desatualizada: num terminal, execute  winget source update  e tente de novo, ou instale-o você mesmo.
+winget's package sources are missing or broken. In a terminal run  winget source reset --force  (as administrator), then try again, or install it yourself.
+	As origens de pacotes do winget estão ausentes ou corrompidas. Num terminal, execute  winget source reset --force  (como administrador) e tente de novo, ou instale-o você mesmo.
+winget found no LLVM-MinGW download for this computer. Install it yourself.
+	O winget não encontrou um download do LLVM-MinGW para este computador. Instale-o você mesmo.
+The install was interrupted.
+	A instalação foi interrompida.
+winget failed (code 0x%08X). Updating App Installer from the Microsoft Store often fixes winget; or install LLVM-MinGW yourself.
+	O winget falhou (código 0x%08X). Atualizar o Instalador de Aplicativo pela Microsoft Store costuma corrigir o winget; ou instale o LLVM-MinGW você mesmo.
+Access was denied while installing (an antivirus, or a folder the account cannot write). Install it yourself.
+	O acesso foi negado durante a instalação (um antivírus, ou uma pasta em que a conta não pode gravar). Instale-o você mesmo.
+winget failed (code 0x%08X: see the log above for what it said). Install it yourself.
+	O winget falhou (código 0x%08X: veja no log acima o que ele disse). Instale-o você mesmo.
+%s could not run (%s).
+	Não foi possível executar %s (%s).
+Administrator permission was not given (the password prompt was cancelled or the password was wrong), so nothing was installed.
+	A permissão de administrador não foi concedida (o pedido de senha foi cancelado ou a senha estava errada), então nada foi instalado.
+Another program is installing software right now (Software Updater, Discover, or automatic updates) and holds the package manager's lock. Wait for it to finish (or restart the computer), then try again.
+	Outro programa está instalando software agora (Atualizador de Programas, Discover ou atualizações automáticas) e mantém o bloqueio do gerenciador de pacotes. Espere ele terminar (ou reinicie o computador) e tente de novo.
+An earlier install was interrupted. In a terminal run  sudo dpkg --configure -a  then try again.
+	Uma instalação anterior foi interrompida. Num terminal, execute  sudo dpkg --configure -a  e tente de novo.
+The package manager does not know the package (its package lists are old, or a needed repository -- e.g. universe on Ubuntu -- is off). Enable it, run  sudo apt update , then try again.
+	O gerenciador de pacotes não conhece o pacote (as listas de pacotes estão antigas, ou um repositório necessário -- ex.: universe no Ubuntu -- está desativado). Ative-o, execute  sudo apt update , e tente de novo.
+pacman's database is locked: another pacman is running, or an earlier one left /var/lib/pacman/db.lck behind. Wait for it (or remove that file if nothing is installing), then try again.
+	O banco de dados do pacman está bloqueado: outro pacman está em execução, ou um anterior deixou /var/lib/pacman/db.lck para trás. Espere ele terminar (ou remova esse arquivo se nada estiver instalando) e tente de novo.
+The packages' signatures could not be checked (pacman's keyring is out of date). In a terminal run  sudo pacman -Sy archlinux-keyring  then try again.
+	Não foi possível verificar as assinaturas dos pacotes (o keyring do pacman está desatualizado). Num terminal, execute  sudo pacman -Sy archlinux-keyring  e tente de novo.
+The system's files are read-only (SteamOS: steamos-readonly). Install it yourself in Desktop Mode's Konsole.
+	Os arquivos do sistema são somente leitura (SteamOS: steamos-readonly). Instale-o você mesmo no Konsole do Modo Área de Trabalho.
+%s ended with code %d. What it printed is in the log above.
+	%s terminou com o código %d. O que ele exibiu está no log acima.
+Contents
+	Conteúdo
+the launcher's Wine needs Rosetta 2 (Apple's, for Intel programs), which is not installed
+	o Wine do launcher precisa do Rosetta 2 (da Apple, para programas Intel), que não está instalado
+Install Rosetta 2
+	Instalar o Rosetta 2
+DLSS is for Windows and Linux on x86-64
+	O DLSS é para Windows e Linux em x86-64
+DLSS is for the game built for this computer only
+	O DLSS é só para o jogo compilado para este computador
+it needs LLVM's linker (lld) beside Clang, and there is none
+	ele precisa do linker do LLVM (lld) junto do Clang, e não há nenhum
+DLSS: no curl on this computer to download NVIDIA's files with%s.
+	DLSS: não há curl neste computador para baixar os arquivos da NVIDIA%s.
+Downloading NVIDIA DLSS
+	Baixando o NVIDIA DLSS
+DLSS: downloading NVIDIA's DLSS %s files (about %d MB, once) from github.com/NVIDIA/DLSS -- NVIDIA's license: %s
+	DLSS: baixando os arquivos do DLSS %s da NVIDIA (cerca de %d MB, uma vez) de github.com/NVIDIA/DLSS -- licença da NVIDIA: %s
+DLSS: downloading %s failed.
+	DLSS: falha ao baixar %s.
+DLSS: %s is not the file expected (its size or SHA-256 differs): not used.
+	DLSS: %s não é o arquivo esperado (o tamanho ou o SHA-256 é diferente): não usado.
+DLSS: cannot write %s.
+	DLSS: não é possível gravar %s.
+DLSS: cannot read %s.
+	DLSS: não é possível ler %s.
+Max stats on / off: in battle 99,999 HP and 9,999 Strength and Magic
+	Status máximos liga / desliga: em batalha, 99.999 de HP e 9.999 de Força e Magia
+Max CP on / off: every character at 999,999 CP; your own CP (still earned) comes back when off
+	CP máximo liga / desliga: todos os personagens com 999.999 CP; seu próprio CP (que continua sendo ganho) volta ao desligar
+CP multiplier: the CP battles give 1x, 2x, 4x, 8x, then back to 1x
+	Multiplicador de CP: o CP das batalhas rende 1x, 2x, 4x, 8x e depois volta a 1x
+Item drops: default, 100% common, 100% rare (an enemy with no rare item gives its common one)
+	Itens deixados: padrão, 100% comum, 100% raro (um inimigo sem item raro dá o comum)
+The Translation's below
+	A tradução está abaixo
+Translation:
+	Tradução:
+Randomizer
+	Randomizador
+Randomizer:
+	Randomizador:
+Start a New Game with it on: the changes apply the next time the game starts
+	Comece um Novo Jogo com ele ativado: as mudanças valem a partir da próxima vez que o jogo iniciar
+New
+	Nova
+Copy
+	Copiar
+Paste
+	Colar
+The same seed and options always make the same game (share both)
+	A mesma seed e as mesmas opções sempre geram o mesmo jogo (compartilhe as duas)
+Preset:
+	Predefinição:
+Light: small changes; Standard: most things; Chaos: everything at its widest; Custom: your own choice below
+	Leve: pequenas mudanças; Normal: a maioria das coisas; Caos: tudo no máximo; Personalizado: sua própria escolha abaixo
+Spoiler Log:
+	Log de spoilers:
+Open Folder
+	Abrir pasta
+randomizer_spoiler.txt: the seed, the features on, and what moved where (made when the game's settings are written)
+	randomizer_spoiler.txt: a seed, os recursos ativados e o que foi movido para onde (criado quando as configurações do jogo são gravadas)
+%d .dat files
+	%d arquivos .dat
+Button Icons
+	Ícones de botões
+Better Button Icons:
+	Ícones de botões melhorados:
+Imported: PlayStation and Xbox 360 icons
+	Importado: ícones de PlayStation e Xbox 360
+Get downloads the mod's ZIP (Nexus Mods: Console Button Prompts); Import ZIP… takes its button icons
+	Obter baixa o ZIP do mod (Nexus Mods: Console Button Prompts); Importar ZIP… pega os ícones de botões dele
+Button Icons:
+	Ícones de botões:
+Import the mod first
+	Importe o mod primeiro
+No controller: keyboard keys; a PlayStation controller: its buttons; any other: Xbox 360 buttons
+	Sem controle: teclas do teclado; com um controle de PlayStation: os botões dele; com qualquer outro: botões do Xbox 360
+The game's own prompts (as its settings say)
+	Os avisos de botões originais do jogo (conforme as configurações dele)
+In the game these keys turn each one on and off (all start off; the state shows at the top left):
+	No jogo, estas teclas ligam e desligam cada um (todos começam desligados; o estado aparece no canto superior esquerdo):
+Off: F1-F4 and F8-F10 do what the game makes them do
+	Desativado: F1-F4 e F8-F10 fazem o que o jogo faz com elas
+Choose a folder for the game's text (Export Text: a translation pack to start from)
+	Escolha uma pasta para o texto do jogo (Exportar texto: um pacote de tradução para começar)
+Download FSR 4
+	Baixar FSR 4
+FSR 4: AMD's files could not be fetched: FSR 3.1 instead -- pick FSR 4 again to retry.
+	FSR 4: não foi possível baixar os arquivos da AMD: FSR 3.1 no lugar -- escolha FSR 4 de novo para tentar outra vez.
+FSR 4 ready
+	FSR 4 pronto
+FSR 4: no curl on this computer to download AMD's files with.
+	FSR 4: não há curl neste computador para baixar os arquivos da AMD.
+Downloading AMD FSR 4
+	Baixando o AMD FSR 4
+FSR 4: downloading AMD's FidelityFX SDK %s Vulkan DLLs (about 36 MB, once) from github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK -- AMD's license: %s
+	FSR 4: baixando as DLLs Vulkan do FidelityFX SDK %s da AMD (cerca de 36 MB, uma vez) de github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK -- licença da AMD: %s
+FSR 4: downloading %s failed.
+	FSR 4: falha ao baixar %s.
+FSR 4: %s is not the file expected (its size or SHA-256 differs): not used.
+	FSR 4: %s não é o arquivo esperado (o tamanho ou o SHA-256 é diferente): não usado.
+FSR 4: cannot write %s.
+	FSR 4: não é possível gravar %s.
+cannot unpack
+	não é possível extrair
+unknown error
+	erro desconhecido
+Unpacking the ZIP
+	Extraindo o ZIP
+%s: %d of %d files (%.1f of %.1f GB)
+	%s: %d de %d arquivos (%.1f de %.1f GB)
+the ZIP ends early (at %d of the %d bytes needed): it is not whole -- download it again
+	o ZIP termina antes da hora (em %d dos %d bytes necessários): ele não está completo -- baixe-o de novo
+the ZIP cannot be read at byte %d (%v): is the disk or drive it is on still there?
+	não é possível ler o ZIP no byte %d (%v): o disco ou a unidade em que ele está continua conectado?
+cannot make the folder %s
+	não é possível criar a pasta %s
+cannot write %s (%v)
+	não é possível gravar %s (%v)
+cannot write %s (%v): is the disk full?
+	não é possível gravar %s (%v): o disco está cheio?
+its contents do not match the ZIP's checksum: the ZIP is damaged -- download it again
+	o conteúdo dele não confere com o checksum do ZIP: o ZIP está danificado -- baixe-o de novo
+cannot rename %s (%v)
+	não é possível renomear %s (%v)
+it is compressed in a way this launcher does not read (method %d): make the ZIP again with plain ZIP compression
+	está compactado de um jeito que este launcher não lê (método %d): crie o ZIP de novo com a compactação ZIP comum
+the ZIP is damaged where this file starts -- download it again
+	o ZIP está danificado onde este arquivo começa -- baixe-o de novo
+it is too big to unpack compressed (%d MB): make the ZIP again storing the big files uncompressed
+	é grande demais para extrair compactado (%d MB): crie o ZIP de novo guardando os arquivos grandes sem compactação
+it cannot be decompressed: the ZIP is damaged -- download it again
+	não pode ser descompactado: o ZIP está danificado -- baixe-o de novo
+the ZIP's sizes for it do not agree: the ZIP is damaged -- download it again
+	os tamanhos que o ZIP indica para ele não conferem: o ZIP está danificado -- baixe-o de novo
+%s(exit %d)
+	%s(código de saída %d)
+%s is not a ZIP file (or it is damaged).
+	%s não é um arquivo ZIP (ou está danificado).
+%s is not the FF XIII HD Project's ZIP (it has no %s). Get it with Get, from %s.
+	%s não é o ZIP do FF XIII HD Project (não tem %s). Obtenha-o com Obter, em %s.
+Not enough room: the import needs about %.0f GB free on the disk of %s while it runs, and there are %.1f GB. Free some space and Import again.
+	Espaço insuficiente: a importação precisa de cerca de %.0f GB livres no disco de %s durante o processo, e há %.1f GB. Libere espaço e importe de novo.
+The files unpacked from the ZIP were kept in %s: the next Import goes on from them (delete that folder to free the space).
+	Os arquivos extraídos do ZIP foram mantidos em %s: a próxima importação continua a partir deles (exclua essa pasta para liberar o espaço).
+The ZIP has a file outside its folder (%s): not the mod's ZIP.
+	O ZIP tem um arquivo fora da pasta dele (%s): não é o ZIP do mod.
+Unpacked the ZIP: %d files (%.1f GB)
+	ZIP extraído: %d arquivos (%.1f GB)
+Unpacked the ZIP: %d files.
+	ZIP extraído: %d arquivos.
+%d of the ZIP's %d files were already unpacked (an earlier import's): kept.
+	%d dos %d arquivos do ZIP já estavam extraídos (de uma importação anterior): mantidos.
+ZIP: %d files, %d unpacked before
+	ZIP: %d arquivos, %d extraídos antes
+Checking that the mod's tools run%s
+	Verificando se as ferramentas do mod rodam%s
+What it said: %s
+	O que ele disse: %s
+%.1f GB freed
+	%.1f GB liberados
+%d of the game's original archives that the HD Project's copies replace are deleted%s, freeing %.1f GB. The game then uses the HD textures only (HD Textures stays On), and the original game cannot start without them. To get them back, verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files).
+	%d arquivos originais do jogo que as cópias do HD Project substituem são apagados%s, liberando %.1f GB. O jogo passa a usar só as texturas HD (Texturas HD continua Ativado), e o jogo original não consegue iniciar sem eles. Para recuperá-los, verifique os arquivos do jogo no Steam (Propriedades > Arquivos instalados > Verificar integridade dos arquivos do jogo).
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged).
+	%s é um arquivo RAR que este launcher não consegue ler (criptografado, dividido em partes ou danificado).
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and make a ZIP of it, or get the mod again.
+	%s é um arquivo RAR antigo (RAR 4): extraia-o com o 7-Zip ou o WinRAR e crie um ZIP com o conteúdo, ou baixe o mod de novo.
+%s is not the HD Fonts and GUI mod (it has no hd_textures/hash_database.txt). Get it with Get, from %s.
+	%s não é o mod HD Fonts and GUI (não tem hd_textures/hash_database.txt). Obtenha-o com Obter, em %s.
+Not enough room: the textures need about %.1f GB free on the disk of %s, and there are %.1f GB.
+	Espaço insuficiente: as texturas precisam de cerca de %.1f GB livres no disco de %s, e há %.1f GB.
+The files unpacked so far were kept in %s: the next Import goes on from them.
+	Os arquivos extraídos até agora foram mantidos em %s: a próxima importação continua a partir deles.
+Unpacking
+	Extraindo
+Cannot write %s: %s.
+	Não é possível gravar %s: %s.
+Unpacked %d files (%.1f GB)
+	%d arquivos extraídos (%.1f GB)
+%d of the %d files were already unpacked (an earlier import's): kept.
+	%d dos %d arquivos já estavam extraídos (de uma importação anterior): mantidos.
+Cannot read %s: %v
+	Não é possível ler %s: %v
+Could not delete %s (is the game running?).
+	Não foi possível excluir %s (o jogo está em execução?).
+Uninstall stopped: Uninstall again to delete the rest.
+	Desinstalação interrompida: desinstale de novo para excluir o resto.
+Left:
+	Restou:
+Deleted:
+	Excluído:
+Compiler
+	Compilador
+Optimization
+	Otimização
+Debugging
+	Depuração
+Graphics Driver
+	Driver gráfico
+Controller
+	Controle
+A (Cross)
+	A (Xis)
+B (Circle)
+	B (Círculo)
+X (Square)
+	X (Quadrado)
+Y (Triangle)
+	Y (Triângulo)
+Left Stick Click (L3)
+	Clique do analógico esquerdo (L3)
+Right Stick Click (R3)
+	Clique do analógico direito (R3)
+D-Pad Up
+	Direcional para cima
+D-Pad Down
+	Direcional para baixo
+D-Pad Left
+	Direcional para a esquerda
+D-Pad Right
+	Direcional para a direita
+Key %d
+	Tecla %d
+Each of the game's buttons, and the button on your controller that presses it
+	Cada botão do jogo, e o botão do seu controle que o aciona
+Each of the game's buttons, and the button on your controller that presses it (no controller connected now)
+	Cada botão do jogo, e o botão do seu controle que o aciona (nenhum controle conectado agora)
+Reset Controller
+	Redefinir controle
+The game's prompts keep showing its own buttons. Two inputs never share a button: picking one that's taken swaps them.
+	Os avisos do jogo continuam mostrando os botões originais dele. Duas entradas nunca compartilham um botão: escolher um que já está em uso troca os dois.
+Keys that act as other keys of the game
+	Teclas que funcionam como outras teclas do jogo
+acts as
+	funciona como
+Undo
+	Desfazer
+Remap a Key…
+	Remapear uma tecla…
+No keys remapped: every key is the game's own
+	Nenhuma tecla remapeada: todas as teclas são as originais do jogo
+Press a key, then the key of the game it is to act as
+	Pressione uma tecla e depois a tecla do jogo cuja função ela deve assumir
+Press the key to change…
+	Pressione a tecla a ser alterada…
+Now press the key of the game that %s is to act as…
+	Agora pressione a tecla do jogo cuja função %s deve assumir…
+Reset Keyboard
+	Redefinir teclado
+The game's prompts keep showing its own keys. The Boosters' F-keys, F11 (fullscreen) and F12 stay where they are.
+	Os avisos do jogo continuam mostrando as teclas originais dele. As teclas F dos Boosters, F11 (tela cheia) e F12 continuam onde estão.
+Install
+	Instalar
+Export Text
+	Exportar texto
+Translation
+	Tradução
+%s written
+	%s gravado
+Input Map
+	Mapeamento de controles
+Show the menu as icons only
+	Mostrar o menu só com ícones
+Show the menu with its names
+	Mostrar o menu com os nomes
+Game Recompilation & Modernization Suite
+	Suíte de recompilação e modernização do jogo
+Running
+	Em execução
+Built; a Build Option changed since: Build to Run builds it again
+	Compilado; uma opção de compilação mudou desde então: Compilar e executar compila de novo
+Built by another version of this launcher: Build it again
+	Compilado por outra versão deste launcher: compile de novo
+Build the game first.
+	Compile o jogo primeiro.
+%s (asks for admin)
+	%s (pede permissão de administrador)
+%s   (%d:%02d on this step)
+	%s   (%d:%02d nesta etapa)
+Play: each cutscene plays from the files Cutscene Files chooses. With MP4, a cutscene that has no MP4 yet is skipped (Convert Movies on the Home tab makes them all).
+	Reproduzir: cada cena é reproduzida a partir dos arquivos escolhidos em Arquivos das cenas. Com MP4, uma cena que ainda não tem MP4 é pulada (Converter vídeos, na aba Início, cria todos).
+Auto-skip: every cutscene is skipped (for replays and speedruns). They play again if you switch back (with a new Build).
+	Pular automaticamente: todas as cenas são puladas (para replays e speedruns). Elas voltam a ser reproduzidas se você mudar de volta (com uma nova compilação).
+Bink2: the game's own videos, played by its own Bink library (bink2w32.dll, translated like the game). Nothing to convert.
+	Bink2: os vídeos originais do jogo, reproduzidos pela própria biblioteca Bink dele (bink2w32.dll, recompilada como o jogo). Nada a converter.
+4:3: the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)
+	4:3: a tela inteira, com a visão mais alta que em 16:9 (o HUD mantém o formato 16:9; os vídeos ficam com faixas pretas)
+%d x %d (Default)
+	%d x %d (Padrão)
+Start Fullscreen:
+	Iniciar em tela cheia:
+Borderless fullscreen from the start; F11 in the game switches to a window; no Build needed
+	Tela cheia sem bordas desde o início; F11 no jogo muda para janela; não é preciso Compilar
+A window to begin with; F11 in the game switches to fullscreen
+	Uma janela no início; F11 no jogo muda para tela cheia
+HDR10 when the display is in HDR (Windows: Settings > Display > Use HDR); else SDR as always; no Build needed
+	HDR10 quando a tela está em HDR (Windows: Configurações > Tela > Usar HDR); senão, SDR como sempre; não é preciso Compilar
+The game's own SDR picture
+	A imagem SDR original do jogo
+Peak Brightness:
+	Brilho máximo:
+Your display's brightest (nits): highlights reach it
+	O brilho máximo da sua tela (nits): os realces chegam até ele
+Paper White:
+	Branco de referência:
+How bright the game's white and the HUD are (nits)
+	O quão brilhantes são o branco do jogo e o HUD (nits)
+That GPU is not in this computer now: the game takes the best one
+	Essa GPU não está neste computador agora: o jogo usa a melhor
+The best GPU: a dedicated one first, then the one with the most features; no Build needed
+	A melhor GPU: primeiro uma dedicada, depois a que tiver mais recursos; não é preciso Compilar
+%s; no Build needed
+	%s; não é preciso Compilar
+AMD FSR 3.1 at native resolution (temporal; AMD's DLL)
+	AMD FSR 3.1 em resolução nativa (temporal; DLL da AMD)
+AMD FSR 3.1 at native resolution (temporal)
+	AMD FSR 3.1 em resolução nativa (temporal)
+Temporal: smooth edges and less shimmer, a little softer
+	Temporal: bordas suaves e menos cintilação, um pouco menos nítido
+Minimap Shape:
+	Formato do minimapa:
+Default
+	Padrão
+Circle
+	Círculo
+The field minimap narrowed to a near circle; no Build needed
+	O minimapa do campo estreitado para quase um círculo; não é preciso Compilar
+The game's own tilted oval minimap, as released
+	O minimapa oval inclinado original do jogo, como foi lançado
+Music:
+	Música:
+The soundtrack (and a cutscene's music and effects)
+	A trilha sonora (e a música e os efeitos de uma cena)
+Sound Effects:
+	Efeitos sonoros:
+Effects, menus, footsteps and surroundings
+	Efeitos, menus, passos e ambiente
+Voices:
+	Vozes:
+Speech: battle calls, field talk and cutscene dialogue
+	Fala: gritos de batalha, conversas no campo e diálogos das cenas
+%d (Best)
+	%d (Melhor)
+%s (Clang makes a faster game; no PGO with GCC)
+	%s (o Clang gera um jogo mais rápido; sem PGO com o GCC)
+1. Open the download page (below) and, under Assets, download llvm-mingw-<date>-ucrt-x86_64.zip.
+	1. Abra a página de download (abaixo) e, em Assets, baixe llvm-mingw-<date>-ucrt-x86_64.zip.
+2. Unzip it to a folder of your own, for example C:\llvm-mingw.
+	2. Descompacte-o numa pasta sua, por exemplo C:\llvm-mingw.
+3. Press Choose clang.exe… and pick bin\clang.exe in that folder (clang.exe, not clang++.exe).
+	3. Clique em Escolher clang.exe… e selecione bin\clang.exe nessa pasta (clang.exe, não clang++.exe).
+Open Terminal and run:  xcode-select --install  and follow Apple's installer. Or download "Command Line Tools for Xcode" from Apple's page (below; it needs an Apple account) and install it. Then press Check again.
+	Abra o Terminal e execute:  xcode-select --install  e siga o instalador da Apple. Ou baixe "Command Line Tools for Xcode" na página da Apple (abaixo; requer uma conta Apple) e instale. Depois clique em Verificar de novo.
+Install it in a terminal, then press Check again:
+	Instale-o num terminal e depois clique em Verificar de novo:
+Install Homebrew (brew.sh), then in Terminal:  brew install ffmpeg  -- then press Check again.
+	Instale o Homebrew (brew.sh) e, no Terminal:  brew install ffmpeg  -- depois clique em Verificar de novo.
+Download a Windows build from the page below, unzip it, and put its bin folder on your PATH. Then press Check again.
+	Baixe uma build para Windows na página abaixo, descompacte-a e coloque a pasta bin dela no seu PATH. Depois clique em Verificar de novo.
+Install it in a terminal (e.g.  sudo apt install ffmpeg  or  sudo dnf install ffmpeg-free ), then press Check again.
+	Instale-o num terminal (ex.:  sudo apt install ffmpeg  ou  sudo dnf install ffmpeg-free ) e depois clique em Verificar de novo.
+Install Wine from the page below (the macOS builds), or with Homebrew:  brew install --cask wine-stable  -- then press Check again.
+	Instale o Wine pela página abaixo (as builds para macOS) ou com o Homebrew:  brew install --cask wine-stable  -- depois clique em Verificar de novo.
+Install Wine from your system's package manager or the page below, then press Check again. (Only Convert Movies needs it.)
+	Instale o Wine pelo gerenciador de pacotes do seu sistema ou pela página abaixo e depois clique em Verificar de novo. (Só Converter vídeos precisa dele.)
+%s could not be installed automatically
+	Não foi possível instalar %s automaticamente
+Install it yourself instead
+	Instale você mesmo
+Download Page
+	Página de download
+%d movies were discarded by an older launcher, which converted only the first of the cutscenes a movie file can hold: the others are gone from them. To get them back, have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Convert Movies again.
+	%d vídeos foram descartados por um launcher mais antigo, que convertia só a primeira das cenas que um arquivo de vídeo pode conter: as outras se perderam. Para recuperá-las, peça ao Steam para verificar os arquivos do jogo (Propriedades > Arquivos instalados > Verificar integridade) e use Converter vídeos de novo.
+Install it now with %s? You will be asked for your password.
+	Instalar agora com %s? Sua senha será solicitada.
+Install SDL2
+	Instalar SDL2
+Installing SDL2 failed (%s exited with %d).
+	A instalação do SDL2 falhou (%s terminou com %d).
+Quit
+	Sair
+narrower than 16:9
+	mais estreito que 16:9
+Crystarium Stats:
+	Atributos do Crystarium:
+Crystarium Abilities:
+	Habilidades do Crystarium:
+CP Costs:
+	Custos de CP:
+Enemy Stats:
+	Atributos dos inimigos:
+Each enemy's HP, Strength and Magic changed by up to this much
+	HP, Força e Magia de cada inimigo alterados em até este valor
+Stagger & Chain:
+	Stagger e Chain:
+How far each enemy's chain gauge must go to stagger, and how much its chain resists
+	Até onde o medidor de Chain de cada inimigo precisa chegar para causar Stagger, e quanto a Chain dele resiste
+Elemental Resistances:
+	Resistências elementais:
+Shuffle
+	Embaralhar
+Random
+	Aleatório
+Shuffle: an enemy's own weaknesses and resistances move to other elements; Random: drawn anew (one element always hurts)
+	Embaralhar: as fraquezas e resistências próprias de um inimigo vão para outros elementos; Aleatório: sorteadas de novo (sempre há um elemento que causa dano)
+Physical & Magic Resistance:
+	Resistência física e mágica:
+Shuffle: an enemy's physical and magic resistances trade places; Random: drawn anew (never immune to both)
+	Embaralhar: as resistências física e mágica de um inimigo trocam de lugar; Aleatório: sorteadas de novo (nunca imune às duas)
+Debuff Resistances:
+	Resistências a debuffs:
+Enemy Drops:
+	Itens dos inimigos:
+Treasures:
+	Tesouros:
+Contents & Amounts
+	Conteúdo e quantidades
+Shop Items:
+	Itens das lojas:
+Prices:
+	Preços:
+Buying and selling prices changed by up to this much
+	Preços de compra e venda alterados em até este valor
+Equipment Stats:
+	Atributos dos equipamentos:
+Weapon Passives:
+	Passivas das armas:
+The weapons' special abilities, traded among each character's weapons
+	As habilidades especiais das armas, trocadas entre as armas de cada personagem
+Accessory Effects:
+	Efeitos dos acessórios:
+What each accessory does, traded between accessory families (upgrades keep the effect)
+	O que cada acessório faz, trocado entre famílias de acessórios (os aprimoramentos mantêm o efeito)
+Light
+	Leve
+Standard
+	Normal
+Chaos
+	Caos
+A newer version is available
+	Uma nova versão está disponível
+%s is out on GitHub (this launcher is %s). Download the new launcher from the releases page, then Build again with it.
+	%s foi lançado no GitHub (este launcher é a %s). Baixe o novo launcher na página de releases e depois compile de novo com ele.
+Open Releases Page
+	Abrir página de versões
+%s did not finish within %d minutes: stopped.
+	%s não terminou em %d minutos: interrompido.
+%s did not finish within %d seconds: stopped.
+	%s não terminou em %d segundos: interrompido.
+%s printed nothing for %d minutes (stalled?): stopped.
+	%s não exibiu nada por %d minutos (travado?): interrompido.
+%s printed nothing for %d seconds (stalled?): stopped.
+	%s não exibiu nada por %d segundos (travado?): interrompido.
+(%s is still running: %d min so far)
+	(%s ainda está em execução: %d min até agora)
+%s could not be stopped (it may run as administrator): the launcher no longer waits for it.
+	Não foi possível interromper %s (talvez rode como administrador): o launcher não espera mais por ele.
+%s did not finish in time: stopped.
+	%s não terminou a tempo: interrompido.
+Translation %s is for %s, not %s: its text may not fit this game.
+	A tradução %s é para %s, não para %s: o texto dela pode não caber neste jogo.
+Translation %s%s imported (%d text files%s): it replaces the %s text. Chosen on Features & Mods > Language; it applies the next time the game starts.
+	Tradução %s%s importada (%d arquivos de texto%s): ela substitui o texto em %s. Escolha-a em Recursos e mods > Idioma; vale a partir da próxima vez que o jogo iniciar.
+, %d lines that cannot be used: see above
+	, %d linhas que não podem ser usadas: veja acima
+%s: %d more
+	%s: mais %d
+Importing %s
+	Importando %s
+Cannot read translation.txt from the ZIP: %s.
+	Não é possível ler translation.txt do ZIP: %s.
+%s: its translation.txt names no language it replaces (base = english, french, german, italian, spanish, japanese, koreana or tchinese).
+	%s: o translation.txt dele não indica o idioma que substitui (base = english, french, german, italian, spanish, japanese, koreana ou tchinese).
+Importing %s (%d files)
+	Importando %s (%d arquivos)
+Translation imported
+	Tradução importada
+%s has no translation.txt.
+	%s não tem translation.txt.
+%s: its translation.txt names no language it replaces.
+	%s: o translation.txt dele não indica o idioma que substitui.
+Cannot copy %s to %s.
+	Não é possível copiar %s para %s.
+Cannot write %s
+	Não é possível gravar %s
+No text in %s.
+	Nenhum texto em %s.
+Cannot write in %s
+	Não é possível gravar em %s
+%d text files left out: not the game's text layout (placeholders such as "event test").
+	%d arquivos de texto deixados de fora: não seguem a estrutura de texto do jogo (marcadores como "event test").
+Exported %d text files of the %s text to %s.
+	%d arquivos do texto em %s exportados para %s.
+Text exported
+	Texto exportado
+None
+	Nenhuma
+Export Text…
+	Exportar texto…
+A pack of translated text (menus, subtitles, all of it): Export Text… writes the game's to start one
+	Um pacote de texto traduzido (menus, legendas, tudo): Exportar texto… grava o do jogo para começar um
+Exporting the %s text (%d files)
+	Exportando o texto em %s (%d arquivos)
+line %d: no tab after the ID
+	linha %d: sem tabulação depois do ID
+line %d (%s): %q is not a character the game has (or a broken {..} code)
+	linha %d (%s): %q não é um caractere que o jogo tem (ou um código {..} quebrado)
+%d of %d
+	%d de %d
+Hidden Items:
+	Itens ocultos:
+Shuffles the Crystarium, monsters, enemies, treasures, shops, equipment and music from a seed; off: the game as it ships
+	Embaralha o Cristarium, monstros, inimigos, tesouros, lojas, equipamentos e música a partir de uma semente; desligado: o jogo como veio
+Serah's and Noel's HP, Strength and Magic bonuses trade places within each role, 20 levels apart at most
+	Os bônus de HP, Força e Magia de Serah e Noel trocam de lugar dentro de cada papel, no máximo 20 níveis de distância
+The abilities each role learns move to other levels of that role (its first ability stays)
+	As habilidades que cada papel aprende vão para outros níveis desse papel (a primeira habilidade fica)
+The CP each Crystarium level costs, changed by up to this much
+	O custo em CP de cada nível do Cristarium, alterado em até tanto
+Monster Abilities:
+	Habilidades dos monstros:
+The abilities monsters learn by leveling, traded among the monsters of each role
+	As habilidades que os monstros aprendem ao subir de nível, trocadas entre os monstros de cada papel
+Monster Growth:
+	Crescimento dos monstros:
+Each monster's HP, Strength and Magic growth changed by up to this much
+	O crescimento de HP, Força e Magia de cada monstro, alterado em até tanto
+Each enemy's resistances to debuffs, moved among the debuffs or drawn anew (immunities stay)
+	As resistências de cada inimigo a debuffs, movidas entre os debuffs ou sorteadas de novo (imunidades ficam)
+The common and rare items enemies drop, traded among the enemies (monster crystals stay)
+	Os itens comuns e raros que os inimigos deixam cair, trocados entre os inimigos (cristais de monstro ficam)
+What the treasure spheres give, traded among them (artefacts, fragments and key items stay); & Amounts: how many too
+	O que as esferas de tesouro dão, trocado entre elas (artefatos, fragmentos e itens-chave ficam); & Quantidades: quantos também
+What Mog finds hidden in each area, traded among the finds
+	O que Mog encontra escondido em cada área, trocado entre os achados
+What Chocolina sells: every item she sells becomes another shop item
+	O que Chocolina vende: cada item que ela vende vira outro item de loja
+Weapons' Strength and Magic and accessories' bonuses changed by up to this much
+	A Força e a Magia das armas e os bônus dos acessórios, alterados em até tanto
+The game's music tracks traded among the scenes (the fanfares and jingles stay)
+	As faixas de música do jogo trocadas entre as cenas (as fanfarras e vinhetas ficam)
+Not applied:
+	Não aplicado:

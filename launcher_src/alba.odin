@@ -74,11 +74,10 @@ alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	// Options > FPS over 60 (and Uncapped: the display's rate): a 60 build, the rate here -- ovr_alba.c alba_rate; every screen at it
 	if s.fps == FPS_VSYNC {fmt.sbprintf(b, "XRC_FPS=vsync\n")} else if s.fps > 60 {fmt.sbprintf(b, "XRC_FPS=%d\n", s.fps)}
 	// Options (read by the game as it starts, or live through the F1 menu; until 2026-11-30 XIII-2 never had these written --
-	// cfg_game_lines' are XIII's): Audio, Gamepad Scanning, Cutscenes Auto-skip, Mouse Sensitivity, Vibration (ovr_alba_boost.c
+	// cfg_game_lines' are XIII's): Audio, Gamepad Scanning, Mouse Sensitivity, Vibration (ovr_alba_boost.c
 	// alba_m_damage -> hle_dinput.c xrc_vibrate), Cutscene Blur (hle_d3d9.c cut_sharp_for)
 	if !s.audio {fmt.sbprintf(b, "XRC_NO_AUDIO=1\n")}
 	if s.pad_once {fmt.sbprintf(b, "XRC_PAD_ONCE=1\n")}
-	if s.skip_movies || movie_files() == .None {fmt.sbprintf(b, "XRC_SKIP_MOVIES=1\n")}
 	if s.mouse_sens != 100 {fmt.sbprintf(b, "XRC_MOUSE_SENS=%d\n", s.mouse_sens)}
 	if !s.vibration {fmt.sbprintf(b, "XRC_VIBRATION=0\n")}
 	if !s.cutscene_blur {fmt.sbprintf(b, "XRC_CUTSCENE_BLUR=0\n")}

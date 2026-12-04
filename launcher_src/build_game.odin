@@ -432,13 +432,13 @@ cfg_game_lines :: proc(b: ^strings.Builder, spec: Build_Spec = {}) {
 	if s.minimap_circle {fmt.sbprintf(b, "XRC_MINIMAP_CIRCLE=1\n")} // (Minimap Shape: Circle)
 	if s.fullscreen {fmt.sbprintf(b, "XRC_FULLSCREEN=1\n")} // (Options > Display > Start Fullscreen)
 	if s.hdr {fmt.sbprintf(b, "XRC_HDR=1\nXRC_HDR_PEAK=%d\nXRC_HDR_PAPER=%d\n", s.hdr_peak, s.hdr_paper)} // (Options > Display > HDR: vk_hdr.h)
+	if s.gpu != "" {fmt.sbprintf(b, "XRC_VK_GPU=%s\n", s.gpu)} // (Options > GPU: that one, whatever the scores -- vk_d3d9.c vk_pick_gpu)
 	if s.aniso {fmt.sbprintf(b, "XRC_VK_ANISO=16\n")} // (Anisotropic Filtering: On -- up to what the GPU has)
 	if s.steam_off {fmt.sbprintf(b, "XRC_NO_STEAM=1\n")}
 	// (Game Options that were build flags until 2026-11-30: the runtime reads them as it starts -- xrc_rt.c xrc_frame_limit
-	// and ovr_alba.c m_pacer_tick for XRC_FRAME_LIMIT=30 above, host_audio.c / hle_bink.c, hle_dinput.c pad_refresh, hle_bink.c / xrc_bink_dll.c xrc_skip_movies)
+	// and ovr_alba.c m_pacer_tick for XRC_FRAME_LIMIT=30 above, host_audio.c / hle_bink.c, hle_dinput.c pad_refresh)
 	if !s.audio {fmt.sbprintf(b, "XRC_NO_AUDIO=1\n")}
 	if s.pad_once {fmt.sbprintf(b, "XRC_PAD_ONCE=1\n")}
-	if s.skip_movies || movie_files() == .None {fmt.sbprintf(b, "XRC_SKIP_MOVIES=1\n")} // (main.odin movie_skip: also with no cutscene files)
 	if s.tools && s.profiler && !(spec.cross != nil && spec.cross.android) {fmt.sbprintf(b, "XRC_PROF=1\n")} // (Options > Profiler: F12 in the game -- a game built with the Debug & Profile Tools)
 	// (TAA / FSR never on Android: a phone build stays as v18 had it -- issue #31; FXAA as set)
 	if s.aa_dlss && DLSS_PLATFORM && spec.cross == nil {fmt.sbprintf(b, "XRC_DLSS=1\nXRC_TAA=1\n")} else if s.aa_fsr && ODIN_OS == .Windows && (spec.cross == nil) {fmt.sbprintf(b, "XRC_FSR=1\nXRC_FSR_DLL=%s\n", data_path("tools", "amd_fidelityfx_vk.dll"))} else if s.aa_fsr && fsr_so_build(spec) {fmt.sbprintf(b, "XRC_FSR=1\n")} else if s.aa_taa && !(spec.cross != nil && spec.cross.android) {fmt.sbprintf(b, "XRC_TAA=1\n")} else if s.aa_fxaa && s.aa_quality > 1 {fmt.sbprintf(b, "XRC_FXAA=%d\n", s.aa_quality)}

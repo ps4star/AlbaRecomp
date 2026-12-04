@@ -500,7 +500,7 @@ hd_success :: proc(models: bool, code: int) -> bool {return (models && code == 0
 hd_import_task :: proc(t: ^Task, zip_path: string) {
 	h := Hd {
 		t = t,
-		r = settings.voice_jp ? "c" : "u",
+		r = voice_region(), // (the voices the game plays with: an Asian install may have only "c")
 	}
 	game := settings.game_dir
 	if game == "" || !dir_exists(pjoin({game, "alba_data"}, context.temp_allocator)) {

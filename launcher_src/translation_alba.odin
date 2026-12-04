@@ -13,7 +13,8 @@ import "core:strings"
 
 TL_GAME :: "FF13-2"
 TL_TITLE :: "FINAL FANTASY XIII-2"
-// the languages a pack can replace (features.odin subtitle_choices: the Steam edition has no Japanese text to run with)
+// the languages a pack can replace (the western five: a pack's text is drawn with the western font sheet; the Japanese, Korean and
+// Traditional Chinese text -- features.odin subtitle_choices -- have their own glyph sheets, which a pack cannot extend)
 // and the files' suffix (as XIII's: jp us uk it gr fr sp ru kr ck ch)
 TL_LANGS :: [5][2]string{{"english", "us"}, {"french", "fr"}, {"german", "gr"}, {"italian", "it"}, {"spanish", "sp"}}
 

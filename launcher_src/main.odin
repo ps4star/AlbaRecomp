@@ -21,6 +21,7 @@ package launcher
 import "core:fmt"
 import "core:os"
 import "core:path/filepath"
+import "core:strconv"
 import "core:strings"
 import "core:sync"
 import "core:time"
@@ -181,6 +182,7 @@ build_stamp :: proc(gdir: string, dlss_asked: bool) {
 main :: proc() {
 	quiet_child_errors()
 	init_paths()
+	when ODIN_OS == .Darwin {mac_moltenvk_init()} // (the MoltenVK this macOS can run: mac_moltenvk_darwin.odin)
 	load_settings()
 	cfg_import() // (the in-game menu's changes, before anything writes the .cfg)
 	i18n_init()
@@ -206,6 +208,35 @@ main :: proc() {
 			}
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
+		}
+		if a == "--randomize" { 	// (--randomize SEED OPTIONS: the Randomizer's tables made into the mods folder for this run's settings
+			// -- OPTIONS light, standard, chaos, off (the Randomizer off: the rest of the settings' mods) or key=mode,... as the
+			// settings file's (rando.odin rando_text; mode from 1) -- without a window; the settings file unchanged)
+			i := 0
+			for x, k in os.args {if x == "--randomize" {i = k}}
+			if i + 2 >= len(os.args) {fmt.eprintln("usage: --randomize SEED light|standard|chaos|off|key=mode,..."); os.exit(2)}
+			sd, sok := rando_seed_parse(os.args[i + 1])
+			if !sok {fmt.eprintln("--randomize: the seed is 1 to 8 hex digits"); os.exit(2)}
+			settings.rando_on, settings.rando_seed = true, sd
+			switch os.args[i + 2] {
+			case "light": rando_apply_preset(1)
+			case "standard": rando_apply_preset(2)
+			case "chaos": rando_apply_preset(3)
+			case "off": settings.rando_on = false
+			case: rando_parse(fmt.tprintf("1 %08X %s", sd, os.args[i + 2]))
+			}
+			log := strings.builder_make(context.temp_allocator)
+			ok := mp_make(mp_out_dir(), mp_hd_active(), &log)
+			fmt.print(strings.to_string(log))
+			fmt.printfln("mods %s: %s", ok ? "made" : "not made", mp_out_dir())
+			os.exit(ok ? 0 : 1)
+		}
+		if a == "--gpus" { 	// (--gpus: the GPUs Options > GPU lists, their scores and Auto's pick, without a window)
+			gpu_scan_start()
+			for !sync.atomic_load(&gpu_scanned) {time.sleep(10 * time.Millisecond)}
+			for gp, k in gpus {fmt.printf("%d  %-9s %-14s score %8d  %s\n", k, gp.id, gp.kind, gp.score, gp.name)}
+			fmt.printf("Auto: %d\n", gpu_auto())
+			os.exit(0)
 		}
 		if a == "--install" { 	// (--install [compiler|ffmpeg|wine]: Requirements' "Install it for me", without a window)
 			k := Dep_Kind.Compiler
@@ -357,8 +388,10 @@ main :: proc() {
 
 	task_start("Checking", check_all_task)
 	release_check_start() // (a newer release on GitHub: release_check.odin)
+	gpu_scan_start() // (Options > GPU: this computer's GPUs -- gpu.odin)
 	// (--tab NAME: the window opens on that tab -- home, cross, game, build, features, input -- for scripts and screenshots)
 	for b, i in os.args {
+		if b == "--scroll" && i + 1 < len(os.args) {if n, ok := strconv.parse_int(os.args[i + 1]); ok {feat_scroll_req = max(0, n)}}
 		if b == "--tab" && i + 1 < len(os.args) {
 			switch os.args[i + 1] {
 			case "cross": tab = .Cross
@@ -716,7 +749,6 @@ draw_task :: proc(g: ^Gui, r: ui.Rect, running: bool) {
 }
 
 // ---------------------------------------------------------------------------------------------- Options
-CUTSCENE_TIP :: "Play: each cutscene plays from the files Cutscene Files chooses. With MP4, a cutscene that has no MP4 yet is skipped (Convert Movies on the Home tab makes them all).\nAuto-skip: every cutscene is skipped (for replays and speedruns). They play again if you switch back (with a new Build)."
 MOVIE_FILES_TIP :: "FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (in the movie archives of alba_data/movie, and a few in alba_data/zone). Only the kinds your game folder has are offered.\n\nBink2: the game's own videos, played by its own Bink library (bink2w32.dll, translated like the game). Nothing to convert.\nMP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 plays from Bink2. Discard Movies cuts the movie archives down afterwards, leaving MP4 the only choice for those.\n\nNeither there (the movie archives discarded or missing, and no MP4s): every cutscene is skipped. Have Steam verify the game's files to get them back."
 
 // the options' scroll position (pixels from the top) and its scroll bar's drag
@@ -880,6 +912,39 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 		}
 		// ---- Graphics
 		section(g, oi, &row, "Graphics")
+		// GPU: Auto (the default) -- the game takes the GPU with the best score (a discrete one first; gpu.odin), else the
+		// one chosen, whatever the scores (XRC_VK_GPU in its .cfg: no Build needed)
+		{
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "GPU:")
+			auto := gpu_auto()
+			names := make([dynamic]string, context.temp_allocator)
+			append(&names, auto >= 0 ? fmt.tprintf("%s (%s)", tr("Auto"), gpus[auto].name) : tr("Auto"))
+			sel := 0
+			missing := false
+			if auto >= 0 || sync.atomic_load(&gpu_scanned) {
+				for gp, i in gpus {
+					append(&names, gp.name)
+					if gp.id == settings.gpu {sel = i + 1}
+				}
+			}
+			if settings.gpu != "" && sel == 0 { // (chosen, but not (yet) listed: kept, shown by its id)
+				append(&names, fmt.tprintf("%s (%s)", settings.gpu, sync.atomic_load(&gpu_scanned) ? tr("not found") : "..."))
+				sel = len(names) - 1
+				missing = sync.atomic_load(&gpu_scanned)
+			}
+			if n, ch := dropdown(g, "gpu", ctrl, names[:], sel, active = active, raw = true); ch {
+				if n == 0 {settings.gpu = ""} else if n - 1 < len(gpus) {settings.gpu = strings.clone(gpus[n - 1].id)}
+				changed = true; game_changed = true
+			}
+			if sel > 0 && !missing {
+				gp := gpus[sel - 1]
+				note_text(g, fmt.tprintf("This %s GPU, whatever the scores; no Build needed", gp.kind), note, DIM)
+			} else if missing {
+				note_text(g, "That GPU is not in this computer now: the game takes the best one", note, DIM)
+			} else {
+				note_text(g, "The best GPU: a dedicated one first, then the one with the most features; no Build needed", note, DIM)
+			}
+		}
 		// Graphics: a preset of Shadow Resolution and Anti-aliasing, or Custom -- those, indented below it. The game's
 		// arguments (in its .cfg: no Build needed)
 		{
@@ -1043,14 +1108,6 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 				note_text(g, mf == .Bink ? "The game's own Bink 2 videos, no conversion; no Build needed" : "The MP4s Convert Movies made; no Build needed", note, DIM)
 			}
 			tooltip_zone(g, "movie_files", whole, MOVIE_FILES_TIP)
-		}
-		// Cutscenes (with its tooltip over the whole row): forced to Auto-skip with no cutscene files
-		{
-			whole, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Cutscenes:")
-			names := []string{mf == .Bink ? "Play" : "Play if converted", "Auto-skip"}
-			if n, ch := dropdown(g, "cutscenes", ctrl, names, movie_skip() ? 1 : 0, active = active && mf != .None); ch {settings.skip_movies = n == 1; changed = true; game_changed = true}
-			note_text(g, mf == .None ? "No cutscene files to play" : "Hover for how cutscenes work", note, DIM)
-			tooltip_zone(g, "cutscenes", whole, CUTSCENE_TIP)
 		}
 		// Cutscene Blur: Off -- the real-time cutscenes' depth of field (and XIII's screen blur) not drawn: the scene stays
 		// sharp. XRC_CUTSCENE_BLUR=0 in the .cfg (no Build; XIII: ovr_game.c pfx_dof_on / pfx_blur_on, XIII-2: hle_d3d9.c
@@ -1372,8 +1429,8 @@ draw_install_failed :: proc(g: ^Gui, w: ^platform.Window) {
 }
 
 // Cutscene Files: which cutscene files the game plays -- the choice of the Options tab if the game has those files,
-// else the kind it has. .None: neither (the game is not checked yet: the choice as set). The game then skips every
-// cutscene (movie_skip: -DXRC_SKIP_MOVIES).
+// else the kind it has (the game not checked yet: the choice as set). .None: neither -- each cutscene then a blank
+// movie the game goes past (hle_bink.c).
 Movie_Files :: enum {
 	None,
 	MP4,
@@ -1387,7 +1444,6 @@ movie_files :: proc() -> Movie_Files {
 	if gs.has_bink {return .Bink}
 	return .None
 }
-movie_skip :: proc() -> bool {return settings.skip_movies || movie_files() == .None}
 
 // Steam Integration's note: what it gives on this computer (no overlay where Steam's cannot hook the game's Vulkan:
 // macOS -- MoltenVK on Metal -- and Linux ARM64 -- Steam's overlay is x86-64 code there)

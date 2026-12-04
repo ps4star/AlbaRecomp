@@ -6,7 +6,7 @@
 //                 passes it (its setup.xml voice_mode). Both voice sets come with the game (sys/white_*u: English,
 //                 white_*c; the cutscenes zNNN_us.win32.wmp English, zNNN.win32.wmp Japanese: Convert Movies does both).
 //     Subtitles & UI  the game's text language (SUBTITLE_IDS: every one its files hold -- tested: the title menu translated;
-//                 the NA/EU data lacks "tchinese" and "koreana": those two only with the Asian edition), the string the runtime gives it (XRC_LANGUAGE;
+//                 XIII-2's NA/EU data holds Japanese, Korean and Traditional Chinese too, text and fonts), the string the runtime gives it (XRC_LANGUAGE;
 //                 src/runtime/hle_system.c steam_language -- else Steam's language for the game)
 //   Cutscenes
 //     Cutscene Colors  Corrected (default): the movies converted from YUV as the full-range videos they are; Original: the
@@ -41,28 +41,29 @@ FF13_BOOST_KEYS := [7][2]string {
 
 LANGUAGES :: [2]string{"English", "Japanese"}
 // the text languages: names shown, and Steam's names the game takes (hle_system.c steam_language)
-// (from SUBTITLE_ASIA on: only the Asian ("JP") edition -- its region keeps the game's codes 8 "kr" and 10 "ch", and
-// only its data has their text and fonts; the runtime presets the game's language global for them, hle_system.c)
+// (from SUBTITLE_ASIA on: XIII only with the Asian ("JP") edition -- its region keeps the game's codes 8 "kr" and 10 "ch",
+// and only its data has their text and fonts; XIII-2 with any edition. The runtime presets the game's language global for
+// them, hle_system.c)
 SUBTITLE_NAMES :: [8]string{"English", "Japanese", "French", "German", "Italian", "Spanish", "Korean", "Traditional Chinese"}
 SUBTITLE_IDS :: [8]string{"english", "japanese", "french", "german", "italian", "spanish", "koreana", "tchinese"}
 SUBTITLE_ASIA :: 6
 subtitle_id :: proc(k: int) -> string {ids := SUBTITLE_IDS; return ids[k] if k >= 0 && k < len(ids) else "english"}
-// the choices this game offers (Korean and Traditional Chinese with the Asian edition only)
+// the choices this game offers (XIII: Korean and Traditional Chinese with the Asian edition only)
 subtitle_count :: proc() -> int {return get_game().edition == "JP" ? len(SUBTITLE_IDS) : SUBTITLE_ASIA}
-// the text languages this game offers, as indices of SUBTITLE_IDS: XIII-2 English, French, German, Italian, Spanish -- the
-// Steam edition's data has no Japanese text (2026-12-01: with the game's language preset to Japanese it waits forever after
-// the opening movie; src/runtime/hle_system.c), nor Korean / Chinese
+// the text languages this game offers, as indices of SUBTITLE_IDS: XIII-2 NA/EU all eight -- its data has the Japanese,
+// Korean and Traditional Chinese text and fonts besides the western five (2026-12-03, verified in the game: menus, field,
+// battle, a Japanese new game; the runtime presets the language global past the region's filter, hle_system.c)
 // The Asian ("JP") edition: English, Japanese, Korean, Traditional Chinese -- what its region keeps (the game's 00407b00:
-// any other becomes English there)
+// any other becomes English there; its data never tested)
 subtitle_choices :: proc() -> []int {
-	@(static) alba := [5]int{0, 2, 3, 4, 5}
+	@(static) alba := [8]int{0, 1, 2, 3, 4, 5, 6, 7}
 	@(static) alba_asia := [4]int{0, 1, 6, 7}
 	when ALBA {if get_game().edition == "JP" {return alba_asia[:]}}
 	@(static) all := [8]int{0, 1, 2, 3, 4, 5, 6, 7}
 	when ALBA {return alba[:]} else {return all[:subtitle_count()]}
 }
-// the language the game is given (XRC_LANGUAGE): one this game does not offer (an Asian-only one with another edition,
-// Japanese text for XIII-2): English (its text is not there)
+// the language the game is given (XRC_LANGUAGE): one this game does not offer (XIII: an Asian-only one with another
+// edition; XIII-2 Asian edition: a western one): English (its text is not there)
 subtitle_for_game :: proc(k: int) -> string {
 	for c in subtitle_choices() {if c == k {return subtitle_id(k)}}
 	return "english"
@@ -70,6 +71,8 @@ subtitle_for_game :: proc(k: int) -> string {
 
 // the tab's scroll position, and its scroll bar's drag (grab: the mouse's offset in the thumb)
 feat_scroll: int
+feat_scroll_req: int // (--scroll PX: to scroll to once the rows' height is known)
+feat_scroll_n: int
 feat_h: int // (the rows' height as drawn last frame: the card's height and its scroll range -- 0: not drawn yet)
 feat_drag: bool
 feat_grab: int
@@ -96,6 +99,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	card(g, oc)
 	view := ui.inset_xy(oc, px(g, 20), px(g, 8))
 	max_scroll := max(0, total - oc.h)
+	if feat_scroll_req > 0 && max_scroll > 0 && feat_scroll_n < 60 {feat_scroll = feat_scroll_req; feat_scroll_n += 1} // (main.odin --scroll: its first frames, while the rows are measured)
 	oi := view
 	if max_scroll > 0 {
 		sb_w := px(g, 8)
@@ -221,7 +225,57 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			note_text(g, msg, note, importing ? ACCENT : DIM)
 			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Console DLC:")
 			if on, ch := toggle(g, ctrl, ready && settings.megapatch, active && ready); ch && ready {settings.megapatch = on; changed = true}
-			note_text(g, !ready ? "Import the Mega Patch first" : settings.megapatch ? "The console versions' DLC costumes and weapons are in the game" : "The PC version's content only", note, DIM)
+			if ready && settings.megapatch && mp_error != "" { // (mp_cfg_line could not apply it: the reason, from its log)
+				note_text(g, fmt.tprintf("%s %s", tr("Not applied:"), mp_error), note, WARN)
+			} else {note_text(g, !ready ? "Import the Mega Patch first" : settings.megapatch ? "The console versions' DLC costumes and weapons are in the game" : "The PC version's content only", note, DIM)}
+		}
+		section(g, oi, &row, &first, "Randomizer")
+		{ // (the game's tables shuffled from a seed at each write of the .cfg, never the install -- rando.odin)
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Randomizer:")
+			if on, ch := toggle(g, ctrl, settings.rando_on, active); ch {
+				settings.rando_on = on
+				if on && settings.rando_seed == 0 {settings.rando_seed = rando_new_seed()}
+				if on && settings.rando_feat == {} {rando_apply_preset(2)} // (the first time: Standard)
+				changed = true
+			}
+			note_text(g, settings.rando_on ? "Start a New Game with it on: the changes apply the next time the game starts" : "Shuffles the Crystarium, monsters, enemies, treasures, shops, equipment and music from a seed; off: the game as it ships", note, DIM)
+			if settings.rando_on {
+				ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Seed:")
+				gap := px(g, 6)
+				seed := fmt.tprintf("%08X", settings.rando_seed)
+				lw := text_w(g.font, seed) + px(g, 16)
+				bw := (ctrl.w - lw - 3 * gap) / 3
+				label(g, g.font, seed, {ctrl.x, ctrl.y, lw, ctrl.h}, TEXT, raw = true)
+				bx := ctrl.x + lw + gap
+				if button(g, {bx, ctrl.y, bw, ctrl.h}, "New", active) {settings.rando_seed = rando_new_seed(); changed = true}
+				if button(g, {bx + bw + gap, ctrl.y, bw, ctrl.h}, "Copy", active) {_ = platform.set_clipboard_text(w, seed)}
+				if button(g, {bx + 2 * (bw + gap), ctrl.y, bw, ctrl.h}, "Paste", active) {
+					if t, ok := platform.clipboard_text(w, context.temp_allocator); ok {
+						if sd, sok := rando_seed_parse(t); sok {settings.rando_seed = sd; changed = true}
+					}
+				}
+				note_text(g, "The same seed and options always make the same game (share both)", note, DIM)
+				ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Preset:")
+				pn := RANDO_PRESET_NAMES
+				if n, ch := dropdown(g, "rando_preset", ctrl, pn[:], rando_preset(settings), active = active); ch && n > 0 {rando_apply_preset(n); changed = true}
+				note_text(g, "Light: small changes; Standard: most things; Chaos: everything at its widest; Custom: your own choice below", note, DIM)
+				// each feature: its switch, and beside it (on) its choice -- the switch alone where there is none
+				for f, i in RANDO_FEATS {
+					ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, f.name)
+					on := settings.rando_feat[i]
+					tw := len(f.modes) > 0 ? px(g, 64) : ctrl.w
+					if v, ch := toggle(g, {ctrl.x, ctrl.y, tw, ctrl.h}, on, active); ch {settings.rando_feat[i] = v; changed = true}
+					if len(f.modes) > 0 {
+						gap := px(g, 8)
+						sel := rando_mode_of(settings, i)
+						if n, ch := dropdown(g, RANDO_DD_IDS[i], {ctrl.x + tw + gap, ctrl.y, ctrl.w - tw - gap, ctrl.h}, f.modes, sel, active = active && on); ch {settings.rando_mode[i] = u8(n); changed = true}
+					}
+					note_text(g, f.tip, note, DIM)
+				}
+				ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Spoiler Log:")
+				if button(g, ctrl, "Open Folder", active) {_ = make_dirs(mp_out_dir()); open_url(mp_out_dir())}
+				note_text(g, "randomizer_spoiler.txt: the seed, the features on, and what moved where (made when the game's settings are written)", note, DIM)
+			}
 		}
 		// (XIII-2 movies: its own Bink 2 videos, the same movie shader as FF13's -- corrected by default: hle_d3d9.c movie_shader_colors)
 		section(g, oi, &row, &first, "Cutscenes")
@@ -349,7 +403,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			packs := proj && gui ? "the HD Project's and the HD Fonts & GUI textures" : proj ? "the HD Project's textures" : "the HD Fonts & GUI textures"
 			hint = settings.hd_on ? fmt.tprintf("The game uses %s", packs) : "The game's own textures"
 			if hd_discarded() {hint = "The game's original archives were discarded: the HD textures are always used"}
-			if proj && settings.hd_on && hd_info("region") != (settings.voice_jp ? "c" : "u") {hint = fmt.tprintf("Imported for %s voices: with these voices the game's own textures are used (Import again)", hd_info("region") == "c" ? "Japanese" : "English")}
+			if proj && settings.hd_on && hd_info("region") != voice_region() {hint = fmt.tprintf("Imported for %s voices: with these voices the game's own textures are used (Import again)", hd_info("region") == "c" ? "Japanese" : "English")}
 		}
 		note_text(g, hint, note, DIM)
 

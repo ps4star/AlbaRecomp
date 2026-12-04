@@ -98,7 +98,6 @@ Settings :: struct {
 	profiler:        bool, // Profiler (with the tools only): XRC_PROF=1 in the .cfg -- F12 in the game starts / stops a capture (src/runtime/xrc_prof.c)
 	fps:             int, // 30 or 60 (the build's limit); 120 / 144 / 165 / 240, or FPS_VSYNC (-1): a 60 build with XRC_FPS in the .cfg
 	vulkan:          bool, // Graphics Driver: Vulkan, the default (else Direct3D 9, Windows only)
-	skip_movies:     bool, // Cutscenes: Auto-skip
 	movie_bink:      bool, // Cutscene Files: Bink2 (the game's .wmp files through its translated bink2w32.dll: XRC_MOVIES=bink in the .cfg), else MP4
 	vibration:       bool, // Options > Audio & Controls > Vibration: On (default; Off: XRC_VIBRATION=0 in the .cfg -- hle_dinput.c xrc_vibrate)
 	cutscene_blur:   bool, // Options > Cutscenes > Cutscene Blur: On (default; Off: XRC_CUTSCENE_BLUR=0 in the .cfg -- the real-time cutscenes' depth of field and blur off)
@@ -127,10 +126,15 @@ Settings :: struct {
 	aniso:           bool, // Anisotropic Filtering: On, the default (XRC_VK_ANISO=16 in the .cfg); else Off: the game's own (vk_d3d9.c)
 	steam_off:       bool, // Steam Integration: Off (XRC_NO_STEAM=1 in the .cfg); else On, the default (host_steam.c; every desktop system)
 	voice_jp:        bool, // Features & Mods > Voice: Japanese (the game's -VoiceJPMode); else English
+	gpu:             string, // Options > Graphics > GPU: "" Auto (the best score), else a gpu.odin Gpu.id (XRC_VK_GPU in the .cfg)
 	translation:     string, // Features & Mods > Language > Translation: an imported pack's folder (translation.odin), "" none
 	subs:            int,  // Features & Mods > Subtitles & UI: an index of SUBTITLE_IDS (features.odin; XRC_LANGUAGE), 0 = English
 	save_dirs:       [dynamic]string, // Features & Mods > Save Folders: more folders whose .dat saves the game takes in (XRC_SAVE_DIRS; host_steam.c)
 	hd_on:           bool, // Features & Mods > HD Textures: On (XRC_HD_DIR in the .cfg: hd.odin), once a ZIP has been imported
+	rando_feat:      [RF_N]bool, // Features & Mods > Randomizer: each feature on (rando.odin RANDO_FEATS)
+	rando_mode:      [RF_N]u8, // and its choice (kept while it is off)
+	rando_on:        bool, // its switch
+	rando_seed:      u32, // its seed (shown in hex; 0: none yet -- one is made when it is switched on)
 	megapatch:       bool, // Features & Mods > Console DLC: On (XRC_MOD_DIR: megapatch.odin), once the Mega Patch's ZIP has been imported
 	button_icons:    bool, // Features & Mods > Better Button Icons: On (XRC_BUTTON_ICONS in the .cfg: buttons.odin), once the mod is imported
 	force_buttons:   int,  // Features & Mods > Force Console Buttons: 0 Auto (by the controllers), 1 Keyboard, 2 Generic Buttons (the game's own), 3 PS Buttons, 4 XB Buttons (XRC_FORCE_BUTTONS; hle_d3d9.c bbi_*)
@@ -213,8 +217,6 @@ load_settings :: proc() {
 			if n_ok {for f in FPS_CHOICES {if n == f {settings.fps = n}}}
 		case "vulkan":
 			settings.vulkan = true // (the only renderer since 2026-11-22: Windows' D3D9 choice was removed)
-		case "skip_movies":
-			settings.skip_movies = v == "1"
 		case "movie_files":
 			settings.movie_bink = v == "bink"
 		case "movie_colors":
@@ -275,6 +277,8 @@ load_settings :: proc() {
 			settings.steam_off = v == "1"
 		case "voice":
 			settings.voice_jp = v == "japanese"
+		case "gpu":
+			settings.gpu = strings.clone(v)
 		case "translation":
 			settings.translation = strings.clone(v)
 		case "subtitles":
@@ -284,6 +288,8 @@ load_settings :: proc() {
 			settings.hd_on = n_ok && n == 1
 		case "megapatch":
 			settings.megapatch = n_ok && n == 1
+		case "rando":
+			rando_parse(v)
 		case "button_icons":
 			settings.button_icons = v == "1"
 		case "force_buttons":
@@ -328,7 +334,6 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "profiler %d\n", settings.profiler ? 1 : 0)
 	fmt.sbprintf(&b, "fps %d\n", settings.fps)
 	fmt.sbprintf(&b, "vulkan %d\n", settings.vulkan ? 1 : 0)
-	fmt.sbprintf(&b, "skip_movies %d\n", settings.skip_movies ? 1 : 0)
 	fmt.sbprintf(&b, "movie_files %s\n", settings.movie_bink ? "bink" : "mp4")
 	fmt.sbprintf(&b, "movie_colors %s\n", settings.movie_colors_orig ? "original" : "corrected")
 	fmt.sbprintf(&b, "movie_brightness %d\nmovie_contrast %d\nmovie_saturation %d\n", settings.movie_brightness, settings.movie_contrast, settings.movie_saturation)
@@ -363,10 +368,12 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "steam_off %d\n", settings.steam_off ? 1 : 0)
 	fmt.sbprintf(&b, "voice %s\n", settings.voice_jp ? "japanese" : "english")
 	fmt.sbprintf(&b, "subtitles %s\n", subtitle_id(settings.subs))
+	if settings.gpu != "" {fmt.sbprintf(&b, "gpu %s\n", settings.gpu)}
 	if settings.translation != "" {fmt.sbprintf(&b, "translation %s\n", settings.translation)}
 	for d in settings.save_dirs {fmt.sbprintf(&b, "save_dir %s\n", d)}
 	fmt.sbprintf(&b, "hd %d\n", settings.hd_on ? 1 : 0)
 	fmt.sbprintf(&b, "megapatch %d\n", settings.megapatch ? 1 : 0)
+	fmt.sbprintf(&b, "rando %s\n", rando_text(settings))
 	fmt.sbprintf(&b, "button_icons %d\n", settings.button_icons ? 1 : 0)
 	fmt.sbprintf(&b, "force_buttons %s\n", FORCE_BUTTON_IDS[clamp(settings.force_buttons, 0, len(FORCE_BUTTON_IDS) - 1)])
 	fmt.sbprintf(&b, "cross_target %s\n", settings.cross_target)

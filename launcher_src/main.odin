@@ -333,6 +333,17 @@ main :: proc() {
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
 		}
+		if a == "--extract-src" { 	// (--extract-src DIR: the game's runtime, headers and generated sources into DIR -- the
+			// macOS CI compiles the runtime for an Intel Mac with them: no maintainer Mac, 12-04 Catalina's compile errors)
+			dir := ""
+			for b, i in os.args {if b == "--extract-src" && i + 1 < len(os.args) {dir = os.args[i + 1]}}
+			if dir == "" {fmt.eprintln("--extract-src DIR"); os.exit(2)}
+			t := new(Task)
+			n := bundle_extract(t, dir, {"gen/", "runtime/", "include/", "ffmpeg/include/", "vulkan/"})
+			for l in t.log {fmt.println(l)}
+			fmt.printfln("%d files", n)
+			os.exit(n < 0 || t.failed ? 1 : 0)
+		}
 		if a == "--check" {
 			task_start("Checking", check_all_task)
 			thread_join_task()
@@ -347,6 +358,7 @@ main :: proc() {
 	}
 
 	win_desc := platform.Window_Desc{title = launcher_title("AlbaRecomp"), width = 1240, height = 800, min_width = 960, min_height = 660, background = [3]u8{WIN_BG.r, WIN_BG.g, WIN_BG.b}}
+	context.logger = startup_logger() // (the renderer's reasons when it fails: graphics_check.odin)
 	app, ok := iv.open(win_desc)
 	when ODIN_OS != .Windows {
 		// (the reason in a dialog, a launcher started from a file manager has no terminal; SDL2 offered for installing
@@ -380,7 +392,9 @@ main :: proc() {
 	}
 	g := Gui{s = max(app.window.dpi_scale, 1), win = app.window}
 	font_src = {&lib, &app.renderer, regular, semibold}
+	if bad, why := renderer_failed(&app.renderer, app.report); bad {graphics_failed("no renderer works on this computer", why)} // (graphics_check.odin)
 	fonts_make(&g) // (i18n.odin: with the fallbacks for the chosen language)
+	if g.font == nil || g.small == nil || g.bold == nil || g.big == nil {graphics_failed("its fonts could not be made (the renderer makes no textures)")}
 	shaders_init(&app.renderer, &lib) // the window background, its blurred copy and the glass panels (shaders.odin)
 	defer shaders_destroy(&app.renderer)
 	icon_ren = &app.renderer // (the sidebar's and the headings' icons, the logo: icons.odin)

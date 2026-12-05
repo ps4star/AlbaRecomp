@@ -85,6 +85,10 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 
 **Mega Patch (DLC):** the console versions' DLC (the extra costumes and weapons, Classic Serah included) from Krisan Thyme's **Console Content Patch** (v2.0.1), which is also in the **Final Fantasy XIII2 Mega fix pack** ZIP. Download the ZIP, then press **Import ZIP…** and pick it. Only the DLC is taken from it: the pack's other mods are not used (AlbaRecomp has its own rain fix, see Built-in fixes). The launcher applies the patch to copies of the files it needs, in memory, for the English and Japanese voices both. It keeps only the DLC files (about 12 MB) and serves them to the game next to its own archives, so your game files are not changed and nothing of the mod runs. The patch was made for the Steam version: with other game files the import says so and stops. **Console DLC** then turns it on or off, with no rebuild; it works with the HD textures too. Cross-compiled builds take it along: a Linux ARM64 build in its `mods` folder, and an Android APK carries it inside (Build the APK again after importing).
 
+### Button Icons
+
+**Better Button Icons:** Krisan Thyme's **Console Button Prompts** mod (v2.1, a .7z: [PCGamingWiki](https://community.pcgamingwiki.com/files/file/2870-final-fantasy-xiii-2-console-button-prompts-mod-v21/)) gives the game PlayStation and Xbox 360 button pictures, the Cinematic Action prompts included. **Get** opens its download page; download the .7z, then press **Import 7z…** and pick it. The launcher takes only the two button textures from it (nothing of the mod runs and your game files are not changed). With **Button Icons** On, a PlayStation controller shows its own buttons and any other controller the Xbox 360 ones; with no controller the game's own prompts stay. **Force Console Buttons** picks one kind whatever is plugged in: **Generic Buttons** (the game's own controller pictures), **PS Buttons** or **XB Buttons**. Keyboard prompts are the game's own **On-Screen Button Explanations** setting (Settings in the game).
+
 ### Cutscenes
 
 **Cutscene Colors:** **Corrected** (default) shows the Bink cutscenes with their full range of colour, as they were made; **Original** shows them as the PC release does (dark scenes crushed to black, bright ones blown out). **Brightness**, **Contrast** and **Saturation** (percent; 100 as is) adjust the cutscenes' picture. They take effect the next time the game starts, with no Build needed.
@@ -182,6 +186,8 @@ Every cutscene plays. To skip one, pause during it and choose to skip, as in the
 **Steam Integration:** **On** (default) while Steam is running: achievements unlock on your Steam account, the Steam overlay works (Shift+Tab, and the achievement pop-ups), Steam and Discord show you playing FINAL FANTASY XIII-2, and your saves are kept in step with Steam Cloud. Saves newer in the cloud are copied in when the game starts; saves you make are uploaded. A save it replaces is kept in `save_cloud_backup`, beside the save folder. A save copied by hand into Steam's own save folder (`Steam\userdata\<id>\292140\remote`) is picked up too, even with Steam closed. **Off:** none of this; your saves stay in the launcher's data folder, in `cdrive`. It takes effect the next time you start the game, with no rebuild.
 
 ### Performance
+
+**Frame pacing (Windows):** the frame limiter follows your display's own refreshes, as Windows reports them, and releases one frame per refresh at 60 fps; the game's clock runs by the display's exact rate (59.94 Hz too). This replaces the uneven frame times some drivers gave (NVIDIA's frames came in bursts). The renderer's driver work, submits and presents run on a thread of their own, off the game's main thread.
 
 **Pipeline Build Threads:** how many threads prepare the renderer's graphics pipelines in the background (**Best**, the default, is half your CPU threads, 1 to 8).
 

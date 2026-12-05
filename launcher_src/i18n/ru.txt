@@ -1699,3 +1699,31 @@ Not 16:9: the minimap at the screen's top-right corner; no Build needed
 	Не 16:9: миникарта в правом верхнем углу экрана; сборка не нужна
 Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
 	Не 16:9: миникарта на месте, как при 16:9, вместе с остальным HUD; сборка не нужна
+Choose a mod's .zip or .7z (HD Fonts and GUI standalone, the Mega Patch, Console Button Prompts' .7z, a translation)
+	Выберите .zip или .7z мода (HD Fonts and GUI standalone, Mega Patch, .7z Console Button Prompts, перевод)
+(no folders or mod archives here)
+	(здесь нет папок и архивов модов)
+Import 7z Again…
+	Импортировать 7z снова…
+Import 7z…
+	Импортировать 7z…
+Get opens the mod's page (PCGamingWiki: Console Button Prompts v2.1); Import 7z… takes its button icons
+	«Скачать» открывает страницу мода (PCGamingWiki: Console Button Prompts v2.1); «Импортировать 7z…» берёт из него значки кнопок
+A PlayStation controller: its buttons; any other: Xbox 360 buttons; none: the game's own prompts
+	Контроллер PlayStation: его кнопки; любой другой: кнопки Xbox 360; нет контроллера: подсказки самой игры
+By the controller plugged in
+	По подключённому контроллеру
+%s is not a mod this launcher imports (for Better Button Icons: FFXIII-2 - Console Button Prompts (v2.1).7z).
+	%s — не мод, который импортирует этот лаунчер (для улучшенных значков кнопок: FFXIII-2 - Console Button Prompts (v2.1).7z).
+%s's system.win32.%s is %d bytes, not %d: not the version this launcher knows (v2.1). Get it with Get.
+	В %s файл system.win32.%s занимает %d байт, а не %d: это не та версия, которую знает лаунчер (v2.1). Скачайте её кнопкой «Скачать».
+Unpacking %s
+	Распаковка %s
+Cannot unpack %s from %s (packed in a way the launcher cannot read, or damaged).
+	Не удаётся распаковать %s из %s (упакован способом, который лаунчер не читает, или повреждён).
+%s is damaged (%s).
+	%s повреждён (%s).
+%s, %s: the %s icons
+	%s, %s: значки %s
+Better Button Icons imported into %s. It is On: with a PlayStation controller the game shows its buttons, with any other the Xbox 360 ones (the Cinematic Action prompts too); with none, the game's own prompts.
+	Улучшенные значки кнопок импортированы в %s. Они включены: с контроллером PlayStation игра показывает его кнопки, с любым другим — кнопки Xbox 360 (и в Cinematic Action); без контроллера — подсказки самой игры.

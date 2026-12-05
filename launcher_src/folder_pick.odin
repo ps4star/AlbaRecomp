@@ -58,7 +58,7 @@ pick_title :: proc() -> string {
 	case .Saves:
 		return "Choose a folder with save files (.dat)"
 	case .Zip:
-		return ALBA ? "Choose a mod's .zip (HD Fonts and GUI standalone, the Mega Patch, a translation)" : "Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)"
+		return ALBA ? "Choose a mod's .zip or .7z (HD Fonts and GUI standalone, the Mega Patch, Console Button Prompts' .7z, a translation)" : "Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)"
 	case .Export:
 		return "Choose a folder for the game's text (Export Text: a translation pack to start from)"
 	case .Game:
@@ -82,7 +82,7 @@ zip_start_dir :: proc() -> string {
 browse :: proc(w: ^platform.Window) {
 	when ODIN_OS == .Windows {
 		if pick_kind == .Zip {
-			if p, picked := platform.pick_open_file(w, pick_title(), zip_start_dir(), "Mod archives (.zip, .rar)", "*.zip;*.rar"); picked {use_picked(p)}
+			if p, picked := platform.pick_open_file(w, pick_title(), zip_start_dir(), "Mod archives (.zip, .rar, .7z)", "*.zip;*.rar;*.7z"); picked {use_picked(p)}
 			return
 		}
 		if p, picked := platform.pick_folder(w, pick_title()); picked {use_picked(p)}
@@ -131,7 +131,7 @@ desktop_folder_dialog :: proc() -> (path: string, has_tool: bool) {
 	when ODIN_OS == .Darwin { 	// (macOS: Finder's own folder / file dialog, through AppleScript)
 		q, _ := strings.replace_all(start, `\`, `\\`, context.temp_allocator) // (inside an AppleScript string)
 		q, _ = strings.replace_all(q, `"`, `\"`, context.temp_allocator)
-		what := zip ? `choose file of type {"zip", "public.zip-archive", "rar", "com.rarlab.rar-archive"} with prompt "` : `choose folder with prompt "`
+		what := zip ? `choose file of type {"zip", "public.zip-archive", "rar", "com.rarlab.rar-archive", "7z", "org.7-zip.7-zip-archive"} with prompt "` : `choose folder with prompt "`
 		script := strings.concatenate({`POSIX path of (`, what, title, `" default location POSIX file "`, q, `")`}, context.temp_allocator)
 		tools := [][]string{{"/usr/bin/osascript", "-e", script}}
 	} else {
@@ -142,9 +142,9 @@ desktop_folder_dialog :: proc() -> (path: string, has_tool: bool) {
 		}
 		if zip {
 			tools = [][]string {
-			{"zenity", "--file-selection", "--file-filter=Mod archives | *.zip *.ZIP *.rar *.RAR", strings.concatenate({"--title=", title}, context.temp_allocator), strings.concatenate({"--filename=", start, "/"}, context.temp_allocator)},
-			{"kdialog", "--getopenfilename", start, "*.zip *.ZIP *.rar *.RAR|Mod archives", "--title", title},
-			{"yad", "--file", "--file-filter=Mod archives | *.zip *.ZIP *.rar *.RAR", strings.concatenate({"--title=", title}, context.temp_allocator)},
+			{"zenity", "--file-selection", "--file-filter=Mod archives | *.zip *.ZIP *.rar *.RAR *.7z *.7Z", strings.concatenate({"--title=", title}, context.temp_allocator), strings.concatenate({"--filename=", start, "/"}, context.temp_allocator)},
+			{"kdialog", "--getopenfilename", start, "*.zip *.ZIP *.rar *.RAR *.7z *.7Z|Mod archives", "--title", title},
+			{"yad", "--file", "--file-filter=Mod archives | *.zip *.ZIP *.rar *.RAR *.7z *.7Z", strings.concatenate({"--title=", title}, context.temp_allocator)},
 			}
 		}
 	}
@@ -212,7 +212,7 @@ browser_go :: proc(dir: string) {
 	if pick_kind == .Zip {
 		if list, err := os.read_all_directory_by_path(browser.dir, context.temp_allocator); err == nil {
 			for e in list {
-				if e.type != .Directory && (strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".zip") || strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".rar")) {append(&browser.entries, strings.clone(e.name))}
+				if e.type != .Directory && (strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".zip") || strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".rar") || strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".7z")) {append(&browser.entries, strings.clone(e.name))}
 			}
 		}
 		slice.sort_by(browser.entries[browser.nfolders:], proc(a, b: string) -> bool {return strings.to_lower(a, context.temp_allocator) < strings.to_lower(b, context.temp_allocator)})
@@ -274,7 +274,7 @@ draw_browser :: proc(g: ^Gui, wheel: int) {
 			}
 		}
 	}
-	if len(browser.entries) == 0 {label(g, g.small, pick_kind == .Zip ? "(no folders or ZIP files here)" : "(no folders here)", ui.inset(list, px(g, 12)), FAINT, center = true)}
+	if len(browser.entries) == 0 {label(g, g.small, pick_kind == .Zip ? "(no folders or mod archives here)" : "(no folders here)", ui.inset(list, px(g, 12)), FAINT, center = true)}
 	if chosen != "" {
 		browser.open = false
 		use_picked(chosen)

@@ -1667,3 +1667,31 @@ Not 16:9: the minimap at the screen's top-right corner; no Build needed
 	Nicht 16:9: die Minikarte in der oberen rechten Bildschirmecke; kein Build nötig
 Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
 	Nicht 16:9: die Minikarte an ihrer 16:9-Position, beim übrigen HUD; kein Build nötig
+Choose a mod's .zip or .7z (HD Fonts and GUI standalone, the Mega Patch, Console Button Prompts' .7z, a translation)
+	Wähle das .zip oder .7z einer Mod (HD Fonts and GUI standalone, der Mega Patch, das .7z von Console Button Prompts, eine Übersetzung)
+(no folders or mod archives here)
+	(hier keine Ordner oder Mod-Archive)
+Import 7z Again…
+	7z erneut importieren…
+Import 7z…
+	7z importieren…
+Get opens the mod's page (PCGamingWiki: Console Button Prompts v2.1); Import 7z… takes its button icons
+	Abrufen öffnet die Seite der Mod (PCGamingWiki: Console Button Prompts v2.1); 7z importieren… übernimmt ihre Tastensymbole
+A PlayStation controller: its buttons; any other: Xbox 360 buttons; none: the game's own prompts
+	Ein PlayStation-Controller: seine Tasten; jeder andere: Xbox-360-Tasten; keiner: die eigenen Hinweise des Spiels
+By the controller plugged in
+	Nach dem angeschlossenen Controller
+%s is not a mod this launcher imports (for Better Button Icons: FFXIII-2 - Console Button Prompts (v2.1).7z).
+	%s ist keine Mod, die dieser Launcher importiert (für Bessere Tastensymbole: FFXIII-2 - Console Button Prompts (v2.1).7z).
+%s's system.win32.%s is %d bytes, not %d: not the version this launcher knows (v2.1). Get it with Get.
+	In %s ist system.win32.%s %d Bytes groß, nicht %d: nicht die Version, die dieser Launcher kennt (v2.1). Hol sie mit Abrufen.
+Unpacking %s
+	%s wird entpackt
+Cannot unpack %s from %s (packed in a way the launcher cannot read, or damaged).
+	%s kann nicht aus %s entpackt werden (auf eine Art gepackt, die der Launcher nicht lesen kann, oder beschädigt).
+%s is damaged (%s).
+	%s ist beschädigt (%s).
+%s, %s: the %s icons
+	%s, %s: die %s-Symbole
+Better Button Icons imported into %s. It is On: with a PlayStation controller the game shows its buttons, with any other the Xbox 360 ones (the Cinematic Action prompts too); with none, the game's own prompts.
+	Bessere Tastensymbole wurden nach %s importiert. Sie sind an: mit einem PlayStation-Controller zeigt das Spiel dessen Tasten, mit jedem anderen die der Xbox 360 (auch bei den Cinematic Actions); ohne Controller die eigenen Hinweise des Spiels.

@@ -70,6 +70,8 @@ alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	// Features & Mods: the 4K GUI textures (this computer's folder: not for a cross-compiled game) and the Boosters
 	if spec.cross == nil && hd_ready() {hd_cfg_line(b)} // (the FF XIII-2 HD mod's archives and/or the 4K GUI textures: one folder, one switch)
 	mp_cfg_line(b, spec) // (Features & Mods > Console DLC: megapatch.odin -- this computer's folder, a Linux ARM64 build's own)
+	if spec.cross == nil {bb_cfg_line(b)} // (Features & Mods > Better Button Icons: buttons.odin -- this computer's folder)
+	force_buttons_cfg_line(b) // (Force Console Buttons: every build's)
 	if s.boost {fmt.sbprintf(b, "XRC_BOOST=1\n")}
 	// Options > FPS over 60 (and Uncapped: the display's rate): a 60 build, the rate here -- ovr_alba.c alba_rate; every screen at it
 	if s.fps == FPS_VSYNC {fmt.sbprintf(b, "XRC_FPS=vsync\n")} else if s.fps > 60 {fmt.sbprintf(b, "XRC_FPS=%d\n", s.fps)}

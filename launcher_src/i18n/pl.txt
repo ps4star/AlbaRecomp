@@ -1689,3 +1689,31 @@ Not 16:9: the minimap at the screen's top-right corner; no Build needed
 	Inne niż 16:9: minimapa w prawym górnym rogu ekranu; budowanie niepotrzebne
 Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
 	Inne niż 16:9: minimapa na miejscu z 16:9, razem z resztą HUD; budowanie niepotrzebne
+Choose a mod's .zip or .7z (HD Fonts and GUI standalone, the Mega Patch, Console Button Prompts' .7z, a translation)
+	Wybierz plik .zip lub .7z moda (HD Fonts and GUI standalone, Mega Patch, plik .7z Console Button Prompts, tłumaczenie)
+(no folders or mod archives here)
+	(brak tu folderów i archiwów modów)
+Import 7z Again…
+	Importuj 7z ponownie…
+Import 7z…
+	Importuj 7z…
+Get opens the mod's page (PCGamingWiki: Console Button Prompts v2.1); Import 7z… takes its button icons
+	Pobierz otwiera stronę moda (PCGamingWiki: Console Button Prompts v2.1); Importuj 7z… bierze z niego ikony przycisków
+A PlayStation controller: its buttons; any other: Xbox 360 buttons; none: the game's own prompts
+	Kontroler PlayStation: jego przyciski; każdy inny: przyciski Xbox 360; brak: własne podpowiedzi gry
+By the controller plugged in
+	Według podłączonego kontrolera
+%s is not a mod this launcher imports (for Better Button Icons: FFXIII-2 - Console Button Prompts (v2.1).7z).
+	%s nie jest modem, który ten launcher importuje (dla Lepszych ikon przycisków: FFXIII-2 - Console Button Prompts (v2.1).7z).
+%s's system.win32.%s is %d bytes, not %d: not the version this launcher knows (v2.1). Get it with Get.
+	W %s plik system.win32.%s ma %d bajtów, a nie %d: to nie wersja znana temu launcherowi (v2.1). Pobierz ją przyciskiem Pobierz.
+Unpacking %s
+	Rozpakowywanie %s
+Cannot unpack %s from %s (packed in a way the launcher cannot read, or damaged).
+	Nie można rozpakować %s z %s (spakowany w sposób, którego launcher nie odczyta, lub uszkodzony).
+%s is damaged (%s).
+	%s jest uszkodzony (%s).
+%s, %s: the %s icons
+	%s, %s: ikony %s
+Better Button Icons imported into %s. It is On: with a PlayStation controller the game shows its buttons, with any other the Xbox 360 ones (the Cinematic Action prompts too); with none, the game's own prompts.
+	Lepsze ikony przycisków zaimportowano do %s. Są włączone: z kontrolerem PlayStation gra pokazuje jego przyciski, z każdym innym przyciski Xbox 360 (także w Cinematic Actions); bez kontrolera własne podpowiedzi gry.

@@ -493,7 +493,7 @@ cfg_text :: proc() -> string {
 // language.txt only when it is one of its languages. Everything else in the data folder goes: unpacked sources,
 // objects, tools, the HD import, Wine, a player's own ffmpeg/ ... -- and beside the launcher, the files the launcher and
 // the game write there (clear_beside): never anything else of that folder (it is often Downloads, or the player's own).
-DATA_KEEP :: [?]string{"cdrive", "android_key.bin", "android_cert.der", "mod_src"} // (mod_src: the Mega Patch's DLC, imported from the player's ZIP)
+DATA_KEEP :: [?]string{"cdrive", "android_key.bin", "android_cert.der", "mod_src", BB_DIR} // (mod_src: the Mega Patch's DLC, imported from the player's ZIP; BB_DIR: the button icons cut from the player's 7z)
 
 wipe_data_dir :: proc(t: ^Task) -> bool {
 	list, err := os.read_all_directory_by_path(data_dir, context.temp_allocator)

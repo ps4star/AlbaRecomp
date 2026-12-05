@@ -1737,3 +1737,31 @@ Not 16:9: the minimap at the screen's top-right corner; no Build needed
 	非 16:9：小地圖位於螢幕右上角；不需要「建置」
 Not 16:9: the minimap in its 16:9 place, with the rest of the HUD; no Build needed
 	非 16:9：小地圖與其餘 HUD 一起保持 16:9 位置；不需要「建置」
+Choose a mod's .zip or .7z (HD Fonts and GUI standalone, the Mega Patch, Console Button Prompts' .7z, a translation)
+	選擇模組的 .zip 或 .7z（HD Fonts and GUI standalone、Mega Patch、Console Button Prompts 的 .7z、翻譯）
+(no folders or mod archives here)
+	（此處沒有資料夾或模組壓縮檔）
+Import 7z Again…
+	重新匯入 7z…
+Import 7z…
+	匯入 7z…
+Get opens the mod's page (PCGamingWiki: Console Button Prompts v2.1); Import 7z… takes its button icons
+	「取得」開啟模組頁面（PCGamingWiki：Console Button Prompts v2.1）；「匯入 7z…」取用其按鈕圖示
+A PlayStation controller: its buttons; any other: Xbox 360 buttons; none: the game's own prompts
+	PlayStation 控制器：其按鈕；其他控制器：Xbox 360 按鈕；無控制器：遊戲本身的提示
+By the controller plugged in
+	依已連接的控制器
+%s is not a mod this launcher imports (for Better Button Icons: FFXIII-2 - Console Button Prompts (v2.1).7z).
+	%s 不是本啟動器可匯入的模組（Better Button Icons 需要：FFXIII-2 - Console Button Prompts (v2.1).7z）。
+%s's system.win32.%s is %d bytes, not %d: not the version this launcher knows (v2.1). Get it with Get.
+	%s 中的 system.win32.%s 為 %d 位元組，而非 %d：不是本啟動器認得的版本（v2.1）。請用「取得」下載。
+Unpacking %s
+	正在解壓縮 %s
+Cannot unpack %s from %s (packed in a way the launcher cannot read, or damaged).
+	無法解壓縮 %s（來自 %s；壓縮方式啟動器無法讀取，或已損毀）。
+%s is damaged (%s).
+	%s 已損毀（%s）。
+%s, %s: the %s icons
+	%s、%s：%s 圖示
+Better Button Icons imported into %s. It is On: with a PlayStation controller the game shows its buttons, with any other the Xbox 360 ones (the Cinematic Action prompts too); with none, the game's own prompts.
+	Better Button Icons 已匯入到 %s。已開啟：接 PlayStation 控制器時遊戲顯示其按鈕，接其他控制器時顯示 Xbox 360 按鈕（Cinematic Action 也一樣）；沒有控制器時為遊戲本身的提示。

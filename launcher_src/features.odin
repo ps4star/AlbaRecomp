@@ -88,7 +88,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	boost_keys := boost_key_list()
 	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 4 + 3 + (settings.boost ? 1 + len(boost_keys) : 1) // (Boosters: the switch, and with it on the keys; Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 4; Button Icons: 3)
 	nsect := 6
-	when ALBA {nrows = 2 + 3 + 4 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 4} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
+	when ALBA {nrows = 2 + 3 + 4 + 3 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 5} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
 	// the card as tall as its rows; taller than the tab, it fills the tab and scrolls (the wheel over it, or its scroll
 	// bar), as the Options tab does
 	// (measured: the height the rows took last frame -- a count kept by hand fell behind the sections added since; the count
@@ -305,6 +305,32 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 				}
 				note_text(g, a.tip, {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
 			}
+		}
+		section(g, oi, &row, &first, "Button Icons")
+		{ // (XIII-2's Console Button Prompts mod, a .7z: its button and Cinematic Action textures cut from it -- buttons.odin bb_import_7z;
+			// the runtime picks by the controller plugged in. No Keyboard choice: XIII-2's own option is not forced -- hle_d3d9.c bbi_set)
+			ready := bb_ready()
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Better Button Icons:")
+			gw := px(g, 80)
+			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - px(g, 8), ctrl.h}, ready ? "Import 7z Again…" : "Import 7z…", active) {browse_for_hd_zip(w)}
+			if button(g, {ctrl.x + ctrl.w - gw, ctrl.y, gw, ctrl.h}, "Get") {bb_open_page()}
+			note_text(g, ready ? "Imported: PlayStation and Xbox 360 icons" : "Get opens the mod's page (PCGamingWiki: Console Button Prompts v2.1); Import 7z… takes its button icons", note, DIM)
+			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Button Icons:")
+			if on, ch := toggle(g, ctrl, ready && settings.button_icons, active && ready); ch && ready {settings.button_icons = on; changed = true}
+			note_text(g, !ready ? "Import the mod first" : settings.button_icons ? "A PlayStation controller: its buttons; any other: Xbox 360 buttons; none: the game's own prompts" : "The game's own prompts (as its settings say)", note, DIM)
+			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Force Console Buttons:")
+			ids := [4]int{0, 2, 3, 4} // (FORCE_BUTTON_IDS without Keyboard)
+			names: [4]string
+			for id, i in ids {names[i] = FORCE_BUTTON_NAMES[id]}
+			fsel := 0
+			for id, i in ids {if id == settings.force_buttons {fsel = i}}
+			if n, ch := dropdown(g, "force_buttons", ctrl, names[:], fsel, active = active); ch {settings.force_buttons = ids[n]; changed = true; fsel = n}
+			fnote := "By the controller plugged in"
+			switch ids[fsel] {
+			case 2: fnote = "Always the game's own controller buttons"
+			case 3, 4: fnote = ready ? "Always these, whatever is plugged in" : "Import the mod above for these icons (else the game's own)"
+			}
+			note_text(g, fnote, note, DIM)
 		}
 	} else {
 	names := LANGUAGES

@@ -129,40 +129,79 @@ decode :: proc(src: []u8, out: []u8) -> bool {
 }
 
 @(private)
-decode_raw :: proc(src: []u8, out: []u8, lc, lp, pb: uint) -> bool #no_bounds_check {
-	d := new(Dec)
-	defer free(d)
-	lit := make([]u16, 0x300 << (lc + lp))
-	defer delete(lit)
-	{
-		p := ([^]u16)(&d.is_match)
-		n := (size_of(Dec) - offset_of(Dec, is_match)) / 2
-		for i in 0 ..< n {p[i] = PROB_INIT}
-		for &v in lit {v = PROB_INIT}
-	}
+decode_raw :: proc(src: []u8, out: []u8, lc, lp, pb: uint) -> bool {
+	z: Lz
+	defer lz_free(&z)
+	lz_props(&z, lc, lp, pb)
+	lz_reset(&z)
+	if !lz_coder(&z, src) {return false}
+	ok, end := lz_run(&z, out, 0, len(out))
+	_ = end
+	return ok && !z.d.bad
+}
+
+// the decoder's state kept between calls: LZMA2 decodes chunk after chunk into one output, each chunk a new range coder,
+// the probabilities and the state kept unless the chunk resets them
+@(private)
+Lz :: struct {
+	d:                      ^Dec,
+	lit:                    []u16,
+	lc, lp, pb:             uint,
+	rep0, rep1, rep2, rep3: u32,
+	state:                  u32,
+	dict_start:             int, // (the output's position of the last dictionary reset: nothing before it is matched)
+}
+@(private)
+lz_free :: proc(z: ^Lz) {if z.d != nil {free(z.d)}; delete(z.lit); z^ = {}}
+@(private)
+lz_props :: proc(z: ^Lz, lc, lp, pb: uint) {
+	if z.d == nil {z.d = new(Dec)}
+	if len(z.lit) != 0x300 << (lc + lp) {delete(z.lit); z.lit = make([]u16, 0x300 << (lc + lp))}
+	z.lc, z.lp, z.pb = lc, lp, pb
+}
+@(private)
+lz_reset :: proc(z: ^Lz) {
+	p := ([^]u16)(&z.d.is_match)
+	n := (size_of(Dec) - offset_of(Dec, is_match)) / 2
+	for i in 0 ..< n {p[i] = PROB_INIT}
+	for &v in z.lit {v = PROB_INIT}
+	z.rep0, z.rep1, z.rep2, z.rep3, z.state = 0, 0, 0, 0, 0
+}
+// a new range coder on src (its first 5 bytes)
+@(private)
+lz_coder :: proc(z: ^Lz, src: []u8) -> bool {
+	d := z.d
 	d.src = src
+	d.bad = false
 	if len(src) < 5 || src[0] != 0 {return false}
 	d.range = max(u32)
 	d.code = u32(src[1]) << 24 | u32(src[2]) << 16 | u32(src[3]) << 8 | u32(src[4])
 	d.ip = 5
-	if d.code == d.range {return false}
-
-	size := len(out)
-	op := 0
-	rep0, rep1, rep2, rep3: u32
-	state: u32
-	pb_mask := u32(1) << pb - 1
-	lp_mask := u32(1) << lp - 1
+	return d.code != d.range
+}
+// decodes out[op:size]; false: corrupt. end: the end marker came first (op short of size then)
+@(private)
+lz_run :: proc(z: ^Lz, out: []u8, op_in: int, size: int) -> (ok: bool, end: bool) #no_bounds_check {
+	d := z.d
+	lc := z.lc
+	lit := z.lit
+	op := op_in
+	ds := z.dict_start
+	rep0, rep1, rep2, rep3 := z.rep0, z.rep1, z.rep2, z.rep3
+	state := z.state
+	defer {z.rep0, z.rep1, z.rep2, z.rep3, z.state = rep0, rep1, rep2, rep3, state}
+	pb_mask := u32(1) << z.pb - 1
+	lp_mask := u32(1) << z.lp - 1
 	for op < size {
-		if d.bad {return false}
+		if d.bad {return false, false}
 		ps := u32(op) & pb_mask
 		if bit(d, &d.is_match[state << POS_BITS_MAX + ps]) == 0 {
-			prev: u32 = op > 0 ? u32(out[op - 1]) : 0
+			prev: u32 = op > ds ? u32(out[op - 1]) : 0
 			ls := (u32(op) & lp_mask) << lc + prev >> (8 - lc)
 			probs := raw_data(lit[0x300 * ls:])
 			sym: u32 = 1
 			if state >= 7 {
-				mb := u32(out[op - int(rep0) - 1]) // (rep0 < op: checked when it was set)
+				mb := u32(out[op - int(rep0) - 1]) // (rep0 < op - ds: checked when it was set)
 				for sym < 0x100 {
 					m := (mb >> 7) & 1
 					mb <<= 1
@@ -179,7 +218,7 @@ decode_raw :: proc(src: []u8, out: []u8, lc, lp, pb: uint) -> bool #no_bounds_ch
 		}
 		n: u32
 		if bit(d, &d.is_rep[state]) != 0 {
-			if op == 0 {return false}
+			if op == ds {return false, false}
 			if bit(d, &d.is_rep_g0[state]) == 0 {
 				if bit(d, &d.is_rep0_long[state << POS_BITS_MAX + ps]) == 0 { 	// a "short rep": one byte
 					state = state < 7 ? 9 : 11
@@ -224,12 +263,12 @@ decode_raw :: proc(src: []u8, out: []u8, lc, lp, pb: uint) -> bool #no_bounds_ch
 					dist += tree_rev(d, raw_data(d.align[:]), ALIGN_BITS)
 				}
 			}
-			if dist == max(u32) {break} // the end marker (before the output is full: short)
+			if dist == max(u32) {return op == size, true} // the end marker (before the output is full: short)
 			rep0 = dist
-			if int(rep0) >= op {return false}
+			if int(rep0) >= op - ds {return false, false}
 		}
 		n += MATCH_MIN
-		if int(n) > size - op {return false}
+		if int(n) > size - op {return false, false}
 		from := op - int(rep0) - 1
 		if rep0 >= n { 	// (no overlap: a plain copy)
 			copy(out[op:op + int(n)], out[from:from + int(n)])
@@ -242,5 +281,61 @@ decode_raw :: proc(src: []u8, out: []u8, lc, lp, pb: uint) -> bool #no_bounds_ch
 			}
 		}
 	}
-	return op == size && !d.bad
+	return op == size, false
+}
+
+// Decodes a raw LZMA stream (7-Zip's "LZMA" coder: no header; props: its 5 coder properties) into out, exactly its size
+decode_7z_lzma :: proc(src: []u8, props: []u8, out: []u8) -> bool {
+	if len(props) < 1 {return false}
+	p := u32(props[0])
+	if p >= 9 * 5 * 5 {return false}
+	return decode_raw(src, out, uint(p % 9), uint(p / 9 % 5), uint(p / 45))
+}
+
+// Decodes an LZMA2 stream (xz's and 7-Zip's: chunks, each a control byte) into out, which must be exactly its size
+decode_lzma2 :: proc(src: []u8, out: []u8) -> bool {
+	z: Lz
+	defer lz_free(&z)
+	ip, op := 0, 0
+	have_props := false
+	for {
+		if ip >= len(src) {return false}
+		c := src[ip]
+		ip += 1
+		if c == 0 {return op == len(out)} 	// the end
+		if c == 1 || c == 2 { 	// uncompressed (1: a dictionary reset first)
+			if ip + 2 > len(src) {return false}
+			n := (int(src[ip]) << 8 | int(src[ip + 1])) + 1
+			ip += 2
+			if ip + n > len(src) || op + n > len(out) {return false}
+			if c == 1 {z.dict_start = op}
+			copy(out[op:op + n], src[ip:ip + n])
+			ip += n; op += n
+			continue
+		}
+		if c < 0x80 {return false}
+		if ip + 4 > len(src) {return false}
+		usize := (int(c & 0x1f) << 16 | int(src[ip]) << 8 | int(src[ip + 1])) + 1
+		psize := (int(src[ip + 2]) << 8 | int(src[ip + 3])) + 1
+		ip += 4
+		mode := (c >> 5) & 3
+		if mode >= 2 {
+			if ip >= len(src) {return false}
+			p := u32(src[ip])
+			ip += 1
+			if p >= 9 * 5 * 5 {return false}
+			lc, lp, pb := uint(p % 9), uint(p / 9 % 5), uint(p / 45)
+			if lc + lp > 4 {return false}
+			lz_props(&z, lc, lp, pb)
+			have_props = true
+		}
+		if !have_props {return false}
+		if mode == 3 {z.dict_start = op}
+		if mode >= 1 {lz_reset(&z)}
+		if ip + psize > len(src) || op + usize > len(out) {return false}
+		if !lz_coder(&z, src[ip:ip + psize]) {return false}
+		ok, end := lz_run(&z, out, op, op + usize)
+		if !ok || end || z.d.bad {return false}
+		ip += psize; op += usize
+	}
 }

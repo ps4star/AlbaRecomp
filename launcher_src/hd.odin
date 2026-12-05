@@ -993,6 +993,11 @@ hd_import_any :: proc(t: ^Task, path: string) {
 		hd_gui_import(t, path, f, files[:], true)
 		return
 	}
+	if n >= 6 && string(sig[:6]) == "7z\xbc\xaf\x27\x1c" { 	// (a 7z: XIII-2's Console Button Prompts -- buttons.odin; nothing else comes as one)
+		os.close(f)
+		when ALBA {bb_import_7z(t, path)} else {logf(t, "%s is a 7z archive: no mod this launcher imports comes as one.", filepath.base(path)); t.failed = true}
+		return
+	}
 	if n >= 4 && sig[0] == 'R' && sig[1] == 'a' && sig[2] == 'r' && sig[3] == '!' {
 		os.close(f)
 		logf(t, "%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and make a ZIP of it, or get the mod again.", filepath.base(path))

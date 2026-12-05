@@ -87,7 +87,7 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 
 ### Button Icons
 
-**Better Button Icons:** Krisan Thyme's **Console Button Prompts** mod (v2.1, a .7z: [PCGamingWiki](https://community.pcgamingwiki.com/files/file/2870-final-fantasy-xiii-2-console-button-prompts-mod-v21/)) gives the game PlayStation and Xbox 360 button pictures, the Cinematic Action prompts included. **Get** opens its download page; download the .7z, then press **Import 7z…** and pick it. The launcher takes only the two button textures from it (nothing of the mod runs and your game files are not changed). With **Button Icons** On, a PlayStation controller shows its own buttons and any other controller the Xbox 360 ones; with no controller the game's own prompts stay. **Force Console Buttons** picks one kind whatever is plugged in: **Generic Buttons** (the game's own controller pictures), **PS Buttons** or **XB Buttons**. Keyboard prompts are the game's own **On-Screen Button Explanations** setting (Settings in the game).
+**Better Button Icons:** Krisan Thyme's **Console Button Prompts** mod (v2.1, a .7z: [PCGamingWiki](https://community.pcgamingwiki.com/files/file/2870-final-fantasy-xiii-2-console-button-prompts-mod-v21/)) gives the game PlayStation and Xbox 360 button pictures, the Cinematic Action prompts included. **Get** opens its download page; download the .7z, then press **Import 7z…** and pick it. The launcher takes only the two button textures from it (nothing of the mod runs and your game files are not changed). With **Button Icons** On, a PlayStation controller shows its own buttons, any other controller the Xbox 360 ones, and with no controller the keyboard's keys (the game's On-Screen Button Explanations setting follows). **Force Console Buttons** picks one kind whatever is plugged in: **Keyboard**, **Generic Buttons** (the game's own controller pictures), **PS Buttons** or **XB Buttons**; **Auto** goes by the controllers plugged in.
 
 ### Cutscenes
 
@@ -187,7 +187,7 @@ Every cutscene plays. To skip one, pause during it and choose to skip, as in the
 
 ### Performance
 
-**Frame pacing (Windows):** the frame limiter follows your display's own refreshes, as Windows reports them, and releases one frame per refresh at 60 fps; the game's clock runs by the display's exact rate (59.94 Hz too). This replaces the uneven frame times some drivers gave (NVIDIA's frames came in bursts). The renderer's driver work, submits and presents run on a thread of their own, off the game's main thread.
+**Frame pacing:** at 60 fps on a 60 Hz display the display's VSync paces the game, as in WhiteRecomp: each frame is presented as soon as it is ready and waits for the one before it to be on screen, and the frame limiter holds nothing back. The game's clock runs at the display's exact rate (59.94 Hz too, from Windows). When VSync can't pace the frames, the limiter releases them on the display's refreshes.
 
 **Pipeline Build Threads:** how many threads prepare the renderer's graphics pipelines in the background (**Best**, the default, is half your CPU threads, 1 to 8).
 

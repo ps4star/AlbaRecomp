@@ -308,7 +308,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		}
 		section(g, oi, &row, &first, "Button Icons")
 		{ // (XIII-2's Console Button Prompts mod, a .7z: its button and Cinematic Action textures cut from it -- buttons.odin bb_import_7z;
-			// the runtime picks by the controller plugged in. No Keyboard choice: XIII-2's own option is not forced -- hle_d3d9.c bbi_set)
+			// the runtime picks by the controllers plugged in, and sets the game's own button explanations to match -- hle_d3d9.c bbi_*)
 			ready := bb_ready()
 			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Better Button Icons:")
 			gw := px(g, 80)
@@ -317,16 +317,14 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			note_text(g, ready ? "Imported: PlayStation and Xbox 360 icons" : "Get opens the mod's page (PCGamingWiki: Console Button Prompts v2.1); Import 7z… takes its button icons", note, DIM)
 			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Button Icons:")
 			if on, ch := toggle(g, ctrl, ready && settings.button_icons, active && ready); ch && ready {settings.button_icons = on; changed = true}
-			note_text(g, !ready ? "Import the mod first" : settings.button_icons ? "A PlayStation controller: its buttons; any other: Xbox 360 buttons; none: the game's own prompts" : "The game's own prompts (as its settings say)", note, DIM)
+			note_text(g, !ready ? "Import the mod first" : settings.button_icons ? "No controller: keyboard keys; a PlayStation controller: its buttons; any other: Xbox 360 buttons" : "The game's own prompts (as its settings say)", note, DIM)
 			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Force Console Buttons:")
-			ids := [4]int{0, 2, 3, 4} // (FORCE_BUTTON_IDS without Keyboard)
-			names: [4]string
-			for id, i in ids {names[i] = FORCE_BUTTON_NAMES[id]}
-			fsel := 0
-			for id, i in ids {if id == settings.force_buttons {fsel = i}}
-			if n, ch := dropdown(g, "force_buttons", ctrl, names[:], fsel, active = active); ch {settings.force_buttons = ids[n]; changed = true; fsel = n}
-			fnote := "By the controller plugged in"
-			switch ids[fsel] {
+			names := FORCE_BUTTON_NAMES
+			fsel := clamp(settings.force_buttons, 0, len(names) - 1)
+			if n, ch := dropdown(g, "force_buttons", ctrl, names[:], fsel, active = active); ch {settings.force_buttons = n; changed = true; fsel = n}
+			fnote := "By the controllers plugged in"
+			switch fsel {
+			case 1: fnote = "Always the keyboard's keys"
 			case 2: fnote = "Always the game's own controller buttons"
 			case 3, 4: fnote = ready ? "Always these, whatever is plugged in" : "Import the mod above for these icons (else the game's own)"
 			}

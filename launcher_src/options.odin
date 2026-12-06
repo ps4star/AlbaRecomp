@@ -407,6 +407,11 @@ cfg_import :: proc() {
 		s := strings.trim_space(v)
 		if s == "vsync" || s == "max" {settings.fps = FPS_VSYNC} else if n, nok := num(s); nok {for f in FPS_CHOICES {if n == f {settings.fps = n}}}
 	}
+	if v, ok := kv["XRC_RESOLUTION"]; ok { // (WxH, one of RESOLUTIONS: RecompLauncher's game page)
+		ws, _, hs := strings.partition(strings.trim_space(v), "x")
+		w, wok := num(ws); h, hok := num(hs)
+		if wok && hok {rr := RESOLUTIONS; for r, i in rr {if r.w == w && r.h == h {settings.resolution = i}}}
+	}
 	if v, ok := kv["XRC_VK_ANISO"]; ok {n, _ := num(v); settings.aniso = n >= 2}
 	if v, ok := kv["XRC_VK_HALF_FX"]; ok {n, nok := num(v); settings.fx_full = nok && n == 0}
 	if v, ok := kv["XRC_NO_SHADOWS"]; ok {if flag(v) {settings.shadow_res = 0} else if settings.shadow_res == 0 {settings.shadow_res = 512}} // (Off's maps were 512: game_args)
@@ -414,6 +419,8 @@ cfg_import :: proc() {
 	if v, ok := kv["XRC_VIBRATION"]; ok {settings.vibration = v != "0"}
 	if v, ok := kv["XRC_CUTSCENE_BLUR"]; ok {settings.cutscene_blur = v != "0"}
 	if v, ok := kv["XRC_PAD_ONCE"]; ok {settings.pad_once = flag(v)}
+	if v, ok := kv["XRC_NO_STEAM"]; ok {settings.steam_off = flag(v)} // (these two: RecompLauncher's game page only)
+	if v, ok := kv["XRC_GUEST_2GB"]; ok {settings.memory_2gb = flag(v)}
 	if v, ok := kv["XRC_MOVIE_COLORS"]; ok {s := strings.trim_space(v); settings.movie_colors_orig = s == "original" || s == "0"}
 	pct :: proc(kv: map[string]string, k: string, lo, hi: int, dst: ^int) {if v, ok := kv[k]; ok {if n, nok := strconv.parse_int(strings.trim_space(v)); nok && n >= lo && n <= hi {dst^ = n}}}
 	pct(kv, "XRC_VOL_MUSIC", 0, 200, &settings.vol_music)

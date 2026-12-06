@@ -36,6 +36,7 @@ boost_key_list :: proc() -> [][2]string {
 
 alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	fmt.sbprintf(b, "XRC_GAME_ARGS=%s\n", game_args(s))
+	{rr := RESOLUTIONS; r := rr[clamp(s.resolution, 0, len(rr) - 1)]; fmt.sbprintf(b, "XRC_RESOLUTION=%dx%d\n", r.w, r.h)} // (the same again, alone: RecompLauncher's game page sets it -- the runtime takes it over the -Width= / -Height= above, hle_kernel32.c)
 	fmt.sbprintf(b, "XRC_LANGUAGE=%s\n", tl_language(s, subtitle_for_game(s.subs))) // (Features & Mods > Language: the text -- or the Translation's, translation.odin; the voices are -VoiceJPMode in XRC_GAME_ARGS)
 	// Options > Audio & Controls: Music / Sound Effects / Voices, percent (the sound engine's category volumes: ovr_alba.c)
 	if s.vol_music != 100 {fmt.sbprintf(b, "XRC_VOL_MUSIC=%d\n", s.vol_music)}

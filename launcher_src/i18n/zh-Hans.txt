@@ -991,6 +991,10 @@ Sets the options: 960x540, 60 fps, light graphics
 	设置选项：960x540、60 fps、轻量画面
 Mouse Sensitivity:
 	鼠标灵敏度:
+Field of View:
+	视野:
+The 3D view's field of view, 100% being the game's own: higher shows more, lower zooms in
+	3D 画面的视野：100% 为游戏原本的视野，越高显示越广，越低则拉近
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	使用鼠标时的镜头速度（Android：触摸屏的右侧）
 Console DLC

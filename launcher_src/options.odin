@@ -403,6 +403,7 @@ cfg_import :: proc() {
 	if v, ok := kv["XRC_HDR"]; ok {settings.hdr = flag(v)}
 	if v, ok := kv["XRC_HDR_PEAK"]; ok {if n, nok := num(v); nok && n >= 400 && n <= 4000 {settings.hdr_peak = n}}
 	if v, ok := kv["XRC_HDR_PAPER"]; ok {if n, nok := num(v); nok && n >= 80 && n <= 400 {settings.hdr_paper = n}}
+	if v, ok := kv["XRC_FOV"]; ok {if n, nok := num(v); nok && n >= 80 && n <= 150 {settings.fov = n}}
 	if v, ok := kv["XRC_FPS"]; ok {
 		s := strings.trim_space(v)
 		if s == "vsync" || s == "max" {settings.fps = FPS_VSYNC} else if n, nok := num(s); nok {for f in FPS_CHOICES {if n == f {settings.fps = n}}}

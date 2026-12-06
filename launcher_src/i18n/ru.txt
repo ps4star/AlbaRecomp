@@ -973,6 +973,10 @@ Sets the options: 960x540, 60 fps, light graphics
 	Настраивает параметры: 960x540, 60 fps, облегчённая графика
 Mouse Sensitivity:
 	Чувствительность мыши:
+Field of View:
+	Поле зрения:
+The 3D view's field of view, 100% being the game's own: higher shows more, lower zooms in
+	Поле зрения 3D, 100% — вид самой игры: больше — шире обзор, меньше — приближение
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	Скорость камеры при управлении мышью (Android: правая часть сенсорного экрана)
 Console DLC

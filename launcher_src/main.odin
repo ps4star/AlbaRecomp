@@ -280,9 +280,10 @@ main :: proc() {
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
 		}
-		if a == "--hd-import" { 	// (--hd-import ZIP: Features & Mods > HD Textures' Import, without a window)
+		if a == "--hd-import" || a == "--mp-import" { 	// (--hd-import ZIP: Features & Mods > HD Textures' Import, without a window; --mp-import: the Console DLC row's)
 			zip := ""
-			for b, i in os.args {if b == "--hd-import" && i + 1 < len(os.args) {zip = os.args[i + 1]}}
+			for b, i in os.args {if b == a && i + 1 < len(os.args) {zip = os.args[i + 1]}}
+			when ALBA {mp_intent = a == "--mp-import"}
 			task_start("Checking", check_all_task)
 			thread_join_task()
 			hd_import_start(zip)
@@ -1040,6 +1041,13 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			if n, ch := dropdown(g, "fx_res", ctrl, {"Half (Default)", "Full"}, settings.fx_full ? 1 : 0, active = active); ch {settings.fx_full = n == 1; changed = true; game_changed = true}
 			note_text(g, settings.fx_full ? "Effects as sharp as the rest; costly in battle on integrated GPUs" : "Battle effects cost a quarter of the GPU time, a little softer; no Build needed", note, DIM)
 		}
+		// Depth of Field (XIII-2): Off -- the field, battle and Valhalla depth of field drawn without its blur (XRC_DOF=0 in its
+		// .cfg: no Build needed; hle_d3d9.c dof_bind_for). The cutscenes' own: Cutscene Blur. Also in the game's F1 menu
+		when ALBA {
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Depth of Field:")
+			if on, ch := toggle(g, ctrl, settings.dof, active); ch {settings.dof = on; changed = true; game_changed = true}
+			note_text(g, settings.dof ? "The field and battle blur their backgrounds as the game made them" : "The field and battle drawn sharp (cutscenes: Cutscene Blur); no Build needed", note, DIM)
+		}
 		// Anisotropic Filtering: On -- 16x on every mipmapped texture (XRC_VK_ANISO in its .cfg: no Build needed)
 		{
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Anisotropic Filtering:")
@@ -1148,7 +1156,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 		}
 		// Cutscene Blur: Off -- the real-time cutscenes' depth of field (and XIII's screen blur) not drawn: the scene stays
 		// sharp. XRC_CUTSCENE_BLUR=0 in the .cfg (no Build; XIII: ovr_game.c pfx_dof_on / pfx_blur_on, XIII-2: hle_d3d9.c
-		// cut_sharp_for). Also in the game's F1 menu
+		// dof_bind_for). Also in the game's F1 menu
 		{
 			_, c2, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Cutscene Blur:")
 			if on, ch := toggle(g, c2, settings.cutscene_blur, active); ch {settings.cutscene_blur = on; changed = true; game_changed = true}

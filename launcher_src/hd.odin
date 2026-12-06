@@ -90,10 +90,18 @@ hd_gui_open_page :: proc() {open_url(HD_GUI_URL)}
 // Import (the ZIP chosen: folder_pick.odin)
 @(private = "file")
 hd_zip_path: string
+@(private = "file")
+hd_mp_intent: bool // (picked on the Console DLC row: megapatch.odin mp_intent, taken when the import starts)
 hd_import_start :: proc(zip: string) {
 	delete(hd_zip_path)
 	hd_zip_path = strings.clone(zip)
-	if task_start("HD Textures", proc(t: ^Task) {hd_import_any(t, hd_zip_path)}) {tab = .Home} // (its progress and log: on Home, as a Build's)
+	name := "HD Textures"
+	when ALBA { 	// (the Mega Patch's import has its own name: before, its failures showed as "HD Textures -- failed", 2026-12-06)
+		hd_mp_intent = mp_intent
+		mp_intent = false
+		if hd_mp_intent || mp_looks_like(zip) {name = "Mega Patch (DLC)"}
+	}
+	if task_start(name, proc(t: ^Task) {hd_import_any(t, hd_zip_path)}) {tab = .Home} // (its progress and log: on Home, as a Build's)
 }
 
 // ---------------------------------------------------------------------------------------------- ZIP reading
@@ -980,6 +988,11 @@ draw_hd_discard_confirm :: proc(g: ^Gui) {
 // The import picked (a .zip or a .rar): which mod it is, by its contents -- an hd_textures/hash_database.txt is the
 // HD Fonts and GUI mod's (a RAR5 archive, or a ZIP of the same folder), else the HD Project's ZIP
 hd_import_any :: proc(t: ^Task, path: string) {
+	when ALBA { 	// (the Mega Patch's console DLC, in whichever form it comes: megapatch.odin; the row's intent used once)
+		intent := hd_mp_intent
+		hd_mp_intent = false
+		if mp_try_import(t, path, intent) {return}
+	}
 	f, ferr := os.open(path)
 	if ferr != nil {logf(t, "Cannot open %s.", path); t.failed = true; return}
 	sig: [8]u8
@@ -1007,7 +1020,6 @@ hd_import_any :: proc(t: ^Task, path: string) {
 	if entries, ok := zip_entries(f, context.temp_allocator); ok {
 		when !ALBA {if bb_is_mod(entries[:]) {defer os.close(f); bb_import(t, path, f, entries[:]); return}} // (Better Button Icons: buttons.odin)
 		when ALBA {if hd2_is_mod(entries[:]) {defer os.close(f); hd2_import_task(t, path, f, entries[:]); return}} // (the FF XIII-2 HD mod: hd2.odin)
-		when ALBA {if mp_is_mod(entries[:]) {defer os.close(f); mp_import(t, path, f, entries[:]); return}} // (the Mega Patch's console DLC: megapatch.odin)
 		if tl_is_pack(entries[:]) {defer os.close(f); tl_import(t, path, f, entries[:]); return} // (a translation pack: translation.odin)
 		for e in entries {
 			if strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), "hd_textures/hash_database.txt") {
@@ -1021,7 +1033,7 @@ hd_import_any :: proc(t: ^Task, path: string) {
 	}
 	os.close(f)
 	when ALBA { 	// (XIII-2: the FF XIII-2 HD mod (above) and the 4K GUI mod -- the FF13 HD Project and the button icons are FF13's)
-		logf(t, "%s is neither the FF XIII-2 HD mod (%s) nor the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s). Get their ZIPs with Get.", filepath.base(path), HD_URL, HD_GUI_URL)
+		logf(t, "%s is neither the FF XIII-2 HD mod (%s), the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s), nor the Mega Patch's Console Content Patch. Get their ZIPs with Get.", filepath.base(path), HD_URL, HD_GUI_URL)
 		t.failed = true
 		return
 	}

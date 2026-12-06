@@ -1789,3 +1789,15 @@ Still not there: removing winget's record of it, then installing it again.
 	Его всё ещё нет: удаление записи winget и повторная установка.
 NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5
 	NVIDIA DLSS 4.0 (его первая модель-трансформер, легче для GPU RTX 20 и 30) в родном разрешении; те же файлы, что и у DLSS 4.5
+Depth of Field:
+	Глубина резкости:
+The field and battle blur their backgrounds as the game made them
+	Поле и бои размывают фон, как задумано в игре
+The field and battle drawn sharp (cutscenes: Cutscene Blur); no Build needed
+	Поле и бои отображаются чётко (катсцены: «Размытие в катсценах»); сборка не нужна
+Import failed:
+	Ошибка импорта:
+Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch
+	Выберите .zip (или .7z / .rar) Mega Patch либо Readme.txt распакованного Console Content Patch
+Mod archives (.zip, .rar, .7z), Readme.txt
+	Архивы модов (.zip, .rar, .7z), Readme.txt

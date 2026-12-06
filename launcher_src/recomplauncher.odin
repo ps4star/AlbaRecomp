@@ -144,3 +144,51 @@ rl_play :: proc() {
 	}
 	os.exit(code)
 }
+
+// Under RecompLauncher every key its game page shows (release/recomplauncher.json settings) is in the .cfg with its
+// value: the .cfg writer leaves out the ones at the runtime's own default, and the page reads a key that is not there
+// from the manifest's "defaults" -- which cannot say both "the launcher's default" and "what an absent key means" (TAA
+// picked: only XRC_TAA=1 written, and no choice matched). Every key here is read by its value, never by being there
+// (the in-game menu writes them the same way). Appended after cfg_game_lines; a key already written is left as it is.
+rl_cfg_fill :: proc(b: ^strings.Builder, s: Settings) {
+	if !recomplauncher() {return}
+	have :: proc(b: ^strings.Builder, k: string) -> bool {
+		t := strings.to_string(b^)
+		return strings.has_prefix(t, fmt.tprintf("%s=", k)) || strings.contains(t, fmt.tprintf("\n%s=", k))
+	}
+	put :: proc(b: ^strings.Builder, k, v: string) {if !have(b, k) {fmt.sbprintf(b, "%s=%s\n", k, v)}}
+	put(b, "XRC_FPS", "60")
+	put(b, "XRC_FULLSCREEN", "0")
+	put(b, "XRC_STRETCH", "0")
+	put(b, "XRC_VK_ANISO", "0")
+	put(b, "XRC_UW_HUD", "0")
+	put(b, "XRC_HDR", "0")
+	put(b, "XRC_VK_HALF_FX", "1")
+	put(b, "XRC_CUTSCENE_BLUR", "1")
+	put(b, "XRC_MOVIE_COLORS", "corrected")
+	put(b, "XRC_NO_AUDIO", "0")
+	put(b, "XRC_VOL_MUSIC", "100")
+	put(b, "XRC_VOL_SFX", "100")
+	put(b, "XRC_VOL_VOICE", "100")
+	put(b, "XRC_MOUSE_SENS", "100")
+	put(b, "XRC_VIBRATION", "1")
+	put(b, "XRC_NO_STEAM", "0")
+	put(b, "XRC_GUEST_2GB", "0")
+	put(b, "XRC_PAD_ONCE", "0")
+	when GAME_NAME == "WhiteRecomp" {
+		put(b, "XRC_NO_SHADOWS", "0")
+		put(b, "XRC_MINIMAP_CIRCLE", "0")
+		put(b, "XRC_GUI_SCALE", "100")
+		put(b, "XRC_BETTER_CAMERA", "0")
+		put(b, "XRC_CAMERA_DAMPING", "1")
+		put(b, "XRC_AIRSHIP", "0")
+	}
+	when GAME_NAME == "AlbaRecomp" {put(b, "XRC_DOF", "1"); put(b, "XRC_FOV", "100")}
+	// anti-aliasing: the four keys together (the menu's way: cfg_import). FXAA at quality 1 is Off (XRC_FXAA=1); the
+	// game's own MSAA is XRC_FXAA empty -- no choice of the page's, shown as it is
+	upscaled := have(b, "XRC_DLSS") || have(b, "XRC_FSR") || have(b, "XRC_TAA")
+	put(b, "XRC_FXAA", upscaled ? "0" : s.aa_fxaa ? "1" : "")
+	put(b, "XRC_TAA", "0")
+	put(b, "XRC_FSR", "0")
+	put(b, "XRC_DLSS", "0")
+}

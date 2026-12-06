@@ -483,6 +483,7 @@ cfg_text :: proc() -> string {
 		if sdl := mac_lib("libSDL2-2.0.0.dylib"); sdl != "" {fmt.sbprintf(&b, "XRC_SDL_LIB=%s\n", sdl)}
 	}
 	cfg_game_lines(&b)
+	rl_cfg_fill(&b, settings) // (RecompLauncher: every key of its game page written -- recomplauncher.odin)
 	return strings.to_string(b)
 }
 // ---------------------------------------------------------------------------------------------- a clean data folder

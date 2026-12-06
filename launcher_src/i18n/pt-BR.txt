@@ -1777,3 +1777,15 @@ Still not there: removing winget's record of it, then installing it again.
 	Ainda não está lá: removendo o registro do winget e instalando de novo.
 NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5
 	NVIDIA DLSS 4.0 (seu primeiro modelo transformer, mais leve em GPUs RTX 20 e 30) na resolução nativa; os mesmos arquivos do DLSS 4.5
+Depth of Field:
+	Profundidade de campo:
+The field and battle blur their backgrounds as the game made them
+	O campo e as batalhas desfocam o fundo, como no jogo original
+The field and battle drawn sharp (cutscenes: Cutscene Blur); no Build needed
+	O campo e as batalhas ficam nítidos (cenas: Desfoque nas cenas); não precisa de Build
+Import failed:
+	Falha na importação:
+Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch
+	Escolha o .zip (ou .7z / .rar) do Mega Patch, ou o Readme.txt do Console Content Patch descompactado
+Mod archives (.zip, .rar, .7z), Readme.txt
+	Arquivos de mods (.zip, .rar, .7z), Readme.txt

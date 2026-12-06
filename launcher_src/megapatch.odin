@@ -29,6 +29,7 @@ import "core:strconv"
 import "core:strings"
 import "core:sync"
 import "core:time"
+import "rar5"
 
 MP_MARKER :: "megapatch.txt"
 MP_STAMP :: "sys/debug/version.txt" // (the patched archive's build stamp: not DLC)
@@ -49,70 +50,361 @@ mp_info :: proc(key: string) -> string {
 	return ""
 }
 
-// the ZIP has the Console Content Patch: its archive xdeltas and its wdbpack.bin
-mp_is_mod :: proc(entries: []Zip_Entry) -> bool {
+// the Console Content Patch's files among an archive's (or a folder's): its archive xdeltas and its wdbpack.bin
+mp_is_mod_names :: proc(names: []string) -> bool {
 	x, w := false, false
-	for e in entries {
-		l := strings.to_lower(e.name, context.temp_allocator)
+	for n in names {
+		l := strings.to_lower(n, context.temp_allocator)
 		if strings.has_suffix(l, "white_imgu.win32.xdelta") || strings.has_suffix(l, "white_imgc.win32.xdelta") {x = true}
 		if strings.has_suffix(l, MP_WDB) {w = true}
 	}
 	return x && w
 }
+mp_is_mod :: proc(entries: []Zip_Entry) -> bool {
+	names := make([]string, len(entries), context.temp_allocator)
+	for e, i in entries {names[i] = e.name}
+	return mp_is_mod_names(names)
+}
 
 @(private = "file")
-mp_find :: proc(entries: []Zip_Entry, suffix: string, prefix := "") -> (Zip_Entry, bool) {
-	for e in entries {
-		l := strings.to_lower(e.name, context.temp_allocator)
-		if strings.has_suffix(l, suffix) && strings.has_prefix(l, prefix) {return e, true}
+mp_find :: proc(names: []string, suffix: string, prefix := "") -> (int, bool) {
+	for n, k in names {
+		l := strings.to_lower(n, context.temp_allocator)
+		if strings.has_suffix(l, suffix) && strings.has_prefix(l, prefix) {return k, true}
 	}
-	return {}, false
+	return -1, false
+}
+
+// ---------------------------------------------------------------------------------------------- where the patch comes from
+// 2026-12-06 (a player's import kept failing, shown only as "HD Textures -- failed"): the patch is read from the pack's ZIP
+// as before, or from a RAR 5 or 7z archive, an archive inside the pack's archive, or unpacked (any file of its folder
+// picked, its Readme.txt say). Picked from the Console DLC row (mp_intent), whatever else it is gets said.
+
+mp_intent: bool // (Import ZIP… on the Console DLC row: the file picked is meant to be the Mega Patch -- hd_import_start)
+
+Mp_Src :: struct {
+	kind:    string, // ("ZIP", "RAR", "7z", "folder": for the log)
+	names:   [dynamic]string, // ('/'-separated, as the archive has them; a folder's: relative to dir)
+	f:       ^os.File, // (a ZIP's or a RAR's, open)
+	zip:     []Zip_Entry,
+	rar:     []rar5.Entry,
+	sz:      ^Sz_Archive,
+	szi:     [dynamic]int, // (names[k]: sz.files[szi[k]])
+	sz_fold: int,
+	sz_data: []u8, // (the 7z folder sz_fold unpacked: a 7z's files share one)
+	dir:     string,
+}
+
+@(private = "file")
+mp_src_zip :: proc(f: ^os.File, entries: []Zip_Entry) -> (s: Mp_Src) {
+	s = {kind = "ZIP", f = f, zip = entries, sz_fold = -1}
+	s.names = make([dynamic]string, context.temp_allocator)
+	for e in entries {if !strings.has_suffix(e.name, "/") {append(&s.names, e.name)} else {append(&s.names, "")}}
+	return
+}
+@(private = "file")
+mp_src_rar :: proc(f: ^os.File, entries: []rar5.Entry) -> (s: Mp_Src) {
+	s = {kind = "RAR", f = f, rar = entries, sz_fold = -1}
+	s.names = make([dynamic]string, context.temp_allocator)
+	for e in entries {
+		n, _ := strings.replace_all(e.name, "\\", "/", context.temp_allocator)
+		append(&s.names, e.dir ? "" : n)
+	}
+	return
+}
+@(private = "file")
+mp_src_7z :: proc(a: ^Sz_Archive) -> (s: Mp_Src) {
+	s = {kind = "7z", sz = a, sz_fold = -1}
+	s.names = make([dynamic]string, context.temp_allocator)
+	s.szi = make([dynamic]int, context.temp_allocator)
+	for f, i in a.files {
+		if f.is_dir {continue}
+		n, _ := strings.replace_all(f.name, "\\", "/", context.temp_allocator)
+		append(&s.names, n)
+		append(&s.szi, i)
+	}
+	return
+}
+// the patch unpacked: picked is a file in it (its Readme.txt, an .xdelta) or its folder; that folder and up to three above
+// it are looked through (six levels down, 5000 files at most each) for the patch's files
+@(private = "file")
+mp_src_folder :: proc(picked: string) -> (s: Mp_Src, ok: bool) {
+	d := dir_exists(picked) ? picked : filepath.dir(picked)
+	for _ in 0 ..< 4 {
+		names := make([dynamic]string, context.temp_allocator)
+		count := 0
+		mp_walk(d, "", 0, &names, &count)
+		if mp_is_mod_names(names[:]) {return {kind = "folder", names = names, dir = d, sz_fold = -1}, true}
+		up := filepath.dir(d)
+		if up == d || up == "" || up == "." {break}
+		d = up
+	}
+	return
+}
+@(private = "file")
+mp_walk :: proc(dir, rel: string, depth: int, names: ^[dynamic]string, count: ^int) {
+	if depth > 6 || count^ > 5000 {return}
+	list, err := os.read_all_directory_by_path(dir, context.temp_allocator)
+	if err != nil {return}
+	for e in list {
+		count^ += 1
+		if count^ > 5000 {return}
+		r := rel == "" ? e.name : strings.concatenate({rel, "/", e.name}, context.temp_allocator)
+		if e.type == .Directory {mp_walk(e.fullpath, r, depth + 1, names, count)} else if e.type == .Regular {append(names, r)}
+	}
+}
+@(private = "file")
+mp_src_close :: proc(s: ^Mp_Src) {
+	if s.sz_data != nil {delete(s.sz_data); s.sz_data = nil}
+}
+
+// names[k]'s contents written to dest: "" or why not
+@(private = "file")
+mp_src_get :: proc(s: ^Mp_Src, k: int, dest: string) -> string {
+	unpack_hint :: "unpack the archive (7-Zip, WinRAR) and import the unpacked patch's Readme.txt, or make a ZIP of it"
+	if s.zip != nil {
+		if !zip_extract(s.f, s.zip[k], dest) {return zip_why()}
+		return ""
+	}
+	if s.dir != "" {
+		if err := os.copy_file(dest, pjoin({s.dir, s.names[k]}, context.temp_allocator)); err != nil {return fmt.tprintf("cannot copy %s: %s", s.names[k], os.error_string(err))}
+		return ""
+	}
+	data: []u8
+	owned := false
+	if s.rar != nil {
+		b, ok := rar5.extract(s.f, s.rar[k])
+		if !ok {return fmt.tprintf("%s: %s", rar5.last_error != "" ? rar5.last_error : "damaged", unpack_hint)}
+		data, owned = b, true
+	} else {
+		f := s.sz.files[s.szi[k]]
+		if f.folder != s.sz_fold {
+			mp_src_close(s)
+			s.sz_data = sz_unpack(s.sz, f.folder)
+			s.sz_fold = f.folder
+		}
+		if s.sz_data == nil || f.offset + f.size > u64(len(s.sz_data)) {return fmt.tprintf("packed in a way this launcher cannot read, or damaged: %s", unpack_hint)}
+		data = s.sz_data[f.offset:][:f.size]
+	}
+	defer if owned {delete(data)}
+	if err := os.write_entire_file(dest, data); err != nil {return fmt.tprintf("cannot write %s: %s", dest, os.error_string(err))}
+	return ""
+}
+
+// an archive inside the archive that may be the patch (the pack's own, or a re-upload's): the first .zip / .7z / .rar whose
+// name says Console Content (loose: also Console, Content, DLC or Mega -- only for a file meant to be the patch, so that
+// another mod's archive is never taken for it); -1 if none
+@(private = "file")
+mp_nested :: proc(names: []string, loose: bool) -> int {
+	for n, k in names {
+		l := strings.to_lower(n, context.temp_allocator)
+		if !strings.has_suffix(l, ".zip") && !strings.has_suffix(l, ".7z") && !strings.has_suffix(l, ".rar") {continue}
+		if strings.contains(l, "console content") || (loose && (strings.contains(l, "console") || strings.contains(l, "content") || strings.contains(l, "dlc") || strings.contains(l, "mega"))) {return k}
+	}
+	return -1
+}
+
+// what an archive (or folder) that is not the patch is instead, when it can be told -- for the Console DLC row's import
+@(private = "file")
+mp_describe :: proc(names: []string) -> string {
+	has :: proc(names: []string, suffix: string) -> bool {
+		for n in names {if strings.has_suffix(strings.to_lower(n, context.temp_allocator), suffix) {return true}}
+		return false
+	}
+	if has(names, "ffxiii2_hdproject.exe") {return "It is the FF XIII-2 HD mod: import it on the HD Textures row (Features & Mods > HD Textures > Import ZIP…)."}
+	if has(names, "hd_textures/hash_database.txt") {return "It is the HD Fonts and GUI mod: import it on the 4K GUI row (Features & Mods > HD Textures)."}
+	if has(names, "system.win32.ps3") || has(names, "system.win32.360") {return "It is the Console Button Prompts mod: import it on the Button Icons row."}
+	if has(names, "translation.txt") {return "It is a translation pack: import it on the Language page (Features & Mods > Language)."}
+	cc := false
+	for n in names {if strings.contains(strings.to_lower(n, context.temp_allocator), "console content") {cc = true; break}}
+	if cc {
+		missing := make([dynamic]string, context.temp_allocator)
+		for want in ([?]string{"patch/white_imgu.win32.xdelta", "patch/filelistu.win32.xdelta", "patch/white_imgc.win32.xdelta", "patch/filelistc.win32.xdelta", MP_WDB}) {
+			if !has(names, want) {append(&missing, want)}
+		}
+		return fmt.tprintf("It has a Console Content Patch folder, but without %s: an incomplete copy, or another version than the one this launcher knows (2.0.1). Download the Mega fix pack again.", strings.join(missing[:], ", ", context.temp_allocator))
+	}
+	return "It has neither the Console Content Patch's Mod/Patch/white_imgu.win32.xdelta nor its Mod/Data/db/resident/wdbpack.bin. Pick the Final Fantasy XIII2 Mega fix pack's ZIP (Get), or the Console Content Patch (v2.0.1) alone, as an archive or unpacked (its Readme.txt)."
+}
+
+// The Mega Patch, whichever way it comes: true when path was it (imported, or why not logged), or when it was meant to be
+// (intent: picked on the Console DLC row) and is not -- then what it is instead. false: not the patch, and not meant to
+// be (hd_import_any goes on with the other mods).
+mp_try_import :: proc(t: ^Task, path: string, intent: bool, depth := 0) -> bool {
+	base := filepath.base(path)
+	fail :: proc(t: ^Task, f: string, args: ..any) -> bool {logf(t, f, ..args); t.failed = true; return true}
+	if dir_exists(path) {
+		if s, ok := mp_src_folder(path); ok {mp_import(t, path, &s); return true}
+		return intent ? fail(t, "%s has no Console Content Patch in it (Mod/Patch/white_imgu.win32.xdelta and Mod/Data/db/resident/wdbpack.bin).", path) : false
+	}
+	f, ferr := os.open(path)
+	if ferr != nil {return intent ? fail(t, "Cannot open %s: %s.", path, os.error_string(ferr)) : false}
+	defer os.close(f)
+	sig: [8]u8
+	n, _ := os.read_at(f, sig[:], 0)
+	names: []string
+	s: Mp_Src
+	a: Sz_Archive
+	defer sz_close(&a)
+	is_archive := true
+	if n == 8 && sig == rar5.SIGNATURE {
+		entries, ok := rar5.list(f, context.temp_allocator)
+		if !ok {return intent ? fail(t, "%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged): unpack it with WinRAR or 7-Zip and import the unpacked patch's Readme.txt.", base) : false}
+		s = mp_src_rar(f, entries[:])
+	} else if n >= 6 && string(sig[:6]) == "7z\xbc\xaf\x27\x1c" {
+		if why := sz_open(path, &a); why != "" {return !intent ? false : fail(t, "%s: %s. Unpack it with 7-Zip and import the unpacked patch's Readme.txt (in its Console Content Patch (v2.0.1) folder), or make a ZIP of that folder.", base, why)}
+		s = mp_src_7z(&a)
+	} else if n >= 4 && sig[0] == 'R' && sig[1] == 'a' && sig[2] == 'r' && sig[3] == '!' {
+		return intent ? fail(t, "%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and import the unpacked patch's Readme.txt.", base) : false
+	} else if entries, ok := zip_entries(f, context.temp_allocator); ok {
+		s = mp_src_zip(f, entries[:])
+	} else {
+		is_archive = false
+	}
+	if !is_archive { 	// (a file of the patch unpacked: its folder and those above it looked through)
+		if fs, ok := mp_src_folder(path); ok {mp_import(t, path, &fs); return true}
+		if !intent {return false}
+		if n >= 2 && sig[0] == 'P' && sig[1] == 'K' {return fail(t, "%s is a ZIP whose list of files cannot be read: it is damaged or cut short. Download it again.", base)}
+		return fail(t, "%s is not an archive, and no Console Content Patch is in its folder. Pick the Mega fix pack's ZIP (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch (v2.0.1).", base)
+	}
+	names = s.names[:]
+	if mp_is_mod_names(names) {mp_import(t, path, &s); return true}
+	if k := mp_nested(names, intent); k >= 0 && depth == 0 {
+		ext := strings.to_lower(filepath.ext(names[k]), context.temp_allocator)
+		dest := mp_src_dir()
+		if !make_dirs(dest) {return fail(t, "Cannot make %s.", dest)}
+		inner := pjoin({dest, strings.concatenate({"nested", ext}, context.temp_allocator)})
+		defer _ = os.remove(inner)
+		set_status(t, 0, "Mega Patch (DLC): unpacking %s from %s", filepath.base(names[k]), base)
+		if why := mp_src_get(&s, k, inner); why != "" {mp_src_close(&s); return fail(t, "Cannot unpack %s from %s: %s.", names[k], base, why)}
+		mp_src_close(&s)
+		logf(t, "(The patch is in %s, inside %s: read from there.)", filepath.base(names[k]), base)
+		if mp_try_import(t, inner, intent, depth + 1) {return true}
+	}
+	mp_src_close(&s)
+	if !intent {return false}
+	return fail(t, "%s is not the Mega Patch (the Console Content Patch). %s", base, mp_describe(names))
+}
+
+// (the task's name, before it starts: "Mega Patch (DLC)" when path is plainly the patch -- its archive's list, or its
+// folder; a 7z is only read whole by the import itself)
+mp_looks_like :: proc(path: string) -> bool {
+	if dir_exists(path) {_, ok := mp_src_folder(path); return ok}
+	f, err := os.open(path)
+	if err != nil {return false}
+	defer os.close(f)
+	sig: [8]u8
+	n, _ := os.read_at(f, sig[:], 0)
+	s: Mp_Src
+	if n == 8 && sig == rar5.SIGNATURE {
+		entries, ok := rar5.list(f, context.temp_allocator)
+		if !ok {return false}
+		s = mp_src_rar(f, entries[:])
+	} else if n >= 6 && string(sig[:6]) == "7z\xbc\xaf\x27\x1c" {
+		return false
+	} else if entries, ok := zip_entries(f, context.temp_allocator); ok {
+		s = mp_src_zip(f, entries[:])
+	} else {
+		_, fok := mp_src_folder(path)
+		return fok
+	}
+	return mp_is_mod_names(s.names[:]) || mp_nested(s.names[:], false) >= 0
+}
+
+// the reason the last import failed, for the Console DLC row ("" : it did not, or none ran)
+@(private = "file")
+mp_fail_mutex: sync.Mutex
+@(private = "file")
+mp_fail_text: string
+mp_import_failed :: proc() -> string {
+	sync.mutex_lock(&mp_fail_mutex)
+	defer sync.mutex_unlock(&mp_fail_mutex)
+	return strings.clone(mp_fail_text, context.temp_allocator)
+}
+@(private = "file")
+mp_set_failed :: proc(t: ^Task) {
+	why := ""
+	if t.failed && !cancelled(t) {
+		sync.mutex_lock(&t.mutex)
+		for i := len(t.log) - 1; i >= 0; i -= 1 {if l := t.log[i]; l != "" && !strings.has_prefix(l, "(") {why = strings.clone(l); break}}
+		sync.mutex_unlock(&t.mutex)
+	}
+	sync.mutex_lock(&mp_fail_mutex)
+	delete(mp_fail_text)
+	mp_fail_text = why
+	sync.mutex_unlock(&mp_fail_mutex)
 }
 
 // ---------------------------------------------------------------------------------------------- import
 
-mp_import :: proc(t: ^Task, path: string, f: ^os.File, entries: []Zip_Entry) {
+MP_NEEDS_BYTES :: u64(300 << 20) // (free space beside the launcher's data: the DLC files kept, the patch's files while it runs)
+
+mp_import :: proc(t: ^Task, path: string, s: ^Mp_Src) {
 	sync.atomic_store(&mp_running, true)
 	defer sync.atomic_store(&mp_running, false)
+	defer mp_set_failed(t)
+	defer mp_src_close(s)
 	set_status(t, 0, "Mega Patch (DLC): reading %s", filepath.base(path))
+	if s.kind != "ZIP" {logf(t, "(The patch read from a %s: %s.)", s.kind, path)}
 	if settings.game_dir == "" {logf(t, "Choose the game's folder first (Home)."); t.failed = true; return}
+	gsys := pjoin({settings.game_dir, "alba_data", "sys"}, context.temp_allocator)
+	if !dir_exists(gsys) {logf(t, "The game's folder (%s) has no alba_data/sys: choose the FINAL FANTASY XIII-2 folder on Home.", settings.game_dir); t.failed = true; return}
 	dest := mp_src_dir()
+	if !make_dirs(dest) {logf(t, "Cannot make %s.", dest); t.failed = true; return}
+	if free, ok := disk_free(dest); ok && free < MP_NEEDS_BYTES {
+		logf(t, "Only %d MB are free on the drive of %s: the import needs about %d MB there. Free some space and Import again.", free >> 20, dest, MP_NEEDS_BYTES >> 20)
+		t.failed = true
+		return
+	}
 	work := pjoin({dest, "work"})
 	clear_dir(work)
 	if !make_dirs(work) {logf(t, "Cannot make %s.", work); t.failed = true; return}
 	defer clear_dir(work)
 	// (the patch's folder: the one its xdeltas' Patch/ is in -- the wdbpack.bin there, not another mod's)
-	x0, _ := mp_find(entries, "white_imgu.win32.xdelta")
-	if x0.name == "" {x0, _ = mp_find(entries, "white_imgc.win32.xdelta")}
-	root := strings.to_lower(filepath.dir(filepath.dir(x0.name)), context.temp_allocator)
-	wdb, has_wdb := mp_find(entries, MP_WDB, root)
-	if !has_wdb {wdb, has_wdb = mp_find(entries, MP_WDB)}
-	if !has_wdb || !zip_extract(f, wdb, pjoin({work, "wdbpack.bin"})) {logf(t, "Cannot unpack %s from the ZIP: %s.", MP_WDB, zip_why()); t.failed = true; return}
+	names := s.names[:]
+	k0, _ := mp_find(names, "white_imgu.win32.xdelta")
+	if k0 < 0 {k0, _ = mp_find(names, "white_imgc.win32.xdelta")}
+	root := strings.to_lower(filepath.dir(filepath.dir(names[k0])), context.temp_allocator)
+	if root == "." {root = ""}
+	wk, has_wdb := mp_find(names, MP_WDB, root)
+	if !has_wdb {wk, has_wdb = mp_find(names, MP_WDB)}
+	if !has_wdb {logf(t, "%s has no %s.", filepath.base(path), MP_WDB); t.failed = true; return}
+	if why := mp_src_get(s, wk, pjoin({work, "wdbpack.bin"})); why != "" {logf(t, "Cannot unpack %s from %s: %s.", MP_WDB, filepath.base(path), why); t.failed = true; return}
 	regions := make([dynamic]string, context.temp_allocator)
 	total := 0
 	for r, ri in ([2]string{"u", "c"}) {
-		lp := pjoin({settings.game_dir, "alba_data", "sys", fmt.tprintf("filelist%s.win32.bin", r)})
-		ap := pjoin({settings.game_dir, "alba_data", "sys", fmt.tprintf("white_img%s.win32.bin", r)})
+		lp := pjoin({gsys, fmt.tprintf("filelist%s.win32.bin", r)})
+		ap := pjoin({gsys, fmt.tprintf("white_img%s.win32.bin", r)})
 		if !file_exists(lp) || !file_exists(ap) {continue} // (a region the game does not have)
-		xl, ok1 := mp_find(entries, fmt.tprintf("filelist%s.win32.xdelta", r), root)
-		xi, ok2 := mp_find(entries, fmt.tprintf("white_img%s.win32.xdelta", r), root)
-		if !ok1 || !ok2 {logf(t, "The ZIP has no patch for the %s voices' archive: skipped.", r == "u" ? "English" : "Japanese"); continue}
-		xlp, xip := pjoin({work, filepath.base(xl.name)}), pjoin({work, filepath.base(xi.name)})
-		if !zip_extract(f, xl, xlp) || !zip_extract(f, xi, xip) {logf(t, "Cannot unpack the patch from the ZIP: %s.", zip_why()); t.failed = true; return}
+		xl, ok1 := mp_find(names, fmt.tprintf("filelist%s.win32.xdelta", r), root)
+		xi, ok2 := mp_find(names, fmt.tprintf("white_img%s.win32.xdelta", r), root)
+		if !ok1 || !ok2 {logf(t, "(The patch has nothing for the %s voices' archive: skipped.)", r == "u" ? "English" : "Japanese"); continue}
+		xlp, xip := pjoin({work, filepath.base(names[xl])}), pjoin({work, filepath.base(names[xi])})
+		if why := mp_src_get(s, xl, xlp); why != "" {logf(t, "Cannot unpack %s from %s: %s.", names[xl], filepath.base(path), why); t.failed = true; return}
+		if why := mp_src_get(s, xi, xip); why != "" {logf(t, "Cannot unpack %s from %s: %s.", names[xi], filepath.base(path), why); t.failed = true; return}
 		n, ok := mp_region(t, r, ri, lp, ap, xlp, xip, work)
 		if !ok {t.failed = true; return}
 		_ = os.remove(xlp); _ = os.remove(xip)
 		append(&regions, r)
 		total += n
 	}
-	if len(regions) == 0 {logf(t, "No archive of the game's (alba_data/sys/white_imgu or white_imgc) to take the DLC for: is the game's folder right?"); t.failed = true; return}
+	if len(regions) == 0 {
+		if hd_discarded() {
+			logf(t, "The game's original archives (alba_data/sys/white_imgu / white_imgc) were deleted by HD Textures' Discard Old Assets, and the patch is made for them. In Steam: the game's Properties > Installed Files > Verify integrity of game files brings them back; then Import again (and Discard Old Assets again if you like).")
+		} else {
+			logf(t, "%s has no white_imgu.win32.bin / filelistu.win32.bin (nor the Japanese voices' white_imgc / filelistc): is the game's folder right (Home), and are its files all there (Steam: Verify integrity of game files)?", gsys)
+		}
+		t.failed = true
+		return
+	}
 	// (the new import in place of the old one, whole)
 	for name in ([?]string{"dlc_img_u.bin", "dlc_img_u.txt", "dlc_img_c.bin", "dlc_img_c.txt", "wdbpack.bin", MP_MARKER}) {_ = os.remove(pjoin({dest, name}))}
 	for name in ([?]string{"dlc_img_u.bin", "dlc_img_u.txt", "dlc_img_c.bin", "dlc_img_c.txt", "wdbpack.bin"}) {
-		if file_exists(pjoin({work, name})) && os.rename(pjoin({work, name}), pjoin({dest, name})) != nil {logf(t, "Cannot write in %s.", dest); t.failed = true; return}
+		if !file_exists(pjoin({work, name})) {continue}
+		if err := os.rename(pjoin({work, name}), pjoin({dest, name})); err != nil {logf(t, "Cannot write in %s: %s.", dest, os.error_string(err)); t.failed = true; return}
 	}
 	marker := fmt.tprintf("zip=%s\nregions=%s\nentries=%d\n", filepath.base(path), strings.join(regions[:], ",", context.temp_allocator), total)
-	if os.write_entire_file(pjoin({dest, MP_MARKER}), transmute([]u8)marker) != nil {logf(t, "Cannot write in %s.", dest); t.failed = true; return}
+	if err := os.write_entire_file(pjoin({dest, MP_MARKER}), transmute([]u8)marker); err != nil {logf(t, "Cannot write in %s: %s.", dest, os.error_string(err)); t.failed = true; return}
 	settings.megapatch = true
 	save_settings()
 	voices := len(regions) == 2 ? "English and Japanese" : regions[0] == "u" ? "English" : "Japanese"
@@ -156,42 +448,80 @@ Mp_Ctx :: struct {
 	what:  string, // ("English" / "Japanese")
 }
 
+// the game's file rel (alba_data/sys/...) said the way the player knows it
+@(private = "file")
+mp_rel :: proc(p: string) -> string {return fmt.tprintf("alba_data/sys/%s", filepath.base(p))}
+
+// why the game's list (lp) and archive (ap) will not take the patch (xl, xi), from their sizes ("": nothing seen -- the
+// patch's own checks still run): the patch already installed by its own .bat files, or the files changed (another mod's
+// installer) or of another version of the game
+@(private = "file")
+mp_install_why :: proc(what, lp, ap: string, xl, xi: []u8) -> string {
+	lfi, lerr := os.stat(lp, context.temp_allocator)
+	afi, aerr := os.stat(ap, context.temp_allocator)
+	if lerr != nil || aerr != nil {return ""}
+	ls, as := u64(lfi.size), u64(afi.size)
+	lt, lsrc, lok := vcdiff_sizes(xl)
+	it, isrc, iok := vcdiff_sizes(xi)
+	if lok && iok && ls == lt && as == it {
+		return fmt.tprintf("The game's %s voices' files already have the Console Content Patch in them (its own \"- Patch\" .bat files changed %s and %s): the DLC is in the game already, so there is nothing to import. To use the launcher's import instead (the game's own files unchanged, the DLC switchable in Features & Mods), first get the original files back -- in Steam: the game's Properties > Installed Files > Verify integrity of game files -- then Import again.", what, mp_rel(ap), mp_rel(lp))
+	}
+	if iok && as < isrc {return mp_changed_why(ap, fmt.tprintf("%d MB, the patch reads %d MB of it", as >> 20, isrc >> 20))}
+	if lok && ls < lsrc {return mp_changed_why(lp, fmt.tprintf("%d bytes, the patch reads %d", ls, lsrc))}
+	return ""
+}
+@(private = "file")
+mp_changed_why :: proc(p, detail: string) -> string {
+	return fmt.tprintf("The game's %s is not the file the patch was made for (%s): another mod's installer changed it (the Mega Patch's own .bat files, the FF XIII-2 HD mod's own installer, a translation patch...), or it is not the Steam version of the game. In Steam, the game's Properties > Installed Files > Verify integrity of game files brings the original back (the launcher's own imports -- HD Textures, translations, this one -- never change the game's files); then Import again.", mp_rel(p), detail)
+}
+// a failed vcdiff_apply on p (the game's list or archive) said: the game's file is not the patch's, or the patch is damaged
+@(private = "file")
+mp_apply_why :: proc(p, e: string) -> string {
+	if strings.contains(e, "another version of the game") {return mp_changed_why(p, "it does not give what the patch makes")}
+	return fmt.tprintf("The patch for %s cannot be applied: %s. The Mega Patch's archive is damaged or of another kind: download it again.", mp_rel(p), e)
+}
+
 // one region's DLC entries: the patched list and archive (the xdeltas, applied to the install's) against the install's;
 // they go to work/dlc_img_<r>.bin + .txt. Returns how many.
 @(private = "file")
 mp_region :: proc(t: ^Task, r: string, ri: int, lp, ap, xlp, xip, work: string) -> (int, bool) {
 	what := r == "u" ? "English" : "Japanese"
 	orig, oerr := os.read_entire_file(lp, context.temp_allocator)
+	if oerr != nil {logf(t, "Cannot read %s: %s.", lp, os.error_string(oerr)); return 0, false}
 	xl, xerr := os.read_entire_file(xlp, context.temp_allocator)
-	if oerr != nil || xerr != nil {logf(t, "Cannot read %s.", oerr != nil ? lp : xlp); return 0, false}
+	if xerr != nil {logf(t, "Cannot read %s: %s.", xlp, os.error_string(xerr)); return 0, false}
+	xi, ierr := os.read_entire_file(xip, context.allocator)
+	if ierr != nil {logf(t, "Cannot read %s: %s.", xip, os.error_string(ierr)); return 0, false}
+	defer delete(xi)
+	// (the game's files as the patch needs them, by their sizes first: already patched, or changed by another mod)
+	if why := mp_install_why(what, lp, ap, xl, xi); why != "" {log_line(t, why); return 0, false}
 	// the patched list
 	Buf :: struct {src: []u8, out: [dynamic]u8}
 	b := Buf{src = orig, out = make([dynamic]u8, context.temp_allocator)}
 	rd :: proc(pos: u64, buf: []u8, data: rawptr) -> bool {b := (^Buf)(data); if pos + u64(len(buf)) > u64(len(b.src)) {return false}; copy(buf, b.src[pos:]); return true}
 	em :: proc(pos: u64, w: []u8, data: rawptr) -> bool {b := (^Buf)(data); append(&b.out, ..w); return true}
-	if e := vcdiff_apply(xl, rd, em, &b); e != "" {logf(t, "The %s voices' file list (%s) does not take the patch: %s.", what, lp, e); return 0, false}
+	if e := vcdiff_apply(xl, rd, em, &b); e != "" {log_line(t, mp_apply_why(lp, e)); return 0, false}
 	od, e1 := fl2_decrypt(orig)
 	pd, e2 := fl2_decrypt(b.out[:])
-	if e1 != "" || e2 != "" {logf(t, "The %s voices' file list cannot be read: %s.", what, e1 != "" ? e1 : e2); return 0, false}
+	// (the list's patch copies only 32 bytes of the game's: a changed list shows here, not in vcdiff_apply)
+	if e1 != "" {log_line(t, mp_changed_why(lp, e1)); return 0, false}
+	if e2 != "" {logf(t, "The patched %s voices' file list cannot be read (%s): the Mega Patch's archive is damaged or of another kind -- download it again.", what, e2); return 0, false}
 	ol, pl: Fl2_List
-	if e := fl2_parse(od, &ol); e != "" {logf(t, "%s: %s.", lp, e); return 0, false}
-	if e := fl2_parse(pd, &pl); e != "" {logf(t, "The patched file list: %s.", e); return 0, false}
-	if len(ol.entries) != len(pl.entries) {logf(t, "The patched file list has %d entries, the game's %d: not the patch this launcher knows (2.0.1).", len(pl.entries), len(ol.entries)); return 0, false}
+	if e := fl2_parse(od, &ol); e != "" {log_line(t, mp_changed_why(lp, e)); return 0, false}
+	if e := fl2_parse(pd, &pl); e != "" {logf(t, "The patched %s voices' file list cannot be read (%s): the Mega Patch's archive is damaged or of another kind -- download it again.", what, e); return 0, false}
+	if len(ol.entries) != len(pl.entries) {log_line(t, mp_changed_why(lp, fmt.tprintf("it lists %d files, the patch expects %d", len(ol.entries), len(pl.entries)))); return 0, false}
 	// its entries, by where they are in the patched archive
 	ents := make([dynamic]Mp_Ent, context.temp_allocator)
 	for e, i in pl.entries {
 		o := ol.entries[i]
-		if e.code != o.code {logf(t, "The patched file list's entries are not the game's: not the patch this launcher knows (2.0.1)."); return 0, false}
+		if e.code != o.code {log_line(t, mp_changed_why(lp, "its files are not the ones the patch expects")); return 0, false}
 		if e.csize == 0 {continue}
 		meta := e.size != o.size || e.csize != o.csize || e.path != o.path
 		append(&ents, Mp_Ent{lo = e.pos * 2048, hi = e.pos * 2048 + e.csize, olo = o.pos * 2048, idx = i, take = meta})
 	}
 	slice.sort_by(ents[:], proc(a, b: Mp_Ent) -> bool {return a.lo < b.lo})
-	xi, ierr := os.read_entire_file(xip, context.allocator)
-	if ierr != nil {logf(t, "Cannot read %s.", xip); return 0, false}
-	defer delete(xi)
 	src, serr := os.open(ap)
-	if serr != nil {logf(t, "Cannot open %s.", ap); return 0, false}
+	if serr != nil {logf(t, "Cannot open %s: %s.", ap, os.error_string(serr)); return 0, false}
 	defer os.close(src)
 	c := Mp_Ctx{t = t, src = src, ents = ents[:], pass = 1, what = what}
 	defer delete(c.cmp)
@@ -219,7 +549,7 @@ mp_region :: proc(t: ^Task, r: string, ri: int, lp, ap, xlp, xip, work: string) 
 		return !cancelled(c.t)
 	}
 	if e := vcdiff_apply(xi, ard, aem, &c); e != "" {
-		if cancelled(t) {logf(t, "Stopped.")} else {logf(t, "The %s voices' archive (%s) does not take the patch: %s.", what, ap, e)}
+		if cancelled(t) {logf(t, "Stopped.")} else {log_line(t, mp_apply_why(ap, e))}
 		return 0, false
 	}
 	// (the same size and path, other bytes: taken too -- the build stamp excepted; read in a second pass)
@@ -235,7 +565,10 @@ mp_region :: proc(t: ^Task, r: string, ri: int, lp, ap, xlp, xip, work: string) 
 	if again {
 		c.pass, c.cur = 2, 0
 		for &e in ents {if e.take {clear(&e.data)}}
-		if e := vcdiff_apply(xi, ard, aem, &c); e != "" {logf(t, "The %s voices' archive: %s.", what, e); return 0, false}
+		if e := vcdiff_apply(xi, ard, aem, &c); e != "" {
+			if cancelled(t) {logf(t, "Stopped.")} else {log_line(t, mp_apply_why(ap, e))}
+			return 0, false
+		}
 	}
 	pack := make([dynamic]u8, context.allocator)
 	defer delete(pack)
@@ -251,9 +584,11 @@ mp_region :: proc(t: ^Task, r: string, ri: int, lp, ap, xlp, xip, work: string) 
 		n += 1
 	}
 	if n == 0 {logf(t, "The patch changes nothing in the %s voices' archive.", what); return 0, false}
-	if os.write_entire_file(pjoin({work, fmt.tprintf("dlc_img_%s.bin", r)}), pack[:]) != nil || os.write_entire_file(pjoin({work, fmt.tprintf("dlc_img_%s.txt", r)}), idx.buf[:]) != nil {
-		logf(t, "Cannot write in %s.", work)
-		return 0, false
+	for f in ([2]struct {name: string, data: []u8}{{fmt.tprintf("dlc_img_%s.bin", r), pack[:]}, {fmt.tprintf("dlc_img_%s.txt", r), idx.buf[:]}}) {
+		if err := os.write_entire_file(pjoin({work, f.name}, context.temp_allocator), f.data); err != nil {
+			logf(t, "Cannot write %s in %s: %s.", f.name, work, os.error_string(err))
+			return 0, false
+		}
 	}
 	logf(t, "Mega Patch (DLC): %d DLC files for the %s voices.", n, what)
 	return n, true

@@ -215,14 +215,18 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			ready := mp_ready()
 			importing := running && sync.atomic_load(&mp_running)
 			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Mega Patch (DLC):")
-			if button(g, ctrl, ready ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			if button(g, ctrl, ready ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_megapatch(w)}
 			msg := "Import ZIP… takes the console versions' DLC (costumes and weapons) from the Final Fantasy XIII-2 Mega Patch's ZIP -- nothing else of it"
+			failed := !importing ? mp_import_failed() : ""
 			if importing {
 				sync.mutex_lock(&task.mutex)
 				msg = fmt.tprintf("Importing: %s", task.status)
 				sync.mutex_unlock(&task.mutex)
+			} else if failed != "" { // (why the last import failed: all of it in the tooltip, on Home in the log)
+				msg = fmt.tprintf("%s %s", tr("Import failed:"), failed)
+				tooltip_zone(g, "mp_failed", note, failed)
 			} else if ready {msg = fmt.tprintf("Imported from %s; the game's own files are unchanged", mp_info("zip"))}
-			note_text(g, msg, note, importing ? ACCENT : DIM)
+			note_text(g, msg, note, importing ? ACCENT : failed != "" ? WARN : DIM)
 			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Console DLC:")
 			if on, ch := toggle(g, ctrl, ready && settings.megapatch, active && ready); ch && ready {settings.megapatch = on; changed = true}
 			if ready && settings.megapatch && mp_error != "" { // (mp_cfg_line could not apply it: the reason, from its log)

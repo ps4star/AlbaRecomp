@@ -1795,3 +1795,15 @@ Still not there: removing winget's record of it, then installing it again.
 	여전히 없습니다: winget의 기록을 지우고 다시 설치합니다.
 NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5
 	네이티브 해상도의 NVIDIA DLSS 4.0 (첫 트랜스포머 모델, RTX 20·30 GPU에서 더 가벼움); DLSS 4.5와 같은 파일
+Depth of Field:
+	피사계 심도:
+The field and battle blur their backgrounds as the game made them
+	필드와 전투에서 배경을 흐리게 표시합니다(게임 원래대로)
+The field and battle drawn sharp (cutscenes: Cutscene Blur); no Build needed
+	필드와 전투를 선명하게 표시합니다(컷신: 컷신 흐림 효과). 빌드 불필요
+Import failed:
+	가져오기 실패:
+Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch
+	Mega Patch의 .zip(또는 .7z / .rar)이나 압축을 푼 Console Content Patch의 Readme.txt를 선택하세요
+Mod archives (.zip, .rar, .7z), Readme.txt
+	모드 아카이브(.zip, .rar, .7z), Readme.txt

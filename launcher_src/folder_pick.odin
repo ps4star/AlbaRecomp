@@ -58,6 +58,7 @@ pick_title :: proc() -> string {
 	case .Saves:
 		return "Choose a folder with save files (.dat)"
 	case .Zip:
+		if pick_unpacked() {return "Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch"}
 		return ALBA ? "Choose a mod's .zip or .7z (HD Fonts and GUI standalone, the Mega Patch, Console Button Prompts' .7z, a translation)" : "Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)"
 	case .Export:
 		return "Choose a folder for the game's text (Export Text: a translation pack to start from)"
@@ -68,7 +69,12 @@ pick_title :: proc() -> string {
 
 browse_for_game :: proc(w: ^platform.Window) {pick_kind = .Game; pick_saves = false; browse(w)}
 browse_for_saves :: proc(w: ^platform.Window) {pick_kind = .Saves; pick_saves = true; browse(w)}
-browse_for_hd_zip :: proc(w: ^platform.Window) {pick_kind = .Zip; pick_saves = false; browse(w)}
+browse_for_hd_zip :: proc(w: ^platform.Window) {pick_kind = .Zip; pick_saves = false; when ALBA {mp_intent = false}; browse(w)}
+// (picking for the Console DLC row: an unpacked patch's Readme.txt or .xdelta may be chosen too -- megapatch.odin)
+@(private = "file")
+pick_unpacked :: proc() -> bool {when ALBA {return mp_intent} else {return false}}
+// the Console DLC row's Import ZIP…: the same picker, the file meant to be the Mega Patch (also an unpacked one's Readme.txt)
+browse_for_megapatch :: proc(w: ^platform.Window) {when ALBA {pick_kind = .Zip; pick_saves = false; mp_intent = true; browse(w)}}
 browse_for_export :: proc(w: ^platform.Window) {pick_kind = .Export; pick_saves = false; browse(w)}
 
 // where a ZIP is looked for first: Downloads, else home
@@ -82,7 +88,8 @@ zip_start_dir :: proc() -> string {
 browse :: proc(w: ^platform.Window) {
 	when ODIN_OS == .Windows {
 		if pick_kind == .Zip {
-			if p, picked := platform.pick_open_file(w, pick_title(), zip_start_dir(), "Mod archives (.zip, .rar, .7z)", "*.zip;*.rar;*.7z"); picked {use_picked(p)}
+			un := pick_unpacked()
+			if p, picked := platform.pick_open_file(w, pick_title(), zip_start_dir(), un ? "Mod archives (.zip, .rar, .7z), Readme.txt" : "Mod archives (.zip, .rar, .7z)", un ? "*.zip;*.rar;*.7z;*.txt;*.xdelta" : "*.zip;*.rar;*.7z"); picked {use_picked(p)}
 			return
 		}
 		if p, picked := platform.pick_folder(w, pick_title()); picked {use_picked(p)}
@@ -132,6 +139,7 @@ desktop_folder_dialog :: proc() -> (path: string, has_tool: bool) {
 		q, _ := strings.replace_all(start, `\`, `\\`, context.temp_allocator) // (inside an AppleScript string)
 		q, _ = strings.replace_all(q, `"`, `\"`, context.temp_allocator)
 		what := zip ? `choose file of type {"zip", "public.zip-archive", "rar", "com.rarlab.rar-archive", "7z", "org.7-zip.7-zip-archive"} with prompt "` : `choose folder with prompt "`
+		if zip && pick_unpacked() {what = `choose file of type {"zip", "public.zip-archive", "rar", "com.rarlab.rar-archive", "7z", "org.7-zip.7-zip-archive", "txt", "public.plain-text", "xdelta"} with prompt "`}
 		script := strings.concatenate({`POSIX path of (`, what, title, `" default location POSIX file "`, q, `")`}, context.temp_allocator)
 		tools := [][]string{{"/usr/bin/osascript", "-e", script}}
 	} else {
@@ -141,10 +149,11 @@ desktop_folder_dialog :: proc() -> (path: string, has_tool: bool) {
 		{"yad", "--file", "--directory", strings.concatenate({"--title=", title}, context.temp_allocator)},
 		}
 		if zip {
+			pat := pick_unpacked() ? "*.zip *.ZIP *.rar *.RAR *.7z *.7Z *.txt *.TXT *.xdelta" : "*.zip *.ZIP *.rar *.RAR *.7z *.7Z"
 			tools = [][]string {
-			{"zenity", "--file-selection", "--file-filter=Mod archives | *.zip *.ZIP *.rar *.RAR *.7z *.7Z", strings.concatenate({"--title=", title}, context.temp_allocator), strings.concatenate({"--filename=", start, "/"}, context.temp_allocator)},
-			{"kdialog", "--getopenfilename", start, "*.zip *.ZIP *.rar *.RAR *.7z *.7Z|Mod archives", "--title", title},
-			{"yad", "--file", "--file-filter=Mod archives | *.zip *.ZIP *.rar *.RAR *.7z *.7Z", strings.concatenate({"--title=", title}, context.temp_allocator)},
+			{"zenity", "--file-selection", strings.concatenate({"--file-filter=Mod archives | ", pat}, context.temp_allocator), strings.concatenate({"--title=", title}, context.temp_allocator), strings.concatenate({"--filename=", start, "/"}, context.temp_allocator)},
+			{"kdialog", "--getopenfilename", start, strings.concatenate({pat, "|Mod archives"}, context.temp_allocator), "--title", title},
+			{"yad", "--file", strings.concatenate({"--file-filter=Mod archives | ", pat}, context.temp_allocator), strings.concatenate({"--title=", title}, context.temp_allocator)},
 			}
 		}
 	}
@@ -212,7 +221,9 @@ browser_go :: proc(dir: string) {
 	if pick_kind == .Zip {
 		if list, err := os.read_all_directory_by_path(browser.dir, context.temp_allocator); err == nil {
 			for e in list {
-				if e.type != .Directory && (strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".zip") || strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".rar") || strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".7z")) {append(&browser.entries, strings.clone(e.name))}
+				l := strings.to_lower(e.name, context.temp_allocator)
+				ok := strings.has_suffix(l, ".zip") || strings.has_suffix(l, ".rar") || strings.has_suffix(l, ".7z") || (pick_unpacked() && (strings.has_suffix(l, ".txt") || strings.has_suffix(l, ".xdelta")))
+				if e.type != .Directory && ok {append(&browser.entries, strings.clone(e.name))}
 			}
 		}
 		slice.sort_by(browser.entries[browser.nfolders:], proc(a, b: string) -> bool {return strings.to_lower(a, context.temp_allocator) < strings.to_lower(b, context.temp_allocator)})

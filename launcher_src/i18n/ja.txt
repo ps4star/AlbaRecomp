@@ -1815,3 +1815,15 @@ Still not there: removing winget's record of it, then installing it again.
 	まだ見つかりません：winget の記録を削除してから再インストールします。
 NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5
 	ネイティブ解像度の NVIDIA DLSS 4.0（最初の Transformer モデル。RTX 20／30 シリーズでは軽め）。DLSS 4.5 と同じファイル
+Depth of Field:
+	被写界深度:
+The field and battle blur their backgrounds as the game made them
+	フィールドとバトルで背景をぼかします（ゲーム本来の表示）
+The field and battle drawn sharp (cutscenes: Cutscene Blur); no Build needed
+	フィールドとバトルをくっきり表示します（イベントシーンは「イベントシーンのぼかし」）。ビルド不要
+Import failed:
+	インポートに失敗しました:
+Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch
+	Mega Patch の .zip（または .7z / .rar）か、展開した Console Content Patch の Readme.txt を選択してください
+Mod archives (.zip, .rar, .7z), Readme.txt
+	Mod アーカイブ（.zip、.rar、.7z）、Readme.txt

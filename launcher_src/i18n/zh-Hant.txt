@@ -1827,3 +1827,15 @@ Still not there: removing winget's record of it, then installing it again.
 	仍然找不到：正在移除 winget 的記錄，然後重新安裝。
 NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5
 	原生解析度的 NVIDIA DLSS 4.0（其第一代 Transformer 模型，在 RTX 20 和 30 系列上較輕）；與 DLSS 4.5 使用相同的檔案
+Depth of Field:
+	景深:
+The field and battle blur their backgrounds as the game made them
+	場景與戰鬥中背景模糊，與原版遊戲相同
+The field and battle drawn sharp (cutscenes: Cutscene Blur); no Build needed
+	場景與戰鬥清晰顯示（過場動畫：過場動畫模糊）；無須重新建置
+Import failed:
+	匯入失敗：
+Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch
+	選擇 Mega Patch 的 .zip（或 .7z / .rar），或已解壓縮的 Console Content Patch 中的 Readme.txt
+Mod archives (.zip, .rar, .7z), Readme.txt
+	模組封存檔（.zip、.rar、.7z）、Readme.txt

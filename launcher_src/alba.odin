@@ -76,14 +76,15 @@ alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	force_buttons_cfg_line(b) // (Force Console Buttons: every build's)
 	if s.boost {fmt.sbprintf(b, "XRC_BOOST=1\n")}
 	// Options > FPS over 60 (and Uncapped: the display's rate): a 60 build, the rate here -- ovr_alba.c alba_rate; every screen at it
-	if s.fps == FPS_VSYNC {fmt.sbprintf(b, "XRC_FPS=vsync\n")} else if s.fps > 60 {fmt.sbprintf(b, "XRC_FPS=%d\n", s.fps)}
+	if s.fps == FPS_VSYNC {fmt.sbprintf(b, "XRC_FPS=vsync\n")} else if s.fps > 60 || s.fps == 30 {fmt.sbprintf(b, "XRC_FPS=%d\n", s.fps)} // (30: ovr_alba.c m_pacer_tick takes XRC_FPS over the built-in 60 -- build_game.odin's XRC_FRAME_LIMIT=30 line is not reached under ALBA)
 	// Options (read by the game as it starts, or live through the F1 menu; until 2026-11-30 XIII-2 never had these written --
 	// cfg_game_lines' are XIII's): Audio, Gamepad Scanning, Mouse Sensitivity, Vibration (ovr_alba_boost.c
-	// alba_m_damage -> hle_dinput.c xrc_vibrate), Cutscene Blur (hle_d3d9.c cut_sharp_for)
+	// alba_m_damage -> hle_dinput.c xrc_vibrate), Cutscene Blur and Depth of Field (hle_d3d9.c dof_bind_for)
 	if !s.audio {fmt.sbprintf(b, "XRC_NO_AUDIO=1\n")}
 	if s.pad_once {fmt.sbprintf(b, "XRC_PAD_ONCE=1\n")}
 	if s.mouse_sens != 100 {fmt.sbprintf(b, "XRC_MOUSE_SENS=%d\n", s.mouse_sens)}
 	if !s.vibration {fmt.sbprintf(b, "XRC_VIBRATION=0\n")}
 	if !s.cutscene_blur {fmt.sbprintf(b, "XRC_CUTSCENE_BLUR=0\n")}
+	if !s.dof {fmt.sbprintf(b, "XRC_DOF=0\n")} // (Depth of Field: Off -- hle_d3d9.c dof_bind_for)
 	input_map_cfg_lines(b, s) // (Input Map: XRC_PAD_MAP / XRC_KEY_MAP -- inputmap.odin)
 }

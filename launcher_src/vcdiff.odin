@@ -167,3 +167,34 @@ vcdiff_apply :: proc(patch: []u8, src_read: proc(pos: u64, buf: []u8, data: rawp
 	if r.bad {return "the patch is cut short"}
 	return ""
 }
+
+// the target's size and how far into the source the patch reads, from its windows' headers only (ok false: not a VCDIFF
+// this decoder reads, or damaged) -- for saying why a game file does not take a patch (megapatch.odin mp_install_why)
+vcdiff_sizes :: proc(patch: []u8) -> (target, src_end: u64, ok: bool) {
+	r := Vcd_Reader{b = patch}
+	if len(patch) < 5 || patch[0] != 0xd6 || patch[1] != 0xc3 || patch[2] != 0xc4 || patch[3] != 0 {return}
+	r.pos = 4
+	hi := vcd_byte(&r)
+	if hi & 0x03 != 0 {return}
+	if hi & 0x04 != 0 {_ = vcd_bytes(&r, vcd_int(&r))}
+	for r.pos < len(r.b) {
+		wi := vcd_byte(&r)
+		if wi & 0x03 == 0x03 {return}
+		if wi & 0x03 != 0 {
+			l := vcd_int(&r)
+			p := vcd_int(&r)
+			if wi & 0x01 != 0 {src_end = max(src_end, p + l)}
+		}
+		_ = vcd_int(&r) // (the delta encoding's length)
+		tlen := vcd_int(&r)
+		_ = vcd_byte(&r)
+		dlen, ilen, alen := vcd_int(&r), vcd_int(&r), vcd_int(&r)
+		if wi & 0x04 != 0 {_ = vcd_bytes(&r, 4)}
+		_ = vcd_bytes(&r, dlen)
+		_ = vcd_bytes(&r, ilen)
+		_ = vcd_bytes(&r, alen)
+		if r.bad {return}
+		target += tlen
+	}
+	return target, src_end, true
+}

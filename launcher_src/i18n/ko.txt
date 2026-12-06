@@ -975,6 +975,10 @@ Sets the options: 960x540, 60 fps, light graphics
 	옵션 설정: 960x540, 60 fps, 가벼운 그래픽
 Mouse Sensitivity:
 	마우스 감도:
+Field of View:
+	시야:
+The 3D view's field of view, 100% being the game's own: higher shows more, lower zooms in
+	3D 화면의 시야: 100%가 게임 원래 시야, 높이면 더 넓게 보이고 낮추면 확대됩니다
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	마우스 사용 시 카메라 속도 (Android: 터치 화면의 오른쪽)
 Console DLC

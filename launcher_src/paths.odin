@@ -125,6 +125,7 @@ Settings :: struct {
 	hdr:             bool, // Options > Display > HDR: On (XRC_HDR=1 in the .cfg): an HDR10 swap chain where the system offers one (vk_hdr.h)
 	hdr_peak:        int,  // its Peak Brightness, nits 400..4000 (XRC_HDR_PEAK)
 	hdr_paper:       int,  // its Paper White, nits 80..400 (XRC_HDR_PAPER): the game's white
+	fov:             int,  // Options > Display > Field of View, 80..150 % (100: the game's own, XRC_FOV not written): every 3D camera's own fov scaled, so the field, a battle and a cutscene keep their framing -- ovr_game.c fov_live / ovr_alba_wide.c alba_uw_proj, live
 	aniso:           bool, // Anisotropic Filtering: On, the default (XRC_VK_ANISO=16 in the .cfg); else Off: the game's own (vk_d3d9.c)
 	steam_off:       bool, // Steam Integration: Off (XRC_NO_STEAM=1 in the .cfg); else On, the default (host_steam.c; every desktop system)
 	voice_jp:        bool, // Features & Mods > Voice: Japanese (the game's -VoiceJPMode); else English
@@ -172,6 +173,7 @@ settings := Settings {
 	vol_sfx          = 100,
 	vol_voice        = 100,
 	mouse_sens       = 100,
+	fov              = 100, // (Display > Field of View: the game's own)
 	movie_contrast   = 100,
 	movie_saturation = 100,
 	aa_fxaa         = true,
@@ -231,6 +233,8 @@ load_settings :: proc() {
 			if n_ok && n >= 0 && n <= 200 {settings.vol_voice = n}
 		case "mouse_sens":
 			if n_ok && n >= 20 && n <= 400 {settings.mouse_sens = n}
+		case "fov":
+			if n_ok && n >= 80 && n <= 150 {settings.fov = n}
 		case "movie_brightness":
 			if n_ok && n >= 50 && n <= 150 {settings.movie_brightness = n}
 		case "movie_contrast":
@@ -369,6 +373,7 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "hud_adjusted %d\n", settings.hud_adjusted ? 1 : 0)
 	fmt.sbprintf(&b, "fullscreen %d\n", settings.fullscreen ? 1 : 0)
 	fmt.sbprintf(&b, "hdr %d\nhdr_peak %d\nhdr_paper %d\n", settings.hdr ? 1 : 0, settings.hdr_peak, settings.hdr_paper)
+	fmt.sbprintf(&b, "fov %d\n", settings.fov)
 	fmt.sbprintf(&b, "aniso %d\n", settings.aniso ? 1 : 0)
 	fmt.sbprintf(&b, "steam_off %d\n", settings.steam_off ? 1 : 0)
 	fmt.sbprintf(&b, "voice %s\n", settings.voice_jp ? "japanese" : "english")

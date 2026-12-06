@@ -957,6 +957,10 @@ Sets the options: 960x540, 60 fps, light graphics
 	Imposta le opzioni: 960x540, 60 fps, grafica leggera
 Mouse Sensitivity:
 	Sensibilità del mouse:
+Field of View:
+	Campo visivo:
+The 3D view's field of view, 100% being the game's own: higher shows more, lower zooms in
+	Il campo visivo del 3D, con 100% quello del gioco: più alto mostra di più, più basso avvicina
 The camera's speed with a mouse (Android: the right side of the touch screen)
 	Velocità della telecamera con il mouse (Android: il lato destro del touchscreen)
 Console DLC

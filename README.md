@@ -51,7 +51,7 @@ A **Build** compiles only what changed since the last one, so a second Build is 
   - On Windows: LLVM-MinGW, or MSYS2's Clang. Visual C++ can't build the game.
   - On Linux: `clang`, or GCC (`gcc`) if you prefer it.
   - On macOS: Apple's command line tools (`xcode-select --install`; the launcher offers to start that).
-  - The launcher lists every compiler it can use and offers to install Clang if there is none.
+  - The launcher lists every compiler it can use and offers to install Clang if there is none. On Windows, **Install it for me** downloads LLVM-MinGW (release 20261117, from its GitHub page; checked) into the launcher's own folder in AppData and uses its `clang.exe`: nothing to set up.
   - If you installed Clang and the launcher still doesn't find it, use **Choose clang.exe…** (Windows) or **Choose clang…** (macOS) in its "A C compiler is needed" dialog and pick the compiler yourself. The dialog also lists every compiler it tried and why it couldn't use it. LLVM's own Windows download targets Visual C++ and can't build the game: use LLVM-MinGW.
   - **Steam Deck (SteamOS):** SteamOS removes the C headers from its system, so Clang alone can't build anything. The launcher's **Install it for me** unlocks SteamOS's read-only system, installs Clang and puts the headers back (it asks for your password: set one first with `passwd` in Konsole if you haven't). A SteamOS update undoes this; press Install it for me again afterwards.
 - **A GPU with Vulkan** (1.0 or newer; 1.3 is best).
@@ -163,7 +163,7 @@ On Android, tap the **OPTIONS** button at the bottom centre of the screen (shown
 - **TAA:** temporal anti-aliasing: each frame blended with the ones before it, smoothing edges and shimmer better than FXAA at a small cost. Not on Android.
 - **FSR 3.1:** AMD's FidelityFX Super Resolution 3.1 as native-resolution anti-aliasing (no upscaling). Windows and Linux.
 - **FSR 4 (AMD):** AMD's FSR 4 at native resolution, on Windows. With this option on, **Build** downloads AMD's FidelityFX SDK 2.4 Vulkan files (about 36 MB, from AMD's own GitHub repository, under AMD's license; checked, and kept for later Builds). FSR 4 runs on the Radeon GPUs AMD's files support it on; elsewhere the game uses FSR 3.1 from the same files, and its log says which.
-- **DLSS 4.5 (NVIDIA):** NVIDIA's DLAA (DLSS at native resolution) on NVIDIA RTX GPUs, Windows and Linux x86-64. With this option on, **Build** downloads NVIDIA's DLSS files (from NVIDIA's own GitHub repository, under NVIDIA's license) and builds the game with DLSS; on a GPU that can't run it, the game uses TAA.
+- **DLSS 4.5 (NVIDIA)** and **DLSS 4.0 (NVIDIA):** NVIDIA's DLAA (DLSS at native resolution) on NVIDIA RTX GPUs (4.5: the newer model, preset M; 4.0: the first transformer model, preset K, lighter on RTX 20 and 30 GPUs; the same files, no new Build to switch), Windows and Linux x86-64. With this option on, **Build** downloads NVIDIA's DLSS files (from NVIDIA's own GitHub repository, under NVIDIA's license) and builds the game with DLSS; on a GPU that can't run it, the game uses TAA.
 
 The temporal methods are new on FINAL FANTASY XIII-2: please report anything that looks wrong with them. **Anisotropic Filtering** (On by default) keeps ground and walls sharp at a distance.
 

@@ -38,7 +38,7 @@ if ! command -v wslpath > /dev/null 2>&1 || ! command -v cmd.exe > /dev/null 2>&
 	exit 1
 fi
 cd "$(dirname "$0")/.." || exit 1
-GEN=${LAUNCHER_GEN:-build/gen38} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+GEN=${LAUNCHER_GEN:-build/gen40} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
 # (ff13decomp2's tools: the bundle packer, the glibc sysroots and the ARM64 linker -- FF13DECOMP)
 FF=${FF13DECOMP:-$HOME/proj/ff13decomp2}
 # the translated bink2w32.dll (XIII-2's cutscenes): its pages and table beside the game's; the runtime's xrc_bink_dll.c

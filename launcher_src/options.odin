@@ -433,6 +433,7 @@ cfg_import :: proc() {
 			if m == .FXAA && qok {settings.aa_quality = q >= 8 ? 8 : q >= 4 ? 4 : q >= 2 ? 2 : 1}
 			if m != .MSAA || xok {
 				settings.aa_fxaa = m >= .FXAA; settings.aa_taa = m >= .TAA; settings.aa_fsr = m == .FSR || m == .FSR4; settings.aa_fsr4 = m == .FSR4; settings.aa_dlss = m == .DLSS
+				if m == .DLSS {pr := strings.trim_space(kv["XRC_DLSS_PRESET"] or_else ""); settings.dlss_40 = pr == "K" || pr == "k"} // (DLSS 4.0: preset K)
 			}
 		}
 	}

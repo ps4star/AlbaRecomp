@@ -11,6 +11,7 @@ package launcher
 // order (the same character is drawn a little differently in Japanese and Chinese). The choice is kept in the data
 // folder's language.txt (not in settings.txt: it has nothing to do with a Build).
 
+import "core:fmt"
 import "core:os"
 import "core:strings"
 import i18n "shared:iv_i18n"
@@ -97,6 +98,9 @@ tr :: proc(s: string) -> string {
 	if lang_cur == 0 || s == "" {return s}
 	return i18n.get(&catalog, s)
 }
+
+// fmt.tprintf with its format translated first: a text with values in it (the format is the strings files' key)
+trf :: proc(f: string, args: ..any) -> string {return fmt.tprintf(tr(f), ..args)}
 
 // the Gui's four fonts, with the CJK fallbacks in the chosen language's order (the old ones destroyed: call between frames)
 fonts_make :: proc(g: ^Gui) {

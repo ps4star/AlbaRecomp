@@ -61,8 +61,6 @@ A **Build** compiles only what changed since the last one, so a second Build is 
 
 The whole game is translated and runs on Windows. It has been played from the start through the opening and into New Bodhum: the Valhalla battle against Chaos Bahamut, the scenes that follow and the first battles on the beach, with Bink cutscenes, sound and controllers. Much of the rest of the game hasn't been played on the port yet, so please report anything that goes wrong (with the game's `AlbaRecomp.log`, beside it).
 
-Not in this release yet (a FINAL FANTASY XIII feature of WhiteRecomp's launcher that hasn't been brought over): HDR.
-
 ## Built-in fixes
 
 Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with nothing to turn on. AlbaRecomp replaces the game's faulty shaders with its own versions:
@@ -77,7 +75,7 @@ Some of FINAL FANTASY XIII-2's own graphics bugs are fixed in every build, with 
 
 ### HD Textures
 
-**FF XIII-2 HD:** the FF XIII-2 HD mod ([Nexus Mods](https://www.nexusmods.com/finalfantasyxiii2/mods/1)) replaces the game's textures and character models with high-resolution ones. **Get** opens its download page; download its ZIP, then press **Import ZIP…** and pick it. The launcher does what the mod's own installer does, on copies of the game's archives, and puts the result in `alba_data_hd` in the game folder: your game files are not changed. It needs about 30 GB free while it runs and takes a while. The mod's tools are Windows programs: on Linux and macOS they run through Wine.
+**FF XIII-2 HD:** the FF XIII-2 HD mod ([Nexus Mods](https://www.nexusmods.com/finalfantasyxiii2/mods/1)) replaces the game's textures and character models with high-resolution ones. **Get** opens its download page; download its ZIP, then press **Import ZIP…** and pick it. The launcher does what the mod's own installer does, on copies of the game's archives, and puts the result in `alba_data_hd` in the game folder: your game files are not changed. It needs about 30 GB free while it runs and takes a while. The mod's tools are Windows programs: on Linux and macOS they run through Wine. The game reads one of two sets of archives, one for the English voices and one for the Japanese voices: the import makes the set for the Voice language chosen on the Features & Mods tab. If you switch the voices later, the launcher says so; press **Import ZIP Again…** to add the other set.
 
 **4K GUI:** the HD Fonts and GUI mod ([Nexus Mods](https://www.nexusmods.com/finalfantasyxiii2/mods/40?tab=files&file_id=150)) replaces the game's text, menus and battle HUD with high-resolution versions. **Get** opens its download page; download the **(STANDALONE VERSION) HD Fonts and GUI** ZIP, then press **Import ZIP…** and pick it. The launcher unpacks only the textures (about 0.6 GB) into `alba_data_hd` in the game folder; nothing of the mod runs. **HD Textures** then turns them on or off, with no rebuild. The mod's shader fixes are not taken from it: AlbaRecomp has its own (see Built-in fixes).
 
@@ -140,6 +138,7 @@ On Android, tap the **OPTIONS** button at the bottom centre of the screen (shown
 - **Field of View:** the 3D view's field of view as a share of the game's own: **100%** (default) is exactly the game's, **80%** narrows it and **150%** widens it. The field, battles and the 3D in cutscenes all follow it, each keeping the framing its author gave it; the HUD, the menus and the prerendered movies are untouched. **F5** and **F6** in the game step it by 5% and **F7** puts it back to 100%. No Build needed; also in the in-game menu (Graphics).
 - **Window Scaling:** **Fit** (default) keeps the picture's 16:9 shape, with black bars in a window of another shape. **Stretch** fills the whole window.
 - **Start Fullscreen:** **On** opens the game in borderless fullscreen; **F11** still switches. **Off** (default) opens a window.
+- **HDR:** **On** sends an HDR10 picture when your display is in HDR mode (on Windows: **Settings > Display > Use HDR**); without HDR mode the game shows its usual SDR picture, and the log says why. The game's own SDR image stays as it is up to mid-brightness, with its white and the HUD at **Paper White** (default 200 nits); only the 3D image's highlights are spread above that, up to **Peak Brightness** (default 1000 nits): set that to your display's peak. The HUD, menus and cutscenes are never expanded. Takes effect the next time the game starts, with no Build needed; turning it on in the in-game menu is kept too.
 - **FPS:** the frame rate cap: **30**, **60** (default), **Uncapped (VSync)** (your display's refresh rate) or **120**, **144**, **165** or **240** (for a display at least that fast). Every screen of the game runs at it, the ones the game itself runs at 30 too (the Paradigm Pack's bestiary, the Datalog). The game's speed stays right at any rate. No Build needed.
 - **Graphics Driver:** **Vulkan**, the port's own renderer.
 

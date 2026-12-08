@@ -1801,3 +1801,33 @@ Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked 
 	Выберите .zip (или .7z / .rar) Mega Patch либо Readme.txt распакованного Console Content Patch
 Mod archives (.zip, .rar, .7z), Readme.txt
 	Архивы модов (.zip, .rar, .7z), Readme.txt
+Enemy HP:
+	HP врагов:
+Each enemy's HP changed by up to this much
+	HP каждого врага меняется не более чем на эту величину
+Enemy Strength:
+	Сила врагов:
+Each enemy's Strength changed by up to this much
+	Сила каждого врага меняется не более чем на эту величину
+Enemy Magic:
+	Магия врагов:
+Each enemy's Magic changed by up to this much
+	Магия каждого врага меняется не более чем на эту величину
+Monster HP Growth:
+	Рост HP монстров:
+Each monster's HP growth changed by up to this much
+	Рост HP каждого монстра, изменённый не более чем на столько
+Monster Strength Growth:
+	Рост силы монстров:
+Each monster's Strength growth changed by up to this much
+	Рост силы каждого монстра, изменённый не более чем на столько
+Monster Magic Growth:
+	Рост магии монстров:
+Each monster's Magic growth changed by up to this much
+	Рост магии каждого монстра, изменённый не более чем на столько
+it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
+	он создаёт приложения Windows Store (UWP), а не настольные программы: выберите x86_64-w64-mingw32-clang.exe в той же папке
+Made for the English voices: with Japanese voices the game reads other archives. Import ZIP Again… adds them
+	Создано для английской озвучки: с японской озвучкой игра читает другие архивы. «Импортировать ZIP снова…» добавит их
+Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
+	Создано для японской озвучки: с английской озвучкой игра читает другие архивы. «Импортировать ZIP снова…» добавит их

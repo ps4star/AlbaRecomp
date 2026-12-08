@@ -1775,3 +1775,33 @@ Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked 
 	Scegli lo .zip (o .7z / .rar) del Mega Patch, oppure il Readme.txt del Console Content Patch estratto
 Mod archives (.zip, .rar, .7z), Readme.txt
 	Archivi di mod (.zip, .rar, .7z), Readme.txt
+Enemy HP:
+	PV dei nemici:
+Each enemy's HP changed by up to this much
+	I PV di ogni nemico cambiano fino a questa misura
+Enemy Strength:
+	Forza dei nemici:
+Each enemy's Strength changed by up to this much
+	La Forza di ogni nemico cambia fino a questa misura
+Enemy Magic:
+	Magia dei nemici:
+Each enemy's Magic changed by up to this much
+	La Magia di ogni nemico cambia fino a questa misura
+Monster HP Growth:
+	Crescita PV dei mostri:
+Each monster's HP growth changed by up to this much
+	La crescita di PV di ogni mostro, cambiata fino a questa percentuale
+Monster Strength Growth:
+	Crescita Forza dei mostri:
+Each monster's Strength growth changed by up to this much
+	La crescita di Forza di ogni mostro, cambiata fino a questa percentuale
+Monster Magic Growth:
+	Crescita Magia dei mostri:
+Each monster's Magic growth changed by up to this much
+	La crescita di Magia di ogni mostro, cambiata fino a questa percentuale
+it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
+	crea app di Windows Store (UWP), non programmi desktop: scegli x86_64-w64-mingw32-clang.exe nella stessa cartella
+Made for the English voices: with Japanese voices the game reads other archives. Import ZIP Again… adds them
+	Creato per le voci inglesi: con le voci giapponesi il gioco legge altri archivi. «Importa di nuovo ZIP…» li aggiunge
+Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
+	Creato per le voci giapponesi: con le voci inglesi il gioco legge altri archivi. «Importa di nuovo ZIP…» li aggiunge

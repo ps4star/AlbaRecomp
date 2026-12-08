@@ -1791,3 +1791,33 @@ Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked 
 	Wybierz plik .zip (lub .7z / .rar) Mega Patch albo Readme.txt rozpakowanego Console Content Patch
 Mod archives (.zip, .rar, .7z), Readme.txt
 	Archiwa modów (.zip, .rar, .7z), Readme.txt
+Enemy HP:
+	HP przeciwników:
+Each enemy's HP changed by up to this much
+	HP każdego przeciwnika zmienione maksymalnie o tyle
+Enemy Strength:
+	Siła przeciwników:
+Each enemy's Strength changed by up to this much
+	Siła każdego przeciwnika zmieniona maksymalnie o tyle
+Enemy Magic:
+	Magia przeciwników:
+Each enemy's Magic changed by up to this much
+	Magia każdego przeciwnika zmieniona maksymalnie o tyle
+Monster HP Growth:
+	Przyrost PŻ potworów:
+Each monster's HP growth changed by up to this much
+	Przyrost PŻ każdego potwora, zmieniony najwyżej o tyle
+Monster Strength Growth:
+	Przyrost siły potworów:
+Each monster's Strength growth changed by up to this much
+	Przyrost siły każdego potwora, zmieniony najwyżej o tyle
+Monster Magic Growth:
+	Przyrost magii potworów:
+Each monster's Magic growth changed by up to this much
+	Przyrost magii każdego potwora, zmieniony najwyżej o tyle
+it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
+	tworzy aplikacje Windows Store (UWP), a nie programy desktopowe: wybierz x86_64-w64-mingw32-clang.exe w tym samym folderze
+Made for the English voices: with Japanese voices the game reads other archives. Import ZIP Again… adds them
+	Utworzone dla angielskich głosów: z japońskimi głosami gra czyta inne archiwa. „Importuj ZIP ponownie…” je doda
+Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
+	Utworzone dla japońskich głosów: z angielskimi głosami gra czyta inne archiwa. „Importuj ZIP ponownie…” je doda

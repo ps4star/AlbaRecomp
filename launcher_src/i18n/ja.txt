@@ -1827,3 +1827,33 @@ Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked 
 	Mega Patch の .zip（または .7z / .rar）か、展開した Console Content Patch の Readme.txt を選択してください
 Mod archives (.zip, .rar, .7z), Readme.txt
 	Mod アーカイブ（.zip、.rar、.7z）、Readme.txt
+Enemy HP:
+	敵のHP：
+Each enemy's HP changed by up to this much
+	各敵のHPを最大でこの幅だけ変更
+Enemy Strength:
+	敵の物理攻撃力：
+Each enemy's Strength changed by up to this much
+	各敵の物理攻撃力を最大でこの幅だけ変更
+Enemy Magic:
+	敵の魔法攻撃力：
+Each enemy's Magic changed by up to this much
+	各敵の魔法攻撃力を最大でこの幅だけ変更
+Monster HP Growth:
+	モンスターのHP成長:
+Each monster's HP growth changed by up to this much
+	各モンスターのHPの成長を最大この割合で変更
+Monster Strength Growth:
+	モンスターの力の成長:
+Each monster's Strength growth changed by up to this much
+	各モンスターの力の成長を最大この割合で変更
+Monster Magic Growth:
+	モンスターの魔力の成長:
+Each monster's Magic growth changed by up to this much
+	各モンスターの魔力の成長を最大この割合で変更
+it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
+	Windows ストア（UWP）アプリ用で、デスクトップ プログラムを作れません：同じフォルダーの x86_64-w64-mingw32-clang.exe を選んでください
+Made for the English voices: with Japanese voices the game reads other archives. Import ZIP Again… adds them
+	英語音声用に作成済み：日本語音声ではゲームが別のアーカイブを読み込みます。「ZIP を再インポート…」で追加できます
+Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
+	日本語音声用に作成済み：英語音声ではゲームが別のアーカイブを読み込みます。「ZIP を再インポート…」で追加できます

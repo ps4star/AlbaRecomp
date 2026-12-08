@@ -59,6 +59,7 @@ alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	if s.aniso {fmt.sbprintf(b, "XRC_VK_ANISO=16\n")}
 	if s.fov != 100 {fmt.sbprintf(b, "XRC_FOV=%d\n", s.fov)} // (Display > Field of View: ovr_alba_wide.c alba_uw_proj, live)
 	if s.fullscreen {fmt.sbprintf(b, "XRC_FULLSCREEN=1\n")}
+	if s.hdr {fmt.sbprintf(b, "XRC_HDR=1\nXRC_HDR_PEAK=%d\nXRC_HDR_PAPER=%d\n", s.hdr_peak, s.hdr_paper)} // (Options > Display > HDR: vk_hdr.h -- 12-07: was never written, an F1 "HDR: On" lost at the next launch)
 	// Options > Steam Integration (as FF13's: achievements through the install's sgw.dll -- 31 --, the overlay, Steam Cloud
 	// saves ff13_2-NN.dat kept in step with the save folder, Discord/Steam "playing": host_steam.c, host_discord.c)
 	if s.steam_off {fmt.sbprintf(b, "XRC_NO_STEAM=1\n")}

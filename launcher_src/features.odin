@@ -196,7 +196,10 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 				pmsg = fmt.tprintf("Importing: %s", task.status)
 				sync.mutex_unlock(&task.mutex)
 			} else if proj {pmsg = fmt.tprintf("Imported from %s (%s textures); the game's own files are unchanged", hd_info("zip"), hd_info("textures"))} else if left {pmsg = "A stopped import's files are kept: Import ZIP… goes on from them, Uninstall deletes them"}
-			note_text(g, pmsg, note, importing ? ACCENT : DIM)
+			// (made for the other voices: the game reads another set of archives -- hd2.odin -- and shows none of it)
+			hd_other := !importing && proj && !strings.contains(hd_info("region"), hd_voice_region())
+			if hd_other {pmsg = settings.voice_jp ? "Made for the English voices: with Japanese voices the game reads other archives. Import ZIP Again… adds them" : "Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them"}
+			note_text(g, pmsg, note, importing ? ACCENT : hd_other ? WARN : DIM)
 			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "4K GUI:")
 			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - px(g, 8), ctrl.h}, gui ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
 			if button(g, {ctrl.x + ctrl.w - gw, ctrl.y, gw, ctrl.h}, "Get") {hd_gui_open_page()}

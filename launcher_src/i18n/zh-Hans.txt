@@ -1845,3 +1845,33 @@ Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked 
 	选择 Mega Patch 的 .zip（或 .7z / .rar），或已解压的 Console Content Patch 中的 Readme.txt
 Mod archives (.zip, .rar, .7z), Readme.txt
 	模组压缩包（.zip、.rar、.7z）、Readme.txt
+Enemy HP:
+	敌人HP：
+Each enemy's HP changed by up to this much
+	每个敌人的 HP 最多变化此幅度
+Enemy Strength:
+	敌人力量：
+Each enemy's Strength changed by up to this much
+	每个敌人的力量最多变化此幅度
+Enemy Magic:
+	敌人魔力：
+Each enemy's Magic changed by up to this much
+	每个敌人的魔力最多变化此幅度
+Monster HP Growth:
+	怪物HP成长:
+Each monster's HP growth changed by up to this much
+	每只怪物的HP成长,最多变动这么多
+Monster Strength Growth:
+	怪物力量成长:
+Each monster's Strength growth changed by up to this much
+	每只怪物的力量成长,最多变动这么多
+Monster Magic Growth:
+	怪物魔力成长:
+Each monster's Magic growth changed by up to this much
+	每只怪物的魔力成长,最多变动这么多
+it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
+	它生成的是 Windows 应用商店 (UWP) 应用，不是桌面程序：请选择同一文件夹中的 x86_64-w64-mingw32-clang.exe
+Made for the English voices: with Japanese voices the game reads other archives. Import ZIP Again… adds them
+	为英语语音制作：使用日语语音时游戏读取另一套存档。“重新导入 ZIP…”可添加它们
+Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
+	为日语语音制作：使用英语语音时游戏读取另一套存档。“重新导入 ZIP…”可添加它们

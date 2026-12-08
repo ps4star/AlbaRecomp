@@ -51,6 +51,11 @@ hd_dir :: proc() -> string {
 	return ""
 }
 hd_ready :: proc() -> bool {return hd_dir() != ""} // (any HD pack: the switch can be On)
+// the archive set the game reads with the chosen voices ("c": Japanese, or an install without the "u" set) -- hd2.odin
+hd_voice_region :: proc() -> string {
+	if settings.voice_jp || settings.game_dir == "" {return "c"}
+	return file_exists(pjoin({settings.game_dir, "alba_data", "sys", "filelistu.win32.bin"}, context.temp_allocator)) ? "u" : "c"
+}
 hd_project_ready :: proc() -> bool {d := hd_dir(); return d != "" && file_exists(pjoin({d, HD_MARKER}, context.temp_allocator))}
 hd_gui_ready :: proc() -> bool {d := hd_dir(); return d != "" && file_exists(pjoin({d, HD_GUI_MARKER}, context.temp_allocator))}
 

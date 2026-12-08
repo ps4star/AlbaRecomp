@@ -91,7 +91,9 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 	if hd_discarded() {log_line(t, "The game's original archives were discarded (Discard Old Assets): an import needs them. Have Steam restore them (Properties > Installed Files > Verify integrity of game files), then Import again."); t.failed = true; return}
 	gsys := pjoin({game, "alba_data", "sys"}, context.temp_allocator)
 	gzone := pjoin({game, "alba_data", "zone"}, context.temp_allocator)
-	r := file_exists(pjoin({gsys, "filelistu.win32.bin"}, context.temp_allocator)) ? "u" : "c"
+	// (the voices the game plays with: Voice = Japanese reads the "c" set -- white_imgc, white_zNNNNc_img --, a whole copy of
+	// the "u" one: HD made for the other set is never read -- 2026-12-07 player report "imported, but not in the game")
+	r := hd_voice_region()
 	h.r = r
 
 	// ---- the ZIP: its tools and lists there?
@@ -373,7 +375,25 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 
 	// ---- done: the new folder in place of an earlier import's (the GUI mod's textures carried over), the switch On
 	set_status(t, 0.98, "Finishing")
-	marker := fmt.tprintf("# FF XIII-2 HD, imported by AlbaRecomp's launcher (Features & Mods > HD Textures)\nzip=%s\nzip_path=%s\nregion=%s\nzones=%d\nmodels=%d\ntextures=%d\nerrors=%d\n", filepath.base(zip_path), zip_path, r, zones_done, models, textures, errors)
+	// (an earlier import's archives for the other voices kept: both sets can be there, each read with its own voices)
+	regions := r
+	if old := hd_dir(); old != "" && hd_project_ready() {
+		o := r == "u" ? "c" : "u"
+		if strings.contains(hd_info("region"), o) {
+			kept := 0
+			for sub in ([]string{"sys", "zone"}) {
+				fis, _ := os.read_directory_by_path(pjoin({old, sub}, context.temp_allocator), -1, context.temp_allocator)
+				for fi in fis {
+					n := strings.to_lower(fi.name, context.temp_allocator)
+					if !(n == fmt.tprintf("filelist%s.win32.bin", o) || n == fmt.tprintf("white_img%s.win32.bin", o) || (sub == "zone" && strings.has_suffix(n, fmt.tprintf("%s_img.win32.bin", o)))) {continue}
+					_ = make_dirs(pjoin({h.out, sub}, context.temp_allocator))
+					if os.rename(fi.fullpath, pjoin({h.out, sub, fi.name}, context.temp_allocator)) == nil {kept += 1}
+				}
+			}
+			if kept > 0 {regions = r == "u" ? "u c" : "c u"; hlog(&h, "kept the earlier import's %d archives for the %s voices", kept, o == "c" ? "Japanese" : "English")}
+		}
+	}
+	marker := fmt.tprintf("# FF XIII-2 HD, imported by AlbaRecomp's launcher (Features & Mods > HD Textures)\nzip=%s\nzip_path=%s\nregion=%s\nzones=%d\nmodels=%d\ntextures=%d\nerrors=%d\n", filepath.base(zip_path), zip_path, regions, zones_done, models, textures, errors)
 	if os.write_entire_file(pjoin({h.out, HD_MARKER}, context.temp_allocator), transmute([]u8)marker) != nil {logf(t, "Cannot write %s.", h.out); t.failed = true; return}
 	if old := hd_dir(); old != "" {
 		if dir_exists(pjoin({old, "hd_textures"}, context.temp_allocator)) {

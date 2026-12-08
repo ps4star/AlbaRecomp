@@ -21,8 +21,10 @@
 //   CP Costs              r_crys_pt cp000..cp005 (iP1..iP99: each level's CP), by a factor within the range
 //   Monster Abilities     r_grow_st (each monster's growth): the abilities learned by level (sAbiN with u7LvN > 0)
 //                         traded among the monsters of a role (u5RoleStyle); the ones a monster starts with stay
-//   Monster Growth        r_grow_st iHpMin/Max, iPhyMin/Max, iMgkMin/Max, each pair by one factor
-//   Enemy Stats           bt_chara_spec.wdb (m...): u24MaxHp, u16StatusStr, u16StatusMgk (records of 100 HP or less,
+//   Monster HP / Strength r_grow_st iHpMin/Max, iPhyMin/Max, iMgkMin/Max, each pair by one factor, each stat by its own
+//   / Magic Growth        range (12-07; before, one Monster Growth choice -- an old settings line's "mongrowth" sets all 3)
+//   Enemy HP / Strength / bt_chara_spec.wdb (m...): u24MaxHp, u16StatusStr, u16StatusMgk, each by its own range (12-07;
+//   Magic                 before one Enemy Stats choice, "enemy"). Records of 100 HP or less,
 //                         and the 1000 HP / 20 / 20 placeholders -- parts, scripted targets -- stay)
 //   Stagger & Chain       u12BrChainBonus (stagger point, percent 101..999) and u12KeepVal (chain resistance 1..99)
 //   Elemental Resistances u4ElemDefEx2..7 (fire, ice, lightning, water, wind, earth; 0 normal, 1 weak, 2 halved,
@@ -73,29 +75,37 @@ RF_CRYS_STATS :: 0
 RF_CRYS_ABIL :: 1
 RF_CP :: 2
 RF_MON_ABIL :: 3
-RF_MON_GROW :: 4
-RF_EN_STATS :: 5
-RF_STAGGER :: 6
-RF_ELEM :: 7
-RF_PHYS :: 8
-RF_DEBUFF :: 9
-RF_DROPS :: 10
-RF_TREASURE :: 11
-RF_HIDDEN :: 12
-RF_SHOP_ITEMS :: 13
-RF_PRICES :: 14
-RF_EQUIP :: 15
-RF_WPASSIVE :: 16
-RF_ACC :: 17
-RF_MUSIC :: 18
-RF_N :: 19
+RF_MON_HP :: 4
+RF_MON_STR :: 5
+RF_MON_MAG :: 6
+RF_EN_HP :: 7
+RF_EN_STR :: 8
+RF_EN_MAG :: 9
+RF_STAGGER :: 10
+RF_ELEM :: 11
+RF_PHYS :: 12
+RF_DEBUFF :: 13
+RF_DROPS :: 14
+RF_TREASURE :: 15
+RF_HIDDEN :: 16
+RF_SHOP_ITEMS :: 17
+RF_PRICES :: 18
+RF_EQUIP :: 19
+RF_WPASSIVE :: 20
+RF_ACC :: 21
+RF_MUSIC :: 22
+RF_N :: 23
 RANDO_FEATS := [RF_N]Rando_Feat {
 	{"stats", "Crystarium Stats:", nil, "Serah's and Noel's HP, Strength and Magic bonuses trade places within each role, 20 levels apart at most"},
 	{"abilities", "Crystarium Abilities:", nil, "The abilities each role learns move to other levels of that role (its first ability stays)"},
 	{"cp", "CP Costs:", {"±25%", "±50%"}, "The CP each Crystarium level costs, changed by up to this much"},
 	{"monabilities", "Monster Abilities:", nil, "The abilities monsters learn by leveling, traded among the monsters of each role"},
-	{"mongrowth", "Monster Growth:", {"±10%", "±25%", "±50%"}, "Each monster's HP, Strength and Magic growth changed by up to this much"},
-	{"enemy", "Enemy Stats:", {"±10%", "±25%", "±50%"}, "Each enemy's HP, Strength and Magic changed by up to this much"},
+	{"monhp", "Monster HP Growth:", {"±10%", "±25%", "±50%"}, "Each monster's HP growth changed by up to this much"},
+	{"monstr", "Monster Strength Growth:", {"±10%", "±25%", "±50%"}, "Each monster's Strength growth changed by up to this much"},
+	{"monmag", "Monster Magic Growth:", {"±10%", "±25%", "±50%"}, "Each monster's Magic growth changed by up to this much"},
+	{"enemyhp", "Enemy HP:", {"±10%", "±25%", "±50%"}, "Each enemy's HP changed by up to this much"},
+	{"enemystr", "Enemy Strength:", {"±10%", "±25%", "±50%"}, "Each enemy's Strength changed by up to this much"},
+	{"enemymag", "Enemy Magic:", {"±10%", "±25%", "±50%"}, "Each enemy's Magic changed by up to this much"},
 	{"stagger", "Stagger & Chain:", {"±10%", "±25%", "±50%"}, "How far each enemy's chain gauge must go to stagger, and how much its chain resists"},
 	{"elements", "Elemental Resistances:", {"Shuffle", "Random"}, "Shuffle: an enemy's own weaknesses and resistances move to other elements; Random: drawn anew (one element always hurts)"},
 	{"physmag", "Physical & Magic Resistance:", {"Shuffle", "Random"}, "Shuffle: an enemy's physical and magic resistances trade places; Random: drawn anew (never immune to both)"},
@@ -131,15 +141,19 @@ RANDO_DD_IDS := [RF_N]string {
 	"rando_m16",
 	"rando_m17",
 	"rando_m18",
+	"rando_m19",
+	"rando_m20",
+	"rando_m21",
+	"rando_m22",
 }
 // presets: per feature 0 off, else on with mode - 1
 RANDO_PRESET_NAMES :: [4]string{"Custom", "Light", "Standard", "Chaos"}
 RANDO_PRESETS := [4][RF_N]u8 {
 	{},
-	//stats abil cp mabil mgrow enemy stag elem phys debuf drops treas hidden shopi price equip wpas acc music
-	{1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1},
-	{1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1},
-	{1, 1, 2, 1, 3, 3, 3, 2, 2, 2, 1, 2, 1, 1, 2, 3, 1, 1, 1},
+	//stats abil cp mabil mhp mstr mmag enhp enstr enmag stag elem phys debuf drops treas hidden shopi price equip wpas acc music
+	{1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1},
+	{1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1},
+	{1, 1, 2, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 1, 2, 1, 1, 2, 3, 1, 1, 1},
 }
 rando_on_f :: proc(s: Settings, f: int) -> bool {return s.rando_on && s.rando_feat[f]}
 rando_mode_of :: proc(s: Settings, f: int) -> int {return clamp(int(s.rando_mode[f]), 0, max(0, len(RANDO_FEATS[f].modes) - 1))}
@@ -196,6 +210,14 @@ rando_parse :: proc(v: string) {
 		k, _, val := strings.partition(p, "=")
 		n, ok := strconv.parse_int(val)
 		if !ok || n == 0 {continue}
+		// (before 12-07: one choice each for HP, Strength and Magic -- Monster Growth, Enemy Stats: now all three)
+		if k == "mongrowth" || k == "enemy" {
+			for f in (k == "enemy" ? [3]int{RF_EN_HP, RF_EN_STR, RF_EN_MAG} : [3]int{RF_MON_HP, RF_MON_STR, RF_MON_MAG}) {
+				settings.rando_feat[f] = n > 0
+				settings.rando_mode[f] = u8(clamp(abs(n) - 1, 0, len(RANDO_FEATS[f].modes) - 1))
+			}
+			continue
+		}
 		for f, i in RANDO_FEATS {
 			if f.key != k {continue}
 			settings.rando_feat[i] = n > 0
@@ -238,6 +260,7 @@ rng_for :: proc(seed: u32, what: string) -> Rng {
 rng_below :: proc(r: ^Rng, n: int) -> int {return n <= 1 ? 0 : int(rng_next(r) % u64(n))}
 rng_unit :: proc(r: ^Rng) -> f64 {return f64(rng_next(r) >> 11) / f64(u64(1) << 53)} // [0, 1)
 rng_factor :: proc(r: ^Rng, v: f64) -> f64 {return 1 + (2 * rng_unit(r) - 1) * v} // [1 - v, 1 + v)
+factor_of :: proc(u, v: f64) -> f64 {return 1 + (2 * u - 1) * v} // (rng_factor's, from a drawn rng_unit)
 rng_shuffle :: proc(r: ^Rng, a: []$T) {for i := len(a) - 1; i > 0; i -= 1 {j := rng_below(r, i + 1); a[i], a[j] = a[j], a[i]}}
 rng_weighted :: proc(r: ^Rng, w: []int) -> int {
 	t := 0
@@ -480,13 +503,13 @@ rando_wants :: proc(s: Settings, path: string) -> bool {
 	if !rando_any(s) {return false}
 	on :: proc(s: Settings, fs: ..int) -> bool {for f in fs {if rando_on_f(s, f) {return true}}; return false}
 	switch path {
-	case "db/resident/bt_chara_spec.wdb": return on(s, RF_EN_STATS, RF_STAGGER, RF_ELEM, RF_PHYS, RF_DEBUFF, RF_DROPS)
+	case "db/resident/bt_chara_spec.wdb": return on(s, RF_EN_HP, RF_EN_STR, RF_EN_MAG, RF_STAGGER, RF_ELEM, RF_PHYS, RF_DEBUFF, RF_DROPS)
 	case "db/resident/treasurebox.wdb": return on(s, RF_TREASURE)
 	case "db/resident/searchitem.wdb": return on(s, RF_HIDDEN)
 	case "db/resident/shop.wdb": return on(s, RF_SHOP_ITEMS)
 	case "db/resident/item.wdb": return on(s, RF_PRICES)
 	case "db/resident/item_weapon.wdb": return on(s, RF_EQUIP, RF_WPASSIVE, RF_ACC)
-	case MP_WDB: return on(s, RF_CRYS_STATS, RF_CRYS_ABIL, RF_CP, RF_MON_ABIL, RF_MON_GROW, RF_TREASURE)
+	case MP_WDB: return on(s, RF_CRYS_STATS, RF_CRYS_ABIL, RF_CP, RF_MON_ABIL, RF_MON_HP, RF_MON_STR, RF_MON_MAG, RF_TREASURE)
 	}
 	return false
 }
@@ -504,7 +527,7 @@ rando_table :: proc(s: Settings, path: string, d: []u8, log, spoil: ^strings.Bui
 					if w, wok := wpd_open(sub); wok {rando_crystal(&w, s, r.name == "r_grow_pc008" ? "Serah" : "Noel", log, spoil)}
 				}
 			case "r_crys_pt": if rando_on_f(s, RF_CP) {if w, wok := wpd_open(sub); wok {rando_cp(&w, s, log)}}
-			case "r_grow_st": if rando_on_f(s, RF_MON_ABIL) || rando_on_f(s, RF_MON_GROW) {if w, wok := wpd_open(sub); wok {rando_monsters(&w, s, log, spoil)}}
+			case "r_grow_st": if rando_on_f(s, RF_MON_ABIL) || rando_on_f(s, RF_MON_HP) || rando_on_f(s, RF_MON_STR) || rando_on_f(s, RF_MON_MAG) {if w, wok := wpd_open(sub); wok {rando_monsters(&w, s, log, spoil)}}
 			case "r_treasurebox": if rando_on_f(s, RF_TREASURE) {if w, wok := wpd_open(sub); wok {rando_treasures(&w, s, log, spoil)}}
 			}
 		}
@@ -645,14 +668,16 @@ rando_monsters :: proc(w: ^Wpd, s: Settings, log, spoil: ^strings.Builder) {
 			n_ab += len(slots)
 		}
 	}
-	if v := rando_range(s, RF_MON_GROW); v > 0 {
+	// (each stat its own range; the three draws always made, in this order, so one stat's result never depends on the
+	// others' choices -- and all three alike give the single Monster Growth choice's old results)
+	if vs := ([3]f64{rando_range(s, RF_MON_HP), rando_range(s, RF_MON_STR), rando_range(s, RF_MON_MAG)}); vs[0] > 0 || vs[1] > 0 || vs[2] > 0 {
 		for r in w.recs {
 			rng := rng_for(s.rando_seed, fmt.tprintf("monster growth %s", r.name))
-			for st in ([3]string{"Hp", "Phy", "Mgk"}) {
+			for st, k in ([3]string{"Hp", "Phy", "Mgk"}) {
 				lo, hi := fmt.tprintf("i%sMin", st), fmt.tprintf("i%sMax", st)
-				f := rng_factor(&rng, v)
+				f := factor_of(rng_unit(&rng), vs[k])
 				a, b := fld_get_signed(w, r, lo), fld_get_signed(w, r, hi)
-				if a <= 0 && b <= 0 {continue}
+				if vs[k] <= 0 || (a <= 0 && b <= 0) {continue}
 				fld_set(w, r, lo, u32(max(1, i32(math.round(f64(a) * f)))))
 				fld_set(w, r, hi, u32(max(1, i32(math.round(f64(b) * f)))))
 				n_st += 1
@@ -683,11 +708,14 @@ rando_enemies :: proc(w: ^Wpd, s: Settings, log, spoil: ^strings.Builder) {
 		return strings.has_prefix(r.name, "m") && hp > 100 && !(hp == 1000 && fld_get(w, r, "u16StatusStr") == 20 && fld_get(w, r, "u16StatusMgk") == 20)
 	}
 	n := 0
-	if v := rando_range(s, RF_EN_STATS); v > 0 {
+	if vs := ([3]f64{rando_range(s, RF_EN_HP), rando_range(s, RF_EN_STR), rando_range(s, RF_EN_MAG)}); vs[0] > 0 || vs[1] > 0 || vs[2] > 0 {
 		for r in w.recs {
 			if !enemy(w, r) {continue}
 			rng := rng_for(s.rando_seed, fmt.tprintf("enemy %s", r.name))
-			for name in ([3]string{"u24MaxHp", "u16StatusStr", "u16StatusMgk"}) {fld_set(w, r, name, scale_in(fld_get(w, r, name), rng_factor(&rng, v), 1, fld_max(w, name)))}
+			for name, k in ([3]string{"u24MaxHp", "u16StatusStr", "u16StatusMgk"}) {
+				f := factor_of(rng_unit(&rng), vs[k]) // (drawn always, as for monster growth)
+				if vs[k] > 0 {fld_set(w, r, name, scale_in(fld_get(w, r, name), f, 1, fld_max(w, name)))}
+			}
 			n += 1
 		}
 	}

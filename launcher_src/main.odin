@@ -904,12 +904,12 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 		// HDR: On -- an HDR10 picture where the system's display is in HDR (XRC_HDR=1 and its Peak / Paper White in the .cfg:
 		// no Build needed; vk_hdr.h): the SDR picture kept at Paper White, the 3D image's highlights spread up to Peak, the HUD
 		// left as it is. Peak and Paper White: sliders, shown while it is On, saved when let go
-		when !ALBA {
+		{
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "HDR:")
 			if on, ch := toggle(g, ctrl, settings.hdr, active); ch {settings.hdr = on; changed = true; game_changed = true}
 			note_text(g, settings.hdr ? "HDR10 when the display is in HDR (Windows: Settings > Display > Use HDR); else SDR as always; no Build needed" : "The game's own SDR picture", note, DIM)
 		}
-		if !ALBA && settings.hdr {
+		if settings.hdr {
 			Hs :: struct {name, id, tip: string, v: ^int, lo, hi, def: int}
 			hs := [2]Hs{
 				{"Peak Brightness:", "hdr_peak", "Your display's brightest (nits): highlights reach it", &settings.hdr_peak, 400, 4000, 1000},

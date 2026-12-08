@@ -1807,3 +1807,33 @@ Choose the Mega Patch's .zip (or .7z / .rar), or the Readme.txt of the unpacked 
 	Mega Patch의 .zip(또는 .7z / .rar)이나 압축을 푼 Console Content Patch의 Readme.txt를 선택하세요
 Mod archives (.zip, .rar, .7z), Readme.txt
 	모드 아카이브(.zip, .rar, .7z), Readme.txt
+Enemy HP:
+	적 HP:
+Each enemy's HP changed by up to this much
+	각 적의 HP가 최대 이만큼 변경
+Enemy Strength:
+	적 물리 공격력:
+Each enemy's Strength changed by up to this much
+	각 적의 물리 공격력이 최대 이만큼 변경
+Enemy Magic:
+	적 마법 공격력:
+Each enemy's Magic changed by up to this much
+	각 적의 마법 공격력이 최대 이만큼 변경
+Monster HP Growth:
+	몬스터 HP 성장:
+Each monster's HP growth changed by up to this much
+	각 몬스터의 HP 성장을 최대 이만큼 변경
+Monster Strength Growth:
+	몬스터 힘 성장:
+Each monster's Strength growth changed by up to this much
+	각 몬스터의 힘 성장을 최대 이만큼 변경
+Monster Magic Growth:
+	몬스터 마력 성장:
+Each monster's Magic growth changed by up to this much
+	각 몬스터의 마력 성장을 최대 이만큼 변경
+it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
+	데스크톱 프로그램이 아닌 Windows 스토어(UWP) 앱을 만듭니다: 같은 폴더의 x86_64-w64-mingw32-clang.exe를 선택하세요
+Made for the English voices: with Japanese voices the game reads other archives. Import ZIP Again… adds them
+	영어 음성용으로 만들어짐: 일본어 음성에서는 게임이 다른 아카이브를 읽습니다. 'ZIP 다시 가져오기…'로 추가하세요
+Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
+	일본어 음성용으로 만들어짐: 영어 음성에서는 게임이 다른 아카이브를 읽습니다. 'ZIP 다시 가져오기…'로 추가하세요

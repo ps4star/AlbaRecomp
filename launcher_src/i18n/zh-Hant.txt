@@ -979,8 +979,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	遊戲建置後有建置選項變更了（或選了需要編譯進遊戲的 DLSS）：會以新選項重新建置遊戲，然後啟動。
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	原生解析度的 NVIDIA DLSS 4.5（RTX GPU；編譯進遊戲：下次建置時下載 NVIDIA 的檔案；其他 GPU 使用 TAA）
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	原生解析度的 AMD FSR 4（AMD 支援的 Radeon；AMD 的檔案只下載一次；其他 GPU 使用 FSR 3.1）
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	原生解析度的 AMD FSR 4.1（Radeon RX 6000 / 7000 / 9000；Ryzen AI 與掌機 APU 上為 FSR 4.1 Lite；AMD 的檔案只下載一次；其他 GPU 上為 FSR 3.1）
 Builds the game with the Build Options (the Game Options need no Build).
 	以建置選項建置遊戲（遊戲選項不需要建置）。
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1869,3 +1869,9 @@ Made for the English voices: with Japanese voices the game reads other archives.
 	為英語語音製作：使用日語語音時遊戲讀取另一套封存檔。「重新匯入 ZIP…」可加入它們
 Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
 	為日語語音製作：使用英語語音時遊戲讀取另一套封存檔。「重新匯入 ZIP…」可加入它們
+Skip Recaps:
+	略過前情提要：
+"The story so far..." is skipped after loading a save
+	讀取存檔後略過「前情提要」
+"The story so far..." plays after loading a save, as in the game
+	讀取存檔後播放「前情提要」，與遊戲原本相同

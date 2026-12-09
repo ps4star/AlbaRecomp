@@ -419,6 +419,7 @@ cfg_import :: proc() {
 	if v, ok := kv["XRC_NO_AUDIO"]; ok {settings.audio = !flag(v)}
 	if v, ok := kv["XRC_VIBRATION"]; ok {settings.vibration = v != "0"}
 	if v, ok := kv["XRC_CUTSCENE_BLUR"]; ok {settings.cutscene_blur = v != "0"}
+	if v, ok := kv["XRC_SKIP_RECAP"]; ok {settings.skip_recap = v == "1"}
 	if v, ok := kv["XRC_DOF"]; ok {settings.dof = v != "0"}
 	if v, ok := kv["XRC_PAD_ONCE"]; ok {settings.pad_once = flag(v)}
 	if v, ok := kv["XRC_NO_STEAM"]; ok {settings.steam_off = flag(v)} // (these two: RecompLauncher's game page only)

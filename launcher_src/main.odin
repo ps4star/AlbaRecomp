@@ -254,6 +254,7 @@ main :: proc() {
 			os.exit(task.failed ? 1 : 0)
 		}
 		if a == "--clear-cache" { 	// (the Home tab's Clear Cache, without a window: wipe_data_dir)
+			wipe_settings_ok = settings_file_exact()
 			task_start("Clear Cache", proc(t: ^Task) {if !wipe_data_dir(t) {t.failed = true}})
 			thread_join_task()
 			for l in task.log {fmt.println(l)}
@@ -294,6 +295,17 @@ main :: proc() {
 				sync.mutex_unlock(&task.mutex)
 				time.sleep(2 * time.Second)
 			}
+			for l in task.log {fmt.println(l)}
+			os.exit(task.failed ? 1 : 0)
+		}
+		if a == "--cutaudio-import" || a == "--cutaudio-restore" { 	// (Features & Mods > Cutscene Audio without a window: ZIP or folder of the track files; Restore)
+			src := ""
+			for b, i in os.args {if b == a && i + 1 < len(os.args) {src = os.args[i + 1]}}
+			task_start("Checking", check_all_task)
+			thread_join_task()
+			ca_cli_src = src
+			task_start("Cutscene Audio", a == "--cutaudio-import" ? proc(t: ^Task) {cutaudio_import(t, ca_cli_src)} : cutaudio_restore_task)
+			thread_join_task()
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
 		}
@@ -553,7 +565,10 @@ draw_home :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	gs := get_game()
 	exe := built_game()
 	playing := sync.atomic_load(&game_running)
-	if played_last && !playing {cfg_import()} // (the game ended: what its in-game menu changed -- options.odin)
+	if played_last && !playing { // (the game ended: what its in-game menu changed -- options.odin --, then what the launcher changed meanwhile)
+		cfg_import()
+		if cfg_pending {if d := game_out_dir(); d != "" {_ = write_cfg(d)}}
+	}
 	played_last = playing
 	// (Build to Run done: the game started once its Build succeeded)
 	if sync.atomic_load(&run_after_build) && !running {
@@ -581,6 +596,7 @@ draw_home :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	// Clear Cache: all stored state cleared (wipe_data_dir: all but the saves, the Android key and settings this version
 	// writes itself), so the next Build unpacks and compiles everything again
 	if button(g, clear_r, "Clear Cache", !running && !playing) {
+		wipe_settings_ok = settings_file_exact() // (here, on the window's thread: it swaps the settings for a moment)
 		task_start("Clear Cache", proc(t: ^Task) {if !wipe_data_dir(t) {t.failed = true}})
 	}
 	if running {
@@ -1007,7 +1023,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			// (FSR off Windows: build_game.odin fsr_so_build; DLSS: dlss.odin, Windows / Linux x86-64)
 			// (FSR 4: fsr4.odin, Windows)
 			Aa_M :: enum {MSAA, FXAA, TAA, FSR, FSR4, DLSS, DLSS40}
-			AA_NAMES := [Aa_M]string{.MSAA = "MSAA", .FXAA = "FXAA (Default)", .TAA = "TAA", .FSR = "FSR 3.1", .FSR4 = "FSR 4 (AMD)", .DLSS = "DLSS 4.5 (NVIDIA)", .DLSS40 = "DLSS 4.0 (NVIDIA)"}
+			AA_NAMES := [Aa_M]string{.MSAA = "MSAA", .FXAA = "FXAA (Default)", .TAA = "TAA", .FSR = "FSR 3.1", .FSR4 = "FSR 4.1 (AMD)", .DLSS = "DLSS 4.5 (NVIDIA)", .DLSS40 = "DLSS 4.0 (NVIDIA)"}
 			ms := make([dynamic]Aa_M, context.temp_allocator)
 			append(&ms, Aa_M.MSAA, Aa_M.FXAA, Aa_M.TAA)
 			if ODIN_OS == .Windows || ODIN_OS == .Linux {append(&ms, Aa_M.FSR)}
@@ -1023,7 +1039,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 				changed = true; game_changed = true
 				if m == .FSR4 && FSR4_PLATFORM && !fsr4_have() {fsr4_fetch_start()} // (AMD's files now, not at a Build)
 			}
-			note_text(g, settings.aa_dlss && DLSS_PLATFORM && settings.dlss_40 ? "NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5" : settings.aa_dlss && DLSS_PLATFORM ? "NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)" : settings.aa_fsr4 && FSR4_PLATFORM ? "AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 at native resolution (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 at native resolution (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs", note, DIM)
+			note_text(g, settings.aa_dlss && DLSS_PLATFORM && settings.dlss_40 ? "NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5" : settings.aa_dlss && DLSS_PLATFORM ? "NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)" : settings.aa_fsr4 && FSR4_PLATFORM ? "AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 at native resolution (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 at native resolution (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs", note, DIM)
 		}
 		if custom && !settings.aa_taa {
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Anti-alias Quality:", IND)
@@ -1161,6 +1177,13 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			_, c2, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Cutscene Blur:")
 			if on, ch := toggle(g, c2, settings.cutscene_blur, active); ch {settings.cutscene_blur = on; changed = true; game_changed = true}
 			note_text(g, settings.cutscene_blur ? "Cutscenes blur their backgrounds as the game made them" : "Cutscenes are drawn sharp: no depth of field or blur", note, DIM)
+		}
+		// Skip Recaps: On -- "The story so far..." (the recap movie and its narration after a save is loaded) skipped
+		// (issue #24). XRC_SKIP_RECAP=1 in the .cfg (no Build; hle_bink.c recap_skip, ovr_alba.c m_cut_cmd). Also in the F1 menu
+		{
+			_, c2, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Skip Recaps:")
+			if on, ch := toggle(g, c2, settings.skip_recap, active); ch {settings.skip_recap = on; changed = true; game_changed = true}
+			note_text(g, settings.skip_recap ? "\"The story so far...\" is skipped after loading a save" : "\"The story so far...\" plays after loading a save, as in the game", note, DIM)
 		}
 		// ---- Steam (host_steam.c -- Windows: the achievements helper; Linux x86-64 and macOS: the player's steamclient.so /
 		// .dylib; Linux ARM64: an x86-64 helper through FEX / Box64; the overlay on Windows and Linux x86-64 only)
@@ -1351,6 +1374,7 @@ draw_update :: proc(g: ^Gui) {
 	busy := sync.atomic_load(&task.running) || sync.atomic_load(&game_running)
 	if button(g, yes, "Clear Cache and Build", !busy, primary = true) {
 		update_dialog = 0
+		wipe_settings_ok = settings_file_exact()
 		task_start("Clear Cache and Build", proc(t: ^Task) {
 			if !wipe_data_dir(t) {t.failed = true; return}
 			build_task(t)

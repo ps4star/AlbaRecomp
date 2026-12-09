@@ -945,8 +945,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	Un'opzione di compilazione è cambiata da quando il gioco è stato compilato (o è stato scelto DLSS, che viene compilato nel gioco): il gioco viene ricompilato con essa, poi avviato.
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	NVIDIA DLSS 4.5 a risoluzione nativa (GPU RTX; compilato nel gioco: la prossima compilazione scarica i file di NVIDIA; TAA altrove)
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	AMD FSR 4 a risoluzione nativa (le Radeon supportate da AMD; file di AMD scaricati una volta; FSR 3.1 sulle altre GPU)
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	AMD FSR 4.1 a risoluzione nativa (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite sulle APU Ryzen AI e sulle console portatili; file di AMD scaricati una volta; FSR 3.1 sulle altre GPU)
 Builds the game with the Build Options (the Game Options need no Build).
 	Compila il gioco con le opzioni di compilazione (le opzioni di gioco non richiedono di compilare).
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1805,3 +1805,9 @@ Made for the English voices: with Japanese voices the game reads other archives.
 	Creato per le voci inglesi: con le voci giapponesi il gioco legge altri archivi. «Importa di nuovo ZIP…» li aggiunge
 Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
 	Creato per le voci giapponesi: con le voci inglesi il gioco legge altri archivi. «Importa di nuovo ZIP…» li aggiunge
+Skip Recaps:
+	Salta riassunti:
+"The story so far..." is skipped after loading a save
+	"La storia finora..." viene saltata dopo aver caricato un salvataggio
+"The story so far..." plays after loading a save, as in the game
+	"La storia finora..." viene riprodotta dopo aver caricato un salvataggio, come nel gioco

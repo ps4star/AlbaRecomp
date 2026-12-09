@@ -945,8 +945,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	Eine Build-Option wurde seit dem Erstellen des Spiels geändert (oder DLSS gewählt, das hineinkompiliert wird): Das Spiel wird damit neu erstellt und dann gestartet.
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	NVIDIA DLSS 4.5 in nativer Auflösung (RTX-GPUs; hineinkompiliert: das nächste Erstellen lädt NVIDIAs Dateien herunter; sonst TAA)
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	AMD FSR 4 in nativer Auflösung (von AMD unterstützte Radeons; AMDs Dateien werden einmal heruntergeladen; sonst FSR 3.1)
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	AMD FSR 4.1 in nativer Auflösung (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite auf Ryzen-AI- und Handheld-APUs; AMDs Dateien werden einmal heruntergeladen; sonst FSR 3.1)
 Builds the game with the Build Options (the Game Options need no Build).
 	Erstellt das Spiel mit den Build-Optionen (die Spieloptionen brauchen kein Erstellen).
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1799,3 +1799,9 @@ Made for the English voices: with Japanese voices the game reads other archives.
 	Für die englischen Stimmen erstellt: Mit japanischen Stimmen liest das Spiel andere Archive. „ZIP erneut importieren…“ fügt sie hinzu
 Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
 	Für die japanischen Stimmen erstellt: Mit englischen Stimmen liest das Spiel andere Archive. „ZIP erneut importieren…“ fügt sie hinzu
+Skip Recaps:
+	Rückblicke überspringen:
+"The story so far..." is skipped after loading a save
+	„Was bisher geschah…“ wird nach dem Laden eines Spielstands übersprungen
+"The story so far..." plays after loading a save, as in the game
+	„Was bisher geschah…“ läuft nach dem Laden eines Spielstands, wie im Spiel

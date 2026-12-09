@@ -979,8 +979,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	游戏构建后有构建选项发生了变化（或选择了需要编译进游戏的 DLSS）：将用新选项重新构建游戏，然后启动。
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	原生分辨率的 NVIDIA DLSS 4.5（RTX GPU；编译进游戏：下次构建时下载 NVIDIA 的文件；其他 GPU 使用 TAA）
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	原生分辨率的 AMD FSR 4（AMD 支持的 Radeon；AMD 的文件只下载一次；其他 GPU 使用 FSR 3.1）
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	原生分辨率的 AMD FSR 4.1（Radeon RX 6000 / 7000 / 9000；Ryzen AI 和掌机 APU 上为 FSR 4.1 Lite；AMD 的文件只下载一次；其他 GPU 上为 FSR 3.1）
 Builds the game with the Build Options (the Game Options need no Build).
 	使用构建选项构建游戏（游戏选项无需构建）。
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1257,8 +1257,8 @@ Off: F1-F4 and F8-F10 do what the game makes them do
 	关闭：F1-F4 和 F8-F10 执行游戏原本的功能
 Choose a folder for the game's text (Export Text: a translation pack to start from)
 	选择存放游戏文本的文件夹（导出文本：可作为翻译包的起点）
-FSR 4 (AMD)
-	FSR 4（AMD）
+FSR 4.1 (AMD)
+	FSR 4.1（AMD）
 Download FSR 4
 	下载 FSR 4
 FSR 4: AMD's files could not be fetched: FSR 3.1 instead -- pick FSR 4 again to retry.
@@ -1875,3 +1875,9 @@ Made for the English voices: with Japanese voices the game reads other archives.
 	为英语语音制作：使用日语语音时游戏读取另一套存档。“重新导入 ZIP…”可添加它们
 Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
 	为日语语音制作：使用英语语音时游戏读取另一套存档。“重新导入 ZIP…”可添加它们
+Skip Recaps:
+	跳过前情提要：
+"The story so far..." is skipped after loading a save
+	读取存档后跳过“前情提要”
+"The story so far..." plays after loading a save, as in the game
+	读取存档后播放“前情提要”，与游戏原本相同

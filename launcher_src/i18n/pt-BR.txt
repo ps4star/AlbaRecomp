@@ -957,8 +957,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	Uma opção de compilação mudou desde que o jogo foi compilado (ou o DLSS, que é compilado nele, foi escolhido): o jogo é compilado de novo com ela e depois iniciado.
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	NVIDIA DLSS 4.5 em resolução nativa (GPUs RTX; compilado no jogo: a próxima compilação baixa os arquivos da NVIDIA; TAA nas demais)
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	AMD FSR 4 em resolução nativa (as Radeon que a AMD suporta; arquivos da AMD baixados uma vez; FSR 3.1 nas outras GPUs)
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	AMD FSR 4.1 na resolução nativa (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite em APUs Ryzen AI e portáteis; arquivos da AMD baixados uma vez; FSR 3.1 em outras GPUs)
 Builds the game with the Build Options (the Game Options need no Build).
 	Compila o jogo com as opções de compilação (as opções do jogo não precisam de compilação).
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1819,3 +1819,9 @@ Made for the English voices: with Japanese voices the game reads other archives.
 	Feito para as vozes em inglês: com vozes em japonês o jogo lê outros arquivos. "Importar ZIP de novo…" os adiciona
 Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
 	Feito para as vozes em japonês: com vozes em inglês o jogo lê outros arquivos. "Importar ZIP de novo…" os adiciona
+Skip Recaps:
+	Pular resumos:
+"The story so far..." is skipped after loading a save
+	"A história até agora..." é pulada ao carregar um save
+"The story so far..." plays after loading a save, as in the game
+	"A história até agora..." é exibida ao carregar um save, como no jogo

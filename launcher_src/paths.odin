@@ -101,6 +101,7 @@ Settings :: struct {
 	movie_bink:      bool, // Cutscene Files: Bink2 (the game's .wmp files through its translated bink2w32.dll: XRC_MOVIES=bink in the .cfg), else MP4
 	vibration:       bool, // Options > Audio & Controls > Vibration: On (default; Off: XRC_VIBRATION=0 in the .cfg -- hle_dinput.c xrc_vibrate)
 	dof:             bool, // Options > Graphics > Depth of Field: On (default; Off: XRC_DOF=0 in the .cfg -- XIII-2's field, battle and Valhalla depth of field not blurred: hle_d3d9.c dof_bind_for)
+	skip_recap:      bool, // Options > Cutscenes > Skip Recaps: Off (default; On: XRC_SKIP_RECAP=1 in the .cfg -- "The story so far..." after a load skipped: hle_bink.c recap_skip, ovr_alba.c m_cut_cmd)
 	cutscene_blur:   bool, // Options > Cutscenes > Cutscene Blur: On (default; Off: XRC_CUTSCENE_BLUR=0 in the .cfg -- the real-time cutscenes' depth of field and blur off)
 	pad_once:        bool, // Gamepad Scanning: Once (-DXRC_PAD_ONCE); else every 2 seconds
 	pipe_threads:    int, // Pipeline Build Threads: the renderer's pipeline builders (XRC_VK_PIPE_THREADS in the .cfg; 0: the best, options.odin)
@@ -213,6 +214,8 @@ load_settings :: proc() {
 			settings.audio = v != "0"
 		case "cutscene_blur":
 			settings.cutscene_blur = v != "0"
+		case "skip_recap":
+			settings.skip_recap = v == "1"
 		case "dof":
 			settings.dof = v != "0"
 		case "vibration":
@@ -355,6 +358,7 @@ settings_text :: proc() -> string {
 	if t := key_map_text(settings); t != "" {fmt.sbprintf(&b, "key_map %s\n", t)}
 	fmt.sbprintf(&b, "pad_once %d\n", settings.pad_once ? 1 : 0)
 	fmt.sbprintf(&b, "cutscene_blur %d\n", settings.cutscene_blur ? 1 : 0)
+	fmt.sbprintf(&b, "skip_recap %d\n", settings.skip_recap ? 1 : 0)
 	fmt.sbprintf(&b, "dof %d\n", settings.dof ? 1 : 0)
 	fmt.sbprintf(&b, "vibration %d\n", settings.vibration ? 1 : 0)
 	fmt.sbprintf(&b, "pipe_threads %d\n", settings.pipe_threads)

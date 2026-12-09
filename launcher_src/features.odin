@@ -313,6 +313,16 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 				note_text(g, a.tip, {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
 			}
 		}
+		{ // (the PS3 version's cutscene sound in the converted MP4s, from the Better Quality audio mod's track files -- cutaudio.odin)
+			ready := ca_ready()
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Cutscene Audio:")
+			gw := px(g, 80)
+			rw := ready ? px(g, 96) : 0
+			if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - rw - px(g, ready ? 16 : 8), ctrl.h}, ready ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			if ready && button(g, {ctrl.x + ctrl.w - gw - rw - px(g, 8), ctrl.y, rw, ctrl.h}, "Restore", active) {task_start("Cutscene Audio", cutaudio_restore_task)}
+			if button(g, {ctrl.x + ctrl.w - gw, ctrl.y, gw, ctrl.h}, "Get") {ca_open_page()}
+			note_text(g, ready ? "The PS3 version's sound in the converted cutscenes (Restore: the PC sound back)" : "The PS3 sound for 28 cutscenes (needs Cutscene Files: MP4). Get: the audio mod's page; Import ZIP…: its sound tracks", note, DIM)
+		}
 		section(g, oi, &row, &first, "Button Icons")
 		{ // (XIII-2's Console Button Prompts mod, a .7z: its button and Cinematic Action textures cut from it -- buttons.odin bb_import_7z;
 			// the runtime picks by the controllers plugged in, and sets the game's own button explanations to match -- hle_d3d9.c bbi_*)
@@ -434,7 +444,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			packs := proj && gui ? "the HD Project's and the HD Fonts & GUI textures" : proj ? "the HD Project's textures" : "the HD Fonts & GUI textures"
 			hint = settings.hd_on ? fmt.tprintf("The game uses %s", packs) : "The game's own textures"
 			if hd_discarded() {hint = "The game's original archives were discarded: the HD textures are always used"}
-			if proj && settings.hd_on && hd_info("region") != voice_region() {hint = fmt.tprintf("Imported for %s voices: with these voices the game's own textures are used (Import again)", hd_info("region") == "c" ? "Japanese" : "English")}
+			if proj && settings.hd_on && !strings.contains(hd_info("region"), voice_region()) {hint = fmt.tprintf("Imported for %s voices: with these voices the game's own textures are used (Import again)", hd_info("region") == "c" ? "Japanese" : "English")}
 		}
 		note_text(g, hint, note, DIM)
 

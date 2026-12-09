@@ -216,8 +216,10 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 		if same && time.diff(mtime(u.src), ot) > 0 && time.diff(hdr, ot) > 0 {continue}
 		append(&todo, u)
 	}
-	_ = os.remove(page_stamp_file) // (until this build's objects are all made)
-	_ = os.remove(rt_stamp_file)
+	// (a kind whose flags changed: its stamp gone until this build's objects are all made -- one whose flags did not keeps
+	// it: a cancelled or failed build then recompiles only what is missing or older, not every page)
+	if !same_page {_ = os.remove(page_stamp_file)}
+	if !same_rt {_ = os.remove(rt_stamp_file)}
 	_ = os.remove(pjoin({obj, "build.stamp"}, context.temp_allocator)) // (the old single stamp)
 	logf(t, "Compiling %d of %d files on %d cores", len(todo), len(units), os.get_processor_core_count())
 	Job :: struct {
@@ -291,6 +293,10 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	append(&args, ..spec_arch_flags(spec))
 	append(&args, ..link_option_flags(spec))
 	append(&args, "-o", out_exe, strings.concatenate({"@", rsp_file}, context.temp_allocator))
+	if x == nil { 	// (the stamp Run trusts gone until this link succeeds: a killed link can leave a partial exe)
+		_ = os.remove(pjoin({gdir, BUILD_ID_FILE}, context.temp_allocator))
+		stale_known = -1
+	}
 	// FFmpeg (static, in dependency order), then what it needs of the system
 	if x == nil || !x.android {
 		for l in ([]string{"libavformat.a", "libavcodec.a", "libswresample.a", "libavutil.a"}) {
@@ -452,7 +458,12 @@ cfg_game_lines :: proc(b: ^strings.Builder, spec: Build_Spec = {}) {
 
 // (a Linux AppImage of the Home tab in gdir: also the .cfg beside it, named after it -- WhiteRecomp-x86_64.cfg -- which the
 // game reads instead of the one inside it, xrc_rt.c load_cfg: a Game Option changed needs no Build there either)
+// (not while the game runs: its in-game menu writes the .cfg -- written when it ends: the main loop's cfg_import, then
+// cfg_pending)
+cfg_pending: bool
 write_cfg :: proc(gdir: string) -> bool {
+	if sync.atomic_load(&game_running) {cfg_pending = true; return true}
+	cfg_pending = false
 	when ODIN_OS == .Darwin {mac_libs_copy(gdir)}
 	text := cfg_text()
 	when ODIN_OS == .Linux {
@@ -496,13 +507,14 @@ cfg_text :: proc() -> string {
 // the game write there (clear_beside): never anything else of that folder (it is often Downloads, or the player's own).
 DATA_KEEP :: [?]string{"cdrive", "android_key.bin", "android_cert.der", "mod_src", BB_DIR} // (mod_src: the Mega Patch's DLC, imported from the player's ZIP; BB_DIR: the button icons cut from the player's 7z)
 
+wipe_settings_ok: bool
 wipe_data_dir :: proc(t: ^Task) -> bool {
 	list, err := os.read_all_directory_by_path(data_dir, context.temp_allocator)
 	if err != nil {
 		logf(t, "Could not read the data folder %s: %v", data_dir, err)
 		return false
 	}
-	settings_ok := settings_file_exact()
+	settings_ok := wipe_settings_ok // (settings_file_exact, found before the task started: it swaps the settings for a moment)
 	lang_ok := false
 	if d, lerr := os.read_entire_file(data_path("language.txt"), context.temp_allocator); lerr == nil {
 		for l in LANGS {if string(d) == l.code {lang_ok = true}}

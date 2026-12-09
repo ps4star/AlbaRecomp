@@ -969,8 +969,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	ゲームのビルド後にビルドオプションが変更されました（または組み込みが必要な DLSS が選ばれました）。それを反映してゲームを再ビルドし、起動します。
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	ネイティブ解像度の NVIDIA DLSS 4.5（RTX GPU。組み込み式：次のビルドで NVIDIA のファイルをダウンロード。他の GPU では TAA）
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	ネイティブ解像度の AMD FSR 4（AMD が対応する Radeon。AMD のファイルを一度だけダウンロード。他の GPU では FSR 3.1）
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	ネイティブ解像度の AMD FSR 4.1（Radeon RX 6000 / 7000 / 9000。Ryzen AI と携帯機の APU では FSR 4.1 Lite。AMD のファイルは一度だけダウンロード。その他の GPU では FSR 3.1）
 Builds the game with the Build Options (the Game Options need no Build).
 	ビルドオプションでゲームをビルドします（ゲームオプションにはビルド不要）。
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1857,3 +1857,9 @@ Made for the English voices: with Japanese voices the game reads other archives.
 	英語音声用に作成済み：日本語音声ではゲームが別のアーカイブを読み込みます。「ZIP を再インポート…」で追加できます
 Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
 	日本語音声用に作成済み：英語音声ではゲームが別のアーカイブを読み込みます。「ZIP を再インポート…」で追加できます
+Skip Recaps:
+	あらすじをスキップ:
+"The story so far..." is skipped after loading a save
+	セーブデータのロード後の「これまでのあらすじ」をスキップします
+"The story so far..." plays after loading a save, as in the game
+	セーブデータのロード後に「これまでのあらすじ」を再生します（ゲーム本来の動作）

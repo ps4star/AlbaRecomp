@@ -561,6 +561,29 @@
       }
     },
     {
+      "id": "skip_recap",
+      "label": "Skip Recaps",
+      "group": "Cutscenes",
+      "help": "Skips \"The story so far...\" after loading a save.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "XRC_SKIP_RECAP": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "XRC_SKIP_RECAP": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "XRC_SKIP_RECAP": "0"
+      }
+    },
+    {
       "id": "movie_colors",
       "label": "Cutscene Colors",
       "group": "Cutscenes",

@@ -165,6 +165,7 @@ rl_cfg_fill :: proc(b: ^strings.Builder, s: Settings) {
 	put(b, "XRC_HDR", "0")
 	put(b, "XRC_VK_HALF_FX", "1")
 	put(b, "XRC_CUTSCENE_BLUR", "1")
+	put(b, "XRC_SKIP_RECAP", "0")
 	put(b, "XRC_MOVIE_COLORS", "corrected")
 	put(b, "XRC_NO_AUDIO", "0")
 	put(b, "XRC_VOL_MUSIC", "100")

@@ -969,8 +969,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	Une option de compilation a changé depuis la compilation du jeu (ou DLSS, qui y est compilé, a été choisi) : le jeu est recompilé avec, puis lancé.
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	NVIDIA DLSS 4.5 en résolution native (GPU RTX ; compilé dans le jeu : la prochaine compilation télécharge les fichiers de NVIDIA ; TAA ailleurs)
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	AMD FSR 4 en résolution native (les Radeon prises en charge par AMD ; fichiers d'AMD téléchargés une fois ; FSR 3.1 sur les autres GPU)
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	AMD FSR 4.1 en résolution native (Radeon RX 6000 / 7000 / 9000 ; FSR 4.1 Lite sur les APU Ryzen AI et consoles portables ; fichiers d'AMD téléchargés une fois ; FSR 3.1 sur les autres GPU)
 Builds the game with the Build Options (the Game Options need no Build).
 	Compile le jeu avec les options de compilation (les options du jeu n'en ont pas besoin).
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1835,3 +1835,9 @@ Made for the English voices: with Japanese voices the game reads other archives.
 	Conçu pour les voix anglaises : avec les voix japonaises, le jeu lit d'autres archives. « Réimporter le ZIP… » les ajoute
 Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
 	Conçu pour les voix japonaises : avec les voix anglaises, le jeu lit d'autres archives. « Réimporter le ZIP… » les ajoute
+Skip Recaps:
+	Passer les résumés :
+"The story so far..." is skipped after loading a save
+	« L'histoire jusqu'ici… » est passée après le chargement d'une sauvegarde
+"The story so far..." plays after loading a save, as in the game
+	« L'histoire jusqu'ici… » est lue après le chargement d'une sauvegarde, comme dans le jeu

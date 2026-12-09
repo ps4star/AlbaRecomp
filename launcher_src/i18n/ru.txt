@@ -961,8 +961,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	После сборки игры изменился параметр сборки (или выбран DLSS, который встраивается при сборке): игра будет собрана заново с ним, затем запущена.
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	NVIDIA DLSS 4.5 в родном разрешении (GPU RTX; встраивается: следующая сборка скачает файлы NVIDIA; на других GPU — TAA)
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	AMD FSR 4 в родном разрешении (поддерживаемые AMD Radeon; файлы AMD скачиваются один раз; на других GPU — FSR 3.1)
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	AMD FSR 4.1 в родном разрешении (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite на APU Ryzen AI и портативных консолях; файлы AMD скачиваются один раз; на других GPU — FSR 3.1)
 Builds the game with the Build Options (the Game Options need no Build).
 	Собирает игру с параметрами сборки (параметрам игры сборка не нужна).
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1831,3 +1831,9 @@ Made for the English voices: with Japanese voices the game reads other archives.
 	Создано для английской озвучки: с японской озвучкой игра читает другие архивы. «Импортировать ZIP снова…» добавит их
 Made for the Japanese voices: with English voices the game reads other archives. Import ZIP Again… adds them
 	Создано для японской озвучки: с английской озвучкой игра читает другие архивы. «Импортировать ZIP снова…» добавит их
+Skip Recaps:
+	Пропуск пересказа:
+"The story so far..." is skipped after loading a save
+	«Ранее...» после загрузки сохранения пропускается
+"The story so far..." plays after loading a save, as in the game
+	«Ранее...» показывается после загрузки сохранения, как в игре

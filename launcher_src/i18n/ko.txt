@@ -1843,3 +1843,821 @@ Skip Recaps:
 	세이브를 불러온 뒤 '지금까지의 이야기'를 건너뜁니다
 "The story so far..." plays after loading a save, as in the game
 	세이브를 불러온 뒤 '지금까지의 이야기'를 재생합니다 (게임 원래대로)
+Output Resolution:
+	출력 해상도:
+Internal Resolution:
+	내부 해상도:
+Native (the Output Resolution)
+	네이티브 (출력 해상도)
+The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed
+	게임을 %d x %d로 그린 뒤 %s가 %d x %d로 업스케일. 더 빠르고 약간 부드러움. 빌드 필요 없음
+DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed
+	출력 해상도에서 DLSS / FSR: 안티앨리어싱만. 낮을수록 빠름. 빌드 필요 없음
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4, 프리셋 J: K와 같은 부담, 일부 장면에서 잔상이 적음 (RTX GPU, 다음 빌드에서 NVIDIA 파일을 내려받음, 다른 GPU는 TAA)
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4, 프리셋 K: 기본 DLSS 4, RTX 20·30 GPU에서 가벼움 (RTX GPU, 다음 빌드에서 NVIDIA 파일을 내려받음, 다른 GPU는 TAA)
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5, 프리셋 L: 최고 화질, M보다 약간 무거움 (RTX GPU, 다음 빌드에서 NVIDIA 파일을 내려받음, 다른 GPU는 TAA)
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5, 프리셋 M: L에 가까운 화질을 더 가볍게, 수풀에서 깜빡일 수 있음 (RTX GPU, 다음 빌드에서 NVIDIA 파일을 내려받음, 다른 GPU는 TAA)
+AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)
+	Radeon RX 6000 / 7000 / 9000에서는 AMD FSR 4.1, Ryzen AI 300 / 400과 Z2 휴대용 기기에서는 FSR 4.1 Lite (모델은 AMD DLL이 GPU에 따라 선택, 파일은 한 번만 내려받음, 다른 GPU는 FSR 3.1)
+AMD FSR 3.1 (temporal; AMD's DLL)
+	AMD FSR 3.1 (템포럴, AMD DLL)
+AMD FSR 3.1 (temporal)
+	AMD FSR 3.1 (템포럴)
+Invincible party on / off: your party takes no damage
+	파티 무적 켬 / 끔: 파티가 피해를 받지 않음
+Max CP on / off: 999,999 CP; your own CP (still earned) comes back when off
+	최대 CP 켬 / 끔: CP 999,999. 끄면 원래 CP(계속 획득됨)로 돌아옵니다
+Game-data mods (Console DLC, Translation): in the APK.
+	게임 데이터 모드(콘솔 DLC, 번역): APK에 포함.
+Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?
+	%s을(를) 쓸 수 없습니다(%s): 링크에 필요합니다. 디스크가 가득 찼거나 백신 프로그램이 폴더를 차단하고 있나요?
+Android 10 or newer, 64-bit ARM, Vulkan: an APK to install
+	Android 10 이상, 64비트 ARM, Vulkan: 설치용 APK
+%s is the cutscene audio mod's installer (Cutscene Installer Modern): AlbaRecomp does its work itself and does not need it. What it needs is the mod's sound tracks -- the audio_tracks folders of WAV files (<name>_us/<name>_us_track0.wav ...) the installer reads: Import ZIP... a ZIP of those (Features & Mods > Cutscenes > Cutscene Audio).
+	%s은(는) 컷신 오디오 모드의 설치 프로그램(Cutscene Installer Modern)입니다: AlbaRecomp는 그 작업을 직접 하므로 필요하지 않습니다. 필요한 것은 모드의 사운드 트랙, 즉 설치 프로그램이 읽는 WAV 파일의 audio_tracks 폴더(<name>_us/<name>_us_track0.wav ...)입니다: 이를 담은 ZIP을 [ZIP 가져오기…]로 가져오세요(기능 및 모드 > 컷신 > 컷신 오디오).
+Pick the game's folder first (Home).
+	먼저 게임 폴더를 선택하세요(홈).
+FFmpeg is needed (Home: Install Dependencies).
+	FFmpeg가 필요합니다(홈: 종속 항목 설치).
+%s is no ZIP this launcher reads (%s).
+	%s은(는) 이 런처가 읽을 수 있는 ZIP이 아닙니다(%s).
+%s has no cutscene sound tracks in it (folders <name>, files <name>_track0.wav ...: the Better Quality audio for Pre rendered cutscenes mod's audio_tracks).
+	%s에 컷신 사운드 트랙이 없습니다(<name> 폴더, <name>_track0.wav ... 파일: Better Quality audio for Pre rendered cutscenes 모드의 audio_tracks).
+%d cutscenes' sound tracks in %s
+	컷신 %d개의 사운드 트랙: %s
+%d places in the game's archives for them (the install's%s)
+	게임 아카이브 내 해당 위치 %d곳(설치본%s)
+Stopped.
+	중지됨.
+%s: %d sound tracks, not 4 or 8: skipped
+	%s: 사운드 트랙 %d개(4개 또는 8개가 아님): 건너뜀
+Cutscene Audio: %s (%s)
+	컷신 오디오: %s (%s)
+%s: cannot unpack %s (%s)
+	%s: %s의 압축을 풀 수 없습니다(%s)
+Cannot rename %s (%v): is the game running?
+	%s의 이름을 바꿀 수 없습니다(%v): 게임이 실행 중인가요?
+%s: FFmpeg could not make %s (exit %d): the PC sound kept
+	%s: FFmpeg가 %s을(를) 만들지 못했습니다(종료 코드 %d): PC판 사운드 유지
+Cannot rename %s (%v)
+	%s의 이름을 바꿀 수 없습니다(%v)
+%s: the PS3 sound in %s
+	%s: %s의 PS3 사운드
+Could not write %s
+	%s을(를) 쓸 수 없습니다
+None of these cutscenes has its MP4 yet: Convert Movies first (Home), with Cutscene Files: MP4 (Options), then Import again.
+	이 컷신들은 아직 MP4가 없습니다: 먼저 컷신 파일: MP4(옵션)로 [동영상 변환](홈)을 실행한 후 다시 가져오세요.
+Cutscene Audio: %d cutscene MP4s with the PS3 sound%s%s.
+	컷신 오디오: PS3 사운드가 적용된 컷신 MP4 %d개%s%s.
+, %d not converted yet (Convert Movies, then Import again)
+	, %d개는 아직 변환되지 않음([동영상 변환] 후 다시 가져오세요)
+, %d failed
+	, %d개 실패
+Nothing to restore.
+	복원할 항목이 없습니다.
+Cutscene Audio: the PC sound back in %d cutscene MP4s.
+	컷신 오디오: 컷신 MP4 %d개에 PC판 사운드를 되돌렸습니다.
+Beside the launcher: %s
+	런처 옆: %s
+Chosen: %s
+	선택됨: %s
+From an earlier version: %s (Change... moves it)
+	이전 버전에서: %s ([변경...]으로 옮길 수 있음)
+The launcher's folder cannot be written, so: %s
+	런처 폴더에 쓸 수 없으므로: %s
+RecompLauncher's: %s
+	RecompLauncher 지정: %s
+Move Data Folder
+	데이터 폴더 이동
+Cannot read %s (%s).
+	%s을(를) 읽을 수 없습니다(%s).
+Cannot make the link %s again (-> %s): skipped.
+	링크 %s을(를) 다시 만들 수 없습니다(-> %s): 건너뜀.
+Cannot copy %s to %s (%s).
+	%s을(를) %s에 복사할 수 없습니다(%s).
+Copying: %.1f of %.1f GB
+	복사 중: %.1f / %.1f GB
+The data folder could not be moved.
+	데이터 폴더를 옮길 수 없습니다.
+Close the game first: it uses the data folder (its saves).
+	먼저 게임을 종료하세요: 게임이 데이터 폴더(세이브)를 사용 중입니다.
+RecompLauncher chooses this folder: change it there.
+	RecompLauncher가 이 폴더를 선택합니다: 그곳에서 변경하세요.
+The data folder is already %s.
+	데이터 폴더가 이미 %s입니다.
+Nothing to move
+	옮길 항목 없음
+%s is inside the data folder itself: choose a folder outside %s.
+	%s은(는) 데이터 폴더 안에 있습니다: %s 밖의 폴더를 선택하세요.
+%s is not empty: choose an empty folder, or one to put a new %s folder in.
+	%s이(가) 비어 있지 않습니다: 빈 폴더나 새 %s 폴더를 만들 폴더를 선택하세요.
+Cannot write in %s (no permission there?).
+	%s에 쓸 수 없습니다(권한이 없나요?).
+Moving the data folder (%d files, %.1f GB) from %s to %s.
+	데이터 폴더 이동 중(파일 %d개, %.1f GB): %s -> %s.
+Moved (renamed).
+	이동됨(이름 변경).
+The data folder stays at %s.
+	데이터 폴더는 %s에 그대로 있습니다.
+Cancelled: the data folder stays at %s.
+	취소됨: 데이터 폴더는 %s에 그대로 있습니다.
+The copy does not match (%d files, %d bytes; the folder has %d, %d): the data folder stays at %s.
+	복사본이 일치하지 않습니다(파일 %d개, %d바이트, 폴더에는 %d, %d): 데이터 폴더는 %s에 그대로 있습니다.
+Copied %d files (%.1f GB) and checked them.
+	파일 %d개(%.1f GB)를 복사하고 확인했습니다.
+Could not write %s beside the launcher (or in %s): the launcher would not find the new folder. Moving back.
+	%s을(를) 런처 옆(또는 %s)에 쓸 수 없습니다: 런처가 새 폴더를 찾지 못하게 됩니다. 원래 위치로 되돌립니다.
+%d settings that named files in it now name the new place.
+	이 폴더를 가리키던 설정 %d개가 이제 새 위치를 가리킵니다.
+%s rewritten: the game finds its saves and imports in the new place.
+	%s 다시 작성됨: 게임이 새 위치에서 세이브와 가져온 파일을 찾습니다.
+Could not rewrite %s: Build once to update it.
+	%s을(를) 다시 쓸 수 없습니다: 한 번 [빌드]하면 업데이트됩니다.
+The old folder %s could not be deleted entirely (a file in use?): delete it yourself once the game runs fine. The launcher uses the new one.
+	이전 폴더 %s을(를) 완전히 삭제하지 못했습니다(사용 중인 파일?): 게임이 정상적으로 실행되면 직접 삭제하세요. 런처는 새 폴더를 사용합니다.
+The old folder %s is deleted.
+	이전 폴더 %s을(를) 삭제했습니다.
+The data folder is now %s.
+	데이터 폴더가 이제 %s입니다.
+Data folder moved
+	데이터 폴더 이동됨
+the host address 7fff0000 is taken
+	호스트 주소 7fff0000이 이미 사용 중임
+Get downloads the mod's ZIP (Nexus Mods: FF XIII-2 HD); Import ZIP… puts its textures and models beside the game's (about 30 GB free needed while it runs)
+	[받기]는 모드 ZIP을 다운로드합니다(Nexus Mods: FF XIII-2 HD). [ZIP 가져오기…]는 텍스처와 모델을 게임 파일 옆에 배치합니다(진행 중 약 30 GB의 여유 공간 필요)
+Imported from %s (%s textures); the game's own files are unchanged
+	%s에서 가져옴(텍스처 %s개). 게임 원본 파일은 변경되지 않았습니다
+Get downloads the mod's ZIP (Nexus Mods: HD Fonts and GUI, standalone version); Import ZIP… unpacks its textures (about 0.6 GB) beside the game's
+	[받기]는 모드 ZIP을 다운로드합니다(Nexus Mods: HD Fonts and GUI, 독립 실행형 버전). [ZIP 가져오기…]는 텍스처(약 0.6 GB)를 게임 파일 옆에 압축 해제합니다
+Imported from %s (%s files): 4K fonts, menus, maps and portraits
+	%s에서 가져옴(%s개 파일): 4K 글꼴, 메뉴, 지도, 초상화
+the FF XIII-2 HD and the 4K GUI textures
+	FF XIII-2 HD 및 4K GUI 텍스처
+the FF XIII-2 HD textures and models
+	FF XIII-2 HD 텍스처 및 모델
+the 4K GUI textures
+	4K GUI 텍스처
+Status:
+	상태:
+Verify HD
+	HD 검증
+Verify
+	검증
+Importing
+	가져오는 중
+Cutscene Audio:
+	컷신 오디오:
+Restore
+	복원
+Cutscene Audio
+	컷신 오디오
+The PS3 version's sound in the converted cutscenes (Restore: the PC sound back)
+	변환된 컷신에 PS3판 사운드 적용([복원]: PC판 사운드로 되돌림)
+The PS3 sound for 28 cutscenes (needs Cutscene Files: MP4). Get: the audio mod's page; Import ZIP…: its sound tracks
+	컷신 28개의 PS3판 사운드(컷신 파일: MP4 필요). [받기]: 오디오 모드 페이지, [ZIP 가져오기…]: 사운드 트랙
+Folders with save files (.dat) for the game to take in too; the newest copy of each save wins
+	게임이 함께 불러올 세이브 파일(.dat)이 있는 폴더. 각 세이브는 가장 최신 사본이 사용됩니다
+not an encrypted file list
+	암호화된 파일 목록이 아님
+a damaged file list (its size)
+	손상된 파일 목록(크기)
+a file list that does not decrypt (another game version?)
+	복호화되지 않는 파일 목록(다른 게임 버전?)
+a damaged file list
+	손상된 파일 목록
+a damaged file list (its header)
+	손상된 파일 목록(헤더)
+a damaged file list (its chunk table)
+	손상된 파일 목록(청크 테이블)
+a damaged file list (a chunk)
+	손상된 파일 목록(청크)
+a damaged file list (a chunk does not decompress)
+	손상된 파일 목록(청크 압축 해제 실패)
+a damaged file list (an entry)
+	손상된 파일 목록(항목)
+a damaged file list (entry '%s')
+	손상된 파일 목록(항목 '%s')
+a file list chunk would be too big
+	파일 목록 청크가 너무 커짐
+Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)
+	모드 아카이브 선택(HD Project의 .zip, HD Fonts and GUI의 .rar, Console Button Prompts의 .zip, 번역의 .zip)
+Choose where the launcher's data folder goes (an empty folder, or one to make it in)
+	런처 데이터 폴더의 위치를 선택하세요(빈 폴더 또는 데이터 폴더를 만들 폴더)
+Mod archives (.zip, .rar, .7z)
+	모드 아카이브(.zip, .rar, .7z)
+|Mod archives
+	|모드 아카이브
+%d .dat file%s in this folder.
+	이 폴더에 .dat 파일 %d개%s.
+%s, SHA-256 %s…. This launcher needs the Steam release's own ffxiii2img.exe: in Steam, Properties > Installed Files > Verify integrity of game files, and do not patch it again (AlbaRecomp has its own 4GB mode)
+	%s, SHA-256 %s…. 이 런처에는 Steam판 원본 ffxiii2img.exe가 필요합니다: Steam에서 속성 > 설치된 파일 > 게임 파일 무결성 확인을 하고, 다시 패치하지 마세요(AlbaRecomp에는 자체 4GB 모드가 있습니다)
+%s could not start: %s
+	%s을(를) 시작할 수 없습니다: %s
+This Mac/PC's graphics driver (Vulkan; on macOS MoltenVK) refused what the launcher needs. Please report it with this text (also in %s).
+	이 Mac/PC의 그래픽 드라이버(Vulkan, macOS에서는 MoltenVK)가 런처에 필요한 기능을 거부했습니다. 이 텍스트와 함께 보고해 주세요(%s에도 있음).
+HD Textures -- failed
+	HD 텍스처 -- 실패
+%s(exit %d, %.1f s%s)
+	%s(종료 코드 %d, %.1f초%s)
+, STOPPED: took too long
+	, 중지됨: 시간 초과
+%s is a 7z archive: no mod this launcher imports comes as one.
+	%s은(는) 7z 아카이브입니다: 이 런처가 가져오는 모드 중 7z로 제공되는 것은 없습니다.
+%s is neither the FF XIII-2 HD mod (%s), the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s), nor the Mega Patch's Console Content Patch. Get their ZIPs with Get.
+	%s은(는) FF XIII-2 HD 모드(%s)도, FINAL FANTASY XIII-2용 HD Fonts and GUI 모드(%s)도, Mega Patch의 Console Content Patch도 아닙니다. [받기]로 각 ZIP을 받으세요.
+Close the game first: the import replaces the HD files it reads.
+	먼저 게임을 종료하세요: 가져오기가 게임이 읽는 HD 파일을 교체합니다.
+Checking the textures against hash_database.txt
+	hash_database.txt와 텍스처 비교 중
+%s's hash_database.txt has no texture in it: not the HD Fonts and GUI mod, or damaged. Nothing was changed.
+	%s의 hash_database.txt에 텍스처가 없습니다: HD Fonts and GUI 모드가 아니거나 손상되었습니다. 아무것도 변경되지 않았습니다.
+hash_database.txt: %d textures%s.
+	hash_database.txt: 텍스처 %d개%s.
+, %d of them not in the archive (those stay the game's)
+	, 그중 %d개는 아카이브에 없음(게임 원본 유지)
+, all there
+	, 모두 있음
+Imported and checked
+	가져오기 및 확인 완료
+Deleted the FF XIII-2 HD mod's files in %s (its 4K GUI textures kept)
+	%s에서 FF XIII-2 HD 모드 파일을 삭제했습니다(4K GUI 텍스처는 유지)
+no filelist there
+	해당 위치에 filelist 없음
+it did not say it finished
+	완료되었다는 응답이 없음
+still encrypted
+	여전히 암호화됨
+still not encrypted
+	여전히 암호화되지 않음
+Error:
+	오류:
+Error
+	오류
+Cannot move %s aside (is a program using it? close the game and Explorer windows there).
+	%s을(를) 옮겨 둘 수 없습니다(사용 중인 프로그램이 있나요? 게임과 그 위치의 탐색기 창을 닫으세요).
+Cannot move the new files to %s.
+	새 파일을 %s(으)로 옮길 수 없습니다.
+Could not delete %s: delete it by hand.
+	%s을(를) 삭제할 수 없습니다: 직접 삭제하세요.
+imported, but not in the game
+	가져왔지만 게임에 없음
+%s is not the FF XIII-2 HD mod's ZIP (it has no %s). Get it with Get, from %s.
+	%s은(는) FF XIII-2 HD 모드의 ZIP이 아닙니다(%s 없음). %s에서 [받기]로 받으세요.
+The game has no alba_data/sys/%s%s.win32.bin.
+	게임에 alba_data/sys/%s%s.win32.bin이 없습니다.
+Importing %s (%d textures) into %s
+	%s(텍스처 %d개)을(를) %s에 가져오는 중
+This takes a while and needs about 30 GB free while it runs (about 10 GB stay). The game's own files are not changed.
+	시간이 걸리며 진행 중에는 약 30 GB의 여유 공간이 필요합니다(최종적으로 약 10 GB 사용). 게임 원본 파일은 변경되지 않습니다.
+FF XIII-2 HD import: %s -> %s (region %s)
+	FF XIII-2 HD 가져오기: %s -> %s (지역 %s)
+Copying the game's white_img%s
+	게임의 white_img%s 복사 중
+ffxiiicrypt could not decrypt the game's %s (see the import log).
+	ffxiiicrypt가 게임의 %s을(를) 복호화하지 못했습니다(가져오기 로그 참고).
+Unpacking white_img%s (a few minutes)
+	white_img%s 압축 해제 중(몇 분 소요)
+ff13tool could not unpack white_img%s (see the import log).
+	ff13tool이 white_img%s의 압축을 풀지 못했습니다(가져오기 로그 참고).
+The game's character files are not the original ones (another mod's, or damaged: %s). Have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Import again.
+	게임의 캐릭터 파일이 원본이 아닙니다(다른 모드의 파일이거나 손상됨: %s). Steam에서 게임 파일을 확인한 후(속성 > 설치된 파일 > 게임 파일 무결성 확인) 다시 가져오세요.
+The disk of %s is almost full (%.1f GB free): stopped. Free some space and Import again.
+	%s의 디스크가 거의 가득 찼습니다(여유 %.1f GB): 중지됨. 공간을 확보한 후 다시 가져오세요.
+zone %s: not in the game
+	구역 %s: 게임에 없음
+Zone %s could not be unpacked (see the import log): it keeps the game's textures.
+	구역 %s의 압축을 풀 수 없습니다(가져오기 로그 참고): 게임 원본 텍스처를 유지합니다.
+HD textures for the models: %d of %d
+	모델용 HD 텍스처: %d / %d
+HD models: %s
+	HD 모델: %s
+Error %d with model %s
+	오류 %d(모델 %s)
+Packing white_img%s again (a few minutes)
+	white_img%s 다시 패킹 중(몇 분 소요)
+ff13tool could not pack white_img again (see the import log).
+	ff13tool이 white_img를 다시 패킹하지 못했습니다(가져오기 로그 참고).
+Zone %s: copying its archive
+	구역 %s: 아카이브 복사 중
+Zone %s: its filelist could not be decrypted (see the import log): it keeps the game's textures.
+	구역 %s: filelist를 복호화하지 못했습니다(가져오기 로그 참고): 게임 원본 텍스처를 유지합니다.
+Zone %s: %d of %d blocks
+	구역 %s: 블록 %d / %d
+Error loading %s%s%s
+	%s%s%s 로드 오류
+%s textures updated: %d%s
+	%s 텍스처 업데이트됨: %d%s
+Zone %s: ff13tool could not put a block in (see the import log): it keeps the game's textures.
+	구역 %s: ff13tool이 블록을 넣지 못했습니다(가져오기 로그 참고): 게임 원본 텍스처를 유지합니다.
+Zone %s: its filelist could not be encrypted again (see the import log): it keeps the game's textures.
+	구역 %s: filelist를 다시 암호화하지 못했습니다(가져오기 로그 참고): 게임 원본 텍스처를 유지합니다.
+Could not put zone %s's filelist into white_img (see the import log).
+	구역 %s의 filelist를 white_img에 넣지 못했습니다(가져오기 로그 참고).
+ffxiiicrypt could not encrypt %s again (see the import log).
+	ffxiiicrypt가 %s을(를) 다시 암호화하지 못했습니다(가져오기 로그 참고).
+kept the earlier import's %d archives for the %s voices
+	이전 가져오기의 아카이브 %d개 유지(%s 음성용)
+Checking the new archives against the game's own:
+	새 아카이브를 게임 원본과 비교 중:
+The new archives cannot be used (%s): nothing was changed. See %s.
+	새 아카이브를 사용할 수 없습니다(%s): 아무것도 변경되지 않았습니다. %s 참고.
+No new archive differs from the game's: nothing was changed. See %s.
+	게임 원본과 다른 새 아카이브가 없습니다: 아무것도 변경되지 않았습니다. %s 참고.
+Could not keep the 4K GUI textures: import that mod's ZIP again.
+	4K GUI 텍스처를 유지하지 못했습니다: 해당 모드의 ZIP을 다시 가져오세요.
+FF XIII-2 HD imported: %d textures, %d models and %d zones, in %s. HD Textures is On.
+	FF XIII-2 HD 가져오기 완료: 텍스처 %d개, 모델 %d개, 구역 %d개, 위치 %s. HD 텍스처가 켜졌습니다.
+%d of the mod's steps reported an error (as its own install can; %d of them stuck and stopped): see %s.
+	모드 단계 중 %d개에서 오류가 보고되었습니다(모드 자체 설치에서도 생길 수 있음. 그중 %d개는 멈춰서 중지됨): %s 참고.
+imported, but the game shows the old textures
+	가져왔지만 게임에 이전 텍스처가 표시됨
+Checking %s against the game's
+	%s을(를) 게임 원본과 비교 중
+%s cannot be read (or is empty): not used.
+	%s을(를) 읽을 수 없거나 비어 있습니다: 사용하지 않음.
+%s cannot be read
+	%s을(를) 읽을 수 없음
+%s: the game's size -- comparing all of it
+	%s: 게임 원본과 같은 크기 -- 전체 비교 중
+%s is %s: the game could not read it.
+	%s 상태: %s. 게임이 읽을 수 없었습니다.
+not encrypted
+	암호화되지 않음
+not a filelist
+	filelist가 아님
+%s is not encrypted
+	%s은(는) 암호화되지 않음
+%s is the same as the game's own: the HD textures were not put in.
+	%s은(는) 게임 원본과 같습니다: HD 텍스처를 넣지 않았습니다.
+%s is the game's own
+	%s은(는) 게임 원본임
+%s is the same as the game's own: not used.
+	%s은(는) 게임 원본과 같습니다: 사용하지 않음.
+%s: %.1f MB (the game's own is not there: discarded)
+	%s: %.1f MB(게임 원본이 없음: 삭제됨)
+%s: %.1f MB, the game's %.1f MB -- another file (fingerprint %016x, the game's %016x)
+	%s: %.1f MB, 게임 원본 %.1f MB -- 다른 파일(지문 %016x, 게임 원본 %016x)
+AlbaRecomp.cfg does not point at the HD folder yet: written when the game closes, start it again then
+	AlbaRecomp.cfg가 아직 HD 폴더를 가리키지 않습니다: 게임이 종료될 때 기록되므로, 그 후 다시 시작하세요
+Cannot write XRC_HD_DIR in %s
+	%s에 XRC_HD_DIR을 쓸 수 없습니다
+No HD mod imported
+	가져온 HD 모드 없음
+the FF XIII-2 HD archives were never checked: press Verify
+	FF XIII-2 HD 아카이브가 아직 검사되지 않음: [검증]을 누르세요
+%d HD archive%s missing or damaged: Import ZIP Again
+	HD 아카이브 %d개%s 없거나 손상됨: [ZIP 다시 가져오기]
+the game's own archives changed since the import (an update or another mod): Import ZIP Again
+	가져온 후 게임 원본 아카이브가 변경됨(업데이트 또는 다른 모드): [ZIP 다시 가져오기]
+no HD archive is left: Import ZIP Again
+	HD 아카이브가 남아 있지 않음: [ZIP 다시 가져오기]
+HD archives (%s%d zones) checked -- not the game's own
+	HD 아카이브(%s구역 %d개) 확인됨 -- 게임 원본 아님
+white_img and 
+	white_img 및 
+made for the other voices: these voices read the game's own archives
+	다른 음성용으로 만들어짐: 현재 음성에서는 게임 원본 아카이브를 읽음
+the 4K GUI textures' hash_database.txt is missing: Import ZIP Again
+	4K GUI 텍스처의 hash_database.txt가 없음: [ZIP 다시 가져오기]
+%d GUI textures
+	GUI 텍스처 %d개
+%d of the GUI textures are missing: Import ZIP Again
+	GUI 텍스처 중 %d개가 없습니다: [ZIP 다시 가져오기]
+HD Textures is Off: the game uses its own textures
+	HD 텍스처가 꺼져 있습니다: 게임 원본 텍스처를 사용합니다
+OK: %s; %s
+	정상: %s; %s
+the game reads them (XRC_HD_DIR in AlbaRecomp.cfg)
+	게임이 읽음(AlbaRecomp.cfg의 XRC_HD_DIR)
+Build to use them
+	사용하려면 빌드하세요
+No HD mod is imported.
+	가져온 HD 모드가 없습니다.
+Checking the HD folder %s
+	HD 폴더 %s 확인 중
+%s is not the file the import made (%d bytes, made %d): Import ZIP Again.
+	%s은(는) 가져오기로 만든 파일이 아닙니다(%d바이트, 생성 시 %d): [ZIP 다시 가져오기].
+The game's own %s changed since the import: Import ZIP Again.
+	가져온 후 게임 원본 %s이(가) 변경되었습니다: [ZIP 다시 가져오기].
+%s is missing: Import ZIP Again.
+	%s이(가) 없습니다: [ZIP 다시 가져오기].
+Wrote %s (the import was made before these checks).
+	%s 작성됨(이 검사 이전에 가져온 것임).
+The FF XIII-2 HD archives cannot be used (%s): Import ZIP Again.
+	FF XIII-2 HD 아카이브를 사용할 수 없습니다(%s): [ZIP 다시 가져오기].
+Made for the %s voices: with the voices chosen the game reads its own archives.
+	%s 음성용으로 만들어짐: 선택한 음성에서는 게임이 원본 아카이브를 읽습니다.
+Checking the 4K GUI textures
+	4K GUI 텍스처 확인 중
+The 4K GUI textures' hash_database.txt is missing or empty: Import ZIP Again.
+	4K GUI 텍스처의 hash_database.txt가 없거나 비어 있습니다: [ZIP 다시 가져오기].
+4K GUI: %d textures in hash_database.txt%s
+	4K GUI: hash_database.txt에 텍스처 %d개%s
+, %d of them not there (the mod's database names a few it does not have: those stay the game's)
+	, 그중 %d개는 없음(모드 데이터베이스에 없는 파일이 몇 개 포함됨: 게임 원본 유지)
+Checking %s.cfg
+	%s.cfg 확인 중
+HD Textures Off
+	HD 텍스처 끔
+No game built yet: Build writes XRC_HD_DIR into its .cfg.
+	아직 빌드된 게임이 없습니다: [빌드] 시 .cfg에 XRC_HD_DIR이 기록됩니다.
+%d problem%s (above).
+	문제 %d개%s(위 참고).
+Problems found
+	문제 발견
+HD Textures checked: no problem.
+	HD 텍스처 확인 완료: 문제 없음.
+Checked
+	확인됨
+No game built yet: Build (Home) makes it, and its .cfg points at the HD folder.
+	아직 빌드된 게임이 없습니다: [빌드](홈)로 만들면 .cfg가 HD 폴더를 가리킵니다.
+The game is running: its .cfg is written when it closes -- start it again then.
+	게임이 실행 중입니다: .cfg는 게임이 종료될 때 기록되므로, 그 후 다시 시작하세요.
+%s: XRC_HD_DIR=%s -- the game reads the HD files from there.
+	%s: XRC_HD_DIR=%s -- 게임은 이 위치에서 HD 파일을 읽습니다.
+%s does not point at the HD folder %s (XRC_HD_DIR=%s): press Build.
+	%s이(가) HD 폴더 %s을(를) 가리키지 않습니다(XRC_HD_DIR=%s): [빌드]를 누르세요.
+Scan Saves
+	세이브 검색
+Import Saves
+	세이브 가져오기
+no renderer works on this computer
+	이 컴퓨터에서 작동하는 렌더러가 없음
+its fonts could not be made (the renderer makes no textures)
+	글꼴을 만들 수 없음(렌더러가 텍스처를 만들지 못함)
+FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (in the movie archives of alba_data/movie, and a few in alba_data/zone). Only the kinds your game folder has are offered.
+	FINAL FANTASY XIII-2의 컷신은 Bink 2 동영상입니다(alba_data/movie의 동영상 아카이브에 있으며, 일부는 alba_data/zone에 있음). 게임 폴더에 있는 종류만 표시됩니다.
+MP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 plays from Bink2. Discard Movies cuts the movie archives down afterwards, leaving MP4 the only choice for those.
+	MP4: [동영상 변환]으로 만든 MP4를 FFmpeg(Windows, Linux, macOS) 또는 시스템 디코더(Android)로 재생합니다. MP4가 없는 컷신은 Bink2로 재생됩니다. 그 후 [동영상 삭제]로 동영상 아카이브를 줄이면 해당 컷신은 MP4만 선택할 수 있습니다.
+Neither there (the movie archives discarded or missing, and no MP4s): every cutscene is skipped. Have Steam verify the game's files to get them back.
+	둘 다 없음(동영상 아카이브가 삭제되었거나 없고 MP4도 없음): 모든 컷신을 건너뜁니다. Steam에서 게임 파일을 확인하여 되돌리세요.
+Saves
+	세이브
+Original Game's Saves:
+	원래 게임의 세이브:
+Close the game first: it uses its save folder.
+	먼저 게임을 종료하세요: 게임이 세이브 폴더를 사용 중입니다.
+Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).
+	[세이브 검색]은 원래 게임의 세이브(Steam Cloud 및 자체 세이브 폴더)를 셉니다. [세이브 가져오기]는 이를 이 게임의 세이브 폴더로 복사하며, 원본은 변경되지 않습니다. 이름과 내용이 같은 세이브가 이미 있으면 건너뛰고, 더 최신 세이브는 이 게임의 세이브를 대체합니다(기존 세이브는 먼저 백업 폴더에 보관).
+This Game's Saves:
+	이 게임의 세이브:
+Open Save Folder
+	세이브 폴더 열기
+1 save, in the data folder
+	세이브 1개, 데이터 폴더에 있음
+%d saves, in the data folder
+	세이브 %d개, 데이터 폴더에 있음
+The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).
+	게임이 읽고 쓰는 유일한 세이브 폴더(데이터 폴더 안: 옵션 > 런처 > 데이터 폴더).
+Resolution
+	해상도
+Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed
+	울트라와이드: 3D는 가로 전체에, 메뉴와 HUD는 가운데에 16:9로 표시. 빌드 필요 없음
+This %s GPU, whatever the scores; no Build needed
+	이 %s GPU 사용(점수와 무관). 빌드 필요 없음
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
+	NVIDIA DLSS 4, 프리셋 J: K와 같은 부담, 일부 장면에서 잔상이 적음
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
+	NVIDIA DLSS 4, 프리셋 K: 기본 DLSS 4, RTX 20 및 30 GPU에서 더 가벼움
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
+	NVIDIA DLSS 4.5, 프리셋 L: 최고 품질, M보다 약간 무거움
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
+	NVIDIA DLSS 4.5, 프리셋 M: 더 적은 부담으로 L에 가까움, 수풀에서 깜빡일 수 있음
+Launcher
+	런처
+Data Folder:
+	데이터 폴더:
+Change…
+	변경…
+Open
+	열기
+RecompLauncher chooses this folder.
+	RecompLauncher가 이 폴더를 선택합니다.
+Close the game first: it uses this folder (its saves).
+	먼저 게임을 종료하세요: 게임이 이 폴더(세이브)를 사용 중입니다.
+The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.
+	런처 자체 파일: 압축 해제된 소스와 컴파일된 오브젝트, 도구, 가져온 모드, 게임 세이브와 설정. [변경…]으로 전부 다른 폴더로 옮깁니다.
+%d Bink movie archives (alba_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.
+	MP4가 모두 있는 컷신의 Bink 동영상 아카이브 %d개(alba_data/movie)를 헤더만 남기고 줄여 %.1f GB를 확보합니다. 게임은 계속 MP4를 재생합니다. 원본을 되돌리려면 Steam에서 게임 파일을 확인하세요.
+%s %d movies without an MP4 are kept whole.
+	%s MP4가 없는 동영상 %d개는 그대로 유지됩니다.
+unpack the archive (7-Zip, WinRAR) and import the unpacked patch's Readme.txt, or make a ZIP of it
+	아카이브의 압축을 풀고(7-Zip, WinRAR) 압축 해제된 패치의 Readme.txt를 가져오거나, ZIP으로 만드세요
+cannot copy %s: %s
+	%s을(를) 복사할 수 없음: %s
+packed in a way this launcher cannot read, or damaged: %s
+	이 런처가 읽을 수 없는 방식으로 압축되었거나 손상됨: %s
+cannot write %s: %s
+	%s을(를) 쓸 수 없음: %s
+It is the FF XIII-2 HD mod: import it on the HD Textures row (Features & Mods > HD Textures > Import ZIP…).
+	FF XIII-2 HD 모드입니다: HD 텍스처 항목에서 가져오세요(기능 및 모드 > HD 텍스처 > ZIP 가져오기…).
+It is the HD Fonts and GUI mod: import it on the 4K GUI row (Features & Mods > HD Textures).
+	HD Fonts and GUI 모드입니다: 4K GUI 항목에서 가져오세요(기능 및 모드 > HD 텍스처).
+It is the Console Button Prompts mod: import it on the Button Icons row.
+	Console Button Prompts 모드입니다: 버튼 아이콘 항목에서 가져오세요.
+It is a translation pack: import it on the Language page (Features & Mods > Language).
+	번역 팩입니다: 언어 페이지(기능 및 모드 > 언어)에서 가져오세요.
+It has a Console Content Patch folder, but without %s: an incomplete copy, or another version than the one this launcher knows (2.0.1). Download the Mega fix pack again.
+	Console Content Patch 폴더는 있지만 %s이(가) 없습니다: 불완전한 사본이거나 이 런처가 아는 버전(2.0.1)과 다른 버전입니다. Mega fix pack을 다시 다운로드하세요.
+It has neither the Console Content Patch's Mod/Patch/white_imgu.win32.xdelta nor its Mod/Data/db/resident/wdbpack.bin. Pick the Final Fantasy XIII2 Mega fix pack's ZIP (Get), or the Console Content Patch (v2.0.1) alone, as an archive or unpacked (its Readme.txt).
+	Console Content Patch의 Mod/Patch/white_imgu.win32.xdelta도 Mod/Data/db/resident/wdbpack.bin도 없습니다. Final Fantasy XIII2 Mega fix pack의 ZIP([받기])이나 Console Content Patch(v2.0.1) 단독본을 아카이브 또는 압축 해제된 상태(Readme.txt)로 선택하세요.
+%s has no Console Content Patch in it (Mod/Patch/white_imgu.win32.xdelta and Mod/Data/db/resident/wdbpack.bin).
+	%s에 Console Content Patch가 없습니다(Mod/Patch/white_imgu.win32.xdelta 및 Mod/Data/db/resident/wdbpack.bin).
+Cannot open %s: %s.
+	%s을(를) 열 수 없습니다: %s.
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged): unpack it with WinRAR or 7-Zip and import the unpacked patch's Readme.txt.
+	%s은(는) 이 런처가 읽을 수 없는 RAR 아카이브입니다(암호화, 분할 압축 또는 손상): WinRAR 또는 7-Zip으로 압축을 푼 후 압축 해제된 패치의 Readme.txt를 가져오세요.
+%s: %s. Unpack it with 7-Zip and import the unpacked patch's Readme.txt (in its Console Content Patch (v2.0.1) folder), or make a ZIP of that folder.
+	%s: %s. 7-Zip으로 압축을 풀고 압축 해제된 패치의 Readme.txt(Console Content Patch (v2.0.1) 폴더 안)를 가져오거나, 그 폴더로 ZIP을 만드세요.
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and import the unpacked patch's Readme.txt.
+	%s은(는) 구형 RAR(RAR 4) 아카이브입니다: 7-Zip 또는 WinRAR로 압축을 푼 후 압축 해제된 패치의 Readme.txt를 가져오세요.
+%s is a ZIP whose list of files cannot be read: it is damaged or cut short. Download it again.
+	%s은(는) 파일 목록을 읽을 수 없는 ZIP입니다: 손상되었거나 일부만 받아졌습니다. 다시 다운로드하세요.
+%s is not an archive, and no Console Content Patch is in its folder. Pick the Mega fix pack's ZIP (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch (v2.0.1).
+	%s은(는) 아카이브가 아니며, 같은 폴더에 Console Content Patch도 없습니다. Mega fix pack의 ZIP(또는 .7z / .rar)이나 압축 해제된 Console Content Patch(v2.0.1)의 Readme.txt를 선택하세요.
+Mega Patch (DLC): unpacking %s from %s
+	Mega Patch (DLC): %s을(를) %s에서 압축 해제 중
+Cannot unpack %s from %s: %s.
+	%s을(를) %s에서 압축 해제할 수 없습니다: %s.
+(The patch is in %s, inside %s: read from there.)
+	(패치 위치: %s, %s 안: 그곳에서 읽음.)
+%s is not the Mega Patch (the Console Content Patch). %s
+	%s은(는) Mega Patch(Console Content Patch)가 아닙니다. %s
+Mega Patch (DLC): reading %s
+	Mega Patch (DLC): %s 읽는 중
+(The patch read from a %s: %s.)
+	(패치를 %s에서 읽음: %s.)
+Choose the game's folder first (Home).
+	먼저 게임 폴더를 선택하세요(홈).
+The game's folder (%s) has no alba_data/sys: choose the FINAL FANTASY XIII-2 folder on Home.
+	게임 폴더(%s)에 alba_data/sys가 없습니다: 홈에서 FINAL FANTASY XIII-2 폴더를 선택하세요.
+Only %d MB are free on the drive of %s: the import needs about %d MB there. Free some space and Import again.
+	남은 공간이 %d MB뿐입니다(%s의 드라이브): 가져오기에 약 %d MB가 필요합니다. 공간을 확보한 후 다시 가져오세요.
+%s has no %s.
+	%s에 %s이(가) 없습니다.
+(The patch has nothing for the %s voices' archive: skipped.)
+	(패치에 %s 음성 아카이브용 내용이 없습니다: 건너뜀.)
+The game's original archives (alba_data/sys/white_imgu / white_imgc) were deleted by HD Textures' Discard Old Assets, and the patch is made for them. In Steam: the game's Properties > Installed Files > Verify integrity of game files brings them back; then Import again (and Discard Old Assets again if you like).
+	게임의 원본 아카이브(alba_data/sys/white_imgu / white_imgc)가 HD 텍스처의 [이전 에셋 삭제]로 삭제되었는데, 패치는 이 아카이브용으로 만들어졌습니다. Steam에서 게임의 속성 > 설치된 파일 > 게임 파일 무결성 확인으로 복원한 후 다시 가져오세요(원하면 [이전 에셋 삭제]도 다시 하세요).
+%s has no white_imgu.win32.bin / filelistu.win32.bin (nor the Japanese voices' white_imgc / filelistc): is the game's folder right (Home), and are its files all there (Steam: Verify integrity of game files)?
+	%s에 white_imgu.win32.bin / filelistu.win32.bin(일본어 음성의 white_imgc / filelistc도)이 없습니다: 게임 폴더가 맞는지(홈), 파일이 모두 있는지(Steam: 게임 파일 무결성 확인) 확인하세요.
+Cannot write in %s: %s.
+	%s에 쓸 수 없습니다: %s.
+English and Japanese
+	영어와 일본어
+Mega Patch (DLC): the console versions' DLC imported (%d files, %s voices). It is on (Features & Mods); the game's own files are unchanged.
+	Mega Patch (DLC): 콘솔판 DLC를 가져왔습니다(파일 %d개, %s 음성). 켜져 있습니다(기능 및 모드). 게임 원본 파일은 변경되지 않았습니다.
+Mega Patch (DLC) imported
+	Mega Patch (DLC) 가져오기 완료
+The game's %s voices' files already have the Console Content Patch in them (its own "- Patch" .bat files changed %s and %s): the DLC is in the game already, so there is nothing to import. To use the launcher's import instead (the game's own files unchanged, the DLC switchable in Features & Mods), first get the original files back -- in Steam: the game's Properties > Installed Files > Verify integrity of game files -- then Import again.
+	게임의 %s 음성 파일에 이미 Console Content Patch가 적용되어 있습니다(자체 "- Patch" .bat 파일이 %s 및 %s을(를) 변경함): DLC가 이미 게임에 있으므로 가져올 것이 없습니다. 대신 런처의 가져오기를 사용하려면(게임 원본 파일은 변경되지 않고 DLC는 기능 및 모드에서 켜고 끌 수 있음) 먼저 원본 파일을 되돌리세요 -- Steam에서 게임의 속성 > 설치된 파일 > 게임 파일 무결성 확인 -- 그 후 다시 가져오세요.
+%d MB, the patch reads %d MB of it
+	%d MB, 패치가 그중 %d MB를 읽음
+%d bytes, the patch reads %d
+	%d바이트, 패치가 읽는 크기 %d
+The game's %s is not the file the patch was made for (%s): another mod's installer changed it (the Mega Patch's own .bat files, the FF XIII-2 HD mod's own installer, a translation patch...), or it is not the Steam version of the game. In Steam, the game's Properties > Installed Files > Verify integrity of game files brings the original back (the launcher's own imports -- HD Textures, translations, this one -- never change the game's files); then Import again.
+	게임의 %s은(는) 패치 대상 파일이 아닙니다(%s): 다른 모드의 설치 프로그램(Mega Patch 자체 .bat 파일, FF XIII-2 HD 모드 자체 설치 프로그램, 번역 패치 등)이 변경했거나, Steam판 게임이 아닙니다. Steam에서 게임의 속성 > 설치된 파일 > 게임 파일 무결성 확인으로 원본을 복원한 후(런처 자체의 가져오기 -- HD 텍스처, 번역, 이 가져오기 -- 는 게임 파일을 변경하지 않습니다) 다시 가져오세요.
+another version of the game
+	다른 버전의 게임
+it does not give what the patch makes
+	패치 결과와 다름
+The patch for %s cannot be applied: %s. The Mega Patch's archive is damaged or of another kind: download it again.
+	%s용 패치를 적용할 수 없습니다: %s. Mega Patch 아카이브가 손상되었거나 다른 종류입니다: 다시 다운로드하세요.
+Cannot read %s: %s.
+	%s을(를) 읽을 수 없습니다: %s.
+The patched %s voices' file list cannot be read (%s): the Mega Patch's archive is damaged or of another kind -- download it again.
+	패치된 %s 음성 파일 목록을 읽을 수 없습니다(%s): Mega Patch 아카이브가 손상되었거나 다른 종류입니다 -- 다시 다운로드하세요.
+it lists %d files, the patch expects %d
+	파일 %d개가 나열되어 있으나 패치는 %d개를 예상함
+its files are not the ones the patch expects
+	파일이 패치가 예상하는 것과 다름
+Mega Patch (DLC): %s the %s voices' archive, %d%%
+	Mega Patch (DLC): %s - %s 음성 아카이브, %d%%
+(The patch also changes %s: taken.)
+	(패치가 %s도 변경합니다: 적용됨.)
+The patched archive is cut short at %s.
+	패치된 아카이브가 %s에서 잘려 있습니다.
+The patch changes nothing in the %s voices' archive.
+	패치가 %s 음성 아카이브에서 아무것도 변경하지 않습니다.
+Cannot write %s in %s: %s.
+	%s을(를) %s에 쓸 수 없습니다: %s.
+Mega Patch (DLC): %d DLC files for the %s voices.
+	Mega Patch (DLC): DLC 파일 %d개(%s 음성용).
+the game's archives were not found
+	게임 아카이브를 찾을 수 없음
+Looking for cutscenes in %s (%d%%)
+	%s에서 컷신 찾는 중(%d%%)
+Looking for cutscenes in %d zone archives (%.1f GB, once)
+	구역 아카이브 %d개에서 컷신 찾는 중(%.1f GB, 한 번만)
+Could not read %s: skipped
+	%s을(를) 읽을 수 없습니다: 건너뜀
+Found %d cutscenes in the zone archives
+	구역 아카이브에서 컷신 %d개를 찾았습니다
+Converting %d cutscenes (all of them, English and Japanese voices; it can be cancelled and continued later)
+	컷신 %d개 변환 중(전체, 영어와 일본어 음성. 취소한 후 나중에 이어서 할 수 있습니다)
+AlbaRecomp needs SDL2 for its window, and SDL2 is not installed.
+	AlbaRecomp의 창에는 SDL2가 필요하지만 SDL2가 설치되어 있지 않습니다.
+Install it yourself, then start AlbaRecomp again:
+	직접 설치한 후 AlbaRecomp를 다시 시작하세요:
+SDL2 is not installed. Install it, then start AlbaRecomp again:
+	SDL2가 설치되어 있지 않습니다. 설치한 후 AlbaRecomp를 다시 시작하세요:
+AlbaRecomp could not open its window.
+	AlbaRecomp가 창을 열 수 없습니다.
+cannot read %s
+	%s을(를) 읽을 수 없음
+the build failed
+	빌드 실패
+the launcher's default
+	런처 기본값
+what an absent key means
+	없는 키의 의미
+Not scanned yet: Scan Saves looks for the original game's saves (Steam Cloud's and its own save folder)
+	아직 검색하지 않음: [세이브 검색]으로 원래 게임의 세이브(Steam Cloud 및 자체 세이브 폴더)를 찾습니다
+No saves of the original game found (Steam Cloud's folders and its own save folder)
+	원래 게임의 세이브를 찾을 수 없음(Steam Cloud 폴더 및 자체 세이브 폴더)
+Found %d saves: %d files in Steam Cloud's folders, %d in the original game's save folder
+	세이브 %d개를 찾았습니다: Steam Cloud 폴더에 파일 %d개, 원래 게임의 세이브 폴더에 %d개
+Cannot copy %s (%s).
+	%s을(를) 복사할 수 없습니다(%s).
+The copy of %s does not match it: not imported.
+	%s의 사본이 원본과 일치하지 않습니다: 가져오지 않음.
+Cannot put %s in place (%s).
+	%s을(를) 제자리에 놓을 수 없습니다(%s).
+Cannot make the game's save folder %s.
+	게임의 세이브 폴더 %s을(를) 만들 수 없습니다.
+The game's save folder: %s
+	게임의 세이브 폴더: %s
+No saves of the original game found.
+	원래 게임의 세이브를 찾을 수 없습니다.
+No saves to import
+	가져올 세이브 없음
+No saves of the original game found
+	원래 게임의 세이브를 찾을 수 없음
+Importing saves: %d of %d
+	세이브 가져오는 중: %d / %d
+the original game's save folder
+	원래 게임의 세이브 폴더
+%s: an older copy (%s, %s) skipped: a newer one was just imported.
+	%s: 이전 사본(%s, %s) 건너뜀: 더 최신 사본을 방금 가져왔습니다.
+%s: the game's is newer than %s's (%s): kept.
+	%s: 게임 쪽이 %s의 것보다 최신입니다(%s): 유지.
+%s: cannot keep the game's copy in %s first: not replaced.
+	%s: 먼저 게임 사본을 %s에 보관할 수 없습니다: 교체하지 않음.
+%s: replaced by %s's newer one (%s); the game's earlier one kept as %s.
+	%s: %s의 최신 사본(%s)으로 교체됨. 게임의 이전 사본은 %s(으)로 보관됨.
+%s: imported from %s (%s).
+	%s: %s에서 가져옴(%s).
+%d imported, %d replaced by newer ones, %d already here, %d kept (the game's newer), %d failed.
+	%d개 가져옴, %d개 최신 사본으로 교체, %d개 이미 있음, %d개 유지(게임 쪽이 최신), %d개 실패.
+Last import: %d imported, %d replaced, %d already here, %d kept, %d failed
+	마지막 가져오기: %d개 가져옴, %d개 교체, %d개 이미 있음, %d개 유지, %d개 실패
+Some saves could not be imported
+	일부 세이브를 가져올 수 없습니다
+Saves imported
+	세이브 가져오기 완료
+%s (%d folders looked in).
+	%s(폴더 %d곳 확인).
+Saves scanned
+	세이브 검색 완료
+Saves of the original game found
+	원래 게임의 세이브를 찾았습니다
+%d saves: %d files in Steam Cloud's folders, %d in the original game's save folder.
+	세이브 %d개: Steam Cloud 폴더에 파일 %d개, 원래 게임의 세이브 폴더에 %d개.
+This game only uses its own save folder. Import copies these saves into it (the originals are not changed). You can import later too: Options > Saves.
+	이 게임은 자체 세이브 폴더만 사용합니다. [가져오기]는 이 세이브들을 그 폴더로 복사합니다(원본은 변경되지 않음). 나중에 가져올 수도 있습니다: 옵션 > 세이브.
+Not Now
+	지금은 안 함
+The data folder was not moved
+	데이터 폴더를 옮기지 않았습니다
+It stays where it was: %s
+	원래 위치에 그대로 있습니다: %s
+cannot read it
+	읽을 수 없음
+too big for a mod's archive
+	모드 아카이브로는 너무 큼
+not a 7z archive
+	7z 아카이브가 아님
+a damaged 7z archive (cut short?)
+	손상된 7z 아카이브(잘림?)
+a damaged 7z archive (its header)
+	손상된 7z 아카이브(헤더)
+a 7z header packed in a way the launcher cannot read
+	런처가 읽을 수 없는 방식으로 압축된 7z 헤더
+a damaged 7z archive (its file list)
+	손상된 7z 아카이브(파일 목록)
+a damaged 7z archive (more files than data)
+	손상된 7z 아카이브(데이터보다 파일이 많음)
+Replaces the %s text%s%s
+	%s 텍스트를 대체%s%s
+, by 
+	, 제작: 
+not a VCDIFF file
+	VCDIFF 파일이 아님
+secondary compression is not supported
+	2차 압축은 지원되지 않음
+a code table of its own is not supported
+	자체 코드 테이블은 지원되지 않음
+a window with both a source and a target segment
+	소스와 대상 세그먼트가 모두 있는 윈도우
+a window copying from the target (not supported)
+	대상에서 복사하는 윈도우(지원되지 않음)
+a compressed section (secondary compression) is not supported
+	압축된 섹션(2차 압축)은 지원되지 않음
+a damaged window
+	손상된 윈도우
+the original file is too short (another version of the game?)
+	원본 파일이 너무 짧음(다른 버전의 게임?)
+a damaged window (its instructions)
+	손상된 윈도우(명령어)
+a damaged window (a copy from ahead)
+	손상된 윈도우(앞쪽에서 복사)
+a damaged window (its data)
+	손상된 윈도우(데이터)
+a damaged window (its size)
+	손상된 윈도우(크기)
+the result is not what the patch makes (another version of the game?)
+	결과가 패치 결과와 다름(다른 버전의 게임?)
+the result could not be written
+	결과를 쓸 수 없음
+the patch is cut short
+	패치가 잘려 있음
+Needs LLVM's linker, lld (e.g. brew install lld).
+	LLVM 링커 lld가 필요합니다(예: brew install lld).
+The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed
+	게임 본편의 밝기(컷신은 별도). 게인 방식이라 검은색은 그대로. 빌드 필요 없음
+The game's contrast about mid-gray; no Build needed
+	게임 본편의 대비(중간 회색 기준). 빌드 필요 없음
+The game's color strength: above 100% for richer colors; no Build needed
+	게임 본편의 색 농도: 100% 초과 시 더 풍부한 색. 빌드 필요 없음
+Display:
+	디스플레이:
+Primary (Default)
+	주 디스플레이(기본값)
+Display 1
+	디스플레이 1
+Display 2
+	디스플레이 2
+Display 3
+	디스플레이 3
+Display 4
+	디스플레이 4
+Last Used
+	마지막 사용
+Opens where the window was when the game last closed
+	게임을 마지막으로 종료했을 때 창이 있던 곳에서 열립니다
+Opens on that display (the primary if it is not connected); fullscreen there too
+	그 디스플레이에서 열립니다(연결되어 있지 않으면 주 디스플레이). 전체 화면도 그곳에서
+Opens on the system's main display
+	시스템의 주 디스플레이에서 열립니다
+Keep Mouse in Window:
+	마우스를 창 안에 유지:
+The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)
+	게임 창이 포커스를 가진 동안 포인터가 창 밖으로 나가지 않습니다(Alt+Tab은 계속 작동)
+The pointer moves freely to other displays
+	포인터가 다른 디스플레이로 자유롭게 이동합니다
+Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)
+	%d / %d 파일 컴파일 중, 동시에 %d개 (%d 코어, 하지만 여유 메모리 %d MB)
+Files that stopped compiling without a message: %d -- compiling them again, one at a time
+	메시지 없이 컴파일이 멈춘 파일: %d -- 하나씩 다시 컴파일합니다
+Compiling again: %d of %d (%s)
+	다시 컴파일 중: %d / %d (%s)
+The computer ran out of memory: close other programs, or make the page file larger, and Build again.
+	메모리가 부족합니다: 다른 프로그램을 닫거나 페이지 파일을 늘린 뒤 다시 빌드하세요.
+The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).
+	컴파일러가 충돌했습니다: 다시 빌드하세요. 계속되면 캐시를 지우고 빌드하세요 (필요하면 컴파일러를 다시 설치합니다).
+A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.
+	컴파일러에 필요한 파일이 없습니다 (보안 프로그램이 삭제했을 수 있습니다): 캐시를 지운 뒤 빌드하세요.
+It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.
+	중지되었습니다 (또는 종료를 기다릴 수 없었습니다). 보안 프로그램이 중지했을 수 있습니다: 런처 폴더를 허용한 뒤 다시 빌드하세요.
+Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.
+	메모리가 부족했거나 보안 프로그램이 중지했을 가능성이 큽니다: 다른 프로그램을 닫고 다시 빌드하세요.
+FFmpeg: unpacked the launcher's own again (%s): it was missing or changed
+	FFmpeg: 런처에 포함된 것을 다시 풀었습니다 (%s): 없거나 바뀌어 있었습니다
+FFmpeg: the launcher's own could not be written to %s. Is the disk full, or did a security program block it? Allow that folder in it, then try again.
+	FFmpeg: 런처에 포함된 것을 %s에 쓸 수 없습니다. 디스크가 가득 찼거나 보안 프로그램이 막았나요? 거기서 그 폴더를 허용한 뒤 다시 시도하세요.
+FFmpeg: %s cannot do this (it lacks an encoder or decoder needed)
+	FFmpeg: %s(으)로는 할 수 없습니다 (필요한 인코더나 디코더가 없습니다)
+FFmpeg: using %s instead
+	FFmpeg: 대신 %s을(를) 사용합니다
+FFmpeg: none found. Install FFmpeg (Home > Requirements), then try again.
+	FFmpeg: 찾을 수 없습니다. FFmpeg를 설치한 뒤 (홈 > 요구 사항) 다시 시도하세요.
+FFmpeg: none of these could be used: %s. Install FFmpeg (Home > Requirements: Install it for me), or allow the launcher's folder in your security program, then try again.
+	FFmpeg: 다음 중 어느 것도 사용할 수 없습니다: %s. FFmpeg를 설치하거나 (홈 > 요구 사항: 자동 설치) 보안 프로그램에서 런처 폴더를 허용한 뒤 다시 시도하세요.
+FFmpeg could not be started: %s%s. If a security program (antivirus) blocked or removed it, allow that file or the launcher's folder, then try again.
+	FFmpeg를 시작할 수 없습니다: %s%s. 보안 프로그램(백신)이 막거나 삭제했다면 그 파일이나 런처 폴더를 허용한 뒤 다시 시도하세요.
+FFmpeg (%s) stopped at once (exit code %d).
+	FFmpeg(%s)가 바로 종료되었습니다 (종료 코드 %d).
+FFmpeg (%s) stopped at once under Wine (exit code %d).
+	FFmpeg(%s)가 Wine에서 바로 종료되었습니다 (종료 코드 %d).
+FFmpeg ready: %s
+	FFmpeg 준비됨: %s
+Wine cannot run FFmpeg (%s; exit code %d).
+	Wine에서 FFmpeg를 실행할 수 없습니다 (%s, 종료 코드 %d).
+Saves per Steam Account: each account's Steam Cloud saves go into its own folder (steam_<account>) in %s
+	Steam 계정별 세이브: 각 계정의 Steam 클라우드 세이브는 %s 안의 자기 폴더(steam_<계정>)로 들어갑니다
+21:9, 32:9 and 48:9: the 3D drawn across the whole width
+	21:9, 32:9, 48:9: 3D를 가로 전체에 그립니다

@@ -1841,3 +1841,813 @@ Skip Recaps:
 	« L'histoire jusqu'ici… » est passée après le chargement d'une sauvegarde
 "The story so far..." plays after loading a save, as in the game
 	« L'histoire jusqu'ici… » est lue après le chargement d'une sauvegarde, comme dans le jeu
+Output Resolution:
+	Résolution de sortie :
+Internal Resolution:
+	Résolution interne :
+Native (the Output Resolution)
+	Native (la résolution de sortie)
+The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed
+	Le jeu est rendu en %d x %d, mis à l'échelle par %s en %d x %d : plus rapide, un peu plus doux ; pas besoin de compiler
+DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed
+	DLSS / FSR à la résolution de sortie : anticrénelage seulement ; plus bas est plus rapide ; pas besoin de compiler
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4, préréglage J : même coût que K, moins de traînées dans certaines scènes (GPU RTX ; la prochaine compilation télécharge les fichiers de NVIDIA ; TAA ailleurs)
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4, préréglage K : le DLSS 4 par défaut, plus léger sur les GPU RTX 20 et 30 (GPU RTX ; la prochaine compilation télécharge les fichiers de NVIDIA ; TAA ailleurs)
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5, préréglage L : la meilleure qualité, un peu plus coûteux que M (GPU RTX ; la prochaine compilation télécharge les fichiers de NVIDIA ; TAA ailleurs)
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5, préréglage M : proche de L pour moins cher, peut scintiller dans le feuillage (GPU RTX ; la prochaine compilation télécharge les fichiers de NVIDIA ; TAA ailleurs)
+AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)
+	AMD FSR 4.1 sur Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite sur Ryzen AI 300 / 400 et consoles portables Z2 (la DLL d'AMD choisit le modèle selon le GPU ; fichiers téléchargés une fois ; FSR 3.1 sur les autres GPU)
+AMD FSR 3.1 (temporal; AMD's DLL)
+	AMD FSR 3.1 (temporel ; DLL d'AMD)
+AMD FSR 3.1 (temporal)
+	AMD FSR 3.1 (temporel)
+Invincible party on / off: your party takes no damage
+	Équipe invincible activée / désactivée : votre équipe ne subit aucun dégât
+Max CP on / off: 999,999 CP; your own CP (still earned) comes back when off
+	PC max activés / désactivés : 999 999 PC ; vos propres PC (toujours gagnés) reviennent une fois désactivé
+Game-data mods (Console DLC, Translation): in the APK.
+	Mods de données du jeu (Console DLC, Traduction) : dans l'APK.
+Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?
+	Impossible d'écrire %s (%s) : le lien en a besoin. Le disque est-il plein, ou le dossier bloqué par un antivirus ?
+%s: %s.
+	%s : %s.
+Android 10 or newer, 64-bit ARM, Vulkan: an APK to install
+	Android 10 ou plus récent, ARM 64 bits, Vulkan : un APK à installer
+%s is the cutscene audio mod's installer (Cutscene Installer Modern): AlbaRecomp does its work itself and does not need it. What it needs is the mod's sound tracks -- the audio_tracks folders of WAV files (<name>_us/<name>_us_track0.wav ...) the installer reads: Import ZIP... a ZIP of those (Features & Mods > Cutscenes > Cutscene Audio).
+	%s est l'installateur du mod audio des cinématiques (Cutscene Installer Modern) : AlbaRecomp fait ce travail lui-même et n'en a pas besoin. Ce qu'il lui faut, ce sont les pistes audio du mod -- les dossiers audio_tracks de fichiers WAV (<name>_us/<name>_us_track0.wav ...) que l'installateur lit : importez-en un ZIP avec « Importer le ZIP... » (« Fonctions et mods » > « Cinématiques » > « Audio des cinématiques »).
+Pick the game's folder first (Home).
+	Choisissez d'abord le dossier du jeu (Accueil).
+FFmpeg is needed (Home: Install Dependencies).
+	FFmpeg est nécessaire (Accueil : « Installer les dépendances »).
+%s is no ZIP this launcher reads (%s).
+	%s n'est pas un ZIP lisible par ce lanceur (%s).
+%s has no cutscene sound tracks in it (folders <name>, files <name>_track0.wav ...: the Better Quality audio for Pre rendered cutscenes mod's audio_tracks).
+	%s ne contient aucune piste audio de cinématique (dossiers <name>, fichiers <name>_track0.wav ... : les audio_tracks du mod Better Quality audio for Pre rendered cutscenes).
+%d cutscenes' sound tracks in %s
+	Pistes audio de %d cinématiques dans %s
+%d places in the game's archives for them (the install's%s)
+	%d emplacements pour elles dans les archives du jeu (ceux de l'installation%s)
+Stopped.
+	Arrêté.
+%s: %d sound tracks, not 4 or 8: skipped
+	%s : %d pistes audio, au lieu de 4 ou 8 : ignoré
+Cutscene Audio: %s (%s)
+	Audio des cinématiques : %s (%s)
+%s: cannot unpack %s (%s)
+	%s : impossible de décompresser %s (%s)
+Cannot rename %s (%v): is the game running?
+	Impossible de renommer %s (%v) : le jeu est-il en cours d'exécution ?
+%s: FFmpeg could not make %s (exit %d): the PC sound kept
+	%s : FFmpeg n'a pas pu créer %s (code %d) : le son PC est conservé
+Cannot rename %s (%v)
+	Impossible de renommer %s (%v)
+%s: the PS3 sound in %s
+	%s : le son PS3 dans %s
+Could not write %s
+	Impossible d'écrire %s
+None of these cutscenes has its MP4 yet: Convert Movies first (Home), with Cutscene Files: MP4 (Options), then Import again.
+	Aucune de ces cinématiques n'a encore son MP4 : utilisez d'abord « Convertir les vidéos » (Accueil), avec « Fichiers des cinématiques » : MP4 (Options), puis réimportez.
+Cutscene Audio: %d cutscene MP4s with the PS3 sound%s%s.
+	Audio des cinématiques : %d MP4 de cinématiques avec le son PS3%s%s.
+, %d not converted yet (Convert Movies, then Import again)
+	, %d pas encore converties (« Convertir les vidéos », puis réimportez)
+, %d failed
+	, %d en échec
+Nothing to restore.
+	Rien à restaurer.
+Cutscene Audio: the PC sound back in %d cutscene MP4s.
+	Audio des cinématiques : son PC rétabli dans %d MP4 de cinématiques.
+Beside the launcher: %s
+	À côté du lanceur : %s
+Chosen: %s
+	Choisi : %s
+From an earlier version: %s (Change... moves it)
+	D'une version précédente : %s (« Modifier... » le déplace)
+The launcher's folder cannot be written, so: %s
+	Le dossier du lanceur n'est pas accessible en écriture, donc : %s
+RecompLauncher's: %s
+	Celui de RecompLauncher : %s
+Move Data Folder
+	Déplacer le dossier de données
+Cannot read %s (%s).
+	Impossible de lire %s (%s).
+Cannot make the link %s again (-> %s): skipped.
+	Impossible de recréer le lien %s (-> %s) : ignoré.
+Cannot copy %s to %s (%s).
+	Impossible de copier %s vers %s (%s).
+Copying: %.1f of %.1f GB
+	Copie : %.1f sur %.1f Go
+The data folder could not be moved.
+	Le dossier de données n'a pas pu être déplacé.
+Close the game first: it uses the data folder (its saves).
+	Fermez d'abord le jeu : il utilise le dossier de données (ses sauvegardes).
+RecompLauncher chooses this folder: change it there.
+	RecompLauncher choisit ce dossier : modifiez-le là-bas.
+The data folder is already %s.
+	Le dossier de données est déjà %s.
+Nothing to move
+	Rien à déplacer
+%s is inside the data folder itself: choose a folder outside %s.
+	%s se trouve dans le dossier de données lui-même : choisissez un dossier en dehors de %s.
+%s is not empty: choose an empty folder, or one to put a new %s folder in.
+	%s n'est pas vide : choisissez un dossier vide, ou un dossier où placer un nouveau dossier %s.
+Cannot write in %s (no permission there?).
+	Impossible d'écrire dans %s (pas d'autorisation ?).
+Moving the data folder (%d files, %.1f GB) from %s to %s.
+	Déplacement du dossier de données (%d fichiers, %.1f Go) de %s vers %s.
+Moved (renamed).
+	Déplacé (renommé).
+The data folder stays at %s.
+	Le dossier de données reste dans %s.
+Cancelled: the data folder stays at %s.
+	Annulé : le dossier de données reste dans %s.
+The copy does not match (%d files, %d bytes; the folder has %d, %d): the data folder stays at %s.
+	La copie ne correspond pas (%d fichiers, %d octets ; le dossier en a %d, %d) : le dossier de données reste dans %s.
+Copied %d files (%.1f GB) and checked them.
+	%d fichiers copiés (%.1f Go) et vérifiés.
+Could not write %s beside the launcher (or in %s): the launcher would not find the new folder. Moving back.
+	Impossible d'écrire %s à côté du lanceur (ou dans %s) : le lanceur ne trouverait pas le nouveau dossier. Retour à l'emplacement d'origine.
+%d settings that named files in it now name the new place.
+	%d réglages qui désignaient des fichiers dans ce dossier désignent maintenant le nouvel emplacement.
+%s rewritten: the game finds its saves and imports in the new place.
+	%s réécrit : le jeu trouve ses sauvegardes et importations au nouvel emplacement.
+Could not rewrite %s: Build once to update it.
+	Impossible de réécrire %s : compilez une fois pour le mettre à jour.
+The old folder %s could not be deleted entirely (a file in use?): delete it yourself once the game runs fine. The launcher uses the new one.
+	L'ancien dossier %s n'a pas pu être entièrement supprimé (un fichier en cours d'utilisation ?) : supprimez-le vous-même une fois que le jeu fonctionne bien. Le lanceur utilise le nouveau.
+The old folder %s is deleted.
+	L'ancien dossier %s est supprimé.
+The data folder is now %s.
+	Le dossier de données est maintenant %s.
+Data folder moved
+	Dossier de données déplacé
+the host address 7fff0000 is taken
+	l'adresse hôte 7fff0000 est occupée
+FF XIII-2 HD:
+	FF XIII-2 HD :
+Get downloads the mod's ZIP (Nexus Mods: FF XIII-2 HD); Import ZIP… puts its textures and models beside the game's (about 30 GB free needed while it runs)
+	« Obtenir » télécharge le ZIP du mod (Nexus Mods : FF XIII-2 HD) ; « Importer le ZIP… » place ses textures et ses modèles à côté de ceux du jeu (environ 30 Go libres nécessaires pendant l'opération)
+Imported from %s (%s textures); the game's own files are unchanged
+	Importé depuis %s (%s textures) ; les fichiers du jeu restent inchangés
+4K GUI:
+	Interface 4K :
+Get downloads the mod's ZIP (Nexus Mods: HD Fonts and GUI, standalone version); Import ZIP… unpacks its textures (about 0.6 GB) beside the game's
+	« Obtenir » télécharge le ZIP du mod (Nexus Mods : HD Fonts and GUI, version autonome) ; « Importer le ZIP… » décompresse ses textures (environ 0,6 Go) à côté de celles du jeu
+Imported from %s (%s files): 4K fonts, menus, maps and portraits
+	Importé depuis %s (%s fichiers) : polices, menus, cartes et portraits 4K
+the FF XIII-2 HD and the 4K GUI textures
+	les textures FF XIII-2 HD et de l'interface 4K
+the FF XIII-2 HD textures and models
+	les textures et modèles FF XIII-2 HD
+the 4K GUI textures
+	les textures de l'interface 4K
+Status:
+	État :
+Verify HD
+	Vérifier HD
+Verify
+	Vérifier
+Importing
+	Importation
+Cutscene Audio:
+	Audio des cinématiques :
+Restore
+	Restaurer
+Cutscene Audio
+	Audio des cinématiques
+The PS3 version's sound in the converted cutscenes (Restore: the PC sound back)
+	Le son de la version PS3 dans les cinématiques converties (« Restaurer » : retour au son PC)
+The PS3 sound for 28 cutscenes (needs Cutscene Files: MP4). Get: the audio mod's page; Import ZIP…: its sound tracks
+	Le son PS3 pour 28 cinématiques (nécessite « Fichiers des cinématiques » : MP4). « Obtenir » : la page du mod audio ; « Importer le ZIP… » : ses pistes audio
+Folders with save files (.dat) for the game to take in too; the newest copy of each save wins
+	Dossiers contenant des sauvegardes (.dat) que le jeu doit aussi reprendre ; la copie la plus récente de chaque sauvegarde l'emporte
+not an encrypted file list
+	pas une liste de fichiers chiffrée
+a damaged file list (its size)
+	une liste de fichiers endommagée (sa taille)
+a file list that does not decrypt (another game version?)
+	une liste de fichiers qui ne se déchiffre pas (autre version du jeu ?)
+a damaged file list
+	une liste de fichiers endommagée
+a damaged file list (its header)
+	une liste de fichiers endommagée (son en-tête)
+a damaged file list (its chunk table)
+	une liste de fichiers endommagée (sa table des blocs)
+a damaged file list (a chunk)
+	une liste de fichiers endommagée (un bloc)
+a damaged file list (a chunk does not decompress)
+	une liste de fichiers endommagée (un bloc ne se décompresse pas)
+a damaged file list (an entry)
+	une liste de fichiers endommagée (une entrée)
+a damaged file list (entry '%s')
+	une liste de fichiers endommagée (entrée '%s')
+a file list chunk would be too big
+	un bloc de liste de fichiers serait trop gros
+Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)
+	Choisir l'archive d'un mod (le .zip de HD Project, le .rar de HD Fonts and GUI, le .zip de Console Button Prompts, le .zip d'une traduction)
+Choose where the launcher's data folder goes (an empty folder, or one to make it in)
+	Choisir l'emplacement du dossier de données du lanceur (un dossier vide, ou un dossier où le créer)
+Mod archives (.zip, .rar, .7z)
+	Archives de mods (.zip, .rar, .7z)
+|Mod archives
+	|Archives de mods
+%d .dat file%s in this folder.
+	%d fichier%s .dat dans ce dossier.
+%s, SHA-256 %s…. This launcher needs the Steam release's own ffxiii2img.exe: in Steam, Properties > Installed Files > Verify integrity of game files, and do not patch it again (AlbaRecomp has its own 4GB mode)
+	%s, SHA-256 %s…. Ce lanceur a besoin du ffxiii2img.exe d'origine de la version Steam : dans Steam, Propriétés > Fichiers installés > Vérifier l'intégrité des fichiers du jeu, et ne le patchez plus (AlbaRecomp a son propre mode 4 Go)
+%s could not start: %s
+	%s n'a pas pu démarrer : %s
+This Mac/PC's graphics driver (Vulkan; on macOS MoltenVK) refused what the launcher needs. Please report it with this text (also in %s).
+	Le pilote graphique de ce Mac/PC (Vulkan ; sous macOS MoltenVK) a refusé ce dont le lanceur a besoin. Veuillez le signaler avec ce texte (aussi dans %s).
+HD Textures -- failed
+	Textures HD -- échec
+, STOPPED: took too long
+	, ARRÊTÉ : trop long
+%s is a 7z archive: no mod this launcher imports comes as one.
+	%s est une archive 7z : aucun mod importé par ce lanceur n'est fourni sous cette forme.
+%s is neither the FF XIII-2 HD mod (%s), the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s), nor the Mega Patch's Console Content Patch. Get their ZIPs with Get.
+	%s n'est ni le mod FF XIII-2 HD (%s), ni le mod HD Fonts and GUI pour FINAL FANTASY XIII-2 (%s), ni le Console Content Patch du Mega Patch. Obtenez leurs ZIP avec « Obtenir ».
+Close the game first: the import replaces the HD files it reads.
+	Fermez d'abord le jeu : l'importation remplace les fichiers HD qu'il lit.
+Checking the textures against hash_database.txt
+	Vérification des textures avec hash_database.txt
+%s's hash_database.txt has no texture in it: not the HD Fonts and GUI mod, or damaged. Nothing was changed.
+	Le hash_database.txt de %s ne contient aucune texture : ce n'est pas le mod HD Fonts and GUI, ou il est endommagé. Rien n'a été modifié.
+hash_database.txt: %d textures%s.
+	hash_database.txt : %d textures%s.
+, %d of them not in the archive (those stay the game's)
+	, dont %d absentes de l'archive (celles-ci restent celles du jeu)
+, all there
+	, toutes présentes
+Imported and checked
+	Importé et vérifié
+Deleted the FF XIII-2 HD mod's files in %s (its 4K GUI textures kept)
+	Fichiers du mod FF XIII-2 HD supprimés dans %s (ses textures de l'interface 4K sont conservées)
+no filelist there
+	aucune filelist à cet endroit
+it did not say it finished
+	il n'a pas indiqué avoir terminé
+still encrypted
+	toujours chiffré
+still not encrypted
+	toujours non chiffré
+Cannot move %s aside (is a program using it? close the game and Explorer windows there).
+	Impossible de mettre %s de côté (un programme l'utilise-t-il ? fermez le jeu et les fenêtres de l'Explorateur ouvertes à cet endroit).
+Cannot move the new files to %s.
+	Impossible de déplacer les nouveaux fichiers vers %s.
+Could not delete %s: delete it by hand.
+	Impossible de supprimer %s : supprimez-le manuellement.
+%s is not the FF XIII-2 HD mod's ZIP (it has no %s). Get it with Get, from %s.
+	%s n'est pas le ZIP du mod FF XIII-2 HD (il ne contient pas %s). Obtenez-le avec « Obtenir », depuis %s.
+The game has no alba_data/sys/%s%s.win32.bin.
+	Le jeu n'a pas alba_data/sys/%s%s.win32.bin.
+Importing %s (%d textures) into %s
+	Importation de %s (%d textures) dans %s
+This takes a while and needs about 30 GB free while it runs (about 10 GB stay). The game's own files are not changed.
+	Cela prend du temps et nécessite environ 30 Go libres pendant l'opération (environ 10 Go restent occupés). Les fichiers du jeu ne sont pas modifiés.
+FF XIII-2 HD import: %s -> %s (region %s)
+	Importation FF XIII-2 HD : %s -> %s (région %s)
+Copying the game's white_img%s
+	Copie de white_img%s du jeu
+ffxiiicrypt could not decrypt the game's %s (see the import log).
+	ffxiiicrypt n'a pas pu déchiffrer le fichier %s du jeu (voir le journal d'importation).
+Unpacking white_img%s (a few minutes)
+	Décompression de white_img%s (quelques minutes)
+ff13tool could not unpack white_img%s (see the import log).
+	ff13tool n'a pas pu décompresser white_img%s (voir le journal d'importation).
+The game's character files are not the original ones (another mod's, or damaged: %s). Have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Import again.
+	Les fichiers de personnages du jeu ne sont pas ceux d'origine (ceux d'un autre mod, ou endommagés : %s). Faites vérifier les fichiers du jeu par Steam (Propriétés > Fichiers installés > Vérifier l'intégrité), puis réimportez.
+The disk of %s is almost full (%.1f GB free): stopped. Free some space and Import again.
+	Le disque de %s est presque plein (%.1f Go libres) : arrêt. Libérez de l'espace et réimportez.
+zone %s: not in the game
+	zone %s : absente du jeu
+Zone %s could not be unpacked (see the import log): it keeps the game's textures.
+	La zone %s n'a pas pu être décompressée (voir le journal d'importation) : elle garde les textures du jeu.
+HD textures for the models: %d of %d
+	Textures HD des modèles : %d sur %d
+HD models: %s
+	Modèles HD : %s
+Error %d with model %s
+	Erreur %d avec le modèle %s
+Packing white_img%s again (a few minutes)
+	Réempaquetage de white_img%s (quelques minutes)
+ff13tool could not pack white_img again (see the import log).
+	ff13tool n'a pas pu réempaqueter white_img (voir le journal d'importation).
+Zone %s: copying its archive
+	Zone %s : copie de son archive
+Zone %s: its filelist could not be decrypted (see the import log): it keeps the game's textures.
+	Zone %s : sa filelist n'a pas pu être déchiffrée (voir le journal d'importation) : elle garde les textures du jeu.
+Zone %s: %d of %d blocks
+	Zone %s : %d blocs sur %d
+Error loading %s%s%s
+	Erreur lors du chargement de %s%s%s
+%s textures updated: %d%s
+	Textures de %s mises à jour : %d%s
+Zone %s: ff13tool could not put a block in (see the import log): it keeps the game's textures.
+	Zone %s : ff13tool n'a pas pu intégrer un bloc (voir le journal d'importation) : elle garde les textures du jeu.
+Zone %s: its filelist could not be encrypted again (see the import log): it keeps the game's textures.
+	Zone %s : sa filelist n'a pas pu être rechiffrée (voir le journal d'importation) : elle garde les textures du jeu.
+Could not put zone %s's filelist into white_img (see the import log).
+	Impossible d'intégrer la filelist de la zone %s dans white_img (voir le journal d'importation).
+ffxiiicrypt could not encrypt %s again (see the import log).
+	ffxiiicrypt n'a pas pu rechiffrer %s (voir le journal d'importation).
+kept the earlier import's %d archives for the %s voices
+	%d archives de l'importation précédente conservées pour les voix %s
+Checking the new archives against the game's own:
+	Comparaison des nouvelles archives avec celles du jeu :
+The new archives cannot be used (%s): nothing was changed. See %s.
+	Les nouvelles archives sont inutilisables (%s) : rien n'a été modifié. Voir %s.
+No new archive differs from the game's: nothing was changed. See %s.
+	Aucune nouvelle archive ne diffère de celles du jeu : rien n'a été modifié. Voir %s.
+Could not keep the 4K GUI textures: import that mod's ZIP again.
+	Impossible de conserver les textures de l'interface 4K : réimportez le ZIP de ce mod.
+FF XIII-2 HD imported: %d textures, %d models and %d zones, in %s. HD Textures is On.
+	FF XIII-2 HD importé : %d textures, %d modèles et %d zones, dans %s. Textures HD est activé.
+%d of the mod's steps reported an error (as its own install can; %d of them stuck and stopped): see %s.
+	%d étapes du mod ont signalé une erreur (comme sa propre installation peut le faire ; %d d'entre elles bloquées et arrêtées) : voir %s.
+Checking %s against the game's
+	Comparaison de %s avec celui du jeu
+%s cannot be read (or is empty): not used.
+	%s est illisible (ou vide) : non utilisé.
+%s cannot be read
+	%s est illisible
+%s: the game's size -- comparing all of it
+	%s : même taille que celui du jeu -- comparaison complète
+%s is %s: the game could not read it.
+	%s est %s : le jeu n'a pas pu le lire.
+not encrypted
+	non chiffré
+not a filelist
+	pas une filelist
+%s is not encrypted
+	%s n'est pas chiffré
+%s is the same as the game's own: the HD textures were not put in.
+	%s est identique à celui du jeu : les textures HD n'ont pas été intégrées.
+%s is the game's own
+	%s est celui du jeu
+%s is the same as the game's own: not used.
+	%s est identique à celui du jeu : non utilisé.
+%s: %.1f MB (the game's own is not there: discarded)
+	%s : %.1f Mo (celui du jeu est absent : supprimé)
+%s: %.1f MB, the game's %.1f MB -- another file (fingerprint %016x, the game's %016x)
+	%s : %.1f Mo, celui du jeu %.1f Mo -- un autre fichier (empreinte %016x, celle du jeu %016x)
+AlbaRecomp.cfg does not point at the HD folder yet: written when the game closes, start it again then
+	AlbaRecomp.cfg ne désigne pas encore le dossier HD : il est écrit à la fermeture du jeu, relancez-le ensuite
+Cannot write XRC_HD_DIR in %s
+	Impossible d'écrire XRC_HD_DIR dans %s
+No HD mod imported
+	Aucun mod HD importé
+the FF XIII-2 HD archives were never checked: press Verify
+	les archives FF XIII-2 HD n'ont jamais été vérifiées : cliquez sur « Vérifier »
+%d HD archive%s missing or damaged: Import ZIP Again
+	%d archive%s HD manquante(s) ou endommagée(s) : utilisez « Réimporter le ZIP »
+the game's own archives changed since the import (an update or another mod): Import ZIP Again
+	les archives du jeu ont changé depuis l'importation (une mise à jour ou un autre mod) : utilisez « Réimporter le ZIP »
+no HD archive is left: Import ZIP Again
+	il ne reste aucune archive HD : utilisez « Réimporter le ZIP »
+HD archives (%s%d zones) checked -- not the game's own
+	Archives HD (%s%d zones) vérifiées -- distinctes de celles du jeu
+white_img and 
+	white_img et 
+made for the other voices: these voices read the game's own archives
+	conçu pour les autres voix : ces voix lisent les archives du jeu
+the 4K GUI textures' hash_database.txt is missing: Import ZIP Again
+	le hash_database.txt des textures de l'interface 4K est absent : utilisez « Réimporter le ZIP »
+%d GUI textures
+	%d textures d'interface
+%d of the GUI textures are missing: Import ZIP Again
+	%d textures d'interface manquantes : utilisez « Réimporter le ZIP »
+HD Textures is Off: the game uses its own textures
+	Textures HD est désactivé : le jeu utilise ses propres textures
+OK: %s; %s
+	OK : %s ; %s
+the game reads them (XRC_HD_DIR in AlbaRecomp.cfg)
+	le jeu les lit (XRC_HD_DIR dans AlbaRecomp.cfg)
+Build to use them
+	Compilez pour les utiliser
+No HD mod is imported.
+	Aucun mod HD n'est importé.
+Checking the HD folder %s
+	Vérification du dossier HD %s
+%s is not the file the import made (%d bytes, made %d): Import ZIP Again.
+	%s n'est pas le fichier créé par l'importation (%d octets, %d à l'origine) : utilisez « Réimporter le ZIP ».
+The game's own %s changed since the import: Import ZIP Again.
+	Le fichier %s du jeu a changé depuis l'importation : utilisez « Réimporter le ZIP ».
+%s is missing: Import ZIP Again.
+	%s est absent : utilisez « Réimporter le ZIP ».
+Wrote %s (the import was made before these checks).
+	%s écrit (l'importation a été faite avant ces vérifications).
+The FF XIII-2 HD archives cannot be used (%s): Import ZIP Again.
+	Les archives FF XIII-2 HD sont inutilisables (%s) : utilisez « Réimporter le ZIP ».
+Made for the %s voices: with the voices chosen the game reads its own archives.
+	Conçu pour les voix %s : avec les voix choisies, le jeu lit ses propres archives.
+Checking the 4K GUI textures
+	Vérification des textures de l'interface 4K
+The 4K GUI textures' hash_database.txt is missing or empty: Import ZIP Again.
+	Le hash_database.txt des textures de l'interface 4K est absent ou vide : utilisez « Réimporter le ZIP ».
+4K GUI: %d textures in hash_database.txt%s
+	Interface 4K : %d textures dans hash_database.txt%s
+, %d of them not there (the mod's database names a few it does not have: those stay the game's)
+	, dont %d absentes (la base de données du mod en cite quelques-unes qu'il n'a pas : celles-ci restent celles du jeu)
+Checking %s.cfg
+	Vérification de %s.cfg
+HD Textures Off
+	Textures HD désactivées
+No game built yet: Build writes XRC_HD_DIR into its .cfg.
+	Aucun jeu compilé pour l'instant : « Compiler » écrit XRC_HD_DIR dans son .cfg.
+%d problem%s (above).
+	%d problème%s (ci-dessus).
+Problems found
+	Problèmes détectés
+HD Textures checked: no problem.
+	Textures HD vérifiées : aucun problème.
+Checked
+	Vérifié
+No game built yet: Build (Home) makes it, and its .cfg points at the HD folder.
+	Aucun jeu compilé pour l'instant : « Compiler » (Accueil) le crée, et son .cfg désigne le dossier HD.
+The game is running: its .cfg is written when it closes -- start it again then.
+	Le jeu est en cours d'exécution : son .cfg est écrit à sa fermeture -- relancez-le ensuite.
+%s: XRC_HD_DIR=%s -- the game reads the HD files from there.
+	%s : XRC_HD_DIR=%s -- le jeu lit les fichiers HD à cet endroit.
+%s does not point at the HD folder %s (XRC_HD_DIR=%s): press Build.
+	%s ne désigne pas le dossier HD %s (XRC_HD_DIR=%s) : cliquez sur « Compiler ».
+Scan Saves
+	Rechercher les sauvegardes
+Import Saves
+	Importer les sauvegardes
+no renderer works on this computer
+	aucun moteur de rendu ne fonctionne sur cet ordinateur
+its fonts could not be made (the renderer makes no textures)
+	ses polices n'ont pas pu être créées (le moteur de rendu ne crée aucune texture)
+FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (in the movie archives of alba_data/movie, and a few in alba_data/zone). Only the kinds your game folder has are offered.
+	Les cinématiques de FINAL FANTASY XIII-2 sont des vidéos Bink 2 (dans les archives vidéo de alba_data/movie, et quelques-unes dans alba_data/zone). Seuls les types présents dans votre dossier de jeu sont proposés.
+MP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 plays from Bink2. Discard Movies cuts the movie archives down afterwards, leaving MP4 the only choice for those.
+	MP4 : les MP4 créés à partir d'elles par « Convertir les vidéos », lus par FFmpeg (Windows, Linux, macOS) ou par le décodeur du système (Android) ; une cinématique sans son MP4 est lue depuis Bink2. « Supprimer les vidéos » réduit ensuite les archives vidéo, ne laissant que le choix MP4 pour celles-ci.
+Neither there (the movie archives discarded or missing, and no MP4s): every cutscene is skipped. Have Steam verify the game's files to get them back.
+	Aucun des deux (archives vidéo supprimées ou absentes, et aucun MP4) : toutes les cinématiques sont passées. Faites vérifier les fichiers du jeu par Steam pour les récupérer.
+Saves
+	Sauvegardes
+Original Game's Saves:
+	Sauvegardes du jeu d'origine :
+Close the game first: it uses its save folder.
+	Fermez d'abord le jeu : il utilise son dossier de sauvegarde.
+Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).
+	« Rechercher les sauvegardes » compte les sauvegardes du jeu d'origine : celles de Steam Cloud et celles de son propre dossier de sauvegarde. « Importer les sauvegardes » les copie dans le dossier de sauvegarde de ce jeu ; les originaux ne sont pas modifiés. Une sauvegarde déjà présente avec le même nom et le même contenu est ignorée ; une plus récente remplace celle de ce jeu (conservée d'abord dans un dossier de secours).
+This Game's Saves:
+	Sauvegardes de ce jeu :
+Open Save Folder
+	Ouvrir le dossier de sauvegarde
+1 save, in the data folder
+	1 sauvegarde, dans le dossier de données
+%d saves, in the data folder
+	%d sauvegardes, dans le dossier de données
+The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).
+	Le seul dossier de sauvegarde que le jeu lit et écrit (dans le dossier de données : « Options » > « Lanceur » > « Dossier de données »).
+Resolution
+	Résolution
+Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed
+	Ultra-large : la 3D sur toute la largeur, les menus et le HUD en 16:9 au centre ; pas besoin de compiler
+This %s GPU, whatever the scores; no Build needed
+	Ce GPU %s, quels que soient les scores ; pas besoin de compiler
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
+	NVIDIA DLSS 4, préréglage J : même coût que K, moins d'images fantômes dans certaines scènes
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
+	NVIDIA DLSS 4, préréglage K : le DLSS 4 par défaut, plus léger sur les GPU RTX 20 et 30
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
+	NVIDIA DLSS 4.5, préréglage L : la meilleure qualité, un peu plus coûteux que M
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
+	NVIDIA DLSS 4.5, préréglage M : proche de L pour moins cher, peut scintiller dans le feuillage
+Launcher
+	Lanceur
+Data Folder:
+	Dossier de données :
+Change…
+	Modifier…
+Open
+	Ouvrir
+RecompLauncher chooses this folder.
+	RecompLauncher choisit ce dossier.
+Close the game first: it uses this folder (its saves).
+	Fermez d'abord le jeu : il utilise ce dossier (ses sauvegardes).
+The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.
+	Les fichiers propres au lanceur : sources décompressées et objets compilés, outils, mods importés, ainsi que les sauvegardes et les paramètres du jeu. « Modifier… » déplace le tout vers un autre dossier.
+%d Bink movie archives (alba_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.
+	%d archives vidéo Bink (alba_data/movie) dont toutes les cinématiques ont leur MP4 sont réduites à leur en-tête, ce qui libère %.1f Go. Le jeu continue de lire les MP4 ; pour récupérer les originaux, vérifiez les fichiers du jeu dans Steam.
+%s %d movies without an MP4 are kept whole.
+	%s %d vidéos sans MP4 sont conservées entières.
+unpack the archive (7-Zip, WinRAR) and import the unpacked patch's Readme.txt, or make a ZIP of it
+	décompressez l'archive (7-Zip, WinRAR) et importez le Readme.txt du patch décompressé, ou faites-en un ZIP
+cannot copy %s: %s
+	impossible de copier %s : %s
+packed in a way this launcher cannot read, or damaged: %s
+	compressé d'une manière que ce lanceur ne peut pas lire, ou endommagé : %s
+cannot write %s: %s
+	impossible d'écrire %s : %s
+It is the FF XIII-2 HD mod: import it on the HD Textures row (Features & Mods > HD Textures > Import ZIP…).
+	C'est le mod FF XIII-2 HD : importez-le sur la ligne « Textures HD » (« Fonctions et mods » > « Textures HD » > « Importer le ZIP… »).
+It is the HD Fonts and GUI mod: import it on the 4K GUI row (Features & Mods > HD Textures).
+	C'est le mod HD Fonts and GUI : importez-le sur la ligne « Interface 4K » (« Fonctions et mods » > « Textures HD »).
+It is the Console Button Prompts mod: import it on the Button Icons row.
+	C'est le mod Console Button Prompts : importez-le sur la ligne « Icônes de boutons ».
+It is a translation pack: import it on the Language page (Features & Mods > Language).
+	C'est un pack de traduction : importez-le sur la page « Langue » (« Fonctions et mods » > « Langue »).
+It has a Console Content Patch folder, but without %s: an incomplete copy, or another version than the one this launcher knows (2.0.1). Download the Mega fix pack again.
+	Elle contient un dossier Console Content Patch, mais sans %s : une copie incomplète, ou une autre version que celle connue de ce lanceur (2.0.1). Téléchargez à nouveau le Mega fix pack.
+It has neither the Console Content Patch's Mod/Patch/white_imgu.win32.xdelta nor its Mod/Data/db/resident/wdbpack.bin. Pick the Final Fantasy XIII2 Mega fix pack's ZIP (Get), or the Console Content Patch (v2.0.1) alone, as an archive or unpacked (its Readme.txt).
+	Elle ne contient ni le Mod/Patch/white_imgu.win32.xdelta du Console Content Patch, ni son Mod/Data/db/resident/wdbpack.bin. Choisissez le ZIP du Final Fantasy XIII2 Mega fix pack (« Obtenir »), ou le Console Content Patch (v2.0.1) seul, en archive ou décompressé (son Readme.txt).
+%s has no Console Content Patch in it (Mod/Patch/white_imgu.win32.xdelta and Mod/Data/db/resident/wdbpack.bin).
+	%s ne contient pas de Console Content Patch (Mod/Patch/white_imgu.win32.xdelta et Mod/Data/db/resident/wdbpack.bin).
+Cannot open %s: %s.
+	Impossible d'ouvrir %s : %s.
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged): unpack it with WinRAR or 7-Zip and import the unpacked patch's Readme.txt.
+	%s est une archive RAR que ce lanceur ne peut pas lire (chiffrée, en plusieurs parties ou endommagée) : décompressez-la avec WinRAR ou 7-Zip et importez le Readme.txt du patch décompressé.
+%s: %s. Unpack it with 7-Zip and import the unpacked patch's Readme.txt (in its Console Content Patch (v2.0.1) folder), or make a ZIP of that folder.
+	%s : %s. Décompressez-le avec 7-Zip et importez le Readme.txt du patch décompressé (dans son dossier Console Content Patch (v2.0.1)), ou faites un ZIP de ce dossier.
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and import the unpacked patch's Readme.txt.
+	%s est une ancienne archive RAR (RAR 4) : décompressez-la avec 7-Zip ou WinRAR et importez le Readme.txt du patch décompressé.
+%s is a ZIP whose list of files cannot be read: it is damaged or cut short. Download it again.
+	%s est un ZIP dont la liste de fichiers est illisible : il est endommagé ou tronqué. Téléchargez-le à nouveau.
+%s is not an archive, and no Console Content Patch is in its folder. Pick the Mega fix pack's ZIP (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch (v2.0.1).
+	%s n'est pas une archive, et son dossier ne contient aucun Console Content Patch. Choisissez le ZIP du Mega fix pack (ou le .7z / .rar), ou le Readme.txt du Console Content Patch (v2.0.1) décompressé.
+Mega Patch (DLC): unpacking %s from %s
+	Mega Patch (DLC) : extraction de %s depuis %s
+Cannot unpack %s from %s: %s.
+	Impossible d'extraire %s de %s : %s.
+(The patch is in %s, inside %s: read from there.)
+	(Le patch se trouve dans %s, à l'intérieur de %s : lu depuis cet endroit.)
+%s is not the Mega Patch (the Console Content Patch). %s
+	%s n'est pas le Mega Patch (le Console Content Patch). %s
+Mega Patch (DLC): reading %s
+	Mega Patch (DLC) : lecture de %s
+(The patch read from a %s: %s.)
+	(Patch lu depuis un %s : %s.)
+Choose the game's folder first (Home).
+	Choisissez d'abord le dossier du jeu (Accueil).
+The game's folder (%s) has no alba_data/sys: choose the FINAL FANTASY XIII-2 folder on Home.
+	Le dossier du jeu (%s) ne contient pas alba_data/sys : choisissez le dossier de FINAL FANTASY XIII-2 dans « Accueil ».
+Only %d MB are free on the drive of %s: the import needs about %d MB there. Free some space and Import again.
+	Seulement %d Mo libres sur le disque de %s : l'importation y nécessite environ %d Mo. Libérez de l'espace et réimportez.
+%s has no %s.
+	%s ne contient pas %s.
+(The patch has nothing for the %s voices' archive: skipped.)
+	(Le patch ne contient rien pour l'archive des voix %s : ignoré.)
+The game's original archives (alba_data/sys/white_imgu / white_imgc) were deleted by HD Textures' Discard Old Assets, and the patch is made for them. In Steam: the game's Properties > Installed Files > Verify integrity of game files brings them back; then Import again (and Discard Old Assets again if you like).
+	Les archives d'origine du jeu (alba_data/sys/white_imgu / white_imgc) ont été supprimées par « Supprimer les anciens fichiers » de Textures HD, et le patch est conçu pour elles. Dans Steam : Propriétés du jeu > Fichiers installés > Vérifier l'intégrité des fichiers du jeu les restaure ; puis réimportez (et utilisez à nouveau « Supprimer les anciens fichiers » si vous le souhaitez).
+%s has no white_imgu.win32.bin / filelistu.win32.bin (nor the Japanese voices' white_imgc / filelistc): is the game's folder right (Home), and are its files all there (Steam: Verify integrity of game files)?
+	%s ne contient ni white_imgu.win32.bin / filelistu.win32.bin (ni white_imgc / filelistc des voix japonaises) : le dossier du jeu est-il le bon (Accueil), et tous ses fichiers sont-ils présents (Steam : Vérifier l'intégrité des fichiers du jeu) ?
+Cannot write in %s: %s.
+	Impossible d'écrire dans %s : %s.
+English and Japanese
+	anglaises et japonaises
+Mega Patch (DLC): the console versions' DLC imported (%d files, %s voices). It is on (Features & Mods); the game's own files are unchanged.
+	Mega Patch (DLC) : DLC des versions console importé (%d fichiers, voix %s). Il est activé (« Fonctions et mods ») ; les fichiers du jeu restent inchangés.
+Mega Patch (DLC) imported
+	Mega Patch (DLC) importé
+The game's %s voices' files already have the Console Content Patch in them (its own "- Patch" .bat files changed %s and %s): the DLC is in the game already, so there is nothing to import. To use the launcher's import instead (the game's own files unchanged, the DLC switchable in Features & Mods), first get the original files back -- in Steam: the game's Properties > Installed Files > Verify integrity of game files -- then Import again.
+	Les fichiers des voix %s du jeu contiennent déjà le Console Content Patch (ses propres fichiers .bat « - Patch » ont modifié %s et %s) : le DLC est déjà dans le jeu, il n'y a donc rien à importer. Pour utiliser plutôt l'importation du lanceur (fichiers du jeu inchangés, DLC activable dans « Fonctions et mods »), récupérez d'abord les fichiers d'origine -- dans Steam : Propriétés du jeu > Fichiers installés > Vérifier l'intégrité des fichiers du jeu -- puis réimportez.
+%d MB, the patch reads %d MB of it
+	%d Mo, dont le patch lit %d Mo
+%d bytes, the patch reads %d
+	%d octets, le patch en lit %d
+The game's %s is not the file the patch was made for (%s): another mod's installer changed it (the Mega Patch's own .bat files, the FF XIII-2 HD mod's own installer, a translation patch...), or it is not the Steam version of the game. In Steam, the game's Properties > Installed Files > Verify integrity of game files brings the original back (the launcher's own imports -- HD Textures, translations, this one -- never change the game's files); then Import again.
+	Le fichier %s du jeu n'est pas celui pour lequel le patch a été conçu (%s) : l'installateur d'un autre mod l'a modifié (les propres fichiers .bat du Mega Patch, l'installateur du mod FF XIII-2 HD, un patch de traduction...), ou ce n'est pas la version Steam du jeu. Dans Steam, Propriétés du jeu > Fichiers installés > Vérifier l'intégrité des fichiers du jeu restaure l'original (les importations du lanceur -- Textures HD, traductions, celle-ci -- ne modifient jamais les fichiers du jeu) ; puis réimportez.
+it does not give what the patch makes
+	il ne donne pas ce que produit le patch
+The patch for %s cannot be applied: %s. The Mega Patch's archive is damaged or of another kind: download it again.
+	Le patch pour %s ne peut pas être appliqué : %s. L'archive du Mega Patch est endommagée ou d'un autre type : téléchargez-la à nouveau.
+Cannot read %s: %s.
+	Impossible de lire %s : %s.
+The patched %s voices' file list cannot be read (%s): the Mega Patch's archive is damaged or of another kind -- download it again.
+	La liste de fichiers patchée des voix %s est illisible (%s) : l'archive du Mega Patch est endommagée ou d'un autre type -- téléchargez-la à nouveau.
+it lists %d files, the patch expects %d
+	il liste %d fichiers, le patch en attend %d
+its files are not the ones the patch expects
+	ses fichiers ne sont pas ceux qu'attend le patch
+Mega Patch (DLC): %s the %s voices' archive, %d%%
+	Mega Patch (DLC) : %s l'archive des voix %s, %d%%
+(The patch also changes %s: taken.)
+	(Le patch modifie aussi %s : pris en compte.)
+The patched archive is cut short at %s.
+	L'archive patchée est tronquée à %s.
+The patch changes nothing in the %s voices' archive.
+	Le patch ne modifie rien dans l'archive des voix %s.
+Cannot write %s in %s: %s.
+	Impossible d'écrire %s dans %s : %s.
+Mega Patch (DLC): %d DLC files for the %s voices.
+	Mega Patch (DLC) : %d fichiers DLC pour les voix %s.
+the game's archives were not found
+	les archives du jeu sont introuvables
+Looking for cutscenes in %s (%d%%)
+	Recherche des cinématiques dans %s (%d%%)
+Looking for cutscenes in %d zone archives (%.1f GB, once)
+	Recherche des cinématiques dans %d archives de zone (%.1f Go, une seule fois)
+Could not read %s: skipped
+	Impossible de lire %s : ignoré
+Found %d cutscenes in the zone archives
+	%d cinématiques trouvées dans les archives de zone
+Converting %d cutscenes (all of them, English and Japanese voices; it can be cancelled and continued later)
+	Conversion de %d cinématiques (toutes, voix anglaises et japonaises ; elle peut être annulée et reprise plus tard)
+AlbaRecomp needs SDL2 for its window, and SDL2 is not installed.
+	AlbaRecomp a besoin de SDL2 pour sa fenêtre, et SDL2 n'est pas installé.
+Install it yourself, then start AlbaRecomp again:
+	Installez-le vous-même, puis relancez AlbaRecomp :
+SDL2 is not installed. Install it, then start AlbaRecomp again:
+	SDL2 n'est pas installé. Installez-le, puis relancez AlbaRecomp :
+AlbaRecomp could not open its window.
+	AlbaRecomp n'a pas pu ouvrir sa fenêtre.
+Ultrawide
+	Ultra-large
+cannot read %s
+	impossible de lire %s
+the build failed
+	la compilation a échoué
+Not scanned yet: Scan Saves looks for the original game's saves (Steam Cloud's and its own save folder)
+	Pas encore recherchées : « Rechercher les sauvegardes » cherche les sauvegardes du jeu d'origine (celles de Steam Cloud et de son propre dossier de sauvegarde)
+No saves of the original game found (Steam Cloud's folders and its own save folder)
+	Aucune sauvegarde du jeu d'origine trouvée (dossiers de Steam Cloud et son propre dossier de sauvegarde)
+Found %d saves: %d files in Steam Cloud's folders, %d in the original game's save folder
+	%d sauvegardes trouvées : %d fichiers dans les dossiers de Steam Cloud, %d dans le dossier de sauvegarde du jeu d'origine
+Cannot copy %s (%s).
+	Impossible de copier %s (%s).
+The copy of %s does not match it: not imported.
+	La copie de %s ne correspond pas à l'original : non importé.
+Cannot put %s in place (%s).
+	Impossible de mettre %s en place (%s).
+Cannot make the game's save folder %s.
+	Impossible de créer le dossier de sauvegarde du jeu %s.
+The game's save folder: %s
+	Le dossier de sauvegarde du jeu : %s
+No saves of the original game found.
+	Aucune sauvegarde du jeu d'origine trouvée.
+No saves to import
+	Aucune sauvegarde à importer
+No saves of the original game found
+	Aucune sauvegarde du jeu d'origine trouvée
+Importing saves: %d of %d
+	Importation des sauvegardes : %d sur %d
+the original game's save folder
+	le dossier de sauvegarde du jeu d'origine
+%s: an older copy (%s, %s) skipped: a newer one was just imported.
+	%s : une copie plus ancienne (%s, %s) ignorée : une plus récente vient d'être importée.
+%s: the game's is newer than %s's (%s): kept.
+	%s : celle du jeu est plus récente que celle de %s (%s) : conservée.
+%s: cannot keep the game's copy in %s first: not replaced.
+	%s : impossible de conserver d'abord la copie du jeu dans %s : non remplacé.
+%s: replaced by %s's newer one (%s); the game's earlier one kept as %s.
+	%s : remplacé par la version plus récente de %s (%s) ; l'ancienne version du jeu est conservée sous %s.
+%s: imported from %s (%s).
+	%s : importé depuis %s (%s).
+%d imported, %d replaced by newer ones, %d already here, %d kept (the game's newer), %d failed.
+	%d importées, %d remplacées par des plus récentes, %d déjà présentes, %d conservées (celles du jeu sont plus récentes), %d en échec.
+Last import: %d imported, %d replaced, %d already here, %d kept, %d failed
+	Dernière importation : %d importées, %d remplacées, %d déjà présentes, %d conservées, %d en échec
+Some saves could not be imported
+	Certaines sauvegardes n'ont pas pu être importées
+Saves imported
+	Sauvegardes importées
+%s (%d folders looked in).
+	%s (%d dossiers examinés).
+Saves scanned
+	Sauvegardes recherchées
+Saves of the original game found
+	Sauvegardes du jeu d'origine trouvées
+%d saves: %d files in Steam Cloud's folders, %d in the original game's save folder.
+	%d sauvegardes : %d fichiers dans les dossiers de Steam Cloud, %d dans le dossier de sauvegarde du jeu d'origine.
+This game only uses its own save folder. Import copies these saves into it (the originals are not changed). You can import later too: Options > Saves.
+	Ce jeu n'utilise que son propre dossier de sauvegarde. L'importation y copie ces sauvegardes (les originaux ne sont pas modifiés). Vous pouvez aussi importer plus tard : « Options » > « Sauvegardes ».
+Not Now
+	Plus tard
+The data folder was not moved
+	Le dossier de données n'a pas été déplacé
+It stays where it was: %s
+	Il reste à son emplacement : %s
+cannot read it
+	impossible de le lire
+too big for a mod's archive
+	trop gros pour une archive de mod
+not a 7z archive
+	pas une archive 7z
+a damaged 7z archive (cut short?)
+	une archive 7z endommagée (tronquée ?)
+a damaged 7z archive (its header)
+	une archive 7z endommagée (son en-tête)
+a 7z header packed in a way the launcher cannot read
+	un en-tête 7z compressé d'une manière que le lanceur ne peut pas lire
+a damaged 7z archive (its file list)
+	une archive 7z endommagée (sa liste de fichiers)
+a damaged 7z archive (more files than data)
+	une archive 7z endommagée (plus de fichiers que de données)
+Replaces the %s text%s%s
+	Remplace le texte %s%s%s
+, by 
+	, par 
+not a VCDIFF file
+	pas un fichier VCDIFF
+secondary compression is not supported
+	la compression secondaire n'est pas prise en charge
+a code table of its own is not supported
+	une table de codes propre n'est pas prise en charge
+a window with both a source and a target segment
+	une fenêtre avec à la fois un segment source et un segment cible
+a window copying from the target (not supported)
+	une fenêtre copiant depuis la cible (non pris en charge)
+a compressed section (secondary compression) is not supported
+	une section compressée (compression secondaire) n'est pas prise en charge
+a damaged window
+	une fenêtre endommagée
+the original file is too short (another version of the game?)
+	le fichier d'origine est trop court (autre version du jeu ?)
+a damaged window (its instructions)
+	une fenêtre endommagée (ses instructions)
+a damaged window (a copy from ahead)
+	une fenêtre endommagée (une copie depuis plus loin)
+a damaged window (its data)
+	une fenêtre endommagée (ses données)
+a damaged window (its size)
+	une fenêtre endommagée (sa taille)
+the result is not what the patch makes (another version of the game?)
+	le résultat n'est pas ce que produit le patch (autre version du jeu ?)
+the result could not be written
+	le résultat n'a pas pu être écrit
+the patch is cut short
+	le patch est tronqué
+Needs LLVM's linker, lld (e.g. brew install lld).
+	Nécessite l'éditeur de liens de LLVM, lld (p. ex. brew install lld).
+The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed
+	La luminosité du jeu, pas celle des cinématiques (un gain : le noir reste noir) ; pas besoin de compiler
+The game's contrast about mid-gray; no Build needed
+	Le contraste du jeu, autour du gris moyen ; pas besoin de compiler
+The game's color strength: above 100% for richer colors; no Build needed
+	L'intensité des couleurs du jeu : au-dessus de 100 % pour des couleurs plus riches ; pas besoin de compiler
+Display:
+	Écran :
+Primary (Default)
+	Principal (par défaut)
+Display 1
+	Écran 1
+Display 2
+	Écran 2
+Display 3
+	Écran 3
+Display 4
+	Écran 4
+Last Used
+	Dernier utilisé
+Opens where the window was when the game last closed
+	S'ouvre là où se trouvait la fenêtre à la dernière fermeture du jeu
+Opens on that display (the primary if it is not connected); fullscreen there too
+	S'ouvre sur cet écran (sur l'écran principal s'il n'est pas branché) ; le plein écran aussi
+Opens on the system's main display
+	S'ouvre sur l'écran principal du système
+Keep Mouse in Window:
+	Garder la souris dans la fenêtre :
+The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)
+	Le pointeur ne peut pas quitter la fenêtre du jeu tant qu'elle a le focus (Alt+Tab fonctionne toujours)
+The pointer moves freely to other displays
+	Le pointeur passe librement aux autres écrans
+Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)
+	Compilation de %d fichiers sur %d, %d à la fois (%d cœurs, mais %d Mo de mémoire libre)
+Files that stopped compiling without a message: %d -- compiling them again, one at a time
+	Fichiers dont la compilation s'est arrêtée sans message : %d -- nouvelle compilation, un par un
+Compiling again: %d of %d (%s)
+	Nouvelle compilation : %d sur %d (%s)
+The computer ran out of memory: close other programs, or make the page file larger, and Build again.
+	L'ordinateur a manqué de mémoire : fermez d'autres programmes ou agrandissez le fichier d'échange, puis relancez la compilation.
+The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).
+	Le compilateur a planté : relancez la compilation ; si cela se répète, videz le cache puis compilez (le compilateur est alors réinstallé si besoin).
+A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.
+	Un fichier nécessaire au compilateur est absent (un logiciel de sécurité l’a peut-être supprimé) : videz le cache, puis compilez.
+It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.
+	Il a été arrêté (ou n'a pas pu être attendu). Un logiciel de sécurité l'a peut-être arrêté : autorisez le dossier du lanceur, puis relancez la compilation.
+Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.
+	Le plus probable : l'ordinateur a manqué de mémoire, ou un logiciel de sécurité l'a arrêté : fermez d'autres programmes et relancez la compilation.
+FFmpeg: unpacked the launcher's own again (%s): it was missing or changed
+	FFmpeg : celui du lanceur a été décompressé à nouveau (%s) : il manquait ou avait été modifié
+FFmpeg: the launcher's own could not be written to %s. Is the disk full, or did a security program block it? Allow that folder in it, then try again.
+	FFmpeg : celui du lanceur n'a pas pu être écrit dans %s. Le disque est-il plein, ou un logiciel de sécurité l'a-t-il bloqué ? Autorisez ce dossier dans ce logiciel, puis réessayez.
+FFmpeg: %s cannot do this (it lacks an encoder or decoder needed)
+	FFmpeg : %s ne peut pas le faire (il lui manque un encodeur ou un décodeur nécessaire)
+FFmpeg: using %s instead
+	FFmpeg : utilisation de %s à la place
+FFmpeg: none found. Install FFmpeg (Home > Requirements), then try again.
+	FFmpeg : introuvable. Installez FFmpeg (Accueil > Prérequis), puis réessayez.
+FFmpeg: none of these could be used: %s. Install FFmpeg (Home > Requirements: Install it for me), or allow the launcher's folder in your security program, then try again.
+	FFmpeg : aucun n'a pu être utilisé : %s. Installez FFmpeg (Accueil > Prérequis : Installer pour moi), ou autorisez le dossier du lanceur dans votre logiciel de sécurité, puis réessayez.
+FFmpeg could not be started: %s%s. If a security program (antivirus) blocked or removed it, allow that file or the launcher's folder, then try again.
+	FFmpeg n'a pas pu être lancé : %s%s. Si un logiciel de sécurité (antivirus) l'a bloqué ou supprimé, autorisez ce fichier ou le dossier du lanceur, puis réessayez.
+FFmpeg (%s) stopped at once (exit code %d).
+	FFmpeg (%s) s'est arrêté aussitôt (code de sortie %d).
+FFmpeg (%s) stopped at once under Wine (exit code %d).
+	FFmpeg (%s) s'est arrêté aussitôt sous Wine (code de sortie %d).
+FFmpeg ready: %s
+	FFmpeg prêt : %s
+Wine cannot run FFmpeg (%s; exit code %d).
+	Wine ne peut pas exécuter FFmpeg (%s ; code de sortie %d).
+Saves per Steam Account: each account's Steam Cloud saves go into its own folder (steam_<account>) in %s
+	Sauvegardes par compte Steam : les sauvegardes Steam Cloud de chaque compte vont dans son propre dossier (steam_<compte>) dans %s
+21:9, 32:9 and 48:9: the 3D drawn across the whole width
+	21:9, 32:9 et 48:9 : la 3D sur toute la largeur

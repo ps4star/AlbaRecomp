@@ -58,6 +58,14 @@ mtime :: proc(p: string) -> time.Time {
 
 build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	x := spec.cross
+	// (no game folder -- never found, or lost: look for it again, else say so rather than "<exe> cannot be read")
+	if !is_game_dir(settings.game_dir) {
+		if f := find_game(); f != "" {settings.game_dir = f; save_settings()} else {
+			log_line(t, settings.game_dir == "" ? tr("The game's folder is not set: press Browse… on the Home tab and choose the game's folder.") : tr("The game is not in the folder that is set: press Browse… on the Home tab and choose the game's folder."))
+			t.failed = true
+			return
+		}
+	}
 	game := settings.game_dir
 	exe := game_exe(game)
 	set_status(t, 0, "Checking the game")
@@ -88,7 +96,7 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	if x != nil { 	// (the target's system files and FFmpeg)
 		xn := bundle_extract(t, data_dir, {fmt.tprintf("cross/%s/", x.key)})
 		if xn < 0 {t.failed = true; return}
-		have := x.android ? file_exists(pjoin({spec.sysroot, "glue", "android_native_app_glue.c"}, context.temp_allocator)) : file_exists(pjoin({spec.ffdir, "lib", "libavcodec.a"}, context.temp_allocator))
+		have := x.ios ? file_exists(data_path("cross", x.key, "MoltenVK.framework", "MoltenVK")) : x.android ? file_exists(pjoin({spec.sysroot, "glue", "android_native_app_glue.c"}, context.temp_allocator)) : file_exists(pjoin({spec.ffdir, "lib", "libavcodec.a"}, context.temp_allocator))
 		if !have {
 			logf(t, "This launcher carries no files for %s.", x.name)
 			t.failed = true
@@ -125,6 +133,9 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	append(&rt_flags, "-I", inc, "-I", rt, "-I", pjoin({src, "ffmpeg", "include"}, context.temp_allocator)) // (the headers: the same for every target)
 	if own := data_path("ffmpeg"); x == nil && ffdir == own {append(&rt_flags, "-I", pjoin({own, "include"}, context.temp_allocator))}
 	append(&rt_flags, "-DXRC_VULKAN", "-I", pjoin({src, "vulkan", "include"}, context.temp_allocator))
+	// (mimalloc: the runtime's own malloc / free -- runtime/xrc_alloc.h first in every runtime unit, the library itself
+	// runtime/host_mimalloc.c with its headers runtime/mimalloc/include)
+	append(&rt_flags, "-I", pjoin({rt, "mimalloc", "include"}, context.temp_allocator), "-include", pjoin({rt, "xrc_alloc.h"}, context.temp_allocator))
 	if x != nil && x.android {append(&rt_flags, "-I", pjoin({spec.sysroot, "glue"}, context.temp_allocator))} // (android_native_app_glue.h)
 	// AMD FSR 4 (Anti-alias Method "FSR 4"): AMD's DLLs fetched (fsr4.odin) for the .cfg to name; otherwise FSR 3.1
 	if settings.aa_fsr4 && FSR4_PLATFORM && x == nil {
@@ -221,7 +232,16 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	if !same_page {_ = os.remove(page_stamp_file)}
 	if !same_rt {_ = os.remove(rt_stamp_file)}
 	_ = os.remove(pjoin({obj, "build.stamp"}, context.temp_allocator)) // (the old single stamp)
-	logf(t, "Compiling %d of %d files on %d cores", len(todo), len(units), os.get_processor_core_count())
+	// (how many at once: one per core, but no more than the memory free holds -- a page takes ~200-400 MB to compile, and a
+	// player whose every compile stopped at once without a word (WhiteRecomp #70: "page_0046.c does not compile:" and
+	// nothing more, 5 of them together) most likely ran out: Windows then fails to start a program, or one dies, silently)
+	cores := max(1, os.get_processor_core_count())
+	jobs := cores
+	if avail, ok := mem_available(); ok {
+		jobs = clamp(int(avail / (512 * 1024 * 1024)), 1, cores)
+		if jobs < cores {logf(t, "Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)", len(todo), len(units), jobs, cores, int(avail / (1024 * 1024)))}
+	}
+	if jobs == cores {logf(t, "Compiling %d of %d files on %d cores", len(todo), len(units), cores)}
 	Job :: struct {
 		t:      ^Task,
 		cc:     string,
@@ -229,38 +249,61 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 		next:   int,
 		done:   int,
 		failed: bool,
+		retry_m: sync.Mutex,
+		retry:  [dynamic]int, // (stopped without a word: compiled again after, one at a time)
 	}
 	job := Job{t = t, cc = cc, list = todo[:]}
+	job.retry = make([dynamic]int, context.allocator)
+	defer delete(job.retry)
+	// one file: (true: made) -- quiet: a failure without a message only noted (out: its output, for the caller)
+	compile_one :: proc(j: ^Job, k: int, quiet: bool) -> bool {
+		u := j.list[k]
+		args := make([dynamic]string, context.temp_allocator)
+		append(&args, j.cc)
+		append(&args, ..u.flags)
+		if is_cxx_driver(j.cc) {append(&args, "-x", "c")} // (a C++ driver with no C one beside it: the sources are C -- c_driver)
+		append(&args, "-c", u.src, "-o", u.obj)
+		out := strings.builder_make(context.temp_allocator)
+		_ = os.remove(u.obj)
+		child_start_err = ""
+		code, started := run(j.t, args[:], mode = .Quiet, capture = &out)
+		if cancelled(j.t) || (started && code == 0) {return true}
+		text := strings.trim_space(strings.to_string(out))
+		if quiet && text == "" { 	// (nothing said: tried again after the others -- see the Job's retry)
+			sync.mutex_lock(&j.retry_m)
+			append(&j.retry, k)
+			sync.mutex_unlock(&j.retry_m)
+			return true
+		}
+		logf(j.t, "%s does not compile:", filepath.base(u.src))
+		if text == "" {
+			if !started {
+				logf(j.t, "  The compiler (%s) could not be started%s. Is it still there, or did a security program block or remove it? Check again (Home) re-checks it.", j.cc, child_start_err != "" ? fmt.tprintf(" (%s)", child_start_err) : "")
+			} else {
+				logf(j.t, "  The compiler stopped without a message (exit code %s). %s", exit_code_text(code), exit_code_hint(code))
+			}
+			return false
+		}
+		lines := strings.split_lines(text, context.temp_allocator)
+		for l, i in lines {
+			if i >= 30 {log_line(j.t, "  ..."); break}
+			log_line(j.t, l)
+		}
+		return false
+	}
 	worker :: proc(th: ^thread.Thread) {
 		j := (^Job)(th.data)
 		for !cancelled(j.t) && !sync.atomic_load(&j.failed) {
 			k := sync.atomic_add(&j.next, 1)
 			if k >= len(j.list) {return}
-			u := j.list[k]
-			args := make([dynamic]string, context.temp_allocator)
-			append(&args, j.cc)
-			append(&args, ..u.flags)
-			if is_cxx_driver(j.cc) {append(&args, "-x", "c")} // (a C++ driver with no C one beside it: the sources are C -- c_driver)
-			append(&args, "-c", u.src, "-o", u.obj)
-			out := strings.builder_make(context.temp_allocator)
-			_ = os.remove(u.obj)
-			code, started := run(j.t, args[:], mode = .Quiet, capture = &out)
-			if !cancelled(j.t) && (!started || code != 0) {
-				sync.atomic_store(&j.failed, true)
-				logf(j.t, "%s does not compile:", filepath.base(u.src))
-				lines := strings.split_lines(strings.to_string(out), context.temp_allocator)
-				for l, i in lines {
-					if i >= 30 {log_line(j.t, "  ..."); break}
-					log_line(j.t, l)
-				}
-			}
+			if !compile_one(j, k, true) {sync.atomic_store(&j.failed, true)}
 			d := sync.atomic_add(&j.done, 1) + 1
-			set_status(j.t, 0.1 + 0.8 * f32(d) / f32(len(j.list)), "Compiling: %d of %d (%s)", d, len(j.list), filepath.base(u.src))
+			set_status(j.t, 0.1 + 0.8 * f32(d) / f32(len(j.list)), "Compiling: %d of %d (%s)", d, len(j.list), filepath.base(j.list[k].src))
 			free_all(context.temp_allocator)
 		}
 	}
 	threads := make([dynamic]^thread.Thread, context.temp_allocator)
-	for _ in 0 ..< max(1, os.get_processor_core_count()) {
+	for _ in 0 ..< jobs {
 		th := thread.create(worker)
 		th.data = &job
 		th.init_context = context
@@ -269,6 +312,16 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	}
 	for th in threads {thread.join(th); thread.destroy(th)}
 	if cancelled(t) {return}
+	// (those that stopped without a message: again, one at a time -- with all the memory and nothing beside them)
+	if !job.failed && len(job.retry) > 0 {
+		logf(t, "Files that stopped compiling without a message: %d -- compiling them again, one at a time", len(job.retry))
+		for k, n in job.retry {
+			if cancelled(t) {return}
+			set_status(t, 0.9, "Compiling again: %d of %d (%s)", n + 1, len(job.retry), filepath.base(job.list[k].src))
+			if !compile_one(&job, k, false) {job.failed = true; break}
+		}
+		if !job.failed {logf(t, "  ... all compiled this time (the first try most likely ran out of memory, or a security program held the files)")}
+	}
 	if job.failed {t.failed = true; return}
 	_ = os.write_entire_file(page_stamp_file, transmute([]u8)page_stamp)
 	_ = os.write_entire_file(rt_stamp_file, transmute([]u8)rt_stamp)
@@ -279,6 +332,7 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	_ = os.make_directory_all(gdir)
 	out_exe := pjoin({gdir, strings.concatenate({GAME_NAME, x != nil ? "" : EXE_SUFFIX}, context.temp_allocator)}, context.temp_allocator)
 	if x != nil && x.android {out_exe = pjoin({obj, "libmain.so"}, context.temp_allocator)} // (packed into the APK after)
+	if x != nil && x.ios {out_exe = pjoin({obj, GAME_NAME}, context.temp_allocator)} // (packed into the .ipa after: ios_build.odin)
 	appimage := appimage_on(spec)
 	if appimage {out_exe = pjoin({obj, GAME_NAME}, context.temp_allocator)} // (packed into the AppImage after)
 	rsp := strings.builder_make(context.temp_allocator)
@@ -287,7 +341,11 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 		fmt.sbprintf(&rsp, "\"%s\"\n", p)
 	}
 	rsp_file := pjoin({obj, "link.rsp"}, context.temp_allocator)
-	_ = os.write_entire_file(rsp_file, rsp.buf[:])
+	if err := os.write_entire_file(rsp_file, rsp.buf[:]); err != nil {
+		logf(t, "Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?", rsp_file, os.error_string(err))
+		t.failed = true
+		return
+	}
 	args := make([dynamic]string, context.temp_allocator)
 	append(&args, cc)
 	append(&args, ..spec_arch_flags(spec))
@@ -298,7 +356,7 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 		stale_known = -1
 	}
 	// FFmpeg (static, in dependency order), then what it needs of the system
-	if x == nil || !x.android {
+	if x == nil || (!x.android && !x.ios) {
 		for l in ([]string{"libavformat.a", "libavcodec.a", "libswresample.a", "libavutil.a"}) {
 			append(&args, pjoin({ffdir, fflib, l}, context.temp_allocator))
 		}
@@ -310,6 +368,8 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 	if x != nil && x.android { 	// (Android: Clang's runtime from the bundle, then the system's libraries)
 		append(&args, pjoin({spec.sysroot, "builtins", "libclang_rt.builtins-aarch64-android.a"}, context.temp_allocator))
 		append(&args, ..CROSS_ANDROID_SYS_LIBS)
+	} else if x != nil && x.ios {
+		append(&args, ..ios_link_libs(spec)) // (the SDK's frameworks, MoltenVK: ios_build.odin)
 	} else if x != nil {
 		append(&args, ..CROSS_LINUX_SYS_LIBS)
 	} else {
@@ -330,6 +390,8 @@ build_task :: proc(t: ^Task, spec: Build_Spec = {}) {
 		if !cross_write_extras(t, x, gdir, out_exe, appimage) {logf(t, "Cannot write the output in %s.", gdir); t.failed = true; return}
 		if appimage {
 			logf(t, "Built %s: copy it to the %s computer with %s (it says how).", pjoin({gdir, cross_out_file(x)}, context.temp_allocator), x.name, pjoin({gdir, "README.txt"}, context.temp_allocator))
+		} else if x.ios {
+			logf(t, "Built %s: install it on the iPhone / iPad with a sideloading tool (AltStore, SideStore, Sideloadly); %s says how, and where the game's files go.", pjoin({gdir, cross_out_file(x)}, context.temp_allocator), pjoin({gdir, "README.txt"}, context.temp_allocator))
 		} else if x.android {
 			logf(t, "Built %s: install it on the %s device; %s says how, and where the game's files go.", pjoin({gdir, cross_out_file(x)}, context.temp_allocator), x.name, pjoin({gdir, "README.txt"}, context.temp_allocator))
 		} else {
@@ -428,16 +490,21 @@ cfg_game_lines :: proc(b: ^strings.Builder, spec: Build_Spec = {}) {
 	if s.movie_brightness != 100 {fmt.sbprintf(b, "XRC_MOVIE_BRIGHTNESS=%d\n", s.movie_brightness)} // (Features & Mods > Cutscenes: the picture, percent)
 	if s.movie_contrast != 100 {fmt.sbprintf(b, "XRC_MOVIE_CONTRAST=%d\n", s.movie_contrast)}
 	if s.movie_saturation != 100 {fmt.sbprintf(b, "XRC_MOVIE_SATURATION=%d\n", s.movie_saturation)}
+	if s.game_brightness != 100 {fmt.sbprintf(b, "XRC_GAME_BRIGHTNESS=%d\n", s.game_brightness)} // (Options > Graphics: the game's own picture, percent -- vk_d3d9.c pic_adjust)
+	if s.game_contrast != 100 {fmt.sbprintf(b, "XRC_GAME_CONTRAST=%d\n", s.game_contrast)}
+	if s.game_saturation != 100 {fmt.sbprintf(b, "XRC_GAME_SATURATION=%d\n", s.game_saturation)}
 	// (Features & Mods > Boosters: read by the game at start -- ovr_game.c)
 	if s.boost {fmt.sbprintf(b, "XRC_BOOST=1\n")} // (Boosters: F1-F4, F8 in the game, ovr_game.c)
 	if s.fps == FPS_VSYNC {fmt.sbprintf(b, "XRC_FPS=vsync\n")} else if s.fps > 60 {fmt.sbprintf(b, "XRC_FPS=%d\n", s.fps)} else if s.fps == 30 {fmt.sbprintf(b, "XRC_FRAME_LIMIT=30\n")} // (Options > FPS over 60: the game at that rate -- ovr_game.c fl_rate)
 	if s.shadow_res == 0 {fmt.sbprintf(b, "XRC_NO_SHADOWS=1\n")}
 	if s.memory_2gb {fmt.sbprintf(b, "XRC_GUEST_2GB=1\n")}
 	if s.stretch {fmt.sbprintf(b, "XRC_STRETCH=1\n")}
-	if s.fx_full {fmt.sbprintf(b, "XRC_VK_HALF_FX=0\n")}
+	if s.fx_full {fmt.sbprintf(b, "XRC_VK_HALF_FX=0\n")} else if s.fx_quarter {fmt.sbprintf(b, "XRC_VK_HALF_FX=2\n")}
 	if s.minimap_circle {fmt.sbprintf(b, "XRC_MINIMAP_CIRCLE=1\n")} // (Minimap Shape: Circle)
 	if s.hud_adjusted {fmt.sbprintf(b, "XRC_UW_HUD=1\n")} // (HUD Layout: Adjusted)
 	if s.fullscreen {fmt.sbprintf(b, "XRC_FULLSCREEN=1\n")} // (Options > Display > Start Fullscreen)
+	if s.display == 5 {fmt.sbprintf(b, "XRC_DISPLAY=last\n")} else if s.display > 0 {fmt.sbprintf(b, "XRC_DISPLAY=%d\n", s.display)} // (Options > Display > Display)
+	if s.mouse_confine {fmt.sbprintf(b, "XRC_MOUSE_CONFINE=1\n")}
 	if s.hdr {fmt.sbprintf(b, "XRC_HDR=1\nXRC_HDR_PEAK=%d\nXRC_HDR_PAPER=%d\n", s.hdr_peak, s.hdr_paper)} // (Options > Display > HDR: vk_hdr.h)
 	if s.gpu != "" {fmt.sbprintf(b, "XRC_VK_GPU=%s\n", s.gpu)} // (Options > GPU: that one, whatever the scores -- vk_d3d9.c vk_pick_gpu)
 	if s.aniso {fmt.sbprintf(b, "XRC_VK_ANISO=16\n")} // (Anisotropic Filtering: On -- up to what the GPU has)
@@ -446,10 +513,10 @@ cfg_game_lines :: proc(b: ^strings.Builder, spec: Build_Spec = {}) {
 	// and ovr_alba.c m_pacer_tick for XRC_FRAME_LIMIT=30 above, host_audio.c / hle_bink.c, hle_dinput.c pad_refresh)
 	if !s.audio {fmt.sbprintf(b, "XRC_NO_AUDIO=1\n")}
 	if s.pad_once {fmt.sbprintf(b, "XRC_PAD_ONCE=1\n")}
-	if s.tools && s.profiler && !(spec.cross != nil && spec.cross.android) {fmt.sbprintf(b, "XRC_PROF=1\n")} // (Options > Profiler: F12 in the game -- a game built with the Debug & Profile Tools)
+	if s.tools && s.profiler && !(spec.cross != nil && (spec.cross.android || spec.cross.ios)) {fmt.sbprintf(b, "XRC_PROF=1\n")} // (Options > Profiler: F12 in the game -- a game built with the Debug & Profile Tools)
 	// (TAA / FSR never on Android: a phone build stays as v18 had it -- issue #31; FXAA as set)
-	if s.aa_dlss && DLSS_PLATFORM && spec.cross == nil {fmt.sbprintf(b, "XRC_DLSS=1\nXRC_TAA=1\n%s", s.dlss_40 ? "XRC_DLSS_PRESET=K\n" : "")} else if s.aa_fsr && ODIN_OS == .Windows && (spec.cross == nil) {fmt.sbprintf(b, "XRC_FSR=1\nXRC_FSR_DLL=%s\n", data_path("tools", "amd_fidelityfx_vk.dll"))} else if s.aa_fsr && fsr_so_build(spec) {fmt.sbprintf(b, "XRC_FSR=1\n")} else if s.aa_taa && !(spec.cross != nil && spec.cross.android) {fmt.sbprintf(b, "XRC_TAA=1\n")} else if s.aa_fxaa && s.aa_quality > 1 {fmt.sbprintf(b, "XRC_FXAA=%d\n", s.aa_quality)}
-	if spec.cross != nil && spec.cross.android {
+	if s.aa_dlss && DLSS_PLATFORM && spec.cross == nil {fmt.sbprintf(b, "XRC_DLSS=1\nXRC_TAA=1\n%s", dlss_preset_cfg(s))} else if s.aa_fsr && ODIN_OS == .Windows && (spec.cross == nil) {fmt.sbprintf(b, "XRC_FSR=1\nXRC_FSR_DLL=%s\n", data_path("tools", "amd_fidelityfx_vk.dll"))} else if s.aa_fsr && fsr_so_build(spec) {fmt.sbprintf(b, "XRC_FSR=1\n")} else if s.aa_taa && !(spec.cross != nil && (spec.cross.android || spec.cross.ios)) {fmt.sbprintf(b, "XRC_TAA=1\n")} else if s.aa_fxaa && s.aa_quality > 1 {fmt.sbprintf(b, "XRC_FXAA=%d\n", s.aa_quality)}
+	if spec.cross != nil && (spec.cross.android || spec.cross.ios) {
 		fmt.sbprintf(b, "XRC_VK_PIPE_THREADS=%d\n", s.pipe_threads)
 		return
 	}
@@ -479,6 +546,7 @@ STEAMHELPER_LINUX :: "tools/steamhelper_linux_x64"
 cfg_text :: proc() -> string {
 	b := strings.builder_make(context.temp_allocator)
 	fmt.sbprintf(&b, "# AlbaRecomp's settings, written by the launcher's Build (the environment overrides them)\n")
+	fmt.sbprintf(&b, "# by the launcher with the data folder %s (%v)\n", data_dir, data_dir_kind) // (which launcher: RecompLauncher's and the standalone one each have theirs -- the game logs this line)
 	fmt.sbprintf(&b, "XRC_GAME_DIR=%s\n", settings.game_dir)
 	fmt.sbprintf(&b, "XRC_EXE=%s\n", game_exe(settings.game_dir))
 	fmt.sbprintf(&b, "XRC_CDRIVE=%s\n", data_path("cdrive"))
@@ -535,7 +603,12 @@ wipe_data_dir :: proc(t: ^Task) -> bool {
 		}
 	}
 	if !settings_ok {
+		// (12-10: the game's folder is where the player's game is, not an option of an older version: kept -- reset with
+		// the rest, "Clear Cache and Build" after an update built with no folder and failed: "<exe> cannot be used: it cannot be read")
+		gd := strings.clone(settings.game_dir)
 		settings_reset() // (what was in use came from that file: not written back by the next save)
+		if is_game_dir(gd) {settings.game_dir = gd} else if f := find_game(); f != "" {settings.game_dir = f}
+		save_settings()
 		log_line(t, "The settings were not this launcher version's own: they are back to the defaults.")
 	}
 	n += clear_beside(t, &failed)
@@ -589,4 +662,25 @@ fsr_so_build :: proc(spec: Build_Spec = {}) -> bool {
 }
 fsr_so_write :: proc(dir, arch: string) {
 	if so, ok := bundle_read(fsr_so_bundle(arch), context.temp_allocator); ok {_ = os.write_entire_file(pjoin({dir, FSR_SO}, context.temp_allocator), so)}
+}
+
+// a compiler's exit code for the log: Windows' crash codes (NTSTATUS) in hex, others as they are
+exit_code_text :: proc(code: int) -> string {
+	if code < 0 && code >= -0x7fffffff - 1 && u32(i32(code)) >= 0xC0000000 {return fmt.tprintf("0x%08X", u32(i32(code)))}
+	if code > 0xffff {return fmt.tprintf("0x%08X", u32(code))}
+	return fmt.tprintf("%d", code)
+}
+// what that exit code most likely means (WhiteRecomp #70: compiles that stopped without a word)
+exit_code_hint :: proc(code: int) -> string {
+	switch u32(i32(code)) {
+	case 0xC0000017, 0xC000012D, 0xC00000A0, 0xC0000142:
+		return tr("The computer ran out of memory: close other programs, or make the page file larger, and Build again.")
+	case 0xC0000005, 0xC0000409, 0xC00000FD, 0xC000001D:
+		return tr("The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).")
+	case 0xC0000135, 0xC000007B:
+		return tr("A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.")
+	case 0xFFFFFFFF:
+		return tr("It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.")
+	}
+	return tr("Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.")
 }

@@ -88,7 +88,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	boost_keys := boost_key_list()
 	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 4 + 3 + (settings.boost ? 1 + len(boost_keys) : 1) // (Boosters: the switch, and with it on the keys; Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 4; Button Icons: 3)
 	nsect := 6
-	when ALBA {nrows = 2 + 3 + 4 + 3 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 5} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
+	when ALBA {nrows = 2 + 3 + 5 + 3 + (settings.boost ? 1 + len(boost_keys) : 1); nsect = 5} // (XIII-2: HD Textures -- the 4K GUI and the switch -- and Boosters: alba.odin)
 	// the card as tall as its rows; taller than the tab, it fills the tab and scrolls (the wheel over it, or its scroll
 	// bar), as the Options tab does
 	// (measured: the height the rows took last frame -- a count kept by hand fell behind the sections added since; the count
@@ -211,6 +211,20 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			if on, ch := toggle(g, ctrl, ready && settings.hd_on, active && ready); ch && ready {settings.hd_on = on; changed = true}
 			packs := proj && gui ? "the FF XIII-2 HD and the 4K GUI textures" : proj ? "the FF XIII-2 HD textures and models" : "the 4K GUI textures"
 			note_text(g, !ready ? "Import an HD mod first" : settings.hd_on ? fmt.tprintf("The game uses %s", packs) : "The game's own textures", note, DIM)
+			// (the check: the HD archives are the import's and not the game's own, the GUI textures there, the .cfg pointing
+			// at them -- hdcheck.odin; Verify reads every archive again)
+			ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Status:")
+			hd_busy := running && (task.name == "HD Textures" || task.name == "Verify HD")
+			if button(g, ctrl, "Verify", active && ready) {task_start("Verify HD", hd_verify_task); tab = .Home}
+			if hd_busy {
+				sync.mutex_lock(&task.mutex)
+				msg := fmt.tprintf("%s: %s", task.name == "Verify HD" ? "Checking" : "Importing", task.status)
+				sync.mutex_unlock(&task.mutex)
+				note_text(g, msg, note, ACCENT)
+			} else {
+				st, col := hd_status()
+				note_text(g, st, note, col)
+			}
 		}
 		// (the Mega Patch's ZIP: only its Console Content Patch -- the console versions' DLC -- is taken; megapatch.odin)
 		section(g, oi, &row, &first, "Console DLC")
@@ -407,7 +421,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		if remove >= 0 {delete(settings.save_dirs[remove]); ordered_remove(&settings.save_dirs, remove); changed = true}
 		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, len(settings.save_dirs) == 0 ? "No folders added" : "")
 		if button(g, {ctrl.x, ctrl.y, px(g, 160), ctrl.h}, "Add Folder…", active) {browse_for_saves(w)}
-		note_text(g, "Folders with save files (.dat) for the game to take in, besides Steam's; the newest copy of each save wins", note, DIM)
+		note_text(g, "Folders with save files (.dat) for the game to take in too; the newest copy of each save wins", note, DIM)
 	}
 	section(g, oi, &row, &first, "HD Textures")
 	{ // (the FF XIII HD Project's ZIP and the HD Fonts and GUI mod's archive, imported into alba_data_hd/ beside the game's alba_data; one switch for both -- hd.odin)

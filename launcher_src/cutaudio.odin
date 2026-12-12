@@ -205,7 +205,7 @@ cutaudio_import :: proc(t: ^Task, path: string) {
 	{
 		nw := 0
 		for w in wh {if _, ok := sets[strings.to_lower(w.name, context.temp_allocator)]; ok {nw += 1}}
-		logf(t, "%d places in the game's archives for them (the install's%s)", nw, hd_dir() != "" ? " and HD Textures'" : "")
+		if hd_dir() != "" {logf(t, "%d places in the game's archives for them (the install's and HD Textures')", nw)} else {logf(t, "%d places in the game's archives for them (the install's)", nw)}
 	}
 	tmp := data_path("tmp", "cutaudio")
 	defer _ = os.remove_all(tmp)

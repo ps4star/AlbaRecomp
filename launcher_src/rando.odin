@@ -422,7 +422,6 @@ rec_by_name :: proc(w: ^Wpd, name: string) -> (Wpd_Rec, bool) {
 }
 
 // ---- the archive side (white_scr*'s list and entries)
-@(private = "file")
 r_list :: proc(list_rel: string, hd: bool) -> (l: Fl2_List, why: string) {
 	lp := mp_game_file(list_rel, hd)
 	raw, rerr := os.read_entire_file(lp, context.temp_allocator)
@@ -432,7 +431,6 @@ r_list :: proc(list_rel: string, hd: bool) -> (l: Fl2_List, why: string) {
 	if derr != "" {return {}, fmt.tprintf("%s: %s", lp, derr)}
 	return l, ""
 }
-@(private = "file")
 r_entry :: proc(f: ^os.File, e: Fl2_Entry) -> (data: []u8, ok: bool) {
 	if e.csize > 64 << 20 || e.size > 64 << 20 {return}
 	buf := make([]u8, int(e.csize), context.temp_allocator)

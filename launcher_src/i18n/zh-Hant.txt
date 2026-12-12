@@ -1875,3 +1875,815 @@ Skip Recaps:
 	讀取存檔後略過「前情提要」
 "The story so far..." plays after loading a save, as in the game
 	讀取存檔後播放「前情提要」，與遊戲原本相同
+Output Resolution:
+	輸出解析度：
+Internal Resolution:
+	內部解析度：
+Native (the Output Resolution)
+	原生（輸出解析度）
+The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed
+	遊戲以 %d x %d 繪製，由 %s 放大到 %d x %d：更快，略柔和；不需要「建置」
+DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed
+	輸出解析度下的 DLSS / FSR：僅反鋸齒；越低越快；不需要「建置」
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4，預設 J：與 K 負擔相同，部分場景殘影較少（RTX GPU；下次建置時下載 NVIDIA 的檔案；其他 GPU 使用 TAA）
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4，預設 K：預設的 DLSS 4，在 RTX 20 / 30 上較輕（RTX GPU；下次建置時下載 NVIDIA 的檔案；其他 GPU 使用 TAA）
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5，預設 L：最佳畫質，比 M 稍重（RTX GPU；下次建置時下載 NVIDIA 的檔案；其他 GPU 使用 TAA）
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5，預設 M：接近 L 但較輕，植被處可能閃爍（RTX GPU；下次建置時下載 NVIDIA 的檔案；其他 GPU 使用 TAA）
+AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)
+	Radeon RX 6000 / 7000 / 9000 上為 AMD FSR 4.1，Ryzen AI 300 / 400 與 Z2 掌機上為 FSR 4.1 Lite（由 AMD 的 DLL 依 GPU 選擇模型；檔案只下載一次；其他 GPU 使用 FSR 3.1）
+AMD FSR 3.1 (temporal; AMD's DLL)
+	AMD FSR 3.1（時間性；AMD 的 DLL）
+AMD FSR 3.1 (temporal)
+	AMD FSR 3.1（時間性）
+Invincible party on / off: your party takes no damage
+	隊伍無敵 開 / 關：你的隊伍不受傷害
+Max CP on / off: 999,999 CP; your own CP (still earned) comes back when off
+	最大 CP 開 / 關：999,999 CP；關閉時恢復你原本的 CP（期間仍會累積）
+Game-data mods (Console DLC, Translation): in the APK.
+	遊戲資料模組（Console DLC、翻譯）：位於 APK 中。
+Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?
+	無法寫入 %s（%s）：連結需要它。磁碟是否已滿，或資料夾被防毒軟體封鎖？
+Android 10 or newer, 64-bit ARM, Vulkan: an APK to install
+	Android 10 或更新版本、64 位元 ARM、Vulkan：可安裝的 APK
+%s is the cutscene audio mod's installer (Cutscene Installer Modern): AlbaRecomp does its work itself and does not need it. What it needs is the mod's sound tracks -- the audio_tracks folders of WAV files (<name>_us/<name>_us_track0.wav ...) the installer reads: Import ZIP... a ZIP of those (Features & Mods > Cutscenes > Cutscene Audio).
+	%s 是過場動畫音訊模組的安裝程式（Cutscene Installer Modern）：AlbaRecomp 會自行完成它的工作，不需要它。需要的是此模組的音軌 -- 安裝程式讀取的 WAV 檔案 audio_tracks 資料夾（<name>_us/<name>_us_track0.wav ...）：請用「匯入 ZIP...」匯入包含它們的 ZIP（功能與模組 > 過場動畫 > 過場動畫音訊）。
+Pick the game's folder first (Home).
+	請先選擇遊戲資料夾（首頁）。
+FFmpeg is needed (Home: Install Dependencies).
+	需要 FFmpeg（首頁：安裝相依元件）。
+%s is no ZIP this launcher reads (%s).
+	%s 不是此啟動器可讀取的 ZIP（%s）。
+%s has no cutscene sound tracks in it (folders <name>, files <name>_track0.wav ...: the Better Quality audio for Pre rendered cutscenes mod's audio_tracks).
+	%s 中沒有過場動畫音軌（資料夾 <name>、檔案 <name>_track0.wav ...：Better Quality audio for Pre rendered cutscenes 模組的 audio_tracks）。
+%d cutscenes' sound tracks in %s
+	%d 段過場動畫的音軌，位於 %s
+%d places in the game's archives for them (the install's%s)
+	遊戲封存檔中有 %d 個位置可放入它們（the install's%s）
+Stopped.
+	已停止。
+%s: %d sound tracks, not 4 or 8: skipped
+	%s：%d 條音軌，不是 4 或 8：已略過
+Cutscene Audio: %s (%s)
+	過場動畫音訊：%s（%s）
+%s: cannot unpack %s (%s)
+	%s：無法解壓縮 %s（%s）
+Cannot rename %s (%v): is the game running?
+	無法重新命名 %s（%v）：遊戲是否正在執行？
+%s: FFmpeg could not make %s (exit %d): the PC sound kept
+	%s：FFmpeg 無法產生 %s（結束代碼 %d）：保留 PC 音訊
+Cannot rename %s (%v)
+	無法重新命名 %s（%v）
+%s: the PS3 sound in %s
+	%s：%s 中的 PS3 音訊
+Could not write %s
+	無法寫入 %s
+None of these cutscenes has its MP4 yet: Convert Movies first (Home), with Cutscene Files: MP4 (Options), then Import again.
+	這些過場動畫都還沒有 MP4：請先「轉換影片」（首頁），並將「過場動畫檔案」設為 MP4（選項），然後重新匯入。
+Cutscene Audio: %d cutscene MP4s with the PS3 sound%s%s.
+	過場動畫音訊：%d 段過場動畫 MP4 使用 PS3 音訊%s%s。
+, %d not converted yet (Convert Movies, then Import again)
+	，%d 個尚未轉換（請先「轉換影片」，再重新匯入）
+, %d failed
+	，%d 個失敗
+Nothing to restore.
+	沒有可還原的內容。
+Cutscene Audio: the PC sound back in %d cutscene MP4s.
+	過場動畫音訊：%d 段過場動畫 MP4 已恢復 PC 音訊。
+Beside the launcher: %s
+	啟動器旁邊：%s
+Chosen: %s
+	已選擇：%s
+From an earlier version: %s (Change... moves it)
+	來自先前版本：%s（「變更...」可移動它）
+The launcher's folder cannot be written, so: %s
+	無法寫入啟動器的資料夾，因此：%s
+RecompLauncher's: %s
+	RecompLauncher 的：%s
+Move Data Folder
+	移動資料資料夾
+Cannot read %s (%s).
+	無法讀取 %s（%s）。
+Cannot make the link %s again (-> %s): skipped.
+	無法重新建立連結 %s（-> %s）：已略過。
+Cannot copy %s to %s (%s).
+	無法將 %s 複製到 %s（%s）。
+Copying: %.1f of %.1f GB
+	複製中：%.1f / %.1f GB
+The data folder could not be moved.
+	無法移動資料資料夾。
+Close the game first: it uses the data folder (its saves).
+	請先關閉遊戲：它正在使用資料資料夾（其存檔）。
+RecompLauncher chooses this folder: change it there.
+	此資料夾由 RecompLauncher 選擇：請在那裡變更。
+The data folder is already %s.
+	資料資料夾已經是 %s。
+Nothing to move
+	沒有可移動的內容
+%s is inside the data folder itself: choose a folder outside %s.
+	%s 位於資料資料夾內：請選擇 %s 以外的資料夾。
+%s is not empty: choose an empty folder, or one to put a new %s folder in.
+	%s 不是空的：請選擇空資料夾，或要在其中建立新 %s 資料夾的資料夾。
+Cannot write in %s (no permission there?).
+	無法在 %s 中寫入（沒有權限？）。
+Moving the data folder (%d files, %.1f GB) from %s to %s.
+	正在移動資料資料夾（%d 個檔案，%.1f GB），從 %s 到 %s。
+Moved (renamed).
+	已移動（重新命名）。
+The data folder stays at %s.
+	資料資料夾仍位於 %s。
+Cancelled: the data folder stays at %s.
+	已取消：資料資料夾仍位於 %s。
+The copy does not match (%d files, %d bytes; the folder has %d, %d): the data folder stays at %s.
+	副本不相符（%d 個檔案，%d 位元組；資料夾有 %d、%d）：資料資料夾仍位於 %s。
+Copied %d files (%.1f GB) and checked them.
+	已複製 %d 個檔案（%.1f GB）並完成檢查。
+Could not write %s beside the launcher (or in %s): the launcher would not find the new folder. Moving back.
+	無法寫入 %s 到啟動器旁邊（或 %s 中）：啟動器將找不到新資料夾。正在移回。
+%d settings that named files in it now name the new place.
+	有 %d 個原本指向其中檔案的設定，現已改為指向新位置。
+%s rewritten: the game finds its saves and imports in the new place.
+	已改寫 %s：遊戲會在新位置找到其存檔與匯入內容。
+Could not rewrite %s: Build once to update it.
+	無法改寫 %s：請「建置」一次以更新它。
+The old folder %s could not be deleted entirely (a file in use?): delete it yourself once the game runs fine. The launcher uses the new one.
+	舊資料夾 %s 無法完全刪除（有檔案正在使用中？）：遊戲正常執行後請自行刪除。啟動器會使用新的資料夾。
+The old folder %s is deleted.
+	舊資料夾 %s 已刪除。
+The data folder is now %s.
+	資料資料夾現在是 %s。
+Data folder moved
+	資料資料夾已移動
+FF XIII-2 HD:
+	FF XIII-2 HD：
+Get downloads the mod's ZIP (Nexus Mods: FF XIII-2 HD); Import ZIP… puts its textures and models beside the game's (about 30 GB free needed while it runs)
+	「取得」會下載此模組的 ZIP（Nexus Mods：FF XIII-2 HD）；「匯入 ZIP…」會將其材質與模型放在遊戲的旁邊（執行期間需要約 30 GB 可用空間）
+Imported from %s (%s textures); the game's own files are unchanged
+	已從 %s 匯入（%s 個材質）；遊戲本身的檔案未變更
+4K GUI:
+	4K GUI：
+Get downloads the mod's ZIP (Nexus Mods: HD Fonts and GUI, standalone version); Import ZIP… unpacks its textures (about 0.6 GB) beside the game's
+	「取得」會下載此模組的 ZIP（Nexus Mods：HD Fonts and GUI，獨立版本）；「匯入 ZIP…」會將其材質（約 0.6 GB）解壓縮到遊戲材質旁邊
+Imported from %s (%s files): 4K fonts, menus, maps and portraits
+	已從 %s 匯入（%s 個檔案）：4K 字型、選單、地圖與頭像
+the FF XIII-2 HD and the 4K GUI textures
+	FF XIII-2 HD 與 4K GUI 材質
+the FF XIII-2 HD textures and models
+	FF XIII-2 HD 材質與模型
+the 4K GUI textures
+	4K GUI 材質
+Status:
+	狀態：
+Verify HD
+	驗證高解析度材質
+Verify
+	驗證
+Importing
+	匯入中
+Cutscene Audio:
+	過場動畫音訊：
+Restore
+	還原
+Cutscene Audio
+	過場動畫音訊
+The PS3 version's sound in the converted cutscenes (Restore: the PC sound back)
+	轉換後的過場動畫使用 PS3 版的音訊（「還原」：恢復 PC 音訊）
+The PS3 sound for 28 cutscenes (needs Cutscene Files: MP4). Get: the audio mod's page; Import ZIP…: its sound tracks
+	28 段過場動畫的 PS3 音訊（需要「過場動畫檔案：MP4」）。「取得」：音訊模組的頁面；「匯入 ZIP…」：其音軌
+Folders with save files (.dat) for the game to take in too; the newest copy of each save wins
+	遊戲也會讀取這些含有存檔（.dat）的資料夾；每個存檔以最新的副本為準
+not an encrypted file list
+	不是加密的檔案清單
+a damaged file list (its size)
+	損毀的檔案清單（其大小）
+a file list that does not decrypt (another game version?)
+	無法解密的檔案清單（其他遊戲版本？）
+a damaged file list
+	損毀的檔案清單
+a damaged file list (its header)
+	損毀的檔案清單（其標頭）
+a damaged file list (its chunk table)
+	損毀的檔案清單（其區塊表）
+a damaged file list (a chunk)
+	損毀的檔案清單（某個區塊）
+a damaged file list (a chunk does not decompress)
+	損毀的檔案清單（某個區塊無法解壓縮）
+a damaged file list (an entry)
+	損毀的檔案清單（某個項目）
+a damaged file list (entry '%s')
+	損毀的檔案清單（項目 '%s'）
+a file list chunk would be too big
+	檔案清單區塊會過大
+Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)
+	選擇模組的封存檔（HD Project 的 .zip、HD Fonts and GUI 的 .rar、Console Button Prompts 的 .zip、翻譯的 .zip）
+Choose where the launcher's data folder goes (an empty folder, or one to make it in)
+	選擇啟動器資料資料夾的位置（空資料夾，或要在其中建立它的資料夾）
+Mod archives (.zip, .rar, .7z)
+	模組封存檔（.zip、.rar、.7z）
+|Mod archives
+	|模組封存檔
+%d .dat file%s in this folder.
+	此資料夾中有 %d 個 .dat file%s。
+%s, SHA-256 %s…. This launcher needs the Steam release's own ffxiii2img.exe: in Steam, Properties > Installed Files > Verify integrity of game files, and do not patch it again (AlbaRecomp has its own 4GB mode)
+	%s，SHA-256 %s…。此啟動器需要 Steam 版本身的 ffxiii2img.exe：在 Steam 中，內容 > 已安裝的檔案 > 驗證遊戲檔案完整性，且不要再次修補它（AlbaRecomp 有自己的 4GB 模式）
+%s could not start: %s
+	%s 無法啟動：%s
+This Mac/PC's graphics driver (Vulkan; on macOS MoltenVK) refused what the launcher needs. Please report it with this text (also in %s).
+	這台 Mac/PC 的顯示驅動程式（Vulkan；macOS 上為 MoltenVK）拒絕了啟動器所需的功能。請附上此文字回報（也在 %s 中）。
+HD Textures -- failed
+	高解析度材質 -- 失敗
+%s(exit %d, %.1f s%s)
+	%s（結束代碼 %d，%.1f 秒%s）
+, STOPPED: took too long
+	，已停止：耗時過久
+%s is a 7z archive: no mod this launcher imports comes as one.
+	%s 是 7z 封存檔：此啟動器匯入的模組都不是以此格式提供。
+%s is neither the FF XIII-2 HD mod (%s), the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s), nor the Mega Patch's Console Content Patch. Get their ZIPs with Get.
+	%s 既不是 FF XIII-2 HD 模組（%s）、FINAL FANTASY XIII-2 的 HD Fonts and GUI 模組（%s），也不是 Mega Patch 的 Console Content Patch。請用「取得」取得它們的 ZIP。
+Close the game first: the import replaces the HD files it reads.
+	請先關閉遊戲：匯入會取代它讀取的高解析度檔案。
+Checking the textures against hash_database.txt
+	正在依 hash_database.txt 檢查材質
+%s's hash_database.txt has no texture in it: not the HD Fonts and GUI mod, or damaged. Nothing was changed.
+	%s 的 hash_database.txt 中沒有任何材質：不是 HD Fonts and GUI 模組，或已損毀。未做任何變更。
+hash_database.txt: %d textures%s.
+	hash_database.txt：%d 個材質%s。
+, %d of them not in the archive (those stay the game's)
+	，其中 %d 個不在封存檔中（這些維持遊戲本身的）
+, all there
+	，全部都在
+Imported and checked
+	已匯入並檢查
+Deleted the FF XIII-2 HD mod's files in %s (its 4K GUI textures kept)
+	已刪除 %s 中 FF XIII-2 HD 模組的檔案（保留其 4K GUI 材質）
+no filelist there
+	那裡沒有檔案清單
+it did not say it finished
+	未表示已完成
+still encrypted
+	仍為加密狀態
+still not encrypted
+	仍未加密
+Cannot move %s aside (is a program using it? close the game and Explorer windows there).
+	無法將 %s 移到一旁（是否有程式正在使用它？請關閉遊戲及該處的檔案總管視窗）。
+Cannot move the new files to %s.
+	無法將新檔案移至 %s。
+Could not delete %s: delete it by hand.
+	無法刪除 %s：請手動刪除。
+%s is not the FF XIII-2 HD mod's ZIP (it has no %s). Get it with Get, from %s.
+	%s 不是 FF XIII-2 HD 模組的 ZIP（其中沒有 %s）。請用「取得」從 %s 取得。
+The game has no alba_data/sys/%s%s.win32.bin.
+	遊戲缺少 alba_data/sys/%s%s.win32.bin。
+Importing %s (%d textures) into %s
+	正在將 %s（%d 個材質）匯入至 %s
+This takes a while and needs about 30 GB free while it runs (about 10 GB stay). The game's own files are not changed.
+	這需要一段時間，執行期間需要約 30 GB 可用空間（完成後約佔用 10 GB）。遊戲本身的檔案不會變更。
+FF XIII-2 HD import: %s -> %s (region %s)
+	FF XIII-2 HD 匯入：%s -> %s（地區 %s）
+Copying the game's white_img%s
+	正在複製遊戲的 white_img%s
+ffxiiicrypt could not decrypt the game's %s (see the import log).
+	ffxiiicrypt 無法解密遊戲的 %s（請參閱匯入記錄）。
+Unpacking white_img%s (a few minutes)
+	正在解壓縮 white_img%s（需要幾分鐘）
+ff13tool could not unpack white_img%s (see the import log).
+	ff13tool 無法解壓縮 white_img%s（請參閱匯入記錄）。
+The game's character files are not the original ones (another mod's, or damaged: %s). Have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Import again.
+	遊戲的角色檔案不是原始檔案（其他模組的，或已損毀：%s）。請讓 Steam 驗證遊戲檔案（內容 > 已安裝的檔案 > 驗證完整性），然後重新匯入。
+The disk of %s is almost full (%.1f GB free): stopped. Free some space and Import again.
+	%s 所在的磁碟快滿了（剩餘 %.1f GB）：已停止。請釋放一些空間，然後重新匯入。
+zone %s: not in the game
+	區域 %s：不在遊戲中
+Zone %s could not be unpacked (see the import log): it keeps the game's textures.
+	區域 %s 無法解壓縮（請參閱匯入記錄）：保留遊戲的材質。
+HD textures for the models: %d of %d
+	模型的高解析度材質：%d / %d
+HD models: %s
+	高解析度模型：%s
+Error %d with model %s
+	錯誤 %d（模型 %s）
+Packing white_img%s again (a few minutes)
+	正在重新打包 white_img%s（需要幾分鐘）
+ff13tool could not pack white_img again (see the import log).
+	ff13tool 無法重新打包 white_img（請參閱匯入記錄）。
+Zone %s: copying its archive
+	區域 %s：正在複製其封存檔
+Zone %s: its filelist could not be decrypted (see the import log): it keeps the game's textures.
+	區域 %s：其檔案清單無法解密（請參閱匯入記錄）：保留遊戲的材質。
+Zone %s: %d of %d blocks
+	區域 %s：%d / %d 個區塊
+Error loading %s%s%s
+	載入 %s%s%s 時發生錯誤
+%s textures updated: %d%s
+	%s 的材質已更新：%d%s
+Zone %s: ff13tool could not put a block in (see the import log): it keeps the game's textures.
+	區域 %s：ff13tool 無法放入區塊（請參閱匯入記錄）：保留遊戲的材質。
+Zone %s: its filelist could not be encrypted again (see the import log): it keeps the game's textures.
+	區域 %s：其檔案清單無法重新加密（請參閱匯入記錄）：保留遊戲的材質。
+Could not put zone %s's filelist into white_img (see the import log).
+	無法將區域 %s 的檔案清單放入 white_img（請參閱匯入記錄）。
+ffxiiicrypt could not encrypt %s again (see the import log).
+	ffxiiicrypt 無法重新加密 %s（請參閱匯入記錄）。
+kept the earlier import's %d archives for the %s voices
+	保留了先前匯入的 %d 個 %s 語音封存檔
+Checking the new archives against the game's own:
+	正在將新封存檔與遊戲本身的比對：
+The new archives cannot be used (%s): nothing was changed. See %s.
+	新封存檔無法使用（%s）：未做任何變更。請參閱 %s。
+No new archive differs from the game's: nothing was changed. See %s.
+	沒有任何新封存檔與遊戲的不同：未做任何變更。請參閱 %s。
+Could not keep the 4K GUI textures: import that mod's ZIP again.
+	無法保留 4K GUI 材質：請重新匯入該模組的 ZIP。
+FF XIII-2 HD imported: %d textures, %d models and %d zones, in %s. HD Textures is On.
+	已匯入 FF XIII-2 HD：%d 個材質、%d 個模型與 %d 個區域，位於 %s。「高解析度材質」已開啟。
+%d of the mod's steps reported an error (as its own install can; %d of them stuck and stopped): see %s.
+	此模組有 %d 個步驟回報錯誤（其原本的安裝程式也可能如此；其中 %d 個卡住而被停止）：請參閱 %s。
+Checking %s against the game's
+	正在將 %s 與遊戲的版本比對
+%s cannot be read (or is empty): not used.
+	%s 無法讀取（或為空）：不使用。
+%s cannot be read
+	%s 無法讀取
+%s: the game's size -- comparing all of it
+	%s：大小與遊戲的相同 -- 比對全部內容
+%s is %s: the game could not read it.
+	%s：%s，遊戲無法讀取。
+not encrypted
+	未加密
+not a filelist
+	不是檔案清單
+%s is not encrypted
+	%s 未加密
+%s is the same as the game's own: the HD textures were not put in.
+	%s 與遊戲本身的相同：未放入高解析度材質。
+%s is the game's own
+	%s 是遊戲本身的
+%s is the same as the game's own: not used.
+	%s 與遊戲本身的相同：不使用。
+%s: %.1f MB (the game's own is not there: discarded)
+	%s：%.1f MB（遊戲本身的不在：已捨棄）
+%s: %.1f MB, the game's %.1f MB -- another file (fingerprint %016x, the game's %016x)
+	%s：%.1f MB，遊戲的為 %.1f MB -- 不同的檔案（指紋 %016x，遊戲的為 %016x）
+AlbaRecomp.cfg does not point at the HD folder yet: written when the game closes, start it again then
+	AlbaRecomp.cfg 尚未指向高解析度資料夾：遊戲關閉時才會寫入，屆時請再次啟動遊戲
+Cannot write XRC_HD_DIR in %s
+	無法在 %s 中寫入 XRC_HD_DIR
+No HD mod imported
+	未匯入高解析度模組
+the FF XIII-2 HD archives were never checked: press Verify
+	FF XIII-2 HD 封存檔從未檢查過：請按「驗證」
+%d HD archive%s missing or damaged: Import ZIP Again
+	%d 個高解析度封存檔遺失或損毀（archive%s）：請按「重新匯入 ZIP」
+the game's own archives changed since the import (an update or another mod): Import ZIP Again
+	遊戲本身的封存檔在匯入後已變更（更新或其他模組）：請按「重新匯入 ZIP」
+no HD archive is left: Import ZIP Again
+	已沒有任何高解析度封存檔：請按「重新匯入 ZIP」
+HD archives (%s%d zones) checked -- not the game's own
+	已檢查高解析度封存檔（%s%d 個區域）-- 非遊戲本身的
+white_img and 
+	white_img 與 
+made for the other voices: these voices read the game's own archives
+	為另一組語音製作：這些語音會讀取遊戲本身的封存檔
+the 4K GUI textures' hash_database.txt is missing: Import ZIP Again
+	4K GUI 材質的 hash_database.txt 遺失：請按「重新匯入 ZIP」
+%d GUI textures
+	%d 個 GUI 材質
+%d of the GUI textures are missing: Import ZIP Again
+	缺少 %d 個 GUI 材質：請按「重新匯入 ZIP」
+HD Textures is Off: the game uses its own textures
+	「高解析度材質」已關閉：遊戲使用其本身的材質
+OK: %s; %s
+	OK：%s；%s
+the game reads them (XRC_HD_DIR in AlbaRecomp.cfg)
+	遊戲會讀取它們（AlbaRecomp.cfg 中的 XRC_HD_DIR）
+Build to use them
+	需「建置」才能使用
+No HD mod is imported.
+	尚未匯入任何高解析度模組。
+Checking the HD folder %s
+	正在檢查高解析度資料夾 %s
+%s is not the file the import made (%d bytes, made %d): Import ZIP Again.
+	%s 不是匯入時產生的檔案（%d 位元組，產生時為 %d）：請按「重新匯入 ZIP」。
+The game's own %s changed since the import: Import ZIP Again.
+	遊戲本身的 %s 在匯入後已變更：請按「重新匯入 ZIP」。
+%s is missing: Import ZIP Again.
+	%s 遺失：請按「重新匯入 ZIP」。
+Wrote %s (the import was made before these checks).
+	已寫入 %s（匯入是在這些檢查之前進行的）。
+The FF XIII-2 HD archives cannot be used (%s): Import ZIP Again.
+	FF XIII-2 HD 封存檔無法使用（%s）：請按「重新匯入 ZIP」。
+Made for the %s voices: with the voices chosen the game reads its own archives.
+	為 %s 語音製作：選擇這些語音時，遊戲會讀取其本身的封存檔。
+Checking the 4K GUI textures
+	正在檢查 4K GUI 材質
+The 4K GUI textures' hash_database.txt is missing or empty: Import ZIP Again.
+	4K GUI 材質的 hash_database.txt 遺失或為空：請按「重新匯入 ZIP」。
+4K GUI: %d textures in hash_database.txt%s
+	4K GUI：hash_database.txt 中有 %d 個材質%s
+, %d of them not there (the mod's database names a few it does not have: those stay the game's)
+	，其中 %d 個不存在（此模組的資料庫列出了幾個它沒有的：這些維持遊戲本身的）
+Checking %s.cfg
+	正在檢查 %s.cfg
+HD Textures Off
+	高解析度材質已關閉
+No game built yet: Build writes XRC_HD_DIR into its .cfg.
+	尚未建置遊戲：「建置」會將 XRC_HD_DIR 寫入其 .cfg。
+%d problem%s (above).
+	%d 個問題（problem%s，見上方）。
+Problems found
+	發現問題
+HD Textures checked: no problem.
+	已檢查高解析度材質：沒有問題。
+Checked
+	已檢查
+No game built yet: Build (Home) makes it, and its .cfg points at the HD folder.
+	尚未建置遊戲：「建置」（首頁）會產生它，其 .cfg 會指向高解析度資料夾。
+The game is running: its .cfg is written when it closes -- start it again then.
+	遊戲正在執行：其 .cfg 會在關閉時寫入 -- 屆時請再次啟動遊戲。
+%s: XRC_HD_DIR=%s -- the game reads the HD files from there.
+	%s：XRC_HD_DIR=%s -- 遊戲會從那裡讀取高解析度檔案。
+%s does not point at the HD folder %s (XRC_HD_DIR=%s): press Build.
+	%s 未指向高解析度資料夾 %s（XRC_HD_DIR=%s）：請按「建置」。
+Scan Saves
+	掃描存檔
+Import Saves
+	匯入存檔
+no renderer works on this computer
+	此電腦上沒有可用的渲染器
+its fonts could not be made (the renderer makes no textures)
+	無法建立其字型（渲染器無法產生材質）
+FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (in the movie archives of alba_data/movie, and a few in alba_data/zone). Only the kinds your game folder has are offered.
+	FINAL FANTASY XIII-2 的過場動畫為 Bink 2 影片（位於 alba_data/movie 的影片封存檔中，少數在 alba_data/zone 中）。只會提供你的遊戲資料夾中有的類型。
+MP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 plays from Bink2. Discard Movies cuts the movie archives down afterwards, leaving MP4 the only choice for those.
+	MP4：由「轉換影片」從它們產生的 MP4，以 FFmpeg（Windows、Linux、macOS）或系統的解碼器（Android）播放；沒有 MP4 的過場動畫會從 Bink2 播放。之後「捨棄影片」會縮減影片封存檔，那些過場動畫便只剩 MP4 可選。
+Neither there (the movie archives discarded or missing, and no MP4s): every cutscene is skipped. Have Steam verify the game's files to get them back.
+	兩者皆無（影片封存檔已捨棄或遺失，且沒有 MP4）：所有過場動畫都會略過。請讓 Steam 驗證遊戲檔案以取回它們。
+Saves
+	存檔
+Original Game's Saves:
+	原版遊戲的存檔：
+Close the game first: it uses its save folder.
+	請先關閉遊戲：它正在使用其存檔資料夾。
+Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).
+	「掃描存檔」會計算原版遊戲的存檔數：Steam Cloud 的及其本身存檔資料夾中的。「匯入存檔」會將它們複製到此遊戲的存檔資料夾；原始檔案不會變更。已存在且名稱與內容都相同的存檔會略過；較新的存檔會取代此遊戲的存檔（先保留在備份資料夾中）。
+This Game's Saves:
+	此遊戲的存檔：
+Open Save Folder
+	開啟存檔資料夾
+1 save, in the data folder
+	1 個存檔，位於資料資料夾中
+%d saves, in the data folder
+	%d 個存檔，位於資料資料夾中
+The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).
+	遊戲唯一讀寫的存檔資料夾（位於資料資料夾中：選項 > 啟動器 > 資料資料夾）。
+Resolution
+	解析度
+Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed
+	超寬螢幕：3D 畫面橫跨整個寬度，選單與 HUD 以 16:9 置中；不需要「建置」
+This %s GPU, whatever the scores; no Build needed
+	一律使用此 %s GPU，不論分數；不需要「建置」
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
+	NVIDIA DLSS 4，預設 J：與 K 負擔相同，部分場景殘影較少
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
+	NVIDIA DLSS 4，預設 K：預設的 DLSS 4，在 RTX 20 / 30 上較輕
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
+	NVIDIA DLSS 4.5，預設 L：最佳畫質，比 M 稍重
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
+	NVIDIA DLSS 4.5，預設 M：接近 L 但負擔較輕，植被可能閃爍
+The story so far...
+	前情提要...
+Launcher
+	啟動器
+Data Folder:
+	資料資料夾：
+Change…
+	變更…
+Open
+	開啟
+RecompLauncher chooses this folder.
+	此資料夾由 RecompLauncher 選擇。
+Close the game first: it uses this folder (its saves).
+	請先關閉遊戲：它正在使用此資料夾（其存檔）。
+The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.
+	啟動器本身的檔案：解壓縮的原始碼與編譯後的目的檔、工具、已匯入的模組，以及遊戲的存檔與設定。「變更…」會將這些全部移到另一個資料夾。
+%d Bink movie archives (alba_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.
+	alba_data/movie 中有 %d 個 Bink 影片封存檔的過場動畫都已有 MP4，這些封存檔會縮減到只剩標頭，釋放 %.1f GB。遊戲會繼續播放 MP4；若要取回原始檔案，請在 Steam 中驗證遊戲檔案。
+%s %d movies without an MP4 are kept whole.
+	%s %d 部沒有 MP4 的影片會完整保留。
+unpack the archive (7-Zip, WinRAR) and import the unpacked patch's Readme.txt, or make a ZIP of it
+	請解壓縮封存檔（7-Zip、WinRAR）並匯入解壓縮後修補檔的 Readme.txt，或將其製成 ZIP
+cannot copy %s: %s
+	無法複製 %s：%s
+packed in a way this launcher cannot read, or damaged: %s
+	以此啟動器無法讀取的方式打包，或已損毀：%s
+cannot write %s: %s
+	無法寫入 %s：%s
+It is the FF XIII-2 HD mod: import it on the HD Textures row (Features & Mods > HD Textures > Import ZIP…).
+	這是 FF XIII-2 HD 模組：請在「高解析度材質」一列匯入（功能與模組 > 高解析度材質 > 匯入 ZIP…）。
+It is the HD Fonts and GUI mod: import it on the 4K GUI row (Features & Mods > HD Textures).
+	這是 HD Fonts and GUI 模組：請在「4K GUI」一列匯入（功能與模組 > 高解析度材質）。
+It is the Console Button Prompts mod: import it on the Button Icons row.
+	這是 Console Button Prompts 模組：請在「按鈕圖示」一列匯入。
+It is a translation pack: import it on the Language page (Features & Mods > Language).
+	這是翻譯套件：請在「語言」頁面匯入（功能與模組 > 語言）。
+It has a Console Content Patch folder, but without %s: an incomplete copy, or another version than the one this launcher knows (2.0.1). Download the Mega fix pack again.
+	其中有 Console Content Patch 資料夾，但缺少 %s：副本不完整，或是與此啟動器所知（2.0.1）不同的版本。請重新下載 Mega fix pack。
+It has neither the Console Content Patch's Mod/Patch/white_imgu.win32.xdelta nor its Mod/Data/db/resident/wdbpack.bin. Pick the Final Fantasy XIII2 Mega fix pack's ZIP (Get), or the Console Content Patch (v2.0.1) alone, as an archive or unpacked (its Readme.txt).
+	其中既沒有 Console Content Patch 的 Mod/Patch/white_imgu.win32.xdelta，也沒有其 Mod/Data/db/resident/wdbpack.bin。請選擇 Final Fantasy XIII2 Mega fix pack 的 ZIP（取得），或單獨的 Console Content Patch（v2.0.1），封存檔或已解壓縮（其 Readme.txt）皆可。
+%s has no Console Content Patch in it (Mod/Patch/white_imgu.win32.xdelta and Mod/Data/db/resident/wdbpack.bin).
+	%s 中沒有 Console Content Patch（Mod/Patch/white_imgu.win32.xdelta 與 Mod/Data/db/resident/wdbpack.bin）。
+Cannot open %s: %s.
+	無法開啟 %s：%s。
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged): unpack it with WinRAR or 7-Zip and import the unpacked patch's Readme.txt.
+	%s 是此啟動器無法讀取的 RAR 封存檔（已加密、分割或損毀）：請用 WinRAR 或 7-Zip 解壓縮，然後匯入解壓縮後修補檔的 Readme.txt。
+%s: %s. Unpack it with 7-Zip and import the unpacked patch's Readme.txt (in its Console Content Patch (v2.0.1) folder), or make a ZIP of that folder.
+	%s：%s。請用 7-Zip 解壓縮，然後匯入解壓縮後修補檔的 Readme.txt（位於其 Console Content Patch (v2.0.1) 資料夾中），或將該資料夾製成 ZIP。
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and import the unpacked patch's Readme.txt.
+	%s 是舊版 RAR（RAR 4）封存檔：請用 7-Zip 或 WinRAR 解壓縮，然後匯入解壓縮後修補檔的 Readme.txt。
+%s is a ZIP whose list of files cannot be read: it is damaged or cut short. Download it again.
+	%s 是檔案清單無法讀取的 ZIP：已損毀或不完整。請重新下載。
+%s is not an archive, and no Console Content Patch is in its folder. Pick the Mega fix pack's ZIP (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch (v2.0.1).
+	%s 不是封存檔，其資料夾中也沒有 Console Content Patch。請選擇 Mega fix pack 的 ZIP（或 .7z / .rar），或已解壓縮的 Console Content Patch（v2.0.1）的 Readme.txt。
+Mega Patch (DLC): unpacking %s from %s
+	Mega Patch (DLC)：正在解壓縮 %s（來源：%s）
+Cannot unpack %s from %s: %s.
+	無法解壓縮 %s（來源：%s）：%s。
+(The patch is in %s, inside %s: read from there.)
+	（修補檔位於 %s，在 %s 之內：從那裡讀取。）
+%s is not the Mega Patch (the Console Content Patch). %s
+	%s 不是 Mega Patch（Console Content Patch）。%s
+Mega Patch (DLC): reading %s
+	Mega Patch (DLC)：正在讀取 %s
+(The patch read from a %s: %s.)
+	（修補檔讀取自 %s：%s。）
+Choose the game's folder first (Home).
+	請先選擇遊戲資料夾（首頁）。
+The game's folder (%s) has no alba_data/sys: choose the FINAL FANTASY XIII-2 folder on Home.
+	遊戲資料夾（%s）中沒有 alba_data/sys：請在「首頁」選擇 FINAL FANTASY XIII-2 資料夾。
+Only %d MB are free on the drive of %s: the import needs about %d MB there. Free some space and Import again.
+	只剩 %d MB 可用（%s 所在的磁碟）：匯入需要那裡約有 %d MB。請釋放一些空間，然後重新匯入。
+%s has no %s.
+	%s 沒有 %s。
+(The patch has nothing for the %s voices' archive: skipped.)
+	（修補檔沒有 %s 語音封存檔的內容：已略過。）
+The game's original archives (alba_data/sys/white_imgu / white_imgc) were deleted by HD Textures' Discard Old Assets, and the patch is made for them. In Steam: the game's Properties > Installed Files > Verify integrity of game files brings them back; then Import again (and Discard Old Assets again if you like).
+	遊戲的原始封存檔（alba_data/sys/white_imgu / white_imgc）已被「高解析度材質」的「捨棄舊資源」刪除，而修補檔正是針對它們製作的。在 Steam 中：遊戲的 內容 > 已安裝的檔案 > 驗證遊戲檔案完整性 可將其還原；然後重新匯入（如有需要，可再次「捨棄舊資源」）。
+%s has no white_imgu.win32.bin / filelistu.win32.bin (nor the Japanese voices' white_imgc / filelistc): is the game's folder right (Home), and are its files all there (Steam: Verify integrity of game files)?
+	%s 沒有 white_imgu.win32.bin / filelistu.win32.bin（也沒有日文語音的 white_imgc / filelistc）：遊戲資料夾是否正確（首頁），其檔案是否齊全（Steam：驗證遊戲檔案完整性）？
+Cannot write in %s: %s.
+	無法在 %s 中寫入：%s。
+English and Japanese
+	英文與日文
+Mega Patch (DLC): the console versions' DLC imported (%d files, %s voices). It is on (Features & Mods); the game's own files are unchanged.
+	Mega Patch (DLC)：已匯入主機版的 DLC（%d 個檔案，%s 語音）。已開啟（功能與模組）；遊戲本身的檔案未變更。
+Mega Patch (DLC) imported
+	已匯入 Mega Patch (DLC)
+The game's %s voices' files already have the Console Content Patch in them (its own "- Patch" .bat files changed %s and %s): the DLC is in the game already, so there is nothing to import. To use the launcher's import instead (the game's own files unchanged, the DLC switchable in Features & Mods), first get the original files back -- in Steam: the game's Properties > Installed Files > Verify integrity of game files -- then Import again.
+	遊戲的 %s 語音檔案中已含有 Console Content Patch（其本身的 "- Patch" .bat 檔案變更了 %s 與 %s）：DLC 已在遊戲中，因此沒有可匯入的內容。若要改用啟動器的匯入（遊戲本身的檔案不變，DLC 可在「功能與模組」中切換），請先取回原始檔案 -- 在 Steam 中：遊戲的 內容 > 已安裝的檔案 > 驗證遊戲檔案完整性 -- 然後重新匯入。
+%d MB, the patch reads %d MB of it
+	%d MB，修補檔讀取其中 %d MB
+%d bytes, the patch reads %d
+	%d 位元組，修補檔讀取 %d
+The game's %s is not the file the patch was made for (%s): another mod's installer changed it (the Mega Patch's own .bat files, the FF XIII-2 HD mod's own installer, a translation patch...), or it is not the Steam version of the game. In Steam, the game's Properties > Installed Files > Verify integrity of game files brings the original back (the launcher's own imports -- HD Textures, translations, this one -- never change the game's files); then Import again.
+	遊戲的 %s 不是修補檔所針對的檔案（%s）：其他模組的安裝程式變更了它（Mega Patch 本身的 .bat 檔案、FF XIII-2 HD 模組本身的安裝程式、翻譯修補檔...），或這不是 Steam 版的遊戲。在 Steam 中，遊戲的 內容 > 已安裝的檔案 > 驗證遊戲檔案完整性 可取回原始檔案（啟動器本身的匯入 -- 高解析度材質、翻譯、此項 -- 從不變更遊戲檔案）；然後重新匯入。
+it does not give what the patch makes
+	其結果與修補檔產生的不符
+The patch for %s cannot be applied: %s. The Mega Patch's archive is damaged or of another kind: download it again.
+	無法套用 %s 的修補檔：%s。Mega Patch 的封存檔已損毀或為其他類型：請重新下載。
+Cannot read %s: %s.
+	無法讀取 %s：%s。
+The patched %s voices' file list cannot be read (%s): the Mega Patch's archive is damaged or of another kind -- download it again.
+	修補後的 %s 語音檔案清單無法讀取（%s）：Mega Patch 的封存檔已損毀或為其他類型 -- 請重新下載。
+it lists %d files, the patch expects %d
+	它列出 %d 個檔案，修補檔預期 %d 個
+its files are not the ones the patch expects
+	其檔案不是修補檔預期的檔案
+Mega Patch (DLC): %s the %s voices' archive, %d%%
+	Mega Patch (DLC)：%s %s 語音的封存檔，%d%%
+(The patch also changes %s: taken.)
+	（修補檔也會變更 %s：已採用。）
+The patched archive is cut short at %s.
+	修補後的封存檔在 %s 處被截斷。
+The patch changes nothing in the %s voices' archive.
+	修補檔未變更 %s 語音封存檔中的任何內容。
+Cannot write %s in %s: %s.
+	無法寫入 %s（位於 %s）：%s。
+Mega Patch (DLC): %d DLC files for the %s voices.
+	Mega Patch (DLC)：%d 個 DLC 檔案，適用於 %s 語音。
+the game's archives were not found
+	找不到遊戲的封存檔
+Looking for cutscenes in %s (%d%%)
+	正在 %s 中尋找過場動畫（%d%%）
+Looking for cutscenes in %d zone archives (%.1f GB, once)
+	正在 %d 個區域封存檔中尋找過場動畫（%.1f GB，只需一次）
+Could not read %s: skipped
+	無法讀取 %s：已略過
+Found %d cutscenes in the zone archives
+	在區域封存檔中找到 %d 段過場動畫
+Converting %d cutscenes (all of them, English and Japanese voices; it can be cancelled and continued later)
+	正在轉換 %d 段過場動畫（全部，含英文與日文語音；可取消並於稍後繼續）
+AlbaRecomp needs SDL2 for its window, and SDL2 is not installed.
+	AlbaRecomp 需要 SDL2 來顯示視窗，但未安裝 SDL2。
+Install it yourself, then start AlbaRecomp again:
+	請自行安裝，然後再次啟動 AlbaRecomp：
+SDL2 is not installed. Install it, then start AlbaRecomp again:
+	未安裝 SDL2。請安裝它，然後再次啟動 AlbaRecomp：
+AlbaRecomp could not open its window.
+	AlbaRecomp 無法開啟其視窗。
+cannot read %s
+	無法讀取 %s
+Serah
+	賽菈
+Noel
+	諾艾爾
+the build failed
+	建置失敗
+Not scanned yet: Scan Saves looks for the original game's saves (Steam Cloud's and its own save folder)
+	尚未掃描：「掃描存檔」會尋找原版遊戲的存檔（Steam Cloud 的及其本身的存檔資料夾）
+No saves of the original game found (Steam Cloud's folders and its own save folder)
+	找不到原版遊戲的存檔（Steam Cloud 的資料夾及其本身的存檔資料夾）
+Found %d saves: %d files in Steam Cloud's folders, %d in the original game's save folder
+	找到 %d 個存檔：%d 個檔案在 Steam Cloud 的資料夾中，%d 個在原版遊戲的存檔資料夾中
+Cannot copy %s (%s).
+	無法複製 %s（%s）。
+The copy of %s does not match it: not imported.
+	%s 的副本與其不相符：未匯入。
+Cannot put %s in place (%s).
+	無法將 %s 放到位（%s）。
+Cannot make the game's save folder %s.
+	無法建立遊戲的存檔資料夾 %s。
+The game's save folder: %s
+	遊戲的存檔資料夾：%s
+No saves of the original game found.
+	找不到原版遊戲的存檔。
+No saves to import
+	沒有可匯入的存檔
+No saves of the original game found
+	找不到原版遊戲的存檔
+Importing saves: %d of %d
+	正在匯入存檔：%d / %d
+the original game's save folder
+	原版遊戲的存檔資料夾
+%s: an older copy (%s, %s) skipped: a newer one was just imported.
+	%s：已略過較舊的副本（%s，%s）：剛匯入了較新的副本。
+%s: the game's is newer than %s's (%s): kept.
+	%s：遊戲的版本比 %s 的新（%s）：保留。
+%s: cannot keep the game's copy in %s first: not replaced.
+	%s：無法先將遊戲的副本保存在 %s：未取代。
+%s: replaced by %s's newer one (%s); the game's earlier one kept as %s.
+	%s：已被 %s 的較新版本取代（%s）；遊戲原本的版本保留為 %s。
+%s: imported from %s (%s).
+	%s：已從 %s 匯入（%s）。
+%d imported, %d replaced by newer ones, %d already here, %d kept (the game's newer), %d failed.
+	已匯入 %d 個，%d 個被較新的取代，%d 個已存在，%d 個保留（遊戲的較新），%d 個失敗。
+Last import: %d imported, %d replaced, %d already here, %d kept, %d failed
+	上次匯入：%d 個已匯入，%d 個已取代，%d 個已存在，%d 個保留，%d 個失敗
+Some saves could not be imported
+	部分存檔無法匯入
+Saves imported
+	已匯入存檔
+%s (%d folders looked in).
+	%s（已查看 %d 個資料夾）。
+Saves scanned
+	已掃描存檔
+Saves of the original game found
+	找到原版遊戲的存檔
+%d saves: %d files in Steam Cloud's folders, %d in the original game's save folder.
+	%d 個存檔：%d 個檔案在 Steam Cloud 的資料夾中，%d 個在原版遊戲的存檔資料夾中。
+This game only uses its own save folder. Import copies these saves into it (the originals are not changed). You can import later too: Options > Saves.
+	此遊戲只使用其本身的存檔資料夾。「匯入」會將這些存檔複製到其中（原始檔案不會變更）。你也可以稍後再匯入：選項 > 存檔。
+Not Now
+	以後再說
+The data folder was not moved
+	資料資料夾未移動
+It stays where it was: %s
+	它仍位於原處：%s
+cannot read it
+	無法讀取
+too big for a mod's archive
+	對模組封存檔而言太大
+not a 7z archive
+	不是 7z 封存檔
+a damaged 7z archive (cut short?)
+	損毀的 7z 封存檔（被截斷？）
+a damaged 7z archive (its header)
+	損毀的 7z 封存檔（其標頭）
+a 7z header packed in a way the launcher cannot read
+	以啟動器無法讀取的方式打包的 7z 標頭
+a damaged 7z archive (its file list)
+	損毀的 7z 封存檔（其檔案清單）
+a damaged 7z archive (more files than data)
+	損毀的 7z 封存檔（檔案多於資料）
+Replaces the %s text%s%s
+	取代 %s 文字%s%s
+, by 
+	，作者： 
+not a VCDIFF file
+	不是 VCDIFF 檔案
+secondary compression is not supported
+	不支援二次壓縮
+a code table of its own is not supported
+	不支援自訂的編碼表
+a window with both a source and a target segment
+	同時含有來源與目標區段的視窗
+a window copying from the target (not supported)
+	從目標複製的視窗（不支援）
+a compressed section (secondary compression) is not supported
+	不支援壓縮區段（二次壓縮）
+a damaged window
+	損毀的視窗
+the original file is too short (another version of the game?)
+	原始檔案太短（其他版本的遊戲？）
+a damaged window (its instructions)
+	損毀的視窗（其指令）
+a damaged window (a copy from ahead)
+	損毀的視窗（向前複製）
+a damaged window (its data)
+	損毀的視窗（其資料）
+a damaged window (its size)
+	損毀的視窗（其大小）
+the result is not what the patch makes (another version of the game?)
+	結果與修補檔產生的不符（其他版本的遊戲？）
+the result could not be written
+	無法寫入結果
+the patch is cut short
+	修補檔被截斷
+Needs LLVM's linker, lld (e.g. brew install lld).
+	需要 LLVM 的連結器 lld（例如 brew install lld）。
+The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed
+	遊戲本體的亮度，不含過場動畫（增益：黑色保持黑色）；不需要「建置」
+The game's contrast about mid-gray; no Build needed
+	遊戲本體的對比度，以中灰為基準；不需要「建置」
+The game's color strength: above 100% for richer colors; no Build needed
+	遊戲本體的色彩濃度：高於 100% 色彩更鮮豔；不需要「建置」
+Display:
+	顯示器：
+Primary (Default)
+	主顯示器（預設）
+Display 1
+	顯示器 1
+Display 2
+	顯示器 2
+Display 3
+	顯示器 3
+Display 4
+	顯示器 4
+Last Used
+	上次使用
+Opens where the window was when the game last closed
+	在上次關閉遊戲時視窗所在的位置開啟
+Opens on that display (the primary if it is not connected); fullscreen there too
+	在該顯示器上開啟（未連接時使用主顯示器）；全螢幕也在那裡
+Opens on the system's main display
+	在系統的主顯示器上開啟
+Keep Mouse in Window:
+	將滑鼠限制在視窗內：
+The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)
+	遊戲視窗取得焦點時，指標無法離開視窗（Alt+Tab 仍可使用）
+The pointer moves freely to other displays
+	指標可以自由移動到其他顯示器
+Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)
+	正在編譯 %d / %d 個檔案，每次 %d 個（%d 個核心，但可用記憶體只有 %d MB）
+Files that stopped compiling without a message: %d -- compiling them again, one at a time
+	未顯示訊息就停止編譯的檔案：%d -- 逐一重新編譯
+Compiling again: %d of %d (%s)
+	重新編譯：%d / %d（%s）
+The computer ran out of memory: close other programs, or make the page file larger, and Build again.
+	電腦記憶體不足：請關閉其他程式，或加大分頁檔，然後再次建置。
+The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).
+	編譯器當機：請再次建置；若持續發生，請清除快取後建置（必要時會重新安裝編譯器）。
+A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.
+	缺少編譯器需要的檔案（可能被安全軟體移除）：請清除快取，然後建置。
+It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.
+	它被停止了（或無法等待其結束）。可能是安全軟體停止了它：請允許啟動器的資料夾，然後再次建置。
+Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.
+	很可能是記憶體不足，或被安全軟體停止：請關閉其他程式後再次建置。
+FFmpeg: unpacked the launcher's own again (%s): it was missing or changed
+	FFmpeg：已重新解壓啟動器內建的版本（%s）：它不見了或被更改
+FFmpeg: the launcher's own could not be written to %s. Is the disk full, or did a security program block it? Allow that folder in it, then try again.
+	FFmpeg：無法將啟動器內建的版本寫入 %s。磁碟已滿，或被安全軟體封鎖？請在其中允許該資料夾，然後再試一次。
+FFmpeg: %s cannot do this (it lacks an encoder or decoder needed)
+	FFmpeg：%s 無法執行（缺少所需的編碼器或解碼器）
+FFmpeg: using %s instead
+	FFmpeg：改用 %s
+FFmpeg: none found. Install FFmpeg (Home > Requirements), then try again.
+	FFmpeg：找不到。請安裝 FFmpeg（首頁 > 需求），然後再試一次。
+FFmpeg: none of these could be used: %s. Install FFmpeg (Home > Requirements: Install it for me), or allow the launcher's folder in your security program, then try again.
+	FFmpeg：以下都無法使用：%s。請安裝 FFmpeg（首頁 > 需求：幫我安裝），或在安全軟體中允許啟動器的資料夾，然後再試一次。
+FFmpeg could not be started: %s%s. If a security program (antivirus) blocked or removed it, allow that file or the launcher's folder, then try again.
+	無法啟動 FFmpeg：%s%s。若是安全軟體（防毒）封鎖或移除了它，請允許該檔案或啟動器的資料夾，然後再試一次。
+FFmpeg (%s) stopped at once (exit code %d).
+	FFmpeg（%s）立即結束了（結束代碼 %d）。
+FFmpeg (%s) stopped at once under Wine (exit code %d).
+	FFmpeg（%s）在 Wine 下立即結束了（結束代碼 %d）。
+FFmpeg ready: %s
+	FFmpeg 已就緒：%s
+Wine cannot run FFmpeg (%s; exit code %d).
+	Wine 無法執行 FFmpeg（%s；結束代碼 %d）。
+Saves per Steam Account: each account's Steam Cloud saves go into its own folder (steam_<account>) in %s
+	依 Steam 帳號分開存檔：每個帳號的 Steam 雲端存檔會放到 %s 中各自的資料夾（steam_<帳號>）
+21:9, 32:9 and 48:9: the 3D drawn across the whole width
+	21:9、32:9 與 48:9：3D 畫面橫跨整個寬度

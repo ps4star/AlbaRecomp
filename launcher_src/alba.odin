@@ -54,11 +54,20 @@ alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	if s.movie_brightness != 100 {fmt.sbprintf(b, "XRC_MOVIE_BRIGHTNESS=%d\n", s.movie_brightness)}
 	if s.movie_contrast != 100 {fmt.sbprintf(b, "XRC_MOVIE_CONTRAST=%d\n", s.movie_contrast)}
 	if s.movie_saturation != 100 {fmt.sbprintf(b, "XRC_MOVIE_SATURATION=%d\n", s.movie_saturation)}
+	// Options > Graphics: the game's own picture, percent (vk_d3d9.c pic_adjust -- the cutscenes keep theirs, above)
+	if s.game_brightness != 100 {fmt.sbprintf(b, "XRC_GAME_BRIGHTNESS=%d\n", s.game_brightness)}
+	if s.game_contrast != 100 {fmt.sbprintf(b, "XRC_GAME_CONTRAST=%d\n", s.game_contrast)}
+	if s.game_saturation != 100 {fmt.sbprintf(b, "XRC_GAME_SATURATION=%d\n", s.game_saturation)}
 	if s.shadow_res == 0 {fmt.sbprintf(b, "XRC_NO_SHADOWS=1\n")}
 	if s.stretch {fmt.sbprintf(b, "XRC_STRETCH=1\n")}
 	if s.aniso {fmt.sbprintf(b, "XRC_VK_ANISO=16\n")}
+	if s.fx_full {fmt.sbprintf(b, "XRC_VK_HALF_FX=0\n")} else if s.fx_quarter {fmt.sbprintf(b, "XRC_VK_HALF_FX=2\n")} // (Effects Resolution: Full -- vk_d3d9.c; 12-09: was never written here, an F1 "FULL" lost at the next launch)
+	if s.hud_adjusted {fmt.sbprintf(b, "XRC_UW_HUD=1\n")} // (HUD Layout: Adjusted -- ovr_alba_wide.c; 12-09: as Effects Resolution, was never written)
+	fmt.sbprintf(b, "%s", internal_res_cfg(s)) // (Display > Internal Resolution, with DLSS / FSR: the game drawn at that height, upscaled -- hle_kernel32.c)
 	if s.fov != 100 {fmt.sbprintf(b, "XRC_FOV=%d\n", s.fov)} // (Display > Field of View: ovr_alba_wide.c alba_uw_proj, live)
 	if s.fullscreen {fmt.sbprintf(b, "XRC_FULLSCREEN=1\n")}
+	if s.display == 5 {fmt.sbprintf(b, "XRC_DISPLAY=last\n")} else if s.display > 0 {fmt.sbprintf(b, "XRC_DISPLAY=%d\n", s.display)} // (Options > Display > Display)
+	if s.mouse_confine {fmt.sbprintf(b, "XRC_MOUSE_CONFINE=1\n")}
 	if s.hdr {fmt.sbprintf(b, "XRC_HDR=1\nXRC_HDR_PEAK=%d\nXRC_HDR_PAPER=%d\n", s.hdr_peak, s.hdr_paper)} // (Options > Display > HDR: vk_hdr.h -- 12-07: was never written, an F1 "HDR: On" lost at the next launch)
 	// Options > Steam Integration (as FF13's: achievements through the install's sgw.dll -- 31 --, the overlay, Steam Cloud
 	// saves ff13_2-NN.dat kept in step with the save folder, Discord/Steam "playing": host_steam.c, host_discord.c)
@@ -66,16 +75,17 @@ alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	android := spec.cross != nil && spec.cross.android
 	if s.tools && s.profiler && !android {fmt.sbprintf(b, "XRC_PROF=1\n")}
 	// Anti-alias Method (as FF13's, build_game.odin: TAA, FSR 3.1 / 4, DLSS -- vk_taa.h; never on Android)
-	if s.aa_dlss && DLSS_PLATFORM && spec.cross == nil {fmt.sbprintf(b, "XRC_DLSS=1\nXRC_TAA=1\n%s", s.dlss_40 ? "XRC_DLSS_PRESET=K\n" : "")} else if s.aa_fsr4 && FSR4_PLATFORM && spec.cross == nil && fsr4_have() {fmt.sbprintf(b, "XRC_FSR=4\nXRC_FSR4_DLL=%s\nXRC_FSR_DLL=%s\n", fsr4_loader(), data_path("tools", "amd_fidelityfx_vk.dll"))} else if s.aa_fsr && ODIN_OS == .Windows && spec.cross == nil {fmt.sbprintf(b, "XRC_FSR=1\nXRC_FSR_DLL=%s\n", data_path("tools", "amd_fidelityfx_vk.dll"))} else if s.aa_fsr && fsr_so_build(spec) {fmt.sbprintf(b, "XRC_FSR=1\n")} else if s.aa_taa && !android {fmt.sbprintf(b, "XRC_TAA=1\n")} else if s.aa_fxaa && s.aa_quality > 1 {fmt.sbprintf(b, "XRC_FXAA=%d\n", s.aa_quality)}
-	// (Android: the Options tab's own count -- the Cross-Compile tab's Use Android Preset sets 2 -- not this computer's;
+	if s.aa_dlss && DLSS_PLATFORM && spec.cross == nil {fmt.sbprintf(b, "XRC_DLSS=1\nXRC_TAA=1\n%s", dlss_preset_cfg(s))} else if s.aa_fsr4 && FSR4_PLATFORM && spec.cross == nil && fsr4_have() {fmt.sbprintf(b, "XRC_FSR=4\nXRC_FSR4_DLL=%s\nXRC_FSR_DLL=%s\n", fsr4_loader(), data_path("tools", "amd_fidelityfx_vk.dll"))} else if s.aa_fsr && ODIN_OS == .Windows && spec.cross == nil {fmt.sbprintf(b, "XRC_FSR=1\nXRC_FSR_DLL=%s\n", data_path("tools", "amd_fidelityfx_vk.dll"))} else if s.aa_fsr && fsr_so_build(spec) {fmt.sbprintf(b, "XRC_FSR=1\n")} else if s.aa_taa && !android {fmt.sbprintf(b, "XRC_TAA=1\n")} else if s.aa_fxaa && s.aa_quality > 1 {fmt.sbprintf(b, "XRC_FXAA=%d\n", s.aa_quality)}
+	// (Android: the Options tab's own count, not this computer's;
 	// the runtime there runs one builder per background core anyway, as FF13's does)
 	fmt.sbprintf(b, "XRC_VK_PIPE_THREADS=%d\n", android ? s.pipe_threads : pipe_threads())
 	// Features & Mods: the 4K GUI textures (this computer's folder: not for a cross-compiled game) and the Boosters
-	if spec.cross == nil && hd_ready() {hd_cfg_line(b)} // (the FF XIII-2 HD mod's archives and/or the 4K GUI textures: one folder, one switch)
+	if spec.cross == nil {hd_cfg_line(b)} // (the FF XIII-2 HD mod's archives and/or the 4K GUI textures: one folder, one switch)
 	mp_cfg_line(b, spec) // (Features & Mods > Console DLC: megapatch.odin -- this computer's folder, a Linux ARM64 build's own)
 	if spec.cross == nil {bb_cfg_line(b)} // (Features & Mods > Better Button Icons: buttons.odin -- this computer's folder)
 	force_buttons_cfg_line(b) // (Force Console Buttons: every build's)
 	if s.boost {fmt.sbprintf(b, "XRC_BOOST=1\n")}
+	when KAIZO_DEV {if kz_active() {fmt.sbprintf(b, "XRC_KAIZO_MODE=1\n")}} // (Kaizo, dev launchers: the boosters' gating -- kaizo.odin)
 	// Options > FPS over 60 (and Uncapped: the display's rate): a 60 build, the rate here -- ovr_alba.c alba_rate; every screen at it
 	if s.fps == FPS_VSYNC {fmt.sbprintf(b, "XRC_FPS=vsync\n")} else if s.fps > 60 || s.fps == 30 {fmt.sbprintf(b, "XRC_FPS=%d\n", s.fps)} // (30: ovr_alba.c m_pacer_tick takes XRC_FPS over the built-in 60 -- build_game.odin's XRC_FRAME_LIMIT=30 line is not reached under ALBA)
 	// Options (read by the game as it starts, or live through the F1 menu; until 2026-11-30 XIII-2 never had these written --

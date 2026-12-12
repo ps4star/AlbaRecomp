@@ -231,6 +231,104 @@ main :: proc() {
 			fmt.printfln("mods %s: %s", ok ? "made" : "not made", mp_out_dir())
 			os.exit(ok ? 0 : 1)
 		}
+		when KAIZO_DEV {
+			if a == "--kaizo-dump" { 	// (--kaizo-dump [DIR]: the Kaizo tables as text -- kaizo.odin -- without a window)
+				i := 0
+				for x, k in os.args {if x == "--kaizo-dump" {i = k}}
+				os.exit(kz_dump(i + 1 < len(os.args) ? os.args[i + 1] : data_path("kaizo_dump")) ? 0 : 1)
+			}
+			if a == "--kaizo-find" { 	// (--kaizo-find TEXT: every file of the game's lists whose path has TEXT -- dev, to find tables)
+				i := 0
+				for x, k in os.args {if x == "--kaizo-find" {i = k}}
+				pat := i + 1 < len(os.args) ? os.args[i + 1] : "chara_spec"
+				if zone := os.get_env("KZ_FIND_ZONE", context.temp_allocator); zone != "" { 	// (a zone's own list: zone/filelist_<zone>u.win32.bin of white_imgu)
+					l, why := r_list("sys/filelistu.win32.bin", false)
+					if why != "" {fmt.println("kaizo-find:", why); os.exit(1)}
+					af, aerr := os.open(mp_game_file("sys/white_imgu.win32.bin", false))
+					if aerr != nil {fmt.println("kaizo-find: cannot open white_imgu"); os.exit(1)}
+					want := fmt.tprintf("zone/filelist_%su.win32.bin", zone)
+					for e in l.entries {
+						if e.path != want {continue}
+						raw, ok := r_entry(af, e)
+						if !ok {fmt.println("kaizo-find: cannot read", want); break}
+						dec, derr := fl2_decrypt(raw)
+						zl: Fl2_List
+						if derr == "" {derr = fl2_parse(dec, &zl)}
+						if derr != "" {fmt.println("kaizo-find:", want, derr); break}
+						fmt.printfln("%s: %d entries", want, len(zl.entries))
+						for ze in zl.entries {if strings.contains(ze.path, pat) {fmt.printfln("  %s (%d bytes, at 0x%x, %d stored)", ze.path, ze.size, u64(ze.pos) * 0x800, ze.csize)}}
+					}
+					os.exit(0)
+				}
+				for list_rel in ([6]string{"sys/filelist_scru.win32.bin", "sys/filelist_scrc.win32.bin", "sys/filelistu.win32.bin", "sys/filelistc.win32.bin", "udp/filelist_patch_scr_u.win32.bin", "udp/filelist_patch_u.win32.bin"}) {
+					l, why := r_list(list_rel, false)
+					if why != "" {fmt.println("kaizo-find:", why); continue}
+					arc_rel := strings.has_prefix(list_rel, "udp/") ? strings.concatenate({"udp/white_", list_rel[len("udp/filelist_"):]}, context.temp_allocator) : strings.has_prefix(list_rel, "sys/filelist_") ? strings.concatenate({"sys/white_", list_rel[len("sys/filelist_"):]}, context.temp_allocator) : strings.concatenate({"sys/white_img", list_rel[len("sys/filelist"):]}, context.temp_allocator)
+					af, aerr := os.open(mp_game_file(arc_rel, false))
+					if aerr != nil {fmt.println("kaizo-find: cannot open", mp_game_file(arc_rel, false), aerr)}
+					for e in l.entries {
+						if !strings.contains(e.path, pat) {continue}
+						fmt.printfln("%s: %s (%d bytes, at 0x%x, %d stored)", list_rel, e.path, e.size, u64(e.pos) * 0x800, e.csize)
+						if os.get_env("KZ_FIND_LIST", context.temp_allocator) != "" {continue}
+						if aerr != nil || !(strings.has_suffix(e.path, ".wdb") || strings.has_suffix(e.path, ".bin")) || e.size > 4000000 {continue}
+						d, ok := r_entry(af, e)
+						if !ok {fmt.println("    (cannot read)"); continue}
+						if dir := os.get_env("KZ_FIND_SAVE", context.temp_allocator); dir != "" {
+							_ = os.write_entire_file(pjoin({dir, e.path[strings.last_index_byte(e.path, '/') + 1:]}, context.temp_allocator), d)
+						}
+						if strings.has_suffix(e.path, ".bin") {
+							rs, rok := wpd_records(d)
+							if rok {for r in rs {fmt.printf(" %s(%d)", r.name, r.size)}; fmt.println()}
+							continue
+						}
+						w, wok := wpd_open(d)
+						if !wok {continue}
+						names := make([dynamic]string, context.temp_allocator)
+						for r, k in w.recs {if k < 40 || strings.has_suffix(e.path, ".bin") {append(&names, r.name)}}
+						fmt.printfln("    %d records: %s", len(w.recs), strings.join(names[:], " ", context.temp_allocator))
+						if len(w.recs) <= 8 {for r in w.recs {fmt.printfln("    [%s] u24MaxHp %d", r.name, fld_get(&w, r, "u24MaxHp"))}}
+					}
+					if aerr == nil {os.close(af)}
+				}
+				os.exit(0)
+			}
+			if a == "--kaizo" { 	// (--kaizo: the mods folder made with <data>/kaizo's tables applied, without a window)
+				log := strings.builder_make(context.temp_allocator)
+				ok := mp_make(mp_out_dir(), mp_hd_active(), &log)
+				fmt.print(strings.to_string(log))
+				fmt.printfln("mods %s: %s (Kaizo %s)", ok ? "made" : "not made", mp_out_dir(), kz_active() ? "on" : fmt.tprintf("off: no tables in %s", kz_dir()))
+				os.exit(ok ? 0 : 1)
+			}
+		}
+		if a == "--scan-saves" || a == "--import-saves" { 	// (Options > Saves' Scan Saves / Import Saves, without a window: saves.odin)
+			task_start(a == "--scan-saves" ? "Scan Saves" : "Import Saves", a == "--scan-saves" ? saves_scan_task : saves_import_task)
+			thread_join_task()
+			for l in task.log {fmt.println(l)}
+			os.exit(task.failed ? 1 : 0)
+		}
+		if a == "--list-resolutions" { 	// (the Output Resolution dropdown's choices, per Aspect Ratio, without a window -- a check of RESOLUTIONS)
+			an := ASPECT_NAMES
+			for g in 0 ..< len(an) {
+				fmt.printf("%s:", an[g])
+				for r, i in RESOLUTIONS {if res_aspect(i) == g {fmt.printf(" %dx%d%s", r.w, r.h, g == ASPECT_ULTRAWIDE ? fmt.tprintf("(%s)", res_wide_name(r)) : "")}}
+				fmt.println()
+			}
+			os.exit(0)
+		}
+		if a == "--data-folder" { 	// (--data-folder: where the data folder is and why -- datadir.odin -- without a window)
+			fmt.println(data_dir_note())
+			os.exit(0)
+		}
+		if a == "--move-data" { 	// (--move-data DIR: Options > Data Folder > Change... with DIR picked, without a window)
+			i := 0
+			for x, k in os.args {if x == "--move-data" {i = k}}
+			if i + 1 >= len(os.args) {fmt.eprintln("usage: --move-data FOLDER"); os.exit(2)}
+			data_move_start(os.args[i + 1])
+			thread_join_task()
+			for l in task.log {fmt.println(l)}
+			fmt.println(data_dir_note())
+			os.exit(task.failed ? 1 : 0)
+		}
 		if a == "--gpus" { 	// (--gpus: the GPUs Options > GPU lists, their scores and Auto's pick, without a window)
 			gpu_scan_run()
 			for gp, k in gpus {fmt.printf("%d  %-9s %-14s score %8d  %s\n", k, gp.id, gp.kind, gp.score, gp.name)}
@@ -274,6 +372,16 @@ main :: proc() {
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
 		}
+		when ALBA {if a == "--hd-verify" { 	// (Features & Mods > HD Textures' Verify, without a window)
+			task_start("Checking", check_all_task)
+			thread_join_task()
+			task_start("Verify HD", hd_verify_task)
+			thread_join_task()
+			for l in task.log {fmt.println(l)}
+			s, _ := hd_status()
+			fmt.println("Status:", s)
+			os.exit(task.failed ? 1 : 0)
+		}}
 		if a == "--hd-uninstall" { 	// (Features & Mods > FF XIII-2 HD's Uninstall, without a window -- the game folder from the settings alone)
 			task_start("Uninstall FF XIII-2 HD", hd_uninstall_task)
 			thread_join_task()
@@ -355,6 +463,16 @@ main :: proc() {
 			for l in t.log {fmt.println(l)}
 			fmt.printfln("%d files", n)
 			os.exit(n < 0 || t.failed ? 1 : 0)
+		}
+		if a == "--ffmpeg" { 	// (--ffmpeg: the FFmpeg Convert Movies / PS3 Cutscenes would run -- unpacked again if missing, started once -- without a window)
+			task_start("Checking", check_all_task)
+			thread_join_task()
+			task_start("FFmpeg", proc(t: ^Task) {
+				if p := ffmpeg_ready(t); p != "" {logf(t, "FFmpeg ready: %s", p)} else {t.failed = true}
+			})
+			thread_join_task()
+			for l in task.log {fmt.println(l)}
+			os.exit(task.failed ? 1 : 0)
 		}
 		if a == "--check" {
 			task_start("Checking", check_all_task)
@@ -439,7 +557,7 @@ main :: proc() {
 	for !app.window.close_requested {
 		frame_start := time.tick_now()
 		win_events := iv.pump(app, &ctx)
-		if len(app.window.input) > 0 || win_events != {} || sync.atomic_load(&task.running) || confirm_discard || confirm_hd_discard || confirm_hd_uninstall || update_dialog == 1 || release_dialog == 1 || sync.atomic_load(&install_failed_dialog) == 1 || browser_is_open() {
+		if len(app.window.input) > 0 || win_events != {} || sync.atomic_load(&task.running) || confirm_discard || confirm_hd_discard || confirm_hd_uninstall || update_dialog == 1 || release_dialog == 1 || sync.atomic_load(&install_failed_dialog) == 1 || saves_prompt == 1 || sync.atomic_load(&move_failed_dialog) == 1 || browser_is_open() {
 			last_active = frame_start
 		}
 		mx, my := input.mouse_position(&ctx)
@@ -457,7 +575,7 @@ main :: proc() {
 			no_compiler_dialog = len(compilers_get()) == 0 && sync.atomic_load(&install_failed_dialog) != 1 ? 1 : 2 // (after a failed install: its own dialog)
 		}
 		pick_poll()
-		g.modal = confirm_discard || confirm_hd_discard || confirm_hd_uninstall || update_dialog == 1 || no_compiler_dialog == 1 || release_dialog == 1 || sync.atomic_load(&install_failed_dialog) == 1 || browser_is_open()
+		g.modal = confirm_discard || confirm_hd_discard || confirm_hd_uninstall || update_dialog == 1 || no_compiler_dialog == 1 || release_dialog == 1 || sync.atomic_load(&install_failed_dialog) == 1 || saves_prompt == 1 || sync.atomic_load(&move_failed_dialog) == 1 || browser_is_open()
 		_, wy := input.wheel(&ctx)
 		frame_wheel = int(wy * 3)
 		if !g.modal {log_scroll = max(0, log_scroll + frame_wheel)}
@@ -533,9 +651,9 @@ draw_window :: proc(g: ^Gui, w: ^platform.Window) {
 	case .Home:
 		draw_home(g, w, rest)
 	case .Game_Options:
-		draw_options(g, rest, false)
+		draw_options(g, w, rest, false)
 	case .Build_Options:
-		draw_options(g, rest, true)
+		draw_options(g, w, rest, true)
 	case .Cross:
 		draw_cross(g, rest)
 	case .Features:
@@ -553,6 +671,11 @@ draw_window :: proc(g: ^Gui, w: ^platform.Window) {
 	// (a newer release on GitHub: once nothing else is asked)
 	if release_dialog != 1 && !g.modal && update_dialog != 1 && no_compiler_dialog != 1 && sync.atomic_load(&install_failed_dialog) != 1 && !confirm_discard && !confirm_hd_discard && !confirm_hd_uninstall {_ = release_dialog_wanted()}
 	if release_dialog == 1 {draw_release_dialog(g)}
+	// (the first start: the original game's saves offered -- saves.odin -- once nothing else is asked)
+	asked := update_dialog == 1 || no_compiler_dialog == 1 || sync.atomic_load(&install_failed_dialog) == 1 || confirm_discard || confirm_hd_discard || confirm_hd_uninstall || release_dialog == 1 || sync.atomic_load(&move_failed_dialog) == 1
+	if saves_prompt < 0 && !asked && !sync.atomic_load(&task.running) {saves_prompt_decide()}
+	if saves_prompt == 1 && !asked {draw_saves_prompt(g)}
+	if sync.atomic_load(&move_failed_dialog) == 1 {draw_move_failed(g)}
 	if browser_is_open() {draw_browser(g, frame_wheel)}
 }
 
@@ -788,7 +911,7 @@ opt_after_head: bool // (no line over the row right under a heading)
 opt_drag: bool
 opt_grab: int
 
-draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
+draw_options :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect, build: bool) {
 	k := build ? 1 : 0
 	running := sync.atomic_load(&task.running)
 	active := !running
@@ -858,6 +981,26 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 	}
 
 	if !build {
+		// ---- Saves (saves.odin): the game's save folder -- the only one the game reads -- and the original game's saves,
+		// brought in by Import Saves (Scan Saves: counted)
+		section(g, oi, &row, "Saves")
+		{
+			whole, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Original Game's Saves:")
+			playing := sync.atomic_load(&game_running)
+			half := (ctrl.w - px(g, 8)) / 2
+			if button(g, {ctrl.x, ctrl.y, half, ctrl.h}, "Scan Saves", active) {task_start("Scan Saves", saves_scan_task)}
+			if button(g, {ctrl.x + half + px(g, 8), ctrl.y, ctrl.w - half - px(g, 8), ctrl.h}, "Import Saves", active && !playing) {task_start("Import Saves", saves_import_task)}
+			note_text(g, saves_scan_note(), note, DIM)
+			tooltip_zone(g, "saves_import", whole, playing ? "Close the game first: it uses its save folder." : "Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).")
+		}
+		{
+			whole, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "This Game's Saves:")
+			n := saves_local_count_cached()
+			if button(g, ctrl, "Open Save Folder", true) {_ = make_dirs(saves_local_dir()); open_url(saves_local_dir())}
+			last := saves_last_get()
+			note_text(g, last != "" ? last : n == 1 ? "1 save, in the data folder" : trf("%d saves, in the data folder", n), note, DIM)
+			tooltip_zone(g, "saves_local", whole, "The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).")
+		}
 		// ---- Display
 		section(g, oi, &row, "Display")
 		// Aspect Ratio: which group of RESOLUTIONS the Resolution dropdown below shows (not saved: the resolution's own;
@@ -867,11 +1010,12 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			asp := res_aspect(clamp(settings.resolution, 0, len(RESOLUTIONS) - 1))
 			an := ASPECT_NAMES
 			if n, ch := dropdown(g, "aspect", ctrl, an[:], asp, active = active); ch && n != asp {settings.resolution = res_for_aspect(n, settings.resolution); changed = true; game_changed = true}
-			note_text(g, asp == ASPECT_4_3 ? "4:3: the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)" : asp == ASPECT_16_10 ? "16:10: the whole screen, the view taller than at 16:9 (movies keep thin bars)" : asp == ASPECT_ULTRAWIDE ? "21:9 and 32:9: the 3D drawn across the whole width" : "The game's own shape", note, DIM)
+			note_text(g, asp == ASPECT_4_3 ? "4:3: the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)" : asp == ASPECT_16_10 ? "16:10: the whole screen, the view taller than at 16:9 (movies keep thin bars)" : asp == ASPECT_ULTRAWIDE ? "21:9, 32:9 and 48:9: the 3D drawn across the whole width" : "The game's own shape", note, DIM)
 		}
-		// Resolution: the game's -Width= / -Height= (in its .cfg: no Build needed) -- those of the aspect ratio above
+		// Output Resolution: the game's -Width= / -Height= (in its .cfg: no Build needed) -- those of the aspect ratio above;
+		// with DLSS / FSR and an Internal Resolution below it, what they upscale to (2026-12-09: "Resolution" before)
 		{
-			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Resolution:")
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Output Resolution:")
 			res := RESOLUTIONS
 			cur := clamp(settings.resolution, 0, len(res) - 1)
 			asp := res_aspect(cur)
@@ -882,10 +1026,33 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 				if res_aspect(i) != asp {continue}
 				if i == cur {sel = len(idx)}
 				append(&idx, i)
-				append(&names, i == RES_DEFAULT ? fmt.tprintf("%d x %d (Default)", r.w, r.h) : fmt.tprintf("%d x %d", r.w, r.h))
+				append(&names, i == RES_DEFAULT ? fmt.tprintf("%d x %d (Default)", r.w, r.h) : asp == ASPECT_ULTRAWIDE ? fmt.tprintf("%d x %d (%s)", r.w, r.h, res_wide_name(r)) : fmt.tprintf("%d x %d", r.w, r.h))
 			}
 			if n, ch := dropdown(g, "resolution", ctrl, names[:], sel, active = active); ch {settings.resolution = idx[n]; changed = true; game_changed = true}
 			note_text(g, asp == ASPECT_ULTRAWIDE ? (ALBA ? "Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed" : "Ultrawide: in the game, F5 / F6 widen / narrow the field of view, F7 resets it; no Build needed") : cur == RES_DEFAULT ? "What the game renders at; the window can be resized; no Build needed" : cur < RES_DEFAULT ? "Lower is faster on the GPU, less sharp; the window can be resized; no Build needed" : "Higher costs GPU time; the window can be resized; no Build needed", note, DIM)
+		}
+		// Internal Resolution (with DLSS / FSR only, 2026-12-09): the height the game draws at -- the Output Resolution's shape
+		// -- that DLSS / FSR upscale to the output (XRC_INTERNAL_RES: paths.odin internal_res_cfg); Native: the output's
+		if upscaler_chosen(settings) {
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Internal Resolution:")
+			rr := RESOLUTIONS
+			out := rr[clamp(settings.resolution, 0, len(rr) - 1)]
+			hs := INTERNAL_HEIGHTS
+			names := make([dynamic]string, 0, len(hs) + 1, context.temp_allocator)
+			vals := make([dynamic]int, 0, len(hs) + 1, context.temp_allocator)
+			append(&names, tr("Native (the Output Resolution)")); append(&vals, 0)
+			cur := internal_res_height(settings)
+			sel := 0
+			for h in hs {
+				if h >= out.h {break}
+				if h == cur {sel = len(vals)}
+				append(&names, fmt.tprintf("%dp (%d%%)", h, h * 100 / out.h)); append(&vals, h)
+			}
+			if n, ch := dropdown(g, "internal_res", ctrl, names[:], sel, active = active); ch {settings.internal_res = vals[n]; changed = true; game_changed = true}
+			if cur > 0 {
+				iw := (out.w * cur + out.h / 2) / out.h &~ 1
+				note_text(g, trf("The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed", iw, cur, settings.aa_dlss && DLSS_PLATFORM ? "DLSS" : "FSR", out.w, out.h), note, DIM)
+			} else {note_text(g, "DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed", note, DIM)}
 		}
 		// Field of View: every 3D camera's own fov scaled, percent 80..150 (100: the game's own). No Build needed: the game
 		// reads XRC_FOV live (ovr_game.c fov_live / ovr_alba_wide.c alba_uw_proj); F5 / F6 / F7 in the game, the F1 menu too
@@ -903,6 +1070,31 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			}
 			note_text(g, "The 3D view's field of view, 100% being the game's own: higher shows more, lower zooms in", {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
 		}
+		// Brightness / Contrast / Saturation: the game's own picture, percent (100 = as is), the HUD in it -- the cutscenes keep
+		// their own (Features & Mods > Cutscenes). No Build needed: the game reads them live (vk_d3d9.c pic_adjust), the F1
+		// menu's GAME BRIGHTNESS... too
+		when ALBA {
+			Pic :: struct {name, id, tip: string, v: ^int, lo, hi: int}
+			pics := [3]Pic{
+				{"Brightness:", "game_brightness", "The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed", &settings.game_brightness, 50, 150},
+				{"Contrast:", "game_contrast", "The game's contrast about mid-gray; no Build needed", &settings.game_contrast, 50, 150},
+				{"Saturation:", "game_saturation", "The game's color strength: above 100% for richer colors; no Build needed", &settings.game_saturation, 0, 200},
+			}
+			for pc in pics {
+				_, c2, n2 := next_row(g, oi, &row, row_h, label_w, ctrl_w, pc.name)
+				v, _, done := slider(g, pc.id, c2, pc.v^, pc.lo, pc.hi, active)
+				v = (v + 2) / 5 * 5 // (steps of 5 %, as the F1 menu's)
+				pc.v^ = v
+				if done {changed = true; game_changed = true}
+				label(g, g.font, fmt.tprintf("%d%%", v), {n2.x, n2.y, px(g, 56), n2.h}, active ? TEXT : FAINT)
+				bx := n2.x + px(g, 60)
+				if v != 100 {
+					if button(g, {bx, n2.y + (n2.h - px(g, 28)) / 2, px(g, 80), px(g, 28)}, "Reset", active) {pc.v^ = 100; changed = true; game_changed = true}
+					bx += px(g, 92)
+				}
+				note_text(g, pc.tip, {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
+			}
+		}
 		// Window Scaling: the picture in a window of another shape than 16:9 (XRC_STRETCH in its .cfg: no Build needed)
 		{
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Window Scaling:")
@@ -915,6 +1107,18 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Start Fullscreen:")
 			if on, ch := toggle(g, ctrl, settings.fullscreen, active); ch {settings.fullscreen = on; changed = true; game_changed = true}
 			note_text(g, settings.fullscreen ? "Borderless fullscreen from the start; F11 in the game switches to a window; no Build needed" : "A window to begin with; F11 in the game switches to fullscreen", note, DIM)
+		}
+		// Display: the display the game opens on (several displays; XRC_DISPLAY in its .cfg: no Build needed -- the in-game
+		// menu's DISPLAY moves it live); Keep Mouse in Window: the pointer stays in the game's window while it has the focus
+		{
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Display:")
+			if n, ch := dropdown(g, "display", ctrl, {"Primary (Default)", "Display 1", "Display 2", "Display 3", "Display 4", "Last Used"}, settings.display, active = active); ch {settings.display = n; changed = true; game_changed = true}
+			note_text(g, settings.display == 5 ? "Opens where the window was when the game last closed" : settings.display > 0 ? "Opens on that display (the primary if it is not connected); fullscreen there too" : "Opens on the system's main display", note, DIM)
+		}
+		if ODIN_OS != .Darwin {
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Keep Mouse in Window:")
+			if on, ch := toggle(g, ctrl, settings.mouse_confine, active); ch {settings.mouse_confine = on; changed = true; game_changed = true}
+			note_text(g, settings.mouse_confine ? "The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)" : "The pointer moves freely to other displays", note, DIM)
 		}
 		// HDR: On -- an HDR10 picture where the system's display is in HDR (XRC_HDR=1 and its Peak / Paper White in the .cfg:
 		// no Build needed; vk_hdr.h): the SDR picture kept at Paper White, the 3D image's highlights spread up to Peak, the HUD
@@ -1021,24 +1225,38 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Anti-alias Method:", IND)
 			// (FSR off Windows: build_game.odin fsr_so_build; DLSS: dlss.odin, Windows / Linux x86-64)
 			// (FSR 4: fsr4.odin, Windows)
-			Aa_M :: enum {MSAA, FXAA, TAA, FSR, FSR4, DLSS, DLSS40}
-			AA_NAMES := [Aa_M]string{.MSAA = "MSAA", .FXAA = "FXAA (Default)", .TAA = "TAA", .FSR = "FSR 3.1", .FSR4 = "FSR 4.1 (AMD)", .DLSS = "DLSS 4.5 (NVIDIA)", .DLSS40 = "DLSS 4.0 (NVIDIA)"}
+			// (DLSS: one entry per preset, 2026-12-09 from a player's patch -- J / K DLSS 4's, L / M DLSS 4.5's; one build for all: only the .cfg's XRC_DLSS_PRESET differs)
+			// (FSR 4.1 / Lite: AMD's DLL picks the model by GPU -- FP8 on RX 9000, INT8 on RX 6000 / 7000, INT8 Lite on Ryzen AI 300 / 400 and Z2: no PC API chooses it)
+			Aa_M :: enum {MSAA, FXAA, TAA, FSR, FSR4, DLSS4J, DLSS4K, DLSS45L, DLSS45M}
+			AA_NAMES := [Aa_M]string{.MSAA = "MSAA", .FXAA = "FXAA (Default)", .TAA = "TAA", .FSR = "FSR 3.1", .FSR4 = "FSR 4.1 / Lite (AMD)", .DLSS4J = "DLSS 4 (J)", .DLSS4K = "DLSS 4 (K)", .DLSS45L = "DLSS 4.5 (L)", .DLSS45M = "DLSS 4.5 (M)"}
 			ms := make([dynamic]Aa_M, context.temp_allocator)
 			append(&ms, Aa_M.MSAA, Aa_M.FXAA, Aa_M.TAA)
 			if ODIN_OS == .Windows || ODIN_OS == .Linux {append(&ms, Aa_M.FSR)}
 			if FSR4_PLATFORM {append(&ms, Aa_M.FSR4)}
-			if DLSS_PLATFORM {append(&ms, Aa_M.DLSS, Aa_M.DLSS40)} // (one build for both: only the .cfg's preset differs)
+			if DLSS_PLATFORM {append(&ms, Aa_M.DLSS4J, Aa_M.DLSS4K, Aa_M.DLSS45L, Aa_M.DLSS45M)}
+			dl_m := settings.dlss_preset == 'J' ? Aa_M.DLSS4J : settings.dlss_preset == 'K' ? Aa_M.DLSS4K : settings.dlss_preset == 'L' ? Aa_M.DLSS45L : Aa_M.DLSS45M
 			names := make([]string, len(ms), context.temp_allocator)
-			cur := settings.aa_dlss && DLSS_PLATFORM ? (settings.dlss_40 ? Aa_M.DLSS40 : Aa_M.DLSS) : settings.aa_fsr4 && FSR4_PLATFORM ? Aa_M.FSR4 : settings.aa_fsr && (ODIN_OS == .Windows || ODIN_OS == .Linux) ? Aa_M.FSR : settings.aa_taa ? Aa_M.TAA : settings.aa_fxaa ? Aa_M.FXAA : Aa_M.MSAA
+			cur := settings.aa_dlss && DLSS_PLATFORM ? dl_m : settings.aa_fsr4 && FSR4_PLATFORM ? Aa_M.FSR4 : settings.aa_fsr && (ODIN_OS == .Windows || ODIN_OS == .Linux) ? Aa_M.FSR : settings.aa_taa ? Aa_M.TAA : settings.aa_fxaa ? Aa_M.FXAA : Aa_M.MSAA
 			sel := 0
 			for m, i in ms {names[i] = AA_NAMES[m]; if m == cur {sel = i}}
 			if n, ch := dropdown(g, "aa_method", ctrl, names, sel, active = active); ch {
 				m := ms[n]
-				settings.aa_fxaa = m >= .FXAA; settings.aa_taa = m >= .TAA; settings.aa_fsr = m == .FSR || m == .FSR4; settings.aa_fsr4 = m == .FSR4; settings.aa_dlss = m == .DLSS || m == .DLSS40; settings.dlss_40 = m == .DLSS40
+				settings.aa_fxaa = m >= .FXAA; settings.aa_taa = m >= .TAA; settings.aa_fsr = m == .FSR || m == .FSR4; settings.aa_fsr4 = m == .FSR4; settings.aa_dlss = m >= .DLSS4J
+				if m >= .DLSS4J {settings.dlss_preset = m == .DLSS4J ? 'J' : m == .DLSS4K ? 'K' : m == .DLSS45L ? 'L' : 'M'}
 				changed = true; game_changed = true
 				if m == .FSR4 && FSR4_PLATFORM && !fsr4_have() {fsr4_fetch_start()} // (AMD's files now, not at a Build)
 			}
-			note_text(g, settings.aa_dlss && DLSS_PLATFORM && settings.dlss_40 ? "NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5" : settings.aa_dlss && DLSS_PLATFORM ? "NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)" : settings.aa_fsr4 && FSR4_PLATFORM ? "AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 at native resolution (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 at native resolution (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs", note, DIM)
+			DLSS_TAIL :: " (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)"
+			aa_note := ""
+			if settings.aa_dlss && DLSS_PLATFORM {
+				#partial switch dl_m {
+				case .DLSS4J: aa_note = "NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes" + DLSS_TAIL
+				case .DLSS4K: aa_note = "NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs" + DLSS_TAIL
+				case .DLSS45L: aa_note = "NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M" + DLSS_TAIL
+				case: aa_note = "NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage" + DLSS_TAIL
+				}
+			} else {aa_note = settings.aa_fsr4 && FSR4_PLATFORM ? "AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs"}
+			note_text(g, aa_note, note, DIM)
 		}
 		if custom && !settings.aa_taa {
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Anti-alias Quality:", IND)
@@ -1053,8 +1271,8 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 		// no Build needed; Vulkan only)
 		when !ALBA {
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Effects Resolution:")
-			if n, ch := dropdown(g, "fx_res", ctrl, {"Half (Default)", "Full"}, settings.fx_full ? 1 : 0, active = active); ch {settings.fx_full = n == 1; changed = true; game_changed = true}
-			note_text(g, settings.fx_full ? "Effects as sharp as the rest; costly in battle on integrated GPUs" : "Battle effects cost a quarter of the GPU time, a little softer; no Build needed", note, DIM)
+			if n, ch := dropdown(g, "fx_res", ctrl, {"Half (Default)", "Full", "Quarter"}, settings.fx_full ? 1 : settings.fx_quarter ? 2 : 0, active = active); ch {settings.fx_full = n == 1; settings.fx_quarter = n == 2; changed = true; game_changed = true}
+			note_text(g, settings.fx_full ? "Effects as sharp as the rest; costly in battle on integrated GPUs" : settings.fx_quarter ? "Battle effects cost about a sixteenth of the GPU time, visibly softer; for the weakest GPUs" : "Battle effects cost a quarter of the GPU time, a little softer; no Build needed", note, DIM)
 		}
 		// Depth of Field (XIII-2): Off -- the field, battle and Valhalla depth of field drawn without its blur (XRC_DOF=0 in its
 		// .cfg: no Build needed; hle_d3d9.c dof_bind_for). The cutscenes' own: Cutscene Blur. Also in the game's F1 menu
@@ -1218,6 +1436,19 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Profiler:")
 			if on, ch := toggle(g, ctrl, settings.profiler, active); ch {settings.profiler = on; changed = true; game_changed = true}
 			note_text(g, settings.profiler ? "On: F12 in the game starts and stops a capture; the report is saved beside the game" : "Off: F12 does nothing", note, DIM)
+		}
+		// ---- Launcher: the Data Folder (datadir.odin): where the sources, imports, saves and settings are. Change...
+		// moves it (a folder picked: the data folder goes there, or into a new one in it); Open shows it
+		section(g, oi, &row, "Launcher")
+		{
+			whole, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Data Folder:")
+			playing := sync.atomic_load(&game_running)
+			rl := data_dir_kind == .RecompLauncher
+			half := (ctrl.w - px(g, 8)) / 2
+			if button(g, {ctrl.x, ctrl.y, half, ctrl.h}, "Change…", active && !playing && !rl) {browse_for_data(w)}
+			if button(g, {ctrl.x + half + px(g, 8), ctrl.y, ctrl.w - half - px(g, 8), ctrl.h}, "Open", true) {data_dir_open()}
+			note_text(g, data_dir_note(), note, data_dir_kind == .Old || data_dir_kind == .Fallback ? WARN : DIM)
+			tooltip_zone(g, "datadir", whole, rl ? "RecompLauncher chooses this folder." : playing ? "Close the game first: it uses this folder (its saves)." : "The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.")
 		}
 	}
 	if build {

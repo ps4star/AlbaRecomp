@@ -1,7 +1,7 @@
 // Where the launcher keeps things, its settings, and finding programs.
-//   data dir:  Windows %LOCALAPPDATA%\ff13-2-launcher, macOS ~/Library/Application Support/ff13-2-launcher,
-//              Linux $XDG_DATA_HOME/ff13-2-launcher (~/.local/share/ff13-2-launcher)
-//              RECOMPLAUNCHER_DATA instead when set (RecompLauncher's folder for the game: recomplauncher.odin)
+//   data dir:  AlbaRecomp_data beside the launcher (since 12-09; Options > Data Folder can move it; an install from
+//              before keeps %LOCALAPPDATA%\ff13-2-launcher / ~/Library/Application Support/ff13-2-launcher /
+//              ~/.local/share/ff13-2-launcher until moved -- datadir.odin), RECOMPLAUNCHER_DATA when set
 //     src/     the bundled sources, unpacked by Build      obj/   their objects
 //     (the built game, AlbaRecomp / AlbaRecomp.exe with its AlbaRecomp.cfg, is beside the launcher: build_game.odin)
 //     cdrive/  the game's C: drive (its saves and settings: the install itself is mapped in, XRC_GAME_DIR)
@@ -23,19 +23,10 @@ PATH_SEP :: ";" when ODIN_OS == .Windows else ":"
 
 data_dir: string
 
+OLD_DATA_NAME :: "ff13-2-launcher" // (the data folder's name in the OS's app-data folder, before 12-09: datadir.odin)
+
 init_paths :: proc() {
-	base := ""
-	when ODIN_OS == .Windows {
-		base = os.get_env("LOCALAPPDATA", context.allocator)
-	} else when ODIN_OS == .Darwin {
-		base = pjoin({os.get_env("HOME", context.temp_allocator), "Library", "Application Support"})
-	} else {
-		base = os.get_env("XDG_DATA_HOME", context.allocator)
-		if base == "" {base = pjoin({os.get_env("HOME", context.temp_allocator), ".local", "share"})}
-	}
-	if base == "" {base = "."}
-	data_dir = pjoin({base, "ff13-2-launcher"}, context.allocator)
-	if d := recomplauncher_data(); d != "" {data_dir = strings.clone(d)} // (RecompLauncher's {data} for the game: everything in it -- recomplauncher.odin)
+	data_dir = data_dir_choose() // (datadir.odin: beside the launcher by default; RecompLauncher's when it runs us)
 	_ = os.make_directory_all(data_dir)
 }
 
@@ -84,7 +75,48 @@ find_program :: proc(name: string) -> string {
 		p := pjoin({strings.trim(dir, "\""), exe}, context.temp_allocator)
 		if file_exists(p) {return strings.clone(p)}
 	}
+	for dir in program_extra_dirs() {
+		if p := pjoin({dir, exe}, context.temp_allocator); file_exists(p) {return strings.clone(p)}
+	}
 	return ""
+}
+
+// where package managers put programs that a PATH may not list: an app opened from macOS's Finder (or Dock) gets only
+// /usr/bin:/bin:/usr/sbin:/sbin, so Homebrew's (/opt/homebrew on Apple silicon, /usr/local on Intel -- lld, the keg-only
+// llvm) and MacPorts' (/opt/local, its LLVM in libexec/llvm-N) are not in it; on Linux Linuxbrew's, and Debian's LLVM
+// (/usr/lib/llvm-N/bin: ld.lld there, only ld.lld-N in /usr/bin). Newest LLVM first.
+program_extra_dirs :: proc() -> []string {
+	d := make([dynamic]string, context.temp_allocator)
+	llvm_dirs :: proc(d: ^[dynamic]string, root: string) { 	// (root/llvm-N/bin, N descending)
+		list, err := os.read_all_directory_by_path(root, context.temp_allocator)
+		if err != nil {return}
+		found := make([dynamic]struct {
+				v:   int,
+				dir: string,
+			}, context.temp_allocator)
+		for e in list {
+			if !strings.has_prefix(e.name, "llvm-") {continue}
+			v, ok := strconv.parse_int(e.name[5:])
+			if !ok {continue}
+			append(&found, struct {
+					v:   int,
+					dir: string,
+				}{v, pjoin({root, e.name, "bin"}, context.temp_allocator)})
+		}
+		slice.sort_by(found[:], proc(a, b: struct {
+				v:   int,
+				dir: string,
+			}) -> bool {return a.v > b.v})
+		for f in found {append(d, f.dir)}
+	}
+	when ODIN_OS == .Darwin {
+		append(&d, "/opt/homebrew/bin", "/opt/homebrew/opt/lld/bin", "/opt/homebrew/opt/llvm/bin", "/usr/local/bin", "/usr/local/opt/lld/bin", "/usr/local/opt/llvm/bin", "/opt/local/bin")
+		llvm_dirs(&d, "/opt/local/libexec")
+	} else when ODIN_OS == .Linux {
+		append(&d, "/home/linuxbrew/.linuxbrew/bin")
+		llvm_dirs(&d, "/usr/lib")
+	}
+	return d[:]
 }
 
 // ---------------------------------------------------------------------------------------------- settings
@@ -112,7 +144,8 @@ Settings :: struct {
 	aa_taa:          bool, // Anti-alias Method: TAA (XRC_TAA=1 in the .cfg, -MSAA=0; over aa_fxaa) -- vk_taa.h
 	aa_fsr:          bool, // Anti-alias Method: FSR 3.1 (Windows: XRC_FSR=1, XRC_FSR_DLL its tools/ copy; Linux + Linux ARM64 builds: XRC_FSR=1, the .so beside the game; with aa_taa: TAA elsewhere) -- vk_fsr.h
 	aa_dlss:         bool, // Anti-alias Method: DLSS 4.5 (Windows / Linux x86-64: the Build fetches NVIDIA's files, dlss.odin; with aa_taa: XRC_DLSS=1 + XRC_TAA=1) -- vk_dlss_rt.h
-	dlss_40:         bool, // with aa_dlss: the DLSS 4.0 model (preset K: XRC_DLSS_PRESET=K), not DLSS 4.5's (M, the runtime's default)
+	dlss_preset:     u8, // with aa_dlss: the model's preset, 'J' | 'K' (DLSS 4) or 'L' | 'M' (DLSS 4.5); 0: M (the runtime's default). XRC_DLSS_PRESET (dlss_preset_cfg)
+	internal_res:    int, // Internal Resolution (with DLSS / FSR): the height the game draws at, upscaled to the Output Resolution (XRC_INTERNAL_RES: hle_kernel32.c, vk_d3d9.c up_on); 0 or at / above the output's: native
 	aa_fsr4:         bool, // Anti-alias Method: FSR 4 (Windows; with aa_fsr: the Build downloads AMD's SDK 2.4 DLLs, fsr4.odin; XRC_FSR=4 + XRC_FSR4_DLL) -- vk_fsr.h
 	aa_quality:      int, // Anti-alias Quality: 1 (off), 2, 4, 8
 	experimental:    bool, // Experimental Optimizations: -DXRC_EXPERIMENTAL
@@ -121,9 +154,12 @@ Settings :: struct {
 	stretch:         bool, // Window Scaling: Stretch -- the picture fills the window, proportions not kept (XRC_STRETCH=1 in the .cfg); else Fit
 	memory_2gb:      bool, // Memory: 2 GB, as the original exe gets (XRC_GUEST_2GB=1 in the .cfg); else 4 GB
 	fx_full:         bool, // Effects Resolution: Full (XRC_VK_HALF_FX=0 in the .cfg); else Half, the default (vk_d3d9.c)
+	fx_quarter:      bool, // Effects Resolution: Quarter (XRC_VK_HALF_FX=2; not with fx_full) -- 2026-12-11
 	minimap_circle:  bool, // Minimap Shape: Circle (XRC_MINIMAP_CIRCLE=1 in the .cfg); else Default, the game's own tilted oval (hle_d3d9.c)
 	hud_adjusted:    bool, // HUD Layout: Adjusted (XRC_UW_HUD=1 in the .cfg) -- at other shapes than 16:9 the HUD moved toward the screen's edges; else Normal, the default: the HUD where it is at 16:9 (ovr_alba_wide.c mm_viewport; issue #60)
 	fullscreen:      bool, // Options > Display > Start Fullscreen: On (XRC_FULLSCREEN=1 in the .cfg): the window fullscreen from the start (F11 still toggles; vk_d3d9.c)
+	display:         int, // Options > Display > Display: 0 the primary, 1..4 that display, 5 the last used (XRC_DISPLAY in the .cfg -- vk_d3d9.c disp_*)
+	mouse_confine:   bool, // Options > Display > Keep Mouse in Window (XRC_MOUSE_CONFINE=1 in the .cfg)
 	hdr:             bool, // Options > Display > HDR: On (XRC_HDR=1 in the .cfg): an HDR10 swap chain where the system offers one (vk_hdr.h)
 	hdr_peak:        int,  // its Peak Brightness, nits 400..4000 (XRC_HDR_PEAK)
 	hdr_paper:       int,  // its Paper White, nits 80..400 (XRC_HDR_PAPER): the game's white
@@ -135,6 +171,7 @@ Settings :: struct {
 	translation:     string, // Features & Mods > Language > Translation: an imported pack's folder (translation.odin), "" none
 	subs:            int,  // Features & Mods > Subtitles & UI: an index of SUBTITLE_IDS (features.odin; XRC_LANGUAGE), 0 = English
 	save_dirs:       [dynamic]string, // Features & Mods > Save Folders: more folders whose .dat saves the game takes in (XRC_SAVE_DIRS; host_steam.c)
+	saves_asked:     bool, // the first start's offer of the original game's saves answered (saves.odin)
 	hd_on:           bool, // Features & Mods > HD Textures: On (XRC_HD_DIR in the .cfg: hd.odin), once a ZIP has been imported
 	rando_feat:      [RF_N]bool, // Features & Mods > Randomizer: each feature on (rando.odin RANDO_FEATS)
 	rando_mode:      [RF_N]u8, // and its choice (kept while it is off)
@@ -147,6 +184,9 @@ Settings :: struct {
 	movie_brightness: int, // Features & Mods > Cutscenes: the movies' picture, percent (100 = as is): XRC_MOVIE_BRIGHTNESS 50..150,
 	movie_contrast:   int, // XRC_MOVIE_CONTRAST 50..150,
 	movie_saturation: int, // XRC_MOVIE_SATURATION 0..200 (hle_d3d9.c movie_shader_colors; read at start, no Build)
+	game_brightness:  int, // Options > Graphics: the game's own picture (not the cutscenes'), percent (100 = as is): XRC_GAME_BRIGHTNESS 50..150,
+	game_contrast:    int, // XRC_GAME_CONTRAST 50..150,
+	game_saturation:  int, // XRC_GAME_SATURATION 0..200 (vk_d3d9.c pic_adjust; live, the F1 menu too -- no Build)
 	vol_music:        int, // Options > Audio & Controls: Music / Sound Effects / Voices volume, percent 0..200 (100: the game's own mix):
 	vol_sfx:          int, // XRC_VOL_MUSIC / XRC_VOL_SFX / XRC_VOL_VOICE in the .cfg (hle_xaudio2.c cat_volume: the game's sound categories;
 	vol_voice:        int, // read at start, no Build)
@@ -179,6 +219,9 @@ settings := Settings {
 	fov              = 100, // (Display > Field of View: the game's own)
 	movie_contrast   = 100,
 	movie_saturation = 100,
+	game_brightness  = 100,
+	game_contrast    = 100,
+	game_saturation  = 100,
 	aa_fxaa         = true,
 	aa_quality      = 4,
 	aniso           = true,
@@ -248,6 +291,12 @@ load_settings :: proc() {
 			if n_ok && n >= 50 && n <= 150 {settings.movie_contrast = n}
 		case "movie_saturation":
 			if n_ok && n >= 0 && n <= 200 {settings.movie_saturation = n}
+		case "game_brightness":
+			if n_ok && n >= 50 && n <= 150 {settings.game_brightness = n}
+		case "game_contrast":
+			if n_ok && n >= 50 && n <= 150 {settings.game_contrast = n}
+		case "game_saturation":
+			if n_ok && n >= 0 && n <= 200 {settings.game_saturation = n}
 		case "pad_map":
 			pad_map_parse(v)
 		case "key_map":
@@ -274,8 +323,16 @@ load_settings :: proc() {
 			settings.stretch = v == "1"
 		case "fx_full":
 			settings.fx_full = v == "1"
+		case "fx_quarter":
+			settings.fx_quarter = v == "1"
+		case "internal_res":
+			if n_ok && n >= 0 && n <= 8640 {settings.internal_res = n}
 		case "fullscreen":
 			settings.fullscreen = v == "1"
+		case "display":
+			if n_ok && n >= 0 && n <= 5 {settings.display = n}
+		case "mouse_confine":
+			settings.mouse_confine = v == "1"
 		case "hdr":
 			settings.hdr = v == "1"
 		case "hdr_peak":
@@ -309,6 +366,8 @@ load_settings :: proc() {
 			settings.button_icons = v == "1"
 		case "force_buttons":
 			for id, k in FORCE_BUTTON_IDS {if v == id {settings.force_buttons = k}}
+		case "saves_asked":
+			settings.saves_asked = v == "1"
 		case "save_dir":
 			if v != "" {append(&settings.save_dirs, strings.clone(v))}
 		case "cross_target":
@@ -322,7 +381,7 @@ load_settings :: proc() {
 		case "msaa": // (before version 3: MSAA only; Off kept, any other the new default, FXAA 4x)
 			if version < 3 && n_ok && n == 0 {settings.aa_quality = 1}
 		case "aa_method":
-			if version >= 3 {settings.aa_fxaa = v == "fxaa"; settings.aa_fsr = v == "fsr" || v == "fsr4"; settings.aa_fsr4 = v == "fsr4"; settings.aa_dlss = (v == "dlss" || v == "dlss40") && DLSS_PLATFORM; settings.dlss_40 = v == "dlss40"; settings.aa_taa = v == "taa" || settings.aa_fsr || v == "dlss" || v == "dlss40"; if settings.aa_taa {settings.aa_fxaa = true}}
+			if version >= 3 {settings.aa_fxaa = v == "fxaa"; settings.aa_fsr = v == "fsr" || v == "fsr4"; settings.aa_fsr4 = v == "fsr4"; dl := dlss_method_preset(v); settings.aa_dlss = dl != 0 && DLSS_PLATFORM; if dl != 0 {settings.dlss_preset = dl}; settings.aa_taa = v == "taa" || settings.aa_fsr || dl != 0; if settings.aa_taa {settings.aa_fxaa = true}}
 		case "aa_quality":
 			if version >= 3 && n_ok && (n == 1 || n == 2 || n == 4 || n == 8) {settings.aa_quality = n}
 		case "graphics":
@@ -352,6 +411,7 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "movie_files %s\n", settings.movie_bink ? "bink" : "mp4")
 	fmt.sbprintf(&b, "movie_colors %s\n", settings.movie_colors_orig ? "original" : "corrected")
 	fmt.sbprintf(&b, "movie_brightness %d\nmovie_contrast %d\nmovie_saturation %d\n", settings.movie_brightness, settings.movie_contrast, settings.movie_saturation)
+	fmt.sbprintf(&b, "game_brightness %d\ngame_contrast %d\ngame_saturation %d\n", settings.game_brightness, settings.game_contrast, settings.game_saturation)
 	fmt.sbprintf(&b, "vol_music %d\nvol_sfx %d\nvol_voice %d\nmouse_sens %d\n", settings.vol_music, settings.vol_sfx, settings.vol_voice, settings.mouse_sens)
 	fmt.sbprintf(&b, "boost %d\n", settings.boost ? 1 : 0)
 	if t := pad_map_text(settings); t != "" {fmt.sbprintf(&b, "pad_map %s\n", t)}
@@ -370,7 +430,7 @@ settings_text :: proc() -> string {
 		fmt.sbprintf(&b, "resolution %dx%d\n", r.w, r.h)
 	}
 	fmt.sbprintf(&b, "shadow_res %d\n", settings.shadow_res)
-	fmt.sbprintf(&b, "aa_method %s\n", settings.aa_dlss ? (settings.dlss_40 ? "dlss40" : "dlss") : settings.aa_fsr4 ? "fsr4" : settings.aa_fsr ? "fsr" : settings.aa_taa ? "taa" : settings.aa_fxaa ? "fxaa" : "msaa")
+	fmt.sbprintf(&b, "aa_method %s\n", settings.aa_dlss ? dlss_preset_method(settings.dlss_preset) : settings.aa_fsr4 ? "fsr4" : settings.aa_fsr ? "fsr" : settings.aa_taa ? "taa" : settings.aa_fxaa ? "fxaa" : "msaa")
 	fmt.sbprintf(&b, "aa_quality %d\n", settings.aa_quality)
 	fmt.sbprintf(&b, "experimental %d\n", settings.experimental ? 1 : 0)
 	fmt.sbprintf(&b, "lto %d\n", settings.lto ? 1 : 0)
@@ -378,9 +438,13 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "memory_2gb %d\n", settings.memory_2gb ? 1 : 0)
 	fmt.sbprintf(&b, "stretch %d\n", settings.stretch ? 1 : 0)
 	fmt.sbprintf(&b, "fx_full %d\n", settings.fx_full ? 1 : 0)
+	fmt.sbprintf(&b, "fx_quarter %d\n", settings.fx_quarter ? 1 : 0)
+	fmt.sbprintf(&b, "internal_res %d\n", settings.internal_res)
 	fmt.sbprintf(&b, "minimap_circle %d\n", settings.minimap_circle ? 1 : 0)
 	fmt.sbprintf(&b, "hud_adjusted %d\n", settings.hud_adjusted ? 1 : 0)
 	fmt.sbprintf(&b, "fullscreen %d\n", settings.fullscreen ? 1 : 0)
+	fmt.sbprintf(&b, "display %d\n", settings.display)
+	fmt.sbprintf(&b, "mouse_confine %d\n", settings.mouse_confine ? 1 : 0)
 	fmt.sbprintf(&b, "hdr %d\nhdr_peak %d\nhdr_paper %d\n", settings.hdr ? 1 : 0, settings.hdr_peak, settings.hdr_paper)
 	fmt.sbprintf(&b, "fov %d\n", settings.fov)
 	fmt.sbprintf(&b, "aniso %d\n", settings.aniso ? 1 : 0)
@@ -390,6 +454,7 @@ settings_text :: proc() -> string {
 	if settings.gpu != "" {fmt.sbprintf(&b, "gpu %s\n", settings.gpu)}
 	if settings.translation != "" {fmt.sbprintf(&b, "translation %s\n", settings.translation)}
 	for d in settings.save_dirs {fmt.sbprintf(&b, "save_dir %s\n", d)}
+	if settings.saves_asked {fmt.sbprintf(&b, "saves_asked 1\n")}
 	fmt.sbprintf(&b, "hd %d\n", settings.hd_on ? 1 : 0)
 	fmt.sbprintf(&b, "megapatch %d\n", settings.megapatch ? 1 : 0)
 	fmt.sbprintf(&b, "rando %s\n", rando_text(settings))
@@ -453,3 +518,47 @@ app_wine :: proc() -> string {
 	w := pjoin({filepath.dir(d), "Resources", "wine", "bin", "wine"}, context.temp_allocator)
 	return file_exists(w) ? w : ""
 }
+
+// DLSS presets (2026-12-09, from a player's patch): settings.txt's aa_method dlssj / dlssk / dlssl / dlssm (before: "dlss" = M,
+// "dlss40" = K -- still read); 0: not DLSS
+dlss_method_preset :: proc(v: string) -> u8 {
+	switch v {
+	case "dlssj": return 'J'
+	case "dlssk", "dlss40": return 'K'
+	case "dlssl": return 'L'
+	case "dlssm", "dlss": return 'M'
+	}
+	return 0
+}
+dlss_preset_method :: proc(p: u8) -> string {
+	switch p {
+	case 'J': return "dlssj"
+	case 'K': return "dlssk"
+	case 'L': return "dlssl"
+	}
+	return "dlssm"
+}
+// the .cfg's preset line, for both writers (alba.odin, build_game.odin): always the letter (a game-menu-written .cfg
+// keeps it -- options.odin cfg_import only changes it when the key is there)
+dlss_preset_cfg :: proc(s: Settings) -> string {
+	if !s.aa_dlss {return ""}
+	p := s.dlss_preset
+	if p != 'J' && p != 'K' && p != 'L' {p = 'M'}
+	return fmt.tprintf("XRC_DLSS_PRESET=%c\n", rune(p))
+}
+// Internal Resolution: only with DLSS or FSR (the Anti-alias Method), only below the Output Resolution's height
+upscaler_chosen :: proc(s: Settings) -> bool {
+	return (s.aa_dlss && DLSS_PLATFORM) || (s.aa_fsr && (ODIN_OS == .Windows || ODIN_OS == .Linux))
+}
+internal_res_height :: proc(s: Settings) -> int {
+	rr := RESOLUTIONS
+	out := rr[clamp(s.resolution, 0, len(rr) - 1)]
+	if !upscaler_chosen(s) || s.internal_res <= 0 || s.internal_res >= out.h {return 0}
+	return s.internal_res
+}
+internal_res_cfg :: proc(s: Settings) -> string {
+	h := internal_res_height(s)
+	return h > 0 ? fmt.tprintf("XRC_INTERNAL_RES=%d\n", h) : ""
+}
+// the dropdown's heights: the usual steps up to the tallest of RESOLUTIONS
+INTERNAL_HEIGHTS :: [?]int{360, 480, 540, 720, 900, 1080, 1200, 1440, 1620, 1800, 2160, 2400, 3240, 4320}

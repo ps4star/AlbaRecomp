@@ -16,6 +16,7 @@ import "core:os"
 import "core:path/filepath"
 import "core:slice"
 import "core:strings"
+import "core:sync"
 import "core:time"
 
 // the zones its install does (HD2Setup's COPYZONE list, FFXIII-2 HD.bat's MODZONE list: the same 15)
@@ -81,6 +82,73 @@ hd2_move_files :: proc(h: ^Hd, dir, dst: string) -> bool {
 	return true
 }
 
+// how long one run of each tool may take (a stuck one stopped: 2026-12-04, FF XIII HD Models looped for 30 minutes on a
+// model), and how long one that prints as it goes may print nothing
+HD2_CRYPT_TIME :: 2 * time.Minute // (ffxiiicrypt: a second)
+HD2_ARC_TIME :: 45 * time.Minute // (ff13tool -x / -c of white_img: minutes -- it prints a line for each file)
+HD2_ARC_IDLE :: 5 * time.Minute
+HD2_TEX_TIME :: 10 * time.Minute // (FFXIII2_HDProject, one model or block: seconds)
+HD2_INJECT_TIME :: 5 * time.Minute // (ff13tool -i: one file)
+HD2_MIN_FREE :: u64(3e9) // (free space below this while it runs: stopped before a tool fills the disk)
+
+// a path in work (as the tools are given it, with \) on this computer
+@(private = "file")
+hd2_local :: proc(h: ^Hd, dir, rel: string) -> string {
+	r, _ := strings.replace_all(rel, "\\", "/", context.temp_allocator)
+	return pjoin({dir != "" ? dir : h.work, r}, context.temp_allocator)
+}
+// ffxiiicrypt -d / -e, in place: its exit code is -2 whatever happens (the 12-04 import's log), so its message and the
+// file itself say whether it did it (filelist_decrypted: hdcheck.odin)
+@(private = "file")
+hd2_crypt :: proc(h: ^Hd, file: string, decrypt: bool, dir := "") -> bool {
+	out := strings.builder_make(context.temp_allocator)
+	hd_tool(h, "ffxiiicrypt.exe", {decrypt ? "-d" : "-e", file, "filelist"}, dir, &out, timeout = HD2_CRYPT_TIME)
+	if h.failed {return false}
+	said := strings.contains(strings.to_string(out), decrypt ? "Finished decrypting" : "Finished encrypting")
+	dec, ok := filelist_decrypted(hd2_local(h, dir, file))
+	if said && ok && dec == decrypt {return true}
+	hlog(h, "!! ffxiiicrypt %s %s: %s", decrypt ? "-d" : "-e", file, !ok ? "no filelist there" : !said ? "it did not say it finished" : decrypt ? "still encrypted" : "still not encrypted")
+	return false
+}
+// ff13tool (its exit code is 1 whatever happens): done when it read the filelist and said no "Error:"
+@(private = "file")
+hd2_ff13tool :: proc(h: ^Hd, args: []string, dir := "", capture: ^strings.Builder = nil, timeout := HD_TOOL_TIMEOUT, idle: time.Duration = 0) -> bool {
+	out := strings.builder_make(context.temp_allocator)
+	code, _ := hd_tool(h, "ff13tool.exe", args, dir, &out, timeout, idle)
+	if capture != nil {strings.write_string(capture, strings.to_string(out))}
+	if h.failed || code == -1 {return false}
+	text := strings.to_string(out)
+	if !strings.contains(text, "File list processed") {return false}
+	for line in strings.split_lines_iterator(&text) {
+		if strings.has_prefix(strings.trim_space(line), "Error") {return false}
+	}
+	return true
+}
+// the files directly in dir deleted (a stopped or failed tool's half-written ones: never put into an archive)
+@(private = "file")
+hd2_clear_here :: proc(dir: string) {
+	list, err := os.read_all_directory_by_path(dir, context.temp_allocator)
+	if err != nil {return}
+	for e in list {if e.type != .Directory {_ = os.remove(e.fullpath)}}
+}
+// the new folder put in final's place -- the earlier one renamed aside first and put back if that fails, so a failure
+// never leaves no HD folder at all -- then the earlier one (and old, an HD folder elsewhere) deleted
+hd_swap_in :: proc(t: ^Task, fresh, final, old: string) -> bool {
+	aside := strings.concatenate({final, "_old"}, context.temp_allocator)
+	_ = os.remove_all(aside)
+	had := dir_exists(final)
+	if had && os.rename(final, aside) != nil {logf(t, "Cannot move %s aside (is a program using it? close the game and Explorer windows there).", final); return false}
+	if os.rename(fresh, final) != nil {
+		logf(t, "Cannot move the new files to %s.", final)
+		if had {_ = os.rename(aside, final)}
+		return false
+	}
+	_ = os.remove_all(aside)
+	if dir_exists(aside) {logf(t, "Could not delete %s: delete it by hand.", aside)}
+	if old != "" && old != final {_ = os.remove_all(old)}
+	return true
+}
+
 hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_Entry) {
 	h := Hd {
 		t     = t,
@@ -88,6 +156,8 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 	}
 	game := settings.game_dir
 	if game == "" || !dir_exists(pjoin({game, "alba_data"}, context.temp_allocator)) {log_line(t, "Choose the FINAL FANTASY XIII-2 folder first (Home)."); t.failed = true; return}
+	if sync.atomic_load(&game_running) {log_line(t, "Close the game first: the import replaces the HD files it reads."); t.failed = true; return}
+	defer hd_status_bump()
 	if hd_discarded() {log_line(t, "The game's original archives were discarded (Discard Old Assets): an import needs them. Have Steam restore them (Properties > Installed Files > Verify integrity of game files), then Import again."); t.failed = true; return}
 	gsys := pjoin({game, "alba_data", "sys"}, context.temp_allocator)
 	gzone := pjoin({game, "alba_data", "zone"}, context.temp_allocator)
@@ -200,7 +270,7 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 	{
 		set_status(t, 0.15, "Checking that the mod's tools run%s", ODIN_OS == .Windows ? "" : " (Wine)")
 		out := strings.builder_make(context.temp_allocator)
-		_, started := hd_tool(&h, "ff13tool.exe", {}, capture = &out)
+		_, started := hd_tool(&h, "ff13tool.exe", {}, capture = &out, timeout = HD_PROBE_TIMEOUT)
 		if !started || !strings.contains(strings.to_lower(strings.to_string(out), context.temp_allocator), "ff13") {
 			log_line(t, "The mod's ff13tool.exe does not run here.")
 			when ODIN_OS != .Windows {log_line(t, "Wine needs its 32-bit support for it (see the Home tab's Wine line).")}
@@ -218,10 +288,18 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 	// ---- 2. HD2Setup: white_img decrypted and unpacked; the models and the zones' filelists copied out of it
 	set_status(t, 0.15, "Copying the game's white_img%s", r)
 	if !copy_into(&h, pjoin({gsys, fl}, context.temp_allocator), pjoin({h.work, fl}, context.temp_allocator)) || !copy_into(&h, pjoin({gsys, img}, context.temp_allocator), pjoin({h.work, img}, context.temp_allocator)) {t.failed = true; return}
-	hd_tool(&h, "ffxiiicrypt.exe", {"-d", fl, "filelist"})
-	set_status(t, 0.18, "Unpacking white_img%s", r)
-	hd_tool(&h, "ff13tool.exe", {"-x", fl, img, "-ff132"})
-	if h.failed || cancelled(t) {t.failed = true; return}
+	errors := 0
+	if !hd2_crypt(&h, fl, true) {
+		if !h.failed {logf(t, "ffxiiicrypt could not decrypt the game's %s (see the import log).", fl); logf(t, "Log: %s", logp)}
+		t.failed = true
+		return
+	}
+	set_status(t, 0.18, "Unpacking white_img%s (a few minutes)", r)
+	if !hd2_ff13tool(&h, {"-x", fl, img, "-ff132"}, timeout = HD2_ARC_TIME, idle = HD2_ARC_IDLE) || !dir_exists(unp) {
+		if !h.failed {logf(t, "ff13tool could not unpack white_img%s (see the import log).", r); logf(t, "Log: %s", logp)}
+		t.failed = true
+		return
+	}
 	_ = os.remove(pjoin({h.work, img}, context.temp_allocator)) // (the unpacked folder is what step 4 packs)
 	for s in HD2_SIZES {
 		if hd2_size(pjoin({unp, s[0]}, context.temp_allocator)) != i64(parse_int_or(s[1], -2)) {
@@ -244,16 +322,24 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 	// (each zone: its archive copied, its filelist decrypted, unpacked; its bg/ models kept -- COPYZONE)
 	for z, i in HD2_ZONES {
 		if cancelled(t) {return}
+		if free, fok := disk_free(h.work); fok && free < HD2_MIN_FREE {logf(t, "The disk of %s is almost full (%.1f GB free): stopped. Free some space and Import again.", h.work, f64(free) / 1e9); t.failed = true; return}
 		set_status(t, 0.25 + 0.15 * f32(i) / f32(len(HD2_ZONES)), "Unpacking zone %s", z)
 		zimg := fmt.tprintf("white_%s%s_img.win32.bin", z, r)
 		zorig := fmt.tprintf("white_%s%s_img_orig.win32.bin", z, r)
 		zfl := fmt.tprintf("filelist_%s%s.win32.bin", z, r)
 		if !file_exists(pjoin({gzone, zimg}, context.temp_allocator)) || !file_exists(pjoin({zone, fmt.tprintf("filelist_%s%s_orig.win32.bin", z, r)}, context.temp_allocator)) {hlog(&h, "zone %s: not in the game", z); continue}
 		if !copy_into(&h, pjoin({gzone, zimg}, context.temp_allocator), pjoin({zone, zorig}, context.temp_allocator)) || !copy_into(&h, pjoin({zone, fmt.tprintf("filelist_%s%s_orig.win32.bin", z, r)}, context.temp_allocator), pjoin({zone, zfl}, context.temp_allocator)) {t.failed = true; return}
-		hd_tool(&h, "ffxiiicrypt.exe", {"-d", zfl, "filelist"}, zone)
-		hd_tool(&h, "ff13tool.exe", {"-x", zfl, zorig, "-ff132"}, zone)
-		if h.failed {t.failed = true; return}
 		x := pjoin({zone, fmt.tprintf("white_%s%s_img_orig", z, r)}, context.temp_allocator)
+		if !hd2_crypt(&h, zfl, true, zone) || !hd2_ff13tool(&h, {"-x", zfl, zorig, "-ff132"}, zone, timeout = HD2_ARC_TIME, idle = HD2_ARC_IDLE) || !dir_exists(pjoin({x, "bg"}, context.temp_allocator)) {
+			if h.failed {t.failed = true; return}
+			// (that zone left as the game's: the rest goes on)
+			logf(t, "Zone %s could not be unpacked (see the import log): it keeps the game's textures.", z)
+			errors += 1
+			_ = os.remove_all(x)
+			_ = os.remove(pjoin({zone, zfl}, context.temp_allocator))
+			_ = os.remove(pjoin({zone, zorig}, context.temp_allocator))
+			continue
+		}
 		if !copy_tree(&h, pjoin({x, "bg"}, context.temp_allocator), pjoin({zone, z, "orig", "bg"}, context.temp_allocator), {".trb", ".imgb"}) {t.failed = true; return}
 		_ = os.remove_all(x)
 		_ = os.remove(pjoin({zone, zfl}, context.temp_allocator))
@@ -263,7 +349,6 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 
 	// ---- 3. the texture categories (MODTYPE): each model's textures, the changed ones into the unpacked white_img
 	textures := 0
-	errors := 0
 	{
 		all := make([dynamic]string, context.temp_allocator)
 		for c in HD2_TYPES {hd2_find(pjoin({orig, "chr", c}, context.temp_allocator), ".imgb", &all)}
@@ -278,9 +363,14 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 				if hd2_size(p) <= 0 {continue}
 				part := hd2_partial(orig, p)
 				name := strings.trim_suffix(filepath.base(p), filepath.ext(p))
-				code, _ := hd_tool(&h, "FFXIII2_HDProject.exe", {"/s", name, fmt.tprintf("models\\orig\\%s", part), fmt.tprintf("models\\mod\\%s", part), fmt.tprintf("%s\\", c)})
+				code, _ := hd_tool(&h, "FFXIII2_HDProject.exe", {"/s", name, fmt.tprintf("models\\orig\\%s", part), fmt.tprintf("models\\mod\\%s", part), fmt.tprintf("%s\\", c)}, timeout = HD2_TEX_TIME)
 				if h.failed {t.failed = true; return}
-				if code < 0 {errors += 1}
+				if code < 0 || code > 1000 { 	// (failed, crashed or stopped: what it wrote so far is not put in)
+					errors += 1
+					rel, _ := strings.replace_all(part, "\\", "/", context.temp_allocator)
+					hd2_clear_here(pjoin({mod, rel}, context.temp_allocator))
+					continue
+				}
 				if code > 0 {
 					textures += code
 					rel, _ := strings.replace_all(part, "\\", "/", context.temp_allocator)
@@ -304,16 +394,18 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 			// process, 2026-12-04 -- so 5 minutes at most: that model is left as the game's, as an error)
 			code, _ := hd_tool(&h, "FF XIII HD Models.exe", {"-s", fmt.tprintf("data\\%s.txt", code_s)}, timeout = 5 * time.Minute)
 			if h.failed {t.failed = true; return}
-			if code != 0 {errors += 1; hlog(&h, "Error %d with model %s", code, code_s); continue}
+			if code != 0 {errors += 1; hlog(&h, "Error %d with model %s", code, code_s); hd2_clear_here(pjoin({mod, "chr", li[0], code_s, "bin"}, context.temp_allocator)); continue}
 			if !hd2_move_files(&h, pjoin({mod, "chr", li[0], code_s, "bin"}, context.temp_allocator), pjoin({unp, "chr", li[0], code_s, "bin"}, context.temp_allocator)) {t.failed = true; return}
 			models += 1
 		}
 	}
 	// ---- 4. white_img packed again (ff13tool -c -ff132), its filelist kept decrypted here for the zones' injections
-	set_status(t, 0.65, "Packing white_img%s again", r)
+	set_status(t, 0.65, "Packing white_img%s again (a few minutes)", r)
 	osys := pjoin({h.out, "sys"}, context.temp_allocator)
-	hd_tool(&h, "ff13tool.exe", {"-c", "-ff132", fl, fmt.tprintf("white_img%s", r)})
-	if h.failed || hd2_size(pjoin({h.work, img}, context.temp_allocator)) <= 0 {log_line(t, "ff13tool could not pack white_img again (see the import log)."); logf(t, "Log: %s", logp); t.failed = true; return}
+	packed := hd2_ff13tool(&h, {"-c", "-ff132", fl, fmt.tprintf("white_img%s", r)}, timeout = HD2_ARC_TIME, idle = HD2_ARC_IDLE)
+	if h.failed && cancelled(t) {t.failed = true; return}
+	// (its size: at least the game's -- the HD textures are bigger, never smaller)
+	if !packed || hd2_size(pjoin({h.work, img}, context.temp_allocator)) < hd2_size(pjoin({gsys, img}, context.temp_allocator)) {log_line(t, "ff13tool could not pack white_img again (see the import log)."); logf(t, "Log: %s", logp); t.failed = true; return}
 	if !move_into(&h, pjoin({h.work, img}, context.temp_allocator), pjoin({osys, img}, context.temp_allocator)) {t.failed = true; return}
 	_ = os.remove_all(unp)
 	clear_files(mod)
@@ -327,50 +419,78 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 		zimg := fmt.tprintf("white_%s%s_img.win32.bin", z, r)
 		zfl := fmt.tprintf("filelist_%s%s.win32.bin", z, r)
 		if !dir_exists(pjoin({zone, z, "orig"}, context.temp_allocator)) {continue}
-		set_status(t, 0.7 + 0.27 * f32(i) / f32(len(HD2_ZONES)), "Zone %s: copying its archive", z)
+		if free, fok := disk_free(h.work); fok && free < HD2_MIN_FREE {logf(t, "The disk of %s is almost full (%.1f GB free): stopped. Free some space and Import again.", h.work, f64(free) / 1e9); t.failed = true; return}
+		set_status(t, 0.7 + 0.25 * f32(i) / f32(len(HD2_ZONES)), "Zone %s: copying its archive", z)
 		if !copy_into(&h, pjoin({zone, fmt.tprintf("filelist_%s%s_orig.win32.bin", z, r)}, context.temp_allocator), pjoin({zone, zfl}, context.temp_allocator)) || !copy_into(&h, pjoin({gzone, zimg}, context.temp_allocator), pjoin({zone, zimg}, context.temp_allocator)) {t.failed = true; return}
-		hd_tool(&h, "ffxiiicrypt.exe", {"-d", fmt.tprintf("zone\\%s", zfl), "filelist"})
-		zo := pjoin({zone, z, "orig"}, context.temp_allocator)
+		zone_drop :: proc(h: ^Hd, zone, zimg, zfl, zm: string) {
+			_ = os.remove(pjoin({zone, zimg}, context.temp_allocator))
+			_ = os.remove(pjoin({zone, zfl}, context.temp_allocator))
+			clear_files(zm)
+		}
 		zm := pjoin({zone, z, "mod"}, context.temp_allocator)
+		if !hd2_crypt(&h, fmt.tprintf("zone\\%s", zfl), true) {
+			if h.failed {t.failed = true; return}
+			logf(t, "Zone %s: its filelist could not be decrypted (see the import log): it keeps the game's textures.", z)
+			errors += 1
+			zone_drop(&h, zone, zimg, zfl, zm)
+			continue
+		}
+		zo := pjoin({zone, z, "orig"}, context.temp_allocator)
 		list := make([dynamic]string, context.temp_allocator)
 		hd2_find(zo, ".imgb", &list)
 		count := 0
+		zone_bad := false // (an injection that failed: the archive may be half-written -- the zone stays the game's)
 		for p, k in list {
 			if cancelled(t) {return}
-			if k % 5 == 0 {set_status(t, 0.7 + 0.27 * (f32(i) + f32(k) / f32(max(1, len(list)))) / f32(len(HD2_ZONES)), "Zone %s: %d of %d blocks", z, k + 1, len(list))}
+			if k % 5 == 0 {set_status(t, 0.7 + 0.25 * (f32(i) + f32(k) / f32(max(1, len(list)))) / f32(len(HD2_ZONES)), "Zone %s: %d of %d blocks", z, k + 1, len(list))}
 			name := strings.trim_suffix(filepath.base(p), filepath.ext(p))
 			if hd2_size(p) <= 0 || !file_exists(pjoin({filepath.dir(p), fmt.tprintf("%s.trb", name)}, context.temp_allocator)) {continue}
 			part := hd2_partial(zo, p)
-			code, _ := hd_tool(&h, "FFXIII2_HDProject.exe", {name, fmt.tprintf("zone\\%s\\orig\\%s", z, part), fmt.tprintf("zone\\%s\\mod\\%s", z, part), fmt.tprintf("%s\\", z), "/s"})
+			code, _ := hd_tool(&h, "FFXIII2_HDProject.exe", {name, fmt.tprintf("zone\\%s\\orig\\%s", z, part), fmt.tprintf("zone\\%s\\mod\\%s", z, part), fmt.tprintf("%s\\", z), "/s"}, timeout = HD2_TEX_TIME)
 			if h.failed {t.failed = true; return}
-			if code < 0 {errors += 1; continue}
+			if code < 0 || code > 1000 {errors += 1; continue} // (its half-written files are not injected: only name's, and only when it succeeded)
 			if code == 0 {continue}
-			count += code
 			for x in ([]string{".trb", ".imgb"}) {
 				out := strings.builder_make(context.temp_allocator)
-				hd_tool(&h, "ff13tool.exe", {"-i", "-ff132", fmt.tprintf("..\\..\\%s", zfl), fmt.tprintf("..\\..\\%s", zimg), fmt.tprintf("%s%s%s", part, name, x)}, zm, &out)
+				ok := hd2_ff13tool(&h, {"-i", "-ff132", fmt.tprintf("..\\..\\%s", zfl), fmt.tprintf("..\\..\\%s", zimg), fmt.tprintf("%s%s%s", part, name, x)}, zm, &out, timeout = HD2_INJECT_TIME)
 				if h.failed {t.failed = true; return}
-				if !hd2_injected(strings.to_string(out)) {errors += 1; hlog(&h, "Error loading %s%s%s", part, name, x)}
+				if !ok || !hd2_injected(strings.to_string(out)) {errors += 1; zone_bad = true; hlog(&h, "Error loading %s%s%s", part, name, x); break}
 			}
+			if zone_bad {break}
+			count += code
+		}
+		hlog(&h, "%s textures updated: %d%s", z, count, zone_bad ? " (an injection failed: the zone is left as the game's)" : "")
+		if zone_bad {
+			logf(t, "Zone %s: ff13tool could not put a block in (see the import log): it keeps the game's textures.", z)
+			zone_drop(&h, zone, zimg, zfl, zm)
+			continue
 		}
 		textures += count
-		hlog(&h, "%s textures updated: %d", z, count)
 		if count > 0 {
-			hd_tool(&h, "ffxiiicrypt.exe", {"-e", fmt.tprintf("zone\\%s", zfl), "filelist"})
+			if !hd2_crypt(&h, fmt.tprintf("zone\\%s", zfl), false) {
+				if h.failed {t.failed = true; return}
+				logf(t, "Zone %s: its filelist could not be encrypted again (see the import log): it keeps the game's textures.", z)
+				textures -= count
+				errors += 1
+				zone_drop(&h, zone, zimg, zfl, zm)
+				continue
+			}
 			if !move_into(&h, pjoin({zone, zimg}, context.temp_allocator), pjoin({h.out, "zone", zimg}, context.temp_allocator)) {t.failed = true; return}
 			out := strings.builder_make(context.temp_allocator)
-			hd_tool(&h, "ff13tool.exe", {"-i", "-ff132", fl, oimg, fmt.tprintf("zone\\%s", zfl)}, capture = &out)
+			ok := hd2_ff13tool(&h, {"-i", "-ff132", fl, oimg, fmt.tprintf("zone\\%s", zfl)}, capture = &out, timeout = HD2_INJECT_TIME)
 			if h.failed {t.failed = true; return}
-			if !hd2_injected(strings.to_string(out)) {logf(t, "Could not put zone %s's filelist into white_img (see the import log).", z); logf(t, "Log: %s", logp); t.failed = true; return}
+			if !ok || !hd2_injected(strings.to_string(out)) {logf(t, "Could not put zone %s's filelist into white_img (see the import log).", z); logf(t, "Log: %s", logp); t.failed = true; return}
 			zones_done += 1
 		}
-		_ = os.remove(pjoin({zone, zimg}, context.temp_allocator))
-		_ = os.remove(pjoin({zone, zfl}, context.temp_allocator))
-		clear_files(zm)
+		zone_drop(&h, zone, zimg, zfl, zm)
 	}
 	// (white_img's filelist encrypted again, as the game reads it)
-	hd_tool(&h, "ffxiiicrypt.exe", {"-e", fl, "filelist"})
-	if h.failed || !move_into(&h, pjoin({h.work, fl}, context.temp_allocator), pjoin({osys, fl}, context.temp_allocator)) {t.failed = true; return}
+	if !hd2_crypt(&h, fl, false) {
+		if !h.failed {logf(t, "ffxiiicrypt could not encrypt %s again (see the import log).", fl); logf(t, "Log: %s", logp)}
+		t.failed = true
+		return
+	}
+	if !move_into(&h, pjoin({h.work, fl}, context.temp_allocator), pjoin({osys, fl}, context.temp_allocator)) {t.failed = true; return}
 	if textures == 0 && models == 0 {log_line(t, "No texture could be put in (see the import log): nothing was changed."); logf(t, "Log: %s", logp); t.failed = true; return}
 
 	// ---- done: the new folder in place of an earlier import's (the GUI mod's textures carried over), the switch On
@@ -393,26 +513,39 @@ hd2_import_task :: proc(t: ^Task, zip_path: string, f: ^os.File, entries: []Zip_
 			if kept > 0 {regions = r == "u" ? "u c" : "c u"; hlog(&h, "kept the earlier import's %d archives for the %s voices", kept, o == "c" ? "Japanese" : "English")}
 		}
 	}
-	marker := fmt.tprintf("# FF XIII-2 HD, imported by AlbaRecomp's launcher (Features & Mods > HD Textures)\nzip=%s\nzip_path=%s\nregion=%s\nzones=%d\nmodels=%d\ntextures=%d\nerrors=%d\n", filepath.base(zip_path), zip_path, regions, zones_done, models, textures, errors)
+	// ---- the check: each new archive against the game's own (another file: its size, else its bytes; filelists encrypted);
+	// one the same as the game's is dropped (a zone) or fails the import (white_img); the manifest the launcher and the
+	// game check (hdcheck.odin, hle_kernel32_io.c)
+	log_line(t, "Checking the new archives against the game's own:")
+	files, fatal, _ := hd_check_archives(t, h.out, true, 0.95, 0.98)
+	if cancelled(t) {return}
+	if fatal != "" {logf(t, "The new archives cannot be used (%s): nothing was changed. See %s.", fatal, logp); t.failed = true; return}
+	if len(files) == 0 {logf(t, "No new archive differs from the game's: nothing was changed. See %s.", logp); t.failed = true; return}
+	if os.write_entire_file(pjoin({h.out, HD_FILES}, context.temp_allocator), transmute([]u8)hd_files_text(files[:])) != nil {logf(t, "Cannot write in %s.", h.out); t.failed = true; return}
+	set_status(t, 0.99, "Finishing")
+	marker := fmt.tprintf("# FF XIII-2 HD, imported by AlbaRecomp's launcher (Features & Mods > HD Textures)\nzip=%s\nzip_path=%s\nregion=%s\nzones=%d\nmodels=%d\ntextures=%d\nerrors=%d\nstopped=%d\n", filepath.base(zip_path), zip_path, regions, zones_done, models, textures, errors, h.stopped)
 	if os.write_entire_file(pjoin({h.out, HD_MARKER}, context.temp_allocator), transmute([]u8)marker) != nil {logf(t, "Cannot write %s.", h.out); t.failed = true; return}
-	if old := hd_dir(); old != "" {
-		if dir_exists(pjoin({old, "hd_textures"}, context.temp_allocator)) {
-			if os.rename(pjoin({old, "hd_textures"}, context.temp_allocator), pjoin({h.out, "hd_textures"}, context.temp_allocator)) == nil {
-				_ = os.rename(pjoin({old, HD_GUI_MARKER}, context.temp_allocator), pjoin({h.out, HD_GUI_MARKER}, context.temp_allocator))
-			} else {log_line(t, "Could not keep the 4K GUI textures: import that mod's ZIP again.")}
-		}
-		_ = os.remove_all(old)
+	old := hd_dir()
+	if old != "" && dir_exists(pjoin({old, "hd_textures"}, context.temp_allocator)) { 	// (the 4K GUI textures carried over: moved, put back if the swap fails)
+		if os.rename(pjoin({old, "hd_textures"}, context.temp_allocator), pjoin({h.out, "hd_textures"}, context.temp_allocator)) == nil {
+			_ = os.rename(pjoin({old, HD_GUI_MARKER}, context.temp_allocator), pjoin({h.out, HD_GUI_MARKER}, context.temp_allocator))
+		} else {log_line(t, "Could not keep the 4K GUI textures: import that mod's ZIP again.")}
 	}
-	_ = os.remove_all(final)
-	if os.rename(h.out, final) != nil {logf(t, "Cannot move the new archives to %s.", final); t.failed = true; return}
+	if !hd_swap_in(t, h.out, final, old) {
+		if old != "" && dir_exists(pjoin({h.out, "hd_textures"}, context.temp_allocator)) {
+			_ = os.rename(pjoin({h.out, "hd_textures"}, context.temp_allocator), pjoin({old, "hd_textures"}, context.temp_allocator))
+			_ = os.rename(pjoin({h.out, HD_GUI_MARKER}, context.temp_allocator), pjoin({old, HD_GUI_MARKER}, context.temp_allocator))
+		}
+		t.failed = true
+		return
+	}
 	finished = true
 	settings.hd_on = true
 	save_settings()
-	gdir := game_out_dir()
-	if file_exists(pjoin({gdir, GAME_NAME + ".cfg"}, context.temp_allocator)) {_ = write_cfg(gdir)}
+	hd_import_done(t)
 	logf(t, "FF XIII-2 HD imported: %d textures, %d models and %d zones, in %s. HD Textures is On.", textures, models, zones_done, final)
-	if errors > 0 {logf(t, "%d of the mod's steps reported an error (as its own install can): see %s.", errors, logp)}
-	set_status(t, 1, "Imported")
+	if errors > 0 {logf(t, "%d of the mod's steps reported an error (as its own install can; %d of them stuck and stopped): see %s.", errors, h.stopped, logp)}
+	set_status(t, 1, "Imported and checked")
 }
 
 @(private = "file")

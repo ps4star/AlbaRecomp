@@ -86,6 +86,12 @@ hd_info :: proc(key: string, gui := false) -> string {
 // the .cfg's line: the switch On and a folder there
 hd_cfg_line :: proc(b: ^strings.Builder) {
 	if !settings.hd_on && !hd_discarded() {return} // (after Discard Old Assets the game has only the HD copies: always On)
+	when ALBA { 	// (the archives' folder and the GUI textures', each this launcher's or the .cfg's -- hdcheck.odin hd_game_dirs)
+		d, gui := hd_cfg_want()
+		if d != "" {fmt.sbprintf(b, "XRC_HD_DIR=%s\n", d)}
+		if gui != "" {fmt.sbprintf(b, "XRC_HD_GUI_DIR=%s\n", gui)}
+		return
+	}
 	if d := hd_dir(); d != "" {fmt.sbprintf(b, "XRC_HD_DIR=%s\n", d)}
 }
 
@@ -398,6 +404,7 @@ Hd :: struct {
 	log:    ^os.File,
 	failed: bool,
 	tools:  string, // (the tools folder in work: "" SupportFiles -- the XIII-2 HD ZIP spells it supportfiles)
+	stopped: int, // runs stopped for their time (stuck): each one an error, the step's result not used
 }
 
 // a path for the tools' command line: as given (relative, with \), or an absolute one as the tools see it
@@ -418,7 +425,10 @@ hlog :: proc(h: ^Hd, f: string, args: ..any) {
 // one of the mod's tools (SupportFiles/<exe>), run in dir (the work folder or one inside it); its exit code as the
 // batch files' %ERRORLEVEL% sees it (signed)
 // (hd2.odin too)
-hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "", capture: ^strings.Builder = nil, timeout := HD_TOOL_TIMEOUT) -> (code: int, ok: bool) {
+// timeout: the longest one run may take; idle: stopped when it prints nothing that long (Windows: Wine's output goes
+// through a file); either way it counts in h.stopped and its exit code is -1. A run that goes on for more than a minute
+// says so in the log every minute (a slow step is not a frozen launcher). Cancel: h.failed.
+hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "", capture: ^strings.Builder = nil, timeout := HD_TOOL_TIMEOUT, idle: time.Duration = 0) -> (code: int, ok: bool) {
 	prog := pjoin({h.work, h.tools != "" ? h.tools : "SupportFiles", exe}, context.temp_allocator)
 	cmd := make([dynamic]string, context.temp_allocator)
 	when ODIN_OS == .Windows {
@@ -432,15 +442,19 @@ hd_tool :: proc(h: ^Hd, exe: string, args: []string, dir: string = "", capture: 
 	}
 	out := strings.builder_make(context.temp_allocator)
 	c: int
-	started: bool
+	started, stopped: bool
+	t0 := time.tick_now()
 	when ODIN_OS == .Windows {
-		c, started = run(h.t, cmd[:], dir = dir != "" ? dir : h.work, mode = .Quiet, capture = &out, timeout = timeout)
+		c, started = run(h.t, cmd[:], dir = dir != "" ? dir : h.work, mode = .Quiet, capture = &out, timeout = timeout, idle = idle, note = time.Minute, timed_out = &stopped)
 	} else { 	// (through a file, not a pipe: Wine's background processes would hold a pipe open -- run_to_file)
 		c, started = run_to_file(h.t, cmd[:], dir != "" ? dir : h.work, pjoin({h.work, ".tool_output.txt"}, context.temp_allocator), &out, timeout = timeout)
+		stopped = started && c == -1 && timeout > 0 && time.tick_since(t0) >= timeout && !cancelled(h.t)
 	}
 	code = int(i32(u32(c & 0xffffffff)))
-	hlog(h, "> %s %s  [%s]\n%s(exit %d)", exe, strings.join(args, " ", context.temp_allocator), dir != "" ? dir : h.work, strings.to_string(out), code)
+	if stopped {code = -1; h.stopped += 1}
+	hlog(h, "> %s %s  [%s]\n%s(exit %d, %.1f s%s)", exe, strings.join(args, " ", context.temp_allocator), dir != "" ? dir : h.work, strings.to_string(out), code, time.duration_seconds(time.tick_since(t0)), stopped ? ", STOPPED: took too long" : "")
 	if !started {logf(h.t, "Cannot run %s.", exe); h.failed = true}
+	if cancelled(h.t) {h.failed = true}
 	if capture != nil {strings.write_string(capture, strings.to_string(out))}
 	return code, started
 }
@@ -931,6 +945,7 @@ hd_old_assets :: proc(allocator := context.temp_allocator) -> (list: [dynamic]Hd
 confirm_hd_discard: bool
 
 hd_discard_task :: proc(t: ^Task) {
+	when ALBA {defer hd_status_bump()}
 	d := hd_dir()
 	if d == "" || hd_discarded() {log_line(t, "There is no finished HD Textures import."); t.failed = true; return}
 	list, total := hd_old_assets()
@@ -1064,6 +1079,10 @@ hd_gui_import :: proc(t: ^Task, path: string, f: ^os.File, files: []Gui_File, is
 		t.failed = true
 		return
 	}
+	when ALBA {
+		if sync.atomic_load(&game_running) {log_line(t, "Close the game first: the import replaces the HD files it reads."); t.failed = true; return}
+		defer hd_status_bump()
+	}
 	set_status(t, 0, "Checking %s", filepath.base(path))
 	// (the hd_textures/ folder: at the top, or inside one folder of the archive)
 	prefix := ""
@@ -1129,19 +1148,31 @@ hd_gui_import :: proc(t: ^Task, path: string, f: ^os.File, files: []Gui_File, is
 	}
 	set_status(t, 1, "Unpacked %d files (%.1f GB)", len(todo), f64(total) / 1e9)
 	if skipped > 0 {logf(t, "%d of the %d files were already unpacked (an earlier import's): kept.", skipped, len(todo))}
-	// (in place of an earlier import's)
 	final := pjoin({dest, "hd_textures"}, context.temp_allocator)
-	_ = os.remove_all(final)
-	if os.rename(tmp, final) != nil {logf(t, "Cannot move the textures to %s.", final); t.failed = true; return}
+	hashes := len(todo)
+	when ALBA { 	// (the check: its hash_database.txt read as the game reads it, every texture it names there -- hdcheck.odin)
+		set_status(t, 1, "Checking the textures against hash_database.txt")
+		h, missing, hok := hd_gui_check(tmp)
+		if !hok || h == 0 {logf(t, "%s's hash_database.txt has no texture in it: not the HD Fonts and GUI mod, or damaged. Nothing was changed.", filepath.base(path)); t.failed = true; return}
+		logf(t, "hash_database.txt: %d textures%s.", h, missing > 0 ? fmt.tprintf(", %d of them not in the archive (those stay the game's)", missing) : ", all there")
+		hashes = h
+		// (in place of an earlier import's: that one moved aside, put back if the new one cannot be moved in)
+		if !hd_swap_in(t, tmp, final, "") {t.failed = true; return}
+	} else {
+		_ = os.remove_all(final)
+		if os.rename(tmp, final) != nil {logf(t, "Cannot move the textures to %s.", final); t.failed = true; return}
+	}
 	ok = true
-	marker := fmt.tprintf("# HD Fonts and GUI (%s), imported by AlbaRecomp's launcher (Features & Mods > HD Textures)\narchive=%s\narchive_path=%s\nfiles=%d\n", HD_GUI_URL, filepath.base(path), path, len(todo))
+	marker := fmt.tprintf("# HD Fonts and GUI (%s), imported by AlbaRecomp's launcher (Features & Mods > HD Textures)\narchive=%s\narchive_path=%s\nfiles=%d\nhashes=%d\n", HD_GUI_URL, filepath.base(path), path, len(todo), hashes)
 	if os.write_entire_file(pjoin({dest, HD_GUI_MARKER}, context.temp_allocator), transmute([]u8)marker) != nil {logf(t, "Cannot write in %s.", dest); t.failed = true; return}
 	settings.hd_on = true
 	save_settings()
-	gdir := game_out_dir()
-	if file_exists(pjoin({gdir, GAME_NAME + ".cfg"}, context.temp_allocator)) {_ = write_cfg(gdir)}
+	when ALBA {hd_import_done(t)} else {
+		gdir := game_out_dir()
+		if file_exists(pjoin({gdir, GAME_NAME + ".cfg"}, context.temp_allocator)) {_ = write_cfg(gdir)}
+	}
 	logf(t, "HD Fonts and GUI imported: %d files in %s. HD Textures is On.", len(todo), final)
-	set_status(t, 1, "Imported")
+	set_status(t, 1, ALBA ? "Imported and checked" : "Imported")
 }
 
 // the ZIP's files the import unpacks (l: the entry's name in lower case)
@@ -1201,6 +1232,11 @@ hd_project_left :: proc(allocator := context.temp_allocator) -> [dynamic]Hd_Left
 			append(&list, Hd_Left{d, false})
 		}
 	}
+	// (an HD folder an import moved aside to put the new one in its place -- hd_swap_in -- if it could not delete it)
+	when ALBA {
+		if settings.game_dir != "" {if a := pjoin({settings.game_dir, HD_DIR_NAME + "_old"}, allocator); dir_exists(a) {append(&list, Hd_Left{a, false})}}
+		if a := data_path("hd_old"); dir_exists(a) {append(&list, Hd_Left{a, false})}
+	}
 	if l := data_path("hd_import.log"); file_exists(l) {append(&list, Hd_Left{l, false})}
 	return list
 }
@@ -1211,6 +1247,7 @@ hd_project_installed :: proc() -> bool {
 }
 
 hd_uninstall_task :: proc(t: ^Task) {
+	when ALBA {defer hd_status_bump()}
 	left := hd_project_left()
 	if len(left) == 0 {log_line(t, "There is nothing of the FF XIII-2 HD mod to uninstall."); return}
 	discarded := hd_discarded() // (known before its marker goes)

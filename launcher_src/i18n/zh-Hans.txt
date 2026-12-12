@@ -1881,3 +1881,837 @@ Skip Recaps:
 	读取存档后跳过“前情提要”
 "The story so far..." plays after loading a save, as in the game
 	读取存档后播放“前情提要”，与游戏原本相同
+Output Resolution:
+	输出分辨率：
+Internal Resolution:
+	内部分辨率：
+Native (the Output Resolution)
+	原生（输出分辨率）
+The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed
+	游戏以 %d x %d 绘制，由 %s 放大到 %d x %d：更快，略柔和；无需“构建”
+DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed
+	输出分辨率下的 DLSS / FSR：仅抗锯齿；越低越快；无需“构建”
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4，预设 J：与 K 开销相同，某些场景拖影更少（RTX GPU；下次构建时下载 NVIDIA 的文件；其他 GPU 使用 TAA）
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4，预设 K：默认的 DLSS 4，在 RTX 20 / 30 上更轻（RTX GPU；下次构建时下载 NVIDIA 的文件；其他 GPU 使用 TAA）
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5，预设 L：最佳画质，比 M 稍重（RTX GPU；下次构建时下载 NVIDIA 的文件；其他 GPU 使用 TAA）
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5，预设 M：接近 L 但更轻，植被处可能闪烁（RTX GPU；下次构建时下载 NVIDIA 的文件；其他 GPU 使用 TAA）
+AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)
+	Radeon RX 6000 / 7000 / 9000 上为 AMD FSR 4.1，Ryzen AI 300 / 400 与 Z2 掌机上为 FSR 4.1 Lite（由 AMD 的 DLL 按 GPU 选择模型；文件只下载一次；其他 GPU 使用 FSR 3.1）
+AMD FSR 3.1 (temporal; AMD's DLL)
+	AMD FSR 3.1（时间性；AMD 的 DLL）
+AMD FSR 3.1 (temporal)
+	AMD FSR 3.1（时间性）
+Invincible party on / off: your party takes no damage
+	队伍无敌 开 / 关：你的队伍不受伤害
+Max CP on / off: 999,999 CP; your own CP (still earned) comes back when off
+	最大 CP 开 / 关：999,999 CP；关闭后恢复你自己的 CP（期间仍会正常获得）
+Game-data mods (Console DLC, Translation): in the APK.
+	游戏数据模组（主机版 DLC、翻译）：已包含在 APK 中。
+Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?
+	无法写入 %s（%s）：链接需要它。磁盘是否已满，或文件夹被杀毒软件拦截？
+%s: %s.
+	%s：%s。
+Android 10 or newer, 64-bit ARM, Vulkan: an APK to install
+	Android 10 或更高版本、64 位 ARM、Vulkan：可安装的 APK
+%s is the cutscene audio mod's installer (Cutscene Installer Modern): AlbaRecomp does its work itself and does not need it. What it needs is the mod's sound tracks -- the audio_tracks folders of WAV files (<name>_us/<name>_us_track0.wav ...) the installer reads: Import ZIP... a ZIP of those (Features & Mods > Cutscenes > Cutscene Audio).
+	%s 是过场动画音频模组的安装程序（Cutscene Installer Modern）：AlbaRecomp 会自行完成它的工作，不需要它。需要的是此模组的音轨 -- 安装程序读取的 WAV 文件所在的 audio_tracks 文件夹（<name>_us/<name>_us_track0.wav ...）：请用“导入 ZIP…”导入包含它们的 ZIP（功能与模组 > 过场动画 > 过场动画音频）。
+Pick the game's folder first (Home).
+	请先选择游戏文件夹（主页）。
+FFmpeg is needed (Home: Install Dependencies).
+	需要 FFmpeg（主页：安装依赖项）。
+%s is no ZIP this launcher reads (%s).
+	%s 不是此启动器能读取的 ZIP（%s）。
+%s has no cutscene sound tracks in it (folders <name>, files <name>_track0.wav ...: the Better Quality audio for Pre rendered cutscenes mod's audio_tracks).
+	%s 中没有过场动画音轨（文件夹 <name>，文件 <name>_track0.wav ...：Better Quality audio for Pre rendered cutscenes 模组的 audio_tracks）。
+%d cutscenes' sound tracks in %s
+	%d 个过场动画的音轨，位于 %s
+%d places in the game's archives for them (the install's%s)
+	游戏压缩包中有 %d 处供它们使用（安装的%s）
+Stopped.
+	已停止。
+%s: %d sound tracks, not 4 or 8: skipped
+	%s：%d 条音轨，不是 4 或 8 条：已跳过
+Cutscene Audio: %s (%s)
+	过场动画音频：%s（%s）
+%s: cannot unpack %s (%s)
+	%s：无法解压 %s（%s）
+Cannot rename %s (%v): is the game running?
+	无法重命名 %s（%v）：游戏是否正在运行？
+%s: FFmpeg could not make %s (exit %d): the PC sound kept
+	%s：FFmpeg 无法生成 %s（退出代码 %d）：保留 PC 版声音
+Cannot rename %s (%v)
+	无法重命名 %s（%v）
+%s: the PS3 sound in %s
+	%s：%s 中的 PS3 声音
+Could not write %s
+	无法写入 %s
+None of these cutscenes has its MP4 yet: Convert Movies first (Home), with Cutscene Files: MP4 (Options), then Import again.
+	这些过场动画都还没有 MP4：请先“转换视频”（主页），并将“过场动画文件”设为 MP4（选项），然后重新导入。
+Cutscene Audio: %d cutscene MP4s with the PS3 sound%s%s.
+	过场动画音频：%d 个过场动画 MP4 使用 PS3 声音%s%s。
+, %d not converted yet (Convert Movies, then Import again)
+	，%d 个尚未转换（请先“转换视频”，然后重新导入）
+, %d failed
+	，%d 个失败
+Nothing to restore.
+	没有可恢复的内容。
+Cutscene Audio: the PC sound back in %d cutscene MP4s.
+	过场动画音频：已为 %d 个过场动画 MP4 恢复 PC 版声音。
+Beside the launcher: %s
+	在启动器旁边：%s
+Chosen: %s
+	已选择：%s
+From an earlier version: %s (Change... moves it)
+	来自较早的版本：%s（“更改…”可移动它）
+The launcher's folder cannot be written, so: %s
+	无法写入启动器所在的文件夹，因此：%s
+RecompLauncher's: %s
+	RecompLauncher 的：%s
+Move Data Folder
+	移动数据文件夹
+Cannot read %s (%s).
+	无法读取 %s（%s）。
+Cannot make the link %s again (-> %s): skipped.
+	无法重新创建链接 %s（-> %s）：已跳过。
+Cannot copy %s to %s (%s).
+	无法将 %s 复制到 %s（%s）。
+Copying: %.1f of %.1f GB
+	复制中：%.1f / %.1f GB
+The data folder could not be moved.
+	无法移动数据文件夹。
+Close the game first: it uses the data folder (its saves).
+	请先关闭游戏：它正在使用数据文件夹（其存档）。
+RecompLauncher chooses this folder: change it there.
+	由 RecompLauncher 选择此文件夹：请在那里更改。
+The data folder is already %s.
+	数据文件夹已经是 %s。
+Nothing to move
+	没有需要移动的内容
+%s is inside the data folder itself: choose a folder outside %s.
+	%s 位于数据文件夹内部：请选择 %s 之外的文件夹。
+%s is not empty: choose an empty folder, or one to put a new %s folder in.
+	%s 不是空的：请选择一个空文件夹，或一个可在其中新建 %s 文件夹的文件夹。
+Cannot write in %s (no permission there?).
+	无法在 %s 中写入（没有权限？）。
+Moving the data folder (%d files, %.1f GB) from %s to %s.
+	正在移动数据文件夹（%d 个文件，%.1f GB），从 %s 到 %s。
+Moved (renamed).
+	已移动（重命名）。
+The data folder stays at %s.
+	数据文件夹仍位于 %s。
+Cancelled: the data folder stays at %s.
+	已取消：数据文件夹仍位于 %s。
+The copy does not match (%d files, %d bytes; the folder has %d, %d): the data folder stays at %s.
+	副本不一致（%d 个文件，%d 字节；文件夹中为 %d、%d）：数据文件夹仍位于 %s。
+Copied %d files (%.1f GB) and checked them.
+	已复制 %d 个文件（%.1f GB）并已检查。
+Could not write %s beside the launcher (or in %s): the launcher would not find the new folder. Moving back.
+	无法写入 %s（在启动器旁边，或在 %s 中）：启动器将找不到新文件夹。正在移回。
+%d settings that named files in it now name the new place.
+	%d 个指向其中文件的设置现已指向新位置。
+%s rewritten: the game finds its saves and imports in the new place.
+	已重写 %s：游戏会在新位置找到其存档和导入内容。
+Could not rewrite %s: Build once to update it.
+	无法重写 %s：请构建一次以更新它。
+The old folder %s could not be deleted entirely (a file in use?): delete it yourself once the game runs fine. The launcher uses the new one.
+	无法完全删除旧文件夹 %s（有文件正在使用？）：请在游戏正常运行后自行删除。启动器会使用新文件夹。
+The old folder %s is deleted.
+	已删除旧文件夹 %s。
+The data folder is now %s.
+	数据文件夹现在是 %s。
+Data folder moved
+	数据文件夹已移动
+FF XIII-2 HD:
+	FF XIII-2 HD：
+Get downloads the mod's ZIP (Nexus Mods: FF XIII-2 HD); Import ZIP… puts its textures and models beside the game's (about 30 GB free needed while it runs)
+	“获取”会下载此模组的 ZIP（Nexus Mods：FF XIII-2 HD）；“导入 ZIP…”会将其纹理和模型放在游戏文件旁边（运行期间需要约 30 GB 可用空间）
+Imported from %s (%s textures); the game's own files are unchanged
+	已从 %s 导入（%s 个纹理）；游戏自身的文件未更改
+4K GUI:
+	4K 界面：
+Get downloads the mod's ZIP (Nexus Mods: HD Fonts and GUI, standalone version); Import ZIP… unpacks its textures (about 0.6 GB) beside the game's
+	“获取”会下载此模组的 ZIP（Nexus Mods：HD Fonts and GUI，独立版本）；“导入 ZIP…”会将其纹理（约 0.6 GB）解压到游戏纹理旁边
+Imported from %s (%s files): 4K fonts, menus, maps and portraits
+	已从 %s 导入（%s 个文件）：4K 字体、菜单、地图和头像
+the FF XIII-2 HD and the 4K GUI textures
+	FF XIII-2 HD 与 4K 界面纹理
+the FF XIII-2 HD textures and models
+	FF XIII-2 HD 纹理和模型
+the 4K GUI textures
+	4K 界面纹理
+Status:
+	状态：
+Verify HD
+	验证高清
+Verify
+	验证
+Importing
+	正在导入
+Cutscene Audio:
+	过场动画音频：
+Restore
+	恢复
+Cutscene Audio
+	过场动画音频
+The PS3 version's sound in the converted cutscenes (Restore: the PC sound back)
+	已转换过场动画中的 PS3 版声音（恢复：恢复 PC 版声音）
+The PS3 sound for 28 cutscenes (needs Cutscene Files: MP4). Get: the audio mod's page; Import ZIP…: its sound tracks
+	28 个过场动画的 PS3 版声音（需要“过场动画文件：MP4”）。获取：音频模组的页面；导入 ZIP…：其音轨
+Folders with save files (.dat) for the game to take in too; the newest copy of each save wins
+	游戏也会读取这些包含存档（.dat）的文件夹；每个存档以最新的副本为准
+not an encrypted file list
+	不是加密的文件列表
+a damaged file list (its size)
+	已损坏的文件列表（其大小）
+a file list that does not decrypt (another game version?)
+	无法解密的文件列表（其他游戏版本？）
+a damaged file list
+	已损坏的文件列表
+a damaged file list (its header)
+	已损坏的文件列表（其文件头）
+a damaged file list (its chunk table)
+	已损坏的文件列表（其块表）
+a damaged file list (a chunk)
+	已损坏的文件列表（某个块）
+a damaged file list (a chunk does not decompress)
+	已损坏的文件列表（某个块无法解压缩）
+a damaged file list (an entry)
+	已损坏的文件列表（某个条目）
+a damaged file list (entry '%s')
+	已损坏的文件列表（条目“%s”）
+a file list chunk would be too big
+	文件列表的块会过大
+Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)
+	选择模组的压缩包（HD Project 的 .zip、HD Fonts and GUI 的 .rar、Console Button Prompts 的 .zip、翻译的 .zip）
+Choose where the launcher's data folder goes (an empty folder, or one to make it in)
+	选择启动器数据文件夹的位置（一个空文件夹，或一个可在其中创建数据文件夹的文件夹）
+Mod archives (.zip, .rar, .7z)
+	模组压缩包（.zip、.rar、.7z）
+|Mod archives
+	|模组压缩包
+%d .dat file%s in this folder.
+	此文件夹中有 %d 个 .dat 文件%s。
+FSR 4 (AMD)
+	FSR 4（AMD）
+%s, SHA-256 %s…. This launcher needs the Steam release's own ffxiii2img.exe: in Steam, Properties > Installed Files > Verify integrity of game files, and do not patch it again (AlbaRecomp has its own 4GB mode)
+	%s，SHA-256 %s…。此启动器需要 Steam 版自身的 ffxiii2img.exe：请在 Steam 中点击 属性 > 已安装文件 > 验证游戏文件的完整性，并且不要再次修补它（AlbaRecomp 有自己的 4GB 模式）
+%s could not start: %s
+	%s 无法启动：%s
+This Mac/PC's graphics driver (Vulkan; on macOS MoltenVK) refused what the launcher needs. Please report it with this text (also in %s).
+	这台 Mac/PC 的图形驱动（Vulkan；macOS 上为 MoltenVK）拒绝了启动器所需的功能。请附上此文本报告此问题（也保存在 %s 中）。
+HD Textures -- failed
+	高清纹理 -- 失败
+Mega Patch (DLC)
+	Mega Patch（DLC）
+, STOPPED: took too long
+	，已停止：耗时过长
+%s is a 7z archive: no mod this launcher imports comes as one.
+	%s 是 7z 压缩包：此启动器导入的模组都不是这种格式。
+%s is neither the FF XIII-2 HD mod (%s), the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s), nor the Mega Patch's Console Content Patch. Get their ZIPs with Get.
+	%s 既不是 FF XIII-2 HD 模组（%s），也不是 FINAL FANTASY XIII-2 的 HD Fonts and GUI 模组（%s），也不是 Mega Patch 的 Console Content Patch。请点击“获取”获取它们的 ZIP。
+Close the game first: the import replaces the HD files it reads.
+	请先关闭游戏：导入会替换游戏读取的高清文件。
+Checking the textures against hash_database.txt
+	正在根据 hash_database.txt 检查纹理
+%s's hash_database.txt has no texture in it: not the HD Fonts and GUI mod, or damaged. Nothing was changed.
+	%s 的 hash_database.txt 中没有纹理：不是 HD Fonts and GUI 模组，或已损坏。未做任何更改。
+hash_database.txt: %d textures%s.
+	hash_database.txt：%d 个纹理%s。
+, %d of them not in the archive (those stay the game's)
+	，其中 %d 个不在压缩包中（这些保持游戏原样）
+, all there
+	，全部存在
+Imported and checked
+	已导入并检查
+Deleted the FF XIII-2 HD mod's files in %s (its 4K GUI textures kept)
+	已删除 %s 中的 FF XIII-2 HD 模组文件（保留了其 4K 界面纹理）
+no filelist there
+	那里没有 filelist
+it did not say it finished
+	它没有报告完成
+still encrypted
+	仍处于加密状态
+still not encrypted
+	仍未加密
+Cannot move %s aside (is a program using it? close the game and Explorer windows there).
+	无法将 %s 移到一旁（是否有程序正在使用它？请关闭游戏以及该位置的资源管理器窗口）。
+Cannot move the new files to %s.
+	无法将新文件移动到 %s。
+Could not delete %s: delete it by hand.
+	无法删除 %s：请手动删除。
+%s is not the FF XIII-2 HD mod's ZIP (it has no %s). Get it with Get, from %s.
+	%s 不是 FF XIII-2 HD 模组的 ZIP（其中没有 %s）。请点击“获取”从 %s 获取它。
+The game has no alba_data/sys/%s%s.win32.bin.
+	游戏中没有 alba_data/sys/%s%s.win32.bin。
+Importing %s (%d textures) into %s
+	正在导入 %s（%d 个纹理）到 %s
+This takes a while and needs about 30 GB free while it runs (about 10 GB stay). The game's own files are not changed.
+	这需要一段时间，运行期间需要约 30 GB 可用空间（之后保留约 10 GB）。游戏自身的文件不会更改。
+FF XIII-2 HD import: %s -> %s (region %s)
+	FF XIII-2 HD 导入：%s -> %s（地区 %s）
+Copying the game's white_img%s
+	正在复制游戏的 white_img%s
+ffxiiicrypt could not decrypt the game's %s (see the import log).
+	ffxiiicrypt 无法解密游戏的 %s（请参阅导入日志）。
+Unpacking white_img%s (a few minutes)
+	正在解压 white_img%s（需要几分钟）
+ff13tool could not unpack white_img%s (see the import log).
+	ff13tool 无法解压 white_img%s（请参阅导入日志）。
+The game's character files are not the original ones (another mod's, or damaged: %s). Have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Import again.
+	游戏的角色文件不是原始文件（其他模组的，或已损坏：%s）。请让 Steam 验证游戏文件（属性 > 已安装文件 > 验证完整性），然后重新导入。
+The disk of %s is almost full (%.1f GB free): stopped. Free some space and Import again.
+	%s 所在的磁盘几乎已满（可用 %.1f GB）：已停止。请释放一些空间并重新导入。
+zone %s: not in the game
+	区域 %s：不在游戏中
+Zone %s could not be unpacked (see the import log): it keeps the game's textures.
+	区域 %s 无法解压（请参阅导入日志）：保留游戏的纹理。
+HD textures for the models: %d of %d
+	模型的高清纹理：%d / %d
+HD models: %s
+	高清模型：%s
+Error %d with model %s
+	错误 %d，模型 %s
+Packing white_img%s again (a few minutes)
+	正在重新打包 white_img%s（需要几分钟）
+ff13tool could not pack white_img again (see the import log).
+	ff13tool 无法重新打包 white_img（请参阅导入日志）。
+Zone %s: copying its archive
+	区域 %s：正在复制其压缩包
+Zone %s: its filelist could not be decrypted (see the import log): it keeps the game's textures.
+	区域 %s：无法解密其 filelist（请参阅导入日志）：保留游戏的纹理。
+Zone %s: %d of %d blocks
+	区域 %s：%d / %d 块
+Error loading %s%s%s
+	加载 %s%s%s 时出错
+%s textures updated: %d%s
+	%s 已更新纹理：%d%s
+Zone %s: ff13tool could not put a block in (see the import log): it keeps the game's textures.
+	区域 %s：ff13tool 无法放入一个块（请参阅导入日志）：保留游戏的纹理。
+Zone %s: its filelist could not be encrypted again (see the import log): it keeps the game's textures.
+	区域 %s：无法重新加密其 filelist（请参阅导入日志）：保留游戏的纹理。
+Could not put zone %s's filelist into white_img (see the import log).
+	无法将区域 %s 的 filelist 放入 white_img（请参阅导入日志）。
+ffxiiicrypt could not encrypt %s again (see the import log).
+	ffxiiicrypt 无法重新加密 %s（请参阅导入日志）。
+kept the earlier import's %d archives for the %s voices
+	保留了上次导入的 %d 个压缩包，用于 %s 语音
+Checking the new archives against the game's own:
+	正在将新的压缩包与游戏自身的进行比对：
+The new archives cannot be used (%s): nothing was changed. See %s.
+	无法使用新的压缩包（%s）：未做任何更改。请参阅 %s。
+No new archive differs from the game's: nothing was changed. See %s.
+	没有任何新压缩包与游戏的不同：未做任何更改。请参阅 %s。
+Could not keep the 4K GUI textures: import that mod's ZIP again.
+	无法保留 4K 界面纹理：请重新导入该模组的 ZIP。
+FF XIII-2 HD imported: %d textures, %d models and %d zones, in %s. HD Textures is On.
+	已导入 FF XIII-2 HD：%d 个纹理、%d 个模型和 %d 个区域，位于 %s。“高清纹理”已开启。
+%d of the mod's steps reported an error (as its own install can; %d of them stuck and stopped): see %s.
+	此模组的步骤中有 %d 个报告了错误（其自身的安装也可能如此；其中 %d 个卡住并被停止）：请参阅 %s。
+Checking %s against the game's
+	正在将 %s 与游戏的进行比对
+%s cannot be read (or is empty): not used.
+	无法读取 %s（或为空）：未使用。
+%s cannot be read
+	无法读取 %s
+%s: the game's size -- comparing all of it
+	%s：与游戏的大小相同 -- 比较全部内容
+%s is %s: the game could not read it.
+	%s：%s，游戏无法读取它。
+not encrypted
+	未加密
+not a filelist
+	不是 filelist 文件
+%s is not encrypted
+	%s 未加密
+%s is the same as the game's own: the HD textures were not put in.
+	%s 与游戏自身的相同：未放入高清纹理。
+%s is the game's own
+	%s 是游戏自身的
+%s is the same as the game's own: not used.
+	%s 与游戏自身的相同：未使用。
+%s: %.1f MB (the game's own is not there: discarded)
+	%s：%.1f MB（游戏自身的不存在：已丢弃）
+%s: %.1f MB, the game's %.1f MB -- another file (fingerprint %016x, the game's %016x)
+	%s：%.1f MB，游戏的为 %.1f MB -- 是另一个文件（指纹 %016x，游戏的为 %016x）
+AlbaRecomp.cfg does not point at the HD folder yet: written when the game closes, start it again then
+	AlbaRecomp.cfg 尚未指向高清文件夹：它会在游戏关闭时写入，届时请重新启动游戏
+Cannot write XRC_HD_DIR in %s
+	无法将 XRC_HD_DIR 写入 %s
+No HD mod imported
+	未导入高清模组
+the FF XIII-2 HD archives were never checked: press Verify
+	FF XIII-2 HD 压缩包从未检查过：请点击“验证”
+%d HD archive%s missing or damaged: Import ZIP Again
+	%d 个高清压缩包%s缺失或已损坏：请“重新导入 ZIP”
+the game's own archives changed since the import (an update or another mod): Import ZIP Again
+	自导入以来，游戏自身的压缩包已更改（更新或其他模组）：请“重新导入 ZIP”
+no HD archive is left: Import ZIP Again
+	没有剩余的高清压缩包：请“重新导入 ZIP”
+HD archives (%s%d zones) checked -- not the game's own
+	已检查高清压缩包（%s%d 个区域）-- 不是游戏自身的
+made for the other voices: these voices read the game's own archives
+	为另一种语音制作：这些语音会读取游戏自身的压缩包
+the 4K GUI textures' hash_database.txt is missing: Import ZIP Again
+	4K 界面纹理的 hash_database.txt 缺失：请“重新导入 ZIP”
+%d GUI textures
+	%d 个界面纹理
+%d of the GUI textures are missing: Import ZIP Again
+	缺少 %d 个界面纹理：请“重新导入 ZIP”
+HD Textures is Off: the game uses its own textures
+	“高清纹理”已关闭：游戏使用自身的纹理
+OK: %s; %s
+	正常：%s；%s
+the game reads them (XRC_HD_DIR in AlbaRecomp.cfg)
+	游戏会读取它们（AlbaRecomp.cfg 中的 XRC_HD_DIR）
+Build to use them
+	构建后才会使用它们
+No HD mod is imported.
+	未导入任何高清模组。
+Checking the HD folder %s
+	正在检查高清文件夹 %s
+%s is not the file the import made (%d bytes, made %d): Import ZIP Again.
+	%s 不是导入时生成的文件（%d 字节，生成时为 %d）：请“重新导入 ZIP”。
+The game's own %s changed since the import: Import ZIP Again.
+	自导入以来，游戏自身的 %s 已更改：请“重新导入 ZIP”。
+%s is missing: Import ZIP Again.
+	缺少 %s：请“重新导入 ZIP”。
+Wrote %s (the import was made before these checks).
+	已写入 %s（导入是在这些检查之前进行的）。
+The FF XIII-2 HD archives cannot be used (%s): Import ZIP Again.
+	无法使用 FF XIII-2 HD 压缩包（%s）：请“重新导入 ZIP”。
+Made for the %s voices: with the voices chosen the game reads its own archives.
+	为 %s 语音制作：选择这些语音时，游戏会读取自身的压缩包。
+Checking the 4K GUI textures
+	正在检查 4K 界面纹理
+The 4K GUI textures' hash_database.txt is missing or empty: Import ZIP Again.
+	4K 界面纹理的 hash_database.txt 缺失或为空：请“重新导入 ZIP”。
+4K GUI: %d textures in hash_database.txt%s
+	4K 界面：hash_database.txt 中有 %d 个纹理%s
+, %d of them not there (the mod's database names a few it does not have: those stay the game's)
+	，其中 %d 个不存在（模组的数据库列出了几个它没有的文件：这些保持游戏原样）
+Checking %s.cfg
+	正在检查 %s.cfg
+%s.cfg: %s
+	%s.cfg：%s
+HD Textures Off
+	高清纹理关闭
+No game built yet: Build writes XRC_HD_DIR into its .cfg.
+	尚未构建游戏：“构建”会将 XRC_HD_DIR 写入其 .cfg。
+%d problem%s (above).
+	%d 个问题%s（见上方）。
+Problems found
+	发现问题
+HD Textures checked: no problem.
+	已检查高清纹理：没有问题。
+Checked
+	已检查
+No game built yet: Build (Home) makes it, and its .cfg points at the HD folder.
+	尚未构建游戏：“构建”（主页）会构建游戏，其 .cfg 会指向高清文件夹。
+The game is running: its .cfg is written when it closes -- start it again then.
+	游戏正在运行：其 .cfg 会在关闭时写入 -- 届时请重新启动游戏。
+%s: XRC_HD_DIR=%s -- the game reads the HD files from there.
+	%s：XRC_HD_DIR=%s -- 游戏从那里读取高清文件。
+%s does not point at the HD folder %s (XRC_HD_DIR=%s): press Build.
+	%s 未指向高清文件夹 %s（XRC_HD_DIR=%s）：请点击“构建”。
+Scan Saves
+	扫描存档
+Import Saves
+	导入存档
+no renderer works on this computer
+	这台电脑上没有可用的渲染器
+its fonts could not be made (the renderer makes no textures)
+	无法生成其字体（渲染器无法生成纹理）
+FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (in the movie archives of alba_data/movie, and a few in alba_data/zone). Only the kinds your game folder has are offered.
+	FINAL FANTASY XIII-2 的过场动画是 Bink 2 视频（位于 alba_data/movie 的视频压缩包中，少数在 alba_data/zone 中）。只提供你的游戏文件夹中已有的类型。
+MP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 plays from Bink2. Discard Movies cuts the movie archives down afterwards, leaving MP4 the only choice for those.
+	MP4：由“转换视频”从它们生成的 MP4，由 FFmpeg（Windows、Linux、macOS）或系统解码器（Android）播放；没有 MP4 的过场动画从 Bink2 播放。“丢弃视频”随后会裁剪视频压缩包，这些过场动画就只能选择 MP4。
+Neither there (the movie archives discarded or missing, and no MP4s): every cutscene is skipped. Have Steam verify the game's files to get them back.
+	两者都没有（视频压缩包已被丢弃或缺失，且没有 MP4）：跳过所有过场动画。请让 Steam 验证游戏文件以恢复它们。
+Saves
+	存档
+Original Game's Saves:
+	原版游戏的存档：
+Close the game first: it uses its save folder.
+	请先关闭游戏：它正在使用其存档文件夹。
+Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).
+	“扫描存档”会统计原版游戏的存档：Steam 云中的，以及其自身存档文件夹中的。“导入存档”会将它们复制到本游戏的存档文件夹；原始存档不会更改。已存在且名称和内容都相同的存档会被跳过；较新的存档会替换本游戏的存档（原存档会先保留在备份文件夹中）。
+This Game's Saves:
+	本游戏的存档：
+Open Save Folder
+	打开存档文件夹
+1 save, in the data folder
+	1 个存档，位于数据文件夹
+%d saves, in the data folder
+	%d 个存档，位于数据文件夹
+The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).
+	游戏唯一读写的存档文件夹（位于数据文件夹中：选项 > 启动器 > 数据文件夹）。
+Resolution
+	分辨率
+Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed
+	超宽屏：3D 画面横跨整个宽度，菜单和 HUD 以 16:9 居中；无需“构建”
+%dp (%d%%)
+	%dp（%d%%）
+This %s GPU, whatever the scores; no Build needed
+	始终使用此 %s GPU，无论评分如何；无需“构建”
+FSR 4.1 / Lite (AMD)
+	FSR 4.1 / Lite（AMD）
+DLSS 4 (J)
+	DLSS 4（J）
+DLSS 4 (K)
+	DLSS 4（K）
+DLSS 4.5 (L)
+	DLSS 4.5（L）
+DLSS 4.5 (M)
+	DLSS 4.5（M）
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
+	NVIDIA DLSS 4，预设 J：开销与 K 相同，某些场景中拖影更少
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
+	NVIDIA DLSS 4，预设 K：默认的 DLSS 4，在 RTX 20 和 30 系列 GPU 上更轻量
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
+	NVIDIA DLSS 4.5，预设 L：画质最佳，开销比 M 略高
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
+	NVIDIA DLSS 4.5，预设 M：接近 L 但开销更低，植被可能闪烁
+Launcher
+	启动器
+Data Folder:
+	数据文件夹：
+Change…
+	更改…
+Open
+	打开
+RecompLauncher chooses this folder.
+	由 RecompLauncher 选择此文件夹。
+Close the game first: it uses this folder (its saves).
+	请先关闭游戏：它正在使用此文件夹（其存档）。
+The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.
+	启动器自身的文件：解压的源代码和编译后的目标文件、工具、已导入的模组，以及游戏的存档和设置。“更改…”会将所有这些移动到另一个文件夹。
+%d Bink movie archives (alba_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.
+	%d 个 Bink 视频压缩包（alba_data/movie）的过场动画都已有 MP4，将被裁剪到只剩文件头，释放 %.1f GB。游戏会继续播放 MP4；要恢复原始文件，请在 Steam 中验证游戏文件。
+%s %d movies without an MP4 are kept whole.
+	%s 没有 MP4 的 %d 个视频会保留完整。
+LLVM-MinGW (Clang)
+	LLVM-MinGW（Clang）
+unpack the archive (7-Zip, WinRAR) and import the unpacked patch's Readme.txt, or make a ZIP of it
+	请解压压缩包（7-Zip、WinRAR）并导入解压出的补丁的 Readme.txt，或将其打包成 ZIP
+cannot copy %s: %s
+	无法复制 %s：%s
+packed in a way this launcher cannot read, or damaged: %s
+	以此启动器无法读取的方式打包，或已损坏：%s
+cannot write %s: %s
+	无法写入 %s：%s
+It is the FF XIII-2 HD mod: import it on the HD Textures row (Features & Mods > HD Textures > Import ZIP…).
+	这是 FF XIII-2 HD 模组：请在“高清纹理”一行导入（功能与模组 > 高清纹理 > 导入 ZIP…）。
+It is the HD Fonts and GUI mod: import it on the 4K GUI row (Features & Mods > HD Textures).
+	这是 HD Fonts and GUI 模组：请在“4K 界面”一行导入（功能与模组 > 高清纹理）。
+It is the Console Button Prompts mod: import it on the Button Icons row.
+	这是 Console Button Prompts 模组：请在“按钮图标”一行导入。
+It is a translation pack: import it on the Language page (Features & Mods > Language).
+	这是翻译包：请在“语言”页面导入（功能与模组 > 语言）。
+It has a Console Content Patch folder, but without %s: an incomplete copy, or another version than the one this launcher knows (2.0.1). Download the Mega fix pack again.
+	其中有 Console Content Patch 文件夹，但没有 %s：副本不完整，或不是此启动器所知的版本（2.0.1）。请重新下载 Mega fix pack。
+It has neither the Console Content Patch's Mod/Patch/white_imgu.win32.xdelta nor its Mod/Data/db/resident/wdbpack.bin. Pick the Final Fantasy XIII2 Mega fix pack's ZIP (Get), or the Console Content Patch (v2.0.1) alone, as an archive or unpacked (its Readme.txt).
+	其中既没有 Console Content Patch 的 Mod/Patch/white_imgu.win32.xdelta，也没有其 Mod/Data/db/resident/wdbpack.bin。请选择 Final Fantasy XIII2 Mega fix pack 的 ZIP（获取），或单独的 Console Content Patch（v2.0.1），压缩包或解压后的均可（其 Readme.txt）。
+%s has no Console Content Patch in it (Mod/Patch/white_imgu.win32.xdelta and Mod/Data/db/resident/wdbpack.bin).
+	%s 中没有 Console Content Patch（Mod/Patch/white_imgu.win32.xdelta 和 Mod/Data/db/resident/wdbpack.bin）。
+Cannot open %s: %s.
+	无法打开 %s：%s。
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged): unpack it with WinRAR or 7-Zip and import the unpacked patch's Readme.txt.
+	%s 是此启动器无法读取的 RAR 压缩包（已加密、分卷或已损坏）：请用 WinRAR 或 7-Zip 解压，然后导入解压出的补丁的 Readme.txt。
+%s: %s. Unpack it with 7-Zip and import the unpacked patch's Readme.txt (in its Console Content Patch (v2.0.1) folder), or make a ZIP of that folder.
+	%s：%s。请用 7-Zip 解压，然后导入解压出的补丁的 Readme.txt（位于其 Console Content Patch (v2.0.1) 文件夹中），或将该文件夹打包成 ZIP。
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and import the unpacked patch's Readme.txt.
+	%s 是旧版 RAR（RAR 4）压缩包：请用 7-Zip 或 WinRAR 解压，然后导入解压出的补丁的 Readme.txt。
+%s is a ZIP whose list of files cannot be read: it is damaged or cut short. Download it again.
+	%s 是一个无法读取文件列表的 ZIP：它已损坏或不完整。请重新下载。
+%s is not an archive, and no Console Content Patch is in its folder. Pick the Mega fix pack's ZIP (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch (v2.0.1).
+	%s 不是压缩包，其文件夹中也没有 Console Content Patch。请选择 Mega fix pack 的 ZIP（或 .7z / .rar），或解压后的 Console Content Patch（v2.0.1）的 Readme.txt。
+Mega Patch (DLC): unpacking %s from %s
+	Mega Patch（DLC）：正在解压 %s（来自 %s）
+Cannot unpack %s from %s: %s.
+	无法解压 %s（来自 %s）：%s。
+(The patch is in %s, inside %s: read from there.)
+	（补丁位于 %s 中，在 %s 内：从那里读取。）
+%s is not the Mega Patch (the Console Content Patch). %s
+	%s 不是 Mega Patch（Console Content Patch）。%s
+Mega Patch (DLC): reading %s
+	Mega Patch（DLC）：正在读取 %s
+(The patch read from a %s: %s.)
+	（补丁读取自 %s：%s。）
+Choose the game's folder first (Home).
+	请先选择游戏文件夹（主页）。
+The game's folder (%s) has no alba_data/sys: choose the FINAL FANTASY XIII-2 folder on Home.
+	游戏文件夹（%s）中没有 alba_data/sys：请在“主页”选择 FINAL FANTASY XIII-2 文件夹。
+Only %d MB are free on the drive of %s: the import needs about %d MB there. Free some space and Import again.
+	可用空间仅剩 %d MB（%s 所在的驱动器）：导入需要在那里有约 %d MB。请释放一些空间并重新导入。
+%s has no %s.
+	%s 中没有 %s。
+(The patch has nothing for the %s voices' archive: skipped.)
+	（补丁中没有 %s 语音压缩包的内容：已跳过。）
+The game's original archives (alba_data/sys/white_imgu / white_imgc) were deleted by HD Textures' Discard Old Assets, and the patch is made for them. In Steam: the game's Properties > Installed Files > Verify integrity of game files brings them back; then Import again (and Discard Old Assets again if you like).
+	游戏的原始压缩包（alba_data/sys/white_imgu / white_imgc）已被“高清纹理”的“丢弃旧资源”删除，而补丁是针对它们制作的。在 Steam 中：游戏的 属性 > 已安装文件 > 验证游戏文件的完整性 可恢复它们；然后重新导入（如有需要，可再次“丢弃旧资源”）。
+%s has no white_imgu.win32.bin / filelistu.win32.bin (nor the Japanese voices' white_imgc / filelistc): is the game's folder right (Home), and are its files all there (Steam: Verify integrity of game files)?
+	%s 中没有 white_imgu.win32.bin / filelistu.win32.bin（也没有日语语音的 white_imgc / filelistc）：游戏文件夹是否正确（主页），其文件是否齐全（Steam：验证游戏文件的完整性）？
+Cannot write in %s: %s.
+	无法在 %s 中写入：%s。
+English and Japanese
+	英语和日语
+Mega Patch (DLC): the console versions' DLC imported (%d files, %s voices). It is on (Features & Mods); the game's own files are unchanged.
+	Mega Patch（DLC）：已导入主机版的 DLC（%d 个文件，%s 语音）。它已开启（功能与模组）；游戏自身的文件未更改。
+Mega Patch (DLC) imported
+	已导入 Mega Patch（DLC）
+The game's %s voices' files already have the Console Content Patch in them (its own "- Patch" .bat files changed %s and %s): the DLC is in the game already, so there is nothing to import. To use the launcher's import instead (the game's own files unchanged, the DLC switchable in Features & Mods), first get the original files back -- in Steam: the game's Properties > Installed Files > Verify integrity of game files -- then Import again.
+	游戏的 %s 语音文件中已包含 Console Content Patch（其自带的“- Patch”.bat 文件更改了 %s 和 %s）：DLC 已在游戏中，因此没有可导入的内容。若要改用启动器的导入（游戏自身的文件不变，DLC 可在“功能与模组”中切换），请先恢复原始文件 -- 在 Steam 中：游戏的 属性 > 已安装文件 > 验证游戏文件的完整性 -- 然后重新导入。
+%d MB, the patch reads %d MB of it
+	%d MB，补丁会读取其中的 %d MB
+%d bytes, the patch reads %d
+	%d 字节，补丁会读取 %d 字节
+The game's %s is not the file the patch was made for (%s): another mod's installer changed it (the Mega Patch's own .bat files, the FF XIII-2 HD mod's own installer, a translation patch...), or it is not the Steam version of the game. In Steam, the game's Properties > Installed Files > Verify integrity of game files brings the original back (the launcher's own imports -- HD Textures, translations, this one -- never change the game's files); then Import again.
+	游戏的 %s 不是补丁所针对的文件（%s）：其他模组的安装程序更改了它（Mega Patch 自带的 .bat 文件、FF XIII-2 HD 模组自带的安装程序、翻译补丁……），或者这不是 Steam 版游戏。在 Steam 中，游戏的 属性 > 已安装文件 > 验证游戏文件的完整性 可恢复原始文件（启动器自身的导入 -- 高清纹理、翻译、本导入 -- 从不更改游戏文件）；然后重新导入。
+another version of the game
+	游戏的其他版本
+it does not give what the patch makes
+	它生成的结果不是补丁应生成的内容
+The patch for %s cannot be applied: %s. The Mega Patch's archive is damaged or of another kind: download it again.
+	无法应用 %s 的补丁：%s。Mega Patch 的压缩包已损坏或类型不同：请重新下载。
+Cannot read %s: %s.
+	无法读取 %s：%s。
+The patched %s voices' file list cannot be read (%s): the Mega Patch's archive is damaged or of another kind -- download it again.
+	无法读取打过补丁的 %s 语音文件列表（%s）：Mega Patch 的压缩包已损坏或类型不同 -- 请重新下载。
+it lists %d files, the patch expects %d
+	它列出了 %d 个文件，补丁需要 %d 个
+its files are not the ones the patch expects
+	其文件不是补丁所需的文件
+Mega Patch (DLC): %s the %s voices' archive, %d%%
+	Mega Patch（DLC）：%s %s 语音的压缩包，%d%%
+(The patch also changes %s: taken.)
+	（补丁还更改了 %s：已采用。）
+The patched archive is cut short at %s.
+	打过补丁的压缩包在 %s 处被截断。
+The patch changes nothing in the %s voices' archive.
+	补丁不会更改 %s 语音压缩包中的任何内容。
+Cannot write %s in %s: %s.
+	无法写入 %s（位于 %s）：%s。
+Mega Patch (DLC): %d DLC files for the %s voices.
+	Mega Patch（DLC）：%d 个 DLC 文件，用于 %s 语音。
+the game's archives were not found
+	未找到游戏的压缩包
+Looking for cutscenes in %s (%d%%)
+	正在查找 %s 中的过场动画（%d%%）
+Looking for cutscenes in %d zone archives (%.1f GB, once)
+	正在查找 %d 个区域压缩包中的过场动画（%.1f GB，仅一次）
+Could not read %s: skipped
+	无法读取 %s：已跳过
+Found %d cutscenes in the zone archives
+	在区域压缩包中找到 %d 个过场动画
+Converting %d cutscenes (all of them, English and Japanese voices; it can be cancelled and continued later)
+	正在转换 %d 个过场动画（全部，包括英语和日语语音；可以取消并在之后继续）
+AlbaRecomp needs SDL2 for its window, and SDL2 is not installed.
+	AlbaRecomp 的窗口需要 SDL2，但尚未安装 SDL2。
+Install it yourself, then start AlbaRecomp again:
+	请自行安装，然后重新启动 AlbaRecomp：
+SDL2 is not installed. Install it, then start AlbaRecomp again:
+	未安装 SDL2。请安装后重新启动 AlbaRecomp：
+AlbaRecomp could not open its window.
+	AlbaRecomp 无法打开其窗口。
+cannot read %s
+	无法读取 %s
+Serah
+	塞拉
+Noel
+	诺艾尔
+the build failed
+	构建失败
+Not scanned yet: Scan Saves looks for the original game's saves (Steam Cloud's and its own save folder)
+	尚未扫描：“扫描存档”会查找原版游戏的存档（Steam 云的及其自身的存档文件夹）
+No saves of the original game found (Steam Cloud's folders and its own save folder)
+	未找到原版游戏的存档（Steam 云的文件夹及其自身的存档文件夹）
+Found %d saves: %d files in Steam Cloud's folders, %d in the original game's save folder
+	找到 %d 个存档：Steam 云的文件夹中有 %d 个文件，原版游戏的存档文件夹中有 %d 个
+Cannot copy %s (%s).
+	无法复制 %s（%s）。
+The copy of %s does not match it: not imported.
+	%s 的副本与其不一致：未导入。
+Cannot put %s in place (%s).
+	无法将 %s 放到位（%s）。
+Cannot make the game's save folder %s.
+	无法创建游戏的存档文件夹 %s。
+The game's save folder: %s
+	游戏的存档文件夹：%s
+No saves of the original game found.
+	未找到原版游戏的存档。
+No saves to import
+	没有可导入的存档
+No saves of the original game found
+	未找到原版游戏的存档
+Importing saves: %d of %d
+	正在导入存档：%d / %d
+Steam Cloud
+	Steam 云
+the original game's save folder
+	原版游戏的存档文件夹
+%s: an older copy (%s, %s) skipped: a newer one was just imported.
+	%s：已跳过较旧的副本（%s，%s）：刚刚导入了较新的副本。
+%s: the game's is newer than %s's (%s): kept.
+	%s：游戏的比 %s 的更新（%s）：已保留。
+%s: cannot keep the game's copy in %s first: not replaced.
+	%s：无法先将游戏的副本保存到 %s：未替换。
+%s: replaced by %s's newer one (%s); the game's earlier one kept as %s.
+	%s：已被 %s 的较新副本替换（%s）；游戏较早的副本保留为 %s。
+%s: imported from %s (%s).
+	%s：已从 %s 导入（%s）。
+%d imported, %d replaced by newer ones, %d already here, %d kept (the game's newer), %d failed.
+	已导入 %d 个，%d 个被较新的替换，%d 个已存在，%d 个保留（游戏的较新），%d 个失败。
+Last import: %d imported, %d replaced, %d already here, %d kept, %d failed
+	上次导入：已导入 %d 个，替换 %d 个，已存在 %d 个，保留 %d 个，失败 %d 个
+Some saves could not be imported
+	部分存档无法导入
+Saves imported
+	存档已导入
+%s (%s): %s
+	%s（%s）：%s
+%s (%d folders looked in).
+	%s（查看了 %d 个文件夹）。
+Saves scanned
+	存档已扫描
+Saves of the original game found
+	已找到原版游戏的存档
+%d saves: %d files in Steam Cloud's folders, %d in the original game's save folder.
+	%d 个存档：Steam 云的文件夹中有 %d 个文件，原版游戏的存档文件夹中有 %d 个。
+This game only uses its own save folder. Import copies these saves into it (the originals are not changed). You can import later too: Options > Saves.
+	本游戏只使用自己的存档文件夹。“导入”会将这些存档复制到其中（原始存档不会更改）。你也可以稍后导入：选项 > 存档。
+Not Now
+	以后再说
+The data folder was not moved
+	数据文件夹未移动
+It stays where it was: %s
+	它仍位于原处：%s
+cannot read it
+	无法读取
+too big for a mod's archive
+	对于模组压缩包来说太大
+not a 7z archive
+	不是 7z 压缩包
+a damaged 7z archive (cut short?)
+	已损坏的 7z 压缩包（被截断？）
+a damaged 7z archive (its header)
+	已损坏的 7z 压缩包（其文件头）
+a 7z header packed in a way the launcher cannot read
+	以启动器无法读取的方式打包的 7z 文件头
+a damaged 7z archive (its file list)
+	已损坏的 7z 压缩包（其文件列表）
+a damaged 7z archive (more files than data)
+	已损坏的 7z 压缩包（文件多于数据）
+Replaces the %s text%s%s
+	替换%s文本%s%s
+, by 
+	，作者 
+not a VCDIFF file
+	不是 VCDIFF 文件
+secondary compression is not supported
+	不支持二次压缩
+a code table of its own is not supported
+	不支持自带的代码表
+a window with both a source and a target segment
+	同时具有源段和目标段的窗口
+a window copying from the target (not supported)
+	从目标复制的窗口（不支持）
+a compressed section (secondary compression) is not supported
+	不支持压缩段（二次压缩）
+a damaged window
+	已损坏的窗口
+the original file is too short (another version of the game?)
+	原始文件太短（游戏的其他版本？）
+a damaged window (its instructions)
+	已损坏的窗口（其指令）
+a damaged window (a copy from ahead)
+	已损坏的窗口（从前方复制）
+a damaged window (its data)
+	已损坏的窗口（其数据）
+a damaged window (its size)
+	已损坏的窗口（其大小）
+the result is not what the patch makes (another version of the game?)
+	结果不是补丁应生成的内容（游戏的其他版本？）
+the result could not be written
+	无法写入结果
+the patch is cut short
+	补丁被截断
+Needs LLVM's linker, lld (e.g. brew install lld).
+	需要 LLVM 的链接器 lld（例如 brew install lld）。
+The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed
+	游戏本体的亮度，不含过场动画（增益：黑色保持黑色）；无需“构建”
+The game's contrast about mid-gray; no Build needed
+	游戏本体的对比度，以中灰为基准；无需“构建”
+The game's color strength: above 100% for richer colors; no Build needed
+	游戏本体的色彩浓度：高于 100% 色彩更鲜艳；无需“构建”
+Display:
+	显示器：
+Primary (Default)
+	主显示器（默认）
+Display 1
+	显示器 1
+Display 2
+	显示器 2
+Display 3
+	显示器 3
+Display 4
+	显示器 4
+Last Used
+	上次使用
+Opens where the window was when the game last closed
+	在上次关闭游戏时窗口所在的位置打开
+Opens on that display (the primary if it is not connected); fullscreen there too
+	在该显示器上打开（未连接时使用主显示器）；全屏也在那里
+Opens on the system's main display
+	在系统的主显示器上打开
+Keep Mouse in Window:
+	将鼠标限制在窗口内：
+The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)
+	游戏窗口获得焦点时，指针无法离开窗口（Alt+Tab 仍然可用）
+The pointer moves freely to other displays
+	指针可以自由移动到其他显示器
+Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)
+	正在编译 %d / %d 个文件，每次 %d 个（%d 个核心，但可用内存只有 %d MB）
+Files that stopped compiling without a message: %d -- compiling them again, one at a time
+	未显示消息就停止编译的文件：%d -- 逐个重新编译
+Compiling again: %d of %d (%s)
+	重新编译：%d / %d（%s）
+The computer ran out of memory: close other programs, or make the page file larger, and Build again.
+	电脑内存不足：请关闭其他程序，或加大页面文件，然后再次构建。
+The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).
+	编译器崩溃：请再次构建；若持续发生，请清除缓存后构建（必要时会重新安装编译器）。
+A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.
+	缺少编译器需要的文件（可能被安全软件移除）：请清除缓存，然后构建。
+It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.
+	它被停止了（或无法等待其结束）。可能是安全软件停止了它：请允许启动器的文件夹，然后再次构建。
+Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.
+	很可能是内存不足，或被安全软件停止：请关闭其他程序后再次构建。
+FFmpeg: unpacked the launcher's own again (%s): it was missing or changed
+	FFmpeg：已重新解压启动器自带的版本（%s）：它不见了或被更改
+FFmpeg: the launcher's own could not be written to %s. Is the disk full, or did a security program block it? Allow that folder in it, then try again.
+	FFmpeg：无法将启动器自带的版本写入 %s。磁盘已满，或被安全软件拦截？请在其中允许该文件夹，然后再试一次。
+FFmpeg: %s cannot do this (it lacks an encoder or decoder needed)
+	FFmpeg：%s 无法执行（缺少所需的编码器或解码器）
+FFmpeg: using %s instead
+	FFmpeg：改用 %s
+FFmpeg: none found. Install FFmpeg (Home > Requirements), then try again.
+	FFmpeg：找不到。请安装 FFmpeg（主页 > 需求），然后再试一次。
+FFmpeg: none of these could be used: %s. Install FFmpeg (Home > Requirements: Install it for me), or allow the launcher's folder in your security program, then try again.
+	FFmpeg：以下都无法使用：%s。请安装 FFmpeg（主页 > 需求：帮我安装），或在安全软件中允许启动器的文件夹，然后再试一次。
+FFmpeg could not be started: %s%s. If a security program (antivirus) blocked or removed it, allow that file or the launcher's folder, then try again.
+	无法启动 FFmpeg：%s%s。若是安全软件（杀毒）拦截或移除了它，请允许该文件或启动器的文件夹，然后再试一次。
+FFmpeg (%s) stopped at once (exit code %d).
+	FFmpeg（%s）立即退出了（退出代码 %d）。
+FFmpeg (%s) stopped at once under Wine (exit code %d).
+	FFmpeg（%s）在 Wine 下立即退出了（退出代码 %d）。
+FFmpeg ready: %s
+	FFmpeg 已就绪：%s
+Wine cannot run FFmpeg (%s; exit code %d).
+	Wine 无法运行 FFmpeg（%s；退出代码 %d）。
+Saves per Steam Account: each account's Steam Cloud saves go into its own folder (steam_<account>) in %s
+	按 Steam 账号分开存档：每个账号的 Steam 云存档会放到 %s 中各自的文件夹（steam_<账号>）
+21:9, 32:9 and 48:9: the 3D drawn across the whole width
+	21:9、32:9 和 48:9：3D 画面横跨整个宽度

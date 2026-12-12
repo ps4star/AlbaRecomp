@@ -621,7 +621,6 @@ voice_region :: proc() -> string {
 // (HD Textures' copies in use: as hd_cfg_line has it)
 mp_hd_active :: proc() -> bool {return (settings.hd_on || hd_discarded()) && hd_dir() != ""}
 
-@(private = "file")
 mp_file_key :: proc(b: ^strings.Builder, p: string) {
 	fi, err := os.stat(p, context.temp_allocator)
 	if err != nil {fmt.sbprintf(b, "%s -\n", p); return}
@@ -636,8 +635,9 @@ mp_make :: proc(dir: string, hd: bool, log: ^strings.Builder) -> bool {
 	mp_on := settings.megapatch && mp_ready()
 	_, tl_on := tl_chosen() // (Features & Mods > Language > Translation: translation.odin, translation_alba.odin)
 	rando_on := rando_any(settings) // (Features & Mods > Randomizer: white_scr's tables, rando.odin)
+	kz_on := kz_active() // (Kaizo, dev launchers only: <data>/kaizo's tables, kaizo.odin)
 	if !rando_on {rando_spoiler_write(dir, "")}
-	if (!mp_on && !tl_on && !rando_on) || settings.game_dir == "" {_ = os.remove(manifest); _ = os.remove(keyf); return false}
+	if (!mp_on && !tl_on && !rando_on && !kz_on) || settings.game_dir == "" {_ = os.remove(manifest); _ = os.remove(keyf); return false}
 	src := mp_src_dir()
 	Pair :: struct {list, arc: string, scr: bool, r: string, mp: bool}
 	pairs := make([dynamic]Pair, context.temp_allocator)
@@ -645,13 +645,14 @@ mp_make :: proc(dir: string, hd: bool, log: ^strings.Builder) -> bool {
 	fmt.sbprintf(&key, "megapatch 2 hd %v mp %v\n", hd, mp_on)
 	tl_cache_key(&key)
 	fmt.sbprintf(&key, "rando %d %s\n", RANDO_VERSION, rando_on ? rando_text(settings) : "off")
+	if kz_on {kz_cache_key(&key)}
 	for r in ([2]string{"u", "c"}) {
 		for scr in ([2]bool{false, true}) {
 			list_rel := fmt.tprintf(scr ? "sys/filelist_scr%s.win32.bin" : "sys/filelist%s.win32.bin", r)
 			arc_rel := fmt.tprintf(scr ? "sys/white_scr%s.win32.bin" : "sys/white_img%s.win32.bin", r)
 			from := pjoin({src, scr ? "wdbpack.bin" : fmt.tprintf("dlc_img_%s.bin", r)})
 			use_mp := mp_on && file_exists(from)
-			if (!use_mp && !tl_on && !(rando_on && scr)) || !file_exists(mp_game_file(list_rel, hd)) || !file_exists(mp_game_file(arc_rel, hd)) {continue}
+			if (!use_mp && !tl_on && !((rando_on && scr) || kz_on)) || !file_exists(mp_game_file(list_rel, hd)) || !file_exists(mp_game_file(arc_rel, hd)) {continue}
 			append(&pairs, Pair{list_rel, arc_rel, scr, r, use_mp})
 			mp_file_key(&key, mp_game_file(list_rel, hd))
 			mp_file_key(&key, mp_game_file(arc_rel, hd))
@@ -691,6 +692,7 @@ mp_make :: proc(dir: string, hd: bool, log: ^strings.Builder) -> bool {
 		}
 		if tl_on && !tl_mp_changes(log, &tl, p.list, p.arc, hd, &changes) {return false}
 		if rando_on && p.scr && !rando_mp_changes(log, p.list, p.arc, hd, &changes) {return false}
+		if kz_on && !kz_mp_changes(log, p.list, p.arc, hd, &changes) {return false}
 		if len(changes) == 0 {continue}
 		if !mp_archive(log, &m, dir, p.list, p.arc, hd, changes[:]) {return false}
 	}
@@ -759,7 +761,7 @@ mp_archive :: proc(log, m: ^strings.Builder, dir, list_rel, arc_rel: string, hd:
 }
 
 // the game-data mods folder is made: the Console DLC on, or a translation chosen
-mp_wanted :: proc() -> bool {_, tl := tl_chosen(); return (settings.megapatch && mp_ready()) || tl || rando_any(settings)}
+mp_wanted :: proc() -> bool {_, tl := tl_chosen(); return (settings.megapatch && mp_ready()) || tl || rando_any(settings) || kz_active()}
 
 // the .cfg's XRC_MOD_DIR: this computer's game (HD Textures' copies as the base when on); a Linux ARM64 cross build's
 // folder: its own mods/ (cross_write_extras makes it: mp_make there, no HD), named relative to the .cfg

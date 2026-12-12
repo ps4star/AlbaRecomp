@@ -38,7 +38,7 @@ if ! command -v wslpath > /dev/null 2>&1 || ! command -v cmd.exe > /dev/null 2>&
 	exit 1
 fi
 cd "$(dirname "$0")/.." || exit 1
-GEN=${LAUNCHER_GEN:-build/gen40} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+GEN=${LAUNCHER_GEN:-build/gen41} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
 # (ff13decomp2's tools: the bundle packer, the glibc sysroots and the ARM64 linker -- FF13DECOMP)
 FF=${FF13DECOMP:-$HOME/proj/ff13decomp2}
 # the translated bink2w32.dll (XIII-2's cutscenes): its pages and table beside the game's; the runtime's xrc_bink_dll.c
@@ -97,6 +97,17 @@ for T in $TARGETS; do
 			[ -f "$f" ] || { echo "launcher: $f is missing (build it first)"; exit 1; }
 		done
 		BLK="$STAGE/bundle_blocks"
+		# (iOS, the Cross-Compile tab's iOS / iPadOS: MoltenVK and the app's icons as cross/ios_arm64/ -- launcher/ios_build.odin --
+		# when tools/ios_toolchain.sh has put MoltenVK in build/ios_tools; the icons made here once, from the game's)
+		IOSD=""
+		if [ -f build/ios_tools/MoltenVK/MoltenVK.framework/MoltenVK ]; then
+			IOSD=$(readlink -f build/ios_tools/MoltenVK)
+			mkdir -p build/ios_icons
+			for ic in 120:60x60@2x 180:60x60@3x 152:76x76@2x~ipad 167:83.5x83.5@2x~ipad; do
+				f="build/ios_icons/AppIcon${ic#*:}.png"
+				[ -f "$f" ] || convert res/albarecomp_icon.png -resize "${ic%%:*}x${ic%%:*}" -background black -alpha remove -alpha off "PNG24:$f" || exit 1
+			done
+		fi
 		"$FF/build/bundle.exe" --stage "$(M "$BLK")" \
 			"$(M $GEN/src)=gen/src" "$(M $GEN/xrc_table.c)=gen/xrc_table.c" \
 			"$(M $GEN/match)=gen/match" \
@@ -110,6 +121,7 @@ for T in $TARGETS; do
 			"$(M $FF/third_party/ffx_dll/amd_fidelityfx_vk.dll)=tools/amd_fidelityfx_vk.dll" "$(M $FF/third_party/ffx_dll/LICENSE.txt)=tools/amd_fidelityfx-LICENSE.txt" \
 			"$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_x86_64.so)=tools/libamd_fidelityfx_vk_x86_64.so" "$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_aarch64.so)=tools/libamd_fidelityfx_vk_aarch64.so" \
 			"$(M $FF/build/bink2mp4.exe)=tools/bink2mp4.exe" "$(M build/steamhelper.exe)=tools/steamhelper.exe" "$(M build/steamhelper_linux_x64)=tools/steamhelper_linux_x64" \
+			${IOSD:+"$(M "$IOSD/MoltenVK.framework")=cross/ios_arm64/MoltenVK.framework" "$(M "$IOSD/LICENSE")=cross/ios_arm64/MoltenVK-LICENSE.txt" "$(M build/ios_icons)=cross/ios_arm64/icons"} \
 			${FFEXE:+"$(M $FFEXE/ffmpeg.exe)=$FFDST/ffmpeg.exe" "$(M $FFEXE/LICENSE)=$FFDST/ffmpeg-LICENSE.txt" "$(M $FFEXE/README.txt)=$FFDST/ffmpeg-README.txt"} \
 			"$(M $FF/build/arm64_tools/sysroot_min)=cross/linux_arm64/sysroot" "$(M third_party/ffmpeg/lib/linux_arm64)=cross/linux_arm64/ffmpeg/lib" \
 			"$(M $FF/build/android_sysroot/sysroot)=cross/android_arm64/sysroot" "$(M build/android_apk)=cross/android_arm64/apk" \
@@ -128,9 +140,14 @@ for T in $TARGETS; do
 			cp "$c" "${r%.raw}.lzma"' _ || { echo "launcher: compressing the bundle failed"; exit 1; }
 		"$FF/build/bundle.exe" --pack "$(M "$BLK")" --out "$(M "$STAGE/launcher/bundle.bin")" || exit 1
 	fi
+	# the bundle must hold its FFmpeg program (Convert Movies: tools/ffmpeg.exe, or tools/wine/ under Wine; none for
+	# linux_arm64) -- ff13decomp2's tools/bundle_verify, built if missing (2026-12-11)
+	[ -x "$FF/build/bundle_verify.exe" ] || (cd "$FF" && sh tools/bundle_verify/build.sh) || exit 1
+	NOFF=--no-ffmpeg; [ -n "$FFEXE" ] && NOFF=""
+	"$FF/build/bundle_verify.exe" "$(M "$STAGE/launcher/bundle.bin")" ${FFEXE:+--require "$FFDST/ffmpeg.exe"} $NOFF || { echo "launcher: the bundle is incomplete (above)"; exit 1; }
 	case $T in
 	windows)
-		(cd "$STAGE" && "$ODIN" build launcher -out:AlbaRecompLauncher_windows.exe -collection:shared=shared -subsystem:windows -o:speed $VDEF "$@") || exit 1
+		(cd "$STAGE" && "$ODIN" build launcher -out:AlbaRecompLauncher_windows.exe -collection:shared=shared -subsystem:windows -resource:launcher/launcher_icon.res -o:speed $VDEF "$@") || exit 1
 		cp "$STAGE/AlbaRecompLauncher_windows.exe" build/AlbaRecompLauncher_windows.exe
 		ls -la build/AlbaRecompLauncher_windows.exe
 		;;

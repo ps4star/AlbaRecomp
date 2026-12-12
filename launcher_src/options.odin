@@ -41,8 +41,7 @@
 //                             XRC_VK_HALF_FX=0 in AlbaRecomp.cfg, no Build needed
 //   Anisotropic Filtering     On (the default) or Off: 16x anisotropic filtering (at most what the GPU has) on every
 //                             filtered mipmapped texture, not only where the game asks for it: XRC_VK_ANISO=16 in
-//                             AlbaRecomp.cfg, no Build needed (vk_d3d9.c sampler_for); Off in the Android preset
-//                             (a phone's memory bandwidth)
+//                             AlbaRecomp.cfg, no Build needed (vk_d3d9.c sampler_for)
 //   Steam Integration         On (the default) or Off: achievements, cloud saves (Windows: through
 //                             tools/steamhelper.exe; Linux x86-64, macOS: the player's own steamclient.so / .dylib;
 //                             Linux ARM64: tools/steamhelper_linux_x64 through FEX / Box64) and Steam's overlay (not macOS, ARM64),
@@ -90,44 +89,8 @@ max_pipe_threads :: proc() -> int {return clamp(os.get_processor_core_count() - 
 best_pipe_threads :: proc() -> int {return clamp(os.get_processor_core_count() / 2, 1, 8)}
 pipe_threads :: proc() -> int {return settings.pipe_threads == 0 ? best_pipe_threads() : clamp(settings.pipe_threads, 1, max_pipe_threads())}
 
-// The options a Build uses: the player's, for every target (an Android build too: the Cross-Compile tab's Use Android
-// Preset sets the Options tab to a phone's, apply_android_preset)
+// The options a Build uses: the player's, for every target (an Android build too: the Options tab as set)
 build_settings :: proc(spec: Build_Spec = {}) -> Settings {return settings}
-
-// Use Android Preset (the Cross-Compile tab, Android ARM64): the Options tab set for a phone -- 960x540, 60 fps, the
-// lowest graphics but shadows kept (512 shadows, anti-aliasing off, effects at half resolution), 4 GB of memory, -O1
-// and 2 pipeline build threads. Sound, cutscenes, tools and the rest stay
-// as they are. They are the Options tab's own settings afterwards (a Build for this computer uses them too), and a
-// built game's .cfg here is rewritten as an Options change would.
-ANDROID_RESOLUTION :: 1 // (960x540: RESOLUTIONS)
-ANDROID_FPS :: 60
-ANDROID_SHADOW_RES :: 512
-ANDROID_OPT_LEVEL :: 1
-ANDROID_PIPE_THREADS :: 2
-apply_android_preset :: proc() {
-	settings.resolution = ANDROID_RESOLUTION
-	settings.fps = ANDROID_FPS
-	settings.graphics = GRAPHICS_CUSTOM
-	settings.shadow_res = ANDROID_SHADOW_RES
-	settings.aa_taa = false
-	settings.aa_fsr = false
-	settings.aa_fsr4 = false
-	settings.aa_dlss = false
-	settings.aa_fxaa = true
-	settings.aa_quality = 1
-	settings.fx_full = false
-	settings.minimap_circle = false
-	settings.hud_adjusted = false
-	settings.hdr = false
-	settings.fullscreen = false
-	settings.aniso = false
-	settings.memory_2gb = false
-	settings.opt_level = ANDROID_OPT_LEVEL
-	settings.pipe_threads = ANDROID_PIPE_THREADS
-	save_settings()
-	gdir := game_out_dir()
-	if file_exists(pjoin({gdir, GAME_NAME + ".cfg"}, context.temp_allocator)) {_ = write_cfg(gdir)}
-}
 
 // the flags of every unit (pages and runtime): the host CPU, fast math, LTO, no Linux hardening
 // (a cross build, cross.odin: the chosen CPU, and the target's no-hardening flags: ARM64 Linux has branch protection, not CET)
@@ -152,6 +115,8 @@ common_flags :: proc(spec: Build_Spec = {}) -> []string {
 	if spec.cross == nil && ODIN_ARCH == .amd64 {append(&f, "-mrecip=none")}
 	if spec.cross != nil && spec.cross.android { 	// (a shared library: position-independent, only the activity's entry exported)
 		append(&f, "-fPIC", "-fvisibility=hidden", "-mbranch-protection=none", "-fno-stack-protector")
+	} else if spec.cross != nil && spec.cross.ios { 	// (iOS: position-independent, as every iOS program)
+		append(&f, "-fno-stack-protector")
 	} else if spec.cross != nil {
 		append(&f, "-fno-pie", "-mbranch-protection=none", "-fno-stack-protector")
 	} else {
@@ -172,6 +137,11 @@ link_option_flags :: proc(spec: Build_Spec = {}) -> []string {
 		// libraries -- Clang's runtime among them, by path: build_game.odin -- named outright: no default ones)
 		append(&f, "-shared", "-fuse-ld=lld", fmt.tprintf("--ld-path=%s", spec.lld), "-Wl,-z,max-page-size=16384", "-Wl,--no-undefined",
 		       "-u", "ANativeActivity_onCreate", "-nodefaultlibs", "-s")
+		if lto_on(spec) {append(&f, lto_flag(spec), fmt.tprintf("-O%d", clamp(build_settings(spec).opt_level, 0, 3)))}
+		return f[:]
+	}
+	if spec.cross != nil && spec.cross.ios { 	// (LLVM's Mach-O linker, ld64.lld -- cross.odin; the libraries: ios_build.odin ios_link_libs)
+		append(&f, "-fuse-ld=lld", fmt.tprintf("--ld-path=%s", spec.lld), "-Wl,-S")
 		if lto_on(spec) {append(&f, lto_flag(spec), fmt.tprintf("-O%d", clamp(build_settings(spec).opt_level, 0, 3)))}
 		return f[:]
 	}
@@ -249,7 +219,8 @@ runtime_option_flags :: proc(spec: Build_Spec = {}) -> []string {
 	append(&f, "-DXRC_FRAME_LIMIT=60")
 	// (an Android build never has the Debug & Profile Tools: no tracing, profiling or test hooks on a phone, whatever
 	// this computer's own build has)
-	if !settings.tools || (spec.cross != nil && spec.cross.android) {append(&f, "-DXRC_NO_TOOLS")}
+	if !settings.tools || (spec.cross != nil && (spec.cross.android || spec.cross.ios)) {append(&f, "-DXRC_NO_TOOLS")}
+	if spec.cross != nil && spec.cross.ios {append(&f, "-DXRC_IOS", "-DXRC_NO_MOVIES")} // (src/runtime/xrc_ios.c; movies: the game's Bink2, translated)
 	if settings.experimental {append(&f, "-DXRC_EXPERIMENTAL")}
 	return f[:]
 }
@@ -267,13 +238,19 @@ Resolution :: struct {w, h: int}
 // 6K and 8K (2026-12-01): 16:9 5760x3240 / 7680x4320; ultrawide, 16:10 at the same widths (21:9 5760x2400 / 7680x3200,
 // 32:9 5760x1620 / 7680x2160, 16:10 5760x3600 / 7680x4800); 4:3 at the same heights (4320x3240 / 5760x4320) -- none
 // wider than 8192, the most the game is told a texture can be (hle_d3d9.c's caps)
-RESOLUTIONS :: [38]Resolution{{854, 480}, {960, 540}, {1280, 720}, {1600, 900}, {1920, 1080}, {2560, 1440}, {3200, 1800}, {3840, 2160}, {5760, 3240}, {7680, 4320},
-	{1280, 540}, {2560, 1080}, {3440, 1440}, {3840, 1600}, {5120, 2160}, {5760, 2400}, {7680, 3200}, {3840, 1080}, {5120, 1440}, {5760, 1620}, {7680, 2160},
-	{1200, 750}, {1440, 900}, {1680, 1050}, {1920, 1200}, {2560, 1600}, {2880, 1800}, {3840, 2400}, {5760, 3600}, {7680, 4800},
-	{960, 720}, {1024, 768}, {1440, 1080}, {1600, 1200}, {1920, 1440}, {2880, 2160}, {4320, 3240}, {5760, 4320}}
-RES_ULTRAWIDE :: 10 // (the first ultrawide one)
-RES_16_10 :: 21 // (the first 16:10 one)
-RES_4_3 :: 30 // (the first 4:3 one: as 16:10, the runtime's "narrower than 16:9" -- 3D Vert+, the HUD 16:9 centred, movies letterboxed)
+// 2026-12-11 (WhiteRecomp #69, and the user's "lower resolutions for every non-16:9 aspect"): 48:9 (triple monitors:
+// 1920 x 360 .. 7680 x 1440) with the ultrawide ones, and every shape down to the pixels of 640 x 360 (230,400): 21:9 740 x
+// 312, 32:9 904 x 254, 48:9 1108 x 208, 16:10 608 x 380, 4:3 554 x 416 -- even sizes; the runtime's floor is 200 lines
+// (hle_d3d9.c xrc_widescreen, hle_kernel32.c XRC_RESOLUTION). 1280 x 800 (the Steam Deck's) too.
+RESOLUTIONS :: [60]Resolution{{854, 480}, {960, 540}, {1280, 720}, {1600, 900}, {1920, 1080}, {2560, 1440}, {3200, 1800}, {3840, 2160}, {5760, 3240}, {7680, 4320},
+	{740, 312}, {854, 360}, {1024, 432}, {1280, 540}, {2560, 1080}, {3440, 1440}, {3840, 1600}, {5120, 2160}, {5760, 2400}, {7680, 3200},
+	{904, 254}, {1280, 360}, {1920, 540}, {2560, 720}, {3840, 1080}, {5120, 1440}, {5760, 1620}, {7680, 2160},
+	{1108, 208}, {1920, 360}, {2880, 540}, {3840, 720}, {5760, 1080}, {7680, 1440},
+	{608, 380}, {768, 480}, {960, 600}, {1024, 640}, {1152, 720}, {1200, 750}, {1280, 800}, {1440, 900}, {1680, 1050}, {1920, 1200}, {2560, 1600}, {2880, 1800}, {3840, 2400}, {5760, 3600}, {7680, 4800},
+	{554, 416}, {640, 480}, {800, 600}, {960, 720}, {1024, 768}, {1440, 1080}, {1600, 1200}, {1920, 1440}, {2880, 2160}, {4320, 3240}, {5760, 4320}}
+RES_ULTRAWIDE :: 10 // (the first ultrawide one: 21:9, then 32:9, then 48:9)
+RES_16_10 :: 34 // (the first 16:10 one)
+RES_4_3 :: 49 // (the first 4:3 one: as 16:10, the runtime's "narrower than 16:9" -- 3D Vert+, the HUD 16:9 centred, movies letterboxed)
 RES_DEFAULT :: 2 // (1280x720)
 
 // Aspect Ratio: the groups of RESOLUTIONS (not saved: the resolution decides it)
@@ -292,11 +269,17 @@ res_for_aspect :: proc(a, cur: int) -> int {
 	best, bd := -1, max(int)
 	for r, i in res {
 		if res_aspect(i) != a {continue}
+		if a == ASPECT_ULTRAWIDE && res_aspect(cur) != a && res_wide_name(r) != "21:9" {continue} // (into ultrawide: a 21:9 one)
 		d := abs(r.h - c.h)
 		if d < bd {best, bd = i, d}
 	}
 	if a == ASPECT_16_9 && res[best].h < res[RES_DEFAULT].h {best = RES_DEFAULT}
 	return best < 0 ? RES_DEFAULT : best
+}
+// an ultrawide resolution's shape, for the dropdown: 21:9 (2.33..2.5), 32:9, 48:9
+res_wide_name :: proc(r: Resolution) -> string {
+	a := f32(r.w) / f32(r.h)
+	return a < 2.9 ? "21:9" : a < 4.4 ? "32:9" : "48:9"
 }
 SHADOW_CHOICES :: [6]int{0, 512, 1024, 2048, 4096, 8192} // (8192: the most the retail launcher offers)
 AA_QUALITIES :: [4]int{1, 2, 4, 8}
@@ -397,6 +380,10 @@ cfg_import :: proc() {
 	num :: proc(v: string) -> (int, bool) {return strconv.parse_int(strings.trim_space(v))}
 	flag :: proc(v: string) -> bool {s := strings.trim_space(v); return len(s) > 0 && s != "0"}
 	if v, ok := kv["XRC_FULLSCREEN"]; ok {settings.fullscreen = flag(v)}
+	if v, ok := kv["XRC_DISPLAY"]; ok {
+		if v == "last" {settings.display = 5} else if n, nok := strconv.parse_int(v); nok && n >= 0 && n <= 4 {settings.display = n}
+	}
+	if v, ok := kv["XRC_MOUSE_CONFINE"]; ok {settings.mouse_confine = flag(v)}
 	if v, ok := kv["XRC_STRETCH"]; ok {settings.stretch = flag(v)}
 	if v, ok := kv["XRC_MINIMAP_CIRCLE"]; ok {settings.minimap_circle = strings.trim_space(v) == "1"}
 	if v, ok := kv["XRC_UW_HUD"]; ok {settings.hud_adjusted = flag(v)}
@@ -414,7 +401,8 @@ cfg_import :: proc() {
 		if wok && hok {rr := RESOLUTIONS; for r, i in rr {if r.w == w && r.h == h {settings.resolution = i}}}
 	}
 	if v, ok := kv["XRC_VK_ANISO"]; ok {n, _ := num(v); settings.aniso = n >= 2}
-	if v, ok := kv["XRC_VK_HALF_FX"]; ok {n, nok := num(v); settings.fx_full = nok && n == 0}
+	if v, ok := kv["XRC_VK_HALF_FX"]; ok {n, nok := num(v); settings.fx_full = nok && n == 0; settings.fx_quarter = nok && n == 2}
+	if v, ok := kv["XRC_INTERNAL_RES"]; ok {if n, nok := num(v); nok && n >= 0 && n <= 8640 {settings.internal_res = n}}
 	if v, ok := kv["XRC_NO_SHADOWS"]; ok {if flag(v) {settings.shadow_res = 0} else if settings.shadow_res == 0 {settings.shadow_res = 512}} // (Off's maps were 512: game_args)
 	if v, ok := kv["XRC_NO_AUDIO"]; ok {settings.audio = !flag(v)}
 	if v, ok := kv["XRC_VIBRATION"]; ok {settings.vibration = v != "0"}
@@ -433,6 +421,9 @@ cfg_import :: proc() {
 	pct(kv, "XRC_MOVIE_BRIGHTNESS", 0, 200, &settings.movie_brightness)
 	pct(kv, "XRC_MOVIE_CONTRAST", 0, 200, &settings.movie_contrast)
 	pct(kv, "XRC_MOVIE_SATURATION", 0, 200, &settings.movie_saturation)
+	pct(kv, "XRC_GAME_BRIGHTNESS", 50, 150, &settings.game_brightness)
+	pct(kv, "XRC_GAME_CONTRAST", 50, 150, &settings.game_contrast)
+	pct(kv, "XRC_GAME_SATURATION", 0, 200, &settings.game_saturation)
 	{ // (anti-aliasing: XRC_DLSS / XRC_FSR / XRC_TAA / XRC_FXAA, any there -- the menu writes all four; XRC_FXAA empty: the game's MSAA)
 		dl, dok := kv["XRC_DLSS"]; fs, fok := kv["XRC_FSR"]; ta, tok := kv["XRC_TAA"]; fx, xok := kv["XRC_FXAA"]
 		if dok || fok || tok || xok {
@@ -443,7 +434,14 @@ cfg_import :: proc() {
 			if m == .FXAA && qok {settings.aa_quality = q >= 8 ? 8 : q >= 4 ? 4 : q >= 2 ? 2 : 1}
 			if m != .MSAA || xok {
 				settings.aa_fxaa = m >= .FXAA; settings.aa_taa = m >= .TAA; settings.aa_fsr = m == .FSR || m == .FSR4; settings.aa_fsr4 = m == .FSR4; settings.aa_dlss = m == .DLSS
-				if m == .DLSS {pr := strings.trim_space(kv["XRC_DLSS_PRESET"] or_else ""); settings.dlss_40 = pr == "K" || pr == "k"} // (DLSS 4.0: preset K)
+				if m == .DLSS {if pr, ok := kv["XRC_DLSS_PRESET"]; ok { // (only when the key is there: not reset by a .cfg without it)
+					switch strings.trim_space(pr) {
+					case "J", "j": settings.dlss_preset = 'J'
+					case "K", "k": settings.dlss_preset = 'K'
+					case "L", "l": settings.dlss_preset = 'L'
+					case "M", "m": settings.dlss_preset = 'M'
+					}
+				}}
 			}
 		}
 	}

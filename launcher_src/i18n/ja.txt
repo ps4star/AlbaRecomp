@@ -1863,3 +1863,821 @@ Skip Recaps:
 	セーブデータのロード後の「これまでのあらすじ」をスキップします
 "The story so far..." plays after loading a save, as in the game
 	セーブデータのロード後に「これまでのあらすじ」を再生します（ゲーム本来の動作）
+Output Resolution:
+	出力解像度：
+Internal Resolution:
+	内部解像度：
+Native (the Output Resolution)
+	ネイティブ（出力解像度）
+The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed
+	ゲームを %d x %d で描画し、%s で %d x %d にアップスケール：高速、やや柔らかめ。ビルド不要
+DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed
+	出力解像度での DLSS / FSR：アンチエイリアスのみ。低いほど高速。ビルド不要
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4、プリセット J：K と同じ負荷、一部のシーンで残像が少ない（RTX GPU。次のビルドで NVIDIA のファイルをダウンロード。他の GPU では TAA）
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4、プリセット K：DLSS 4 の標準、RTX 20 / 30 で軽め（RTX GPU。次のビルドで NVIDIA のファイルをダウンロード。他の GPU では TAA）
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5、プリセット L：最高画質、M より少し重い（RTX GPU。次のビルドで NVIDIA のファイルをダウンロード。他の GPU では TAA）
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5、プリセット M：L に近い画質でより軽い、草木でちらつくことがある（RTX GPU。次のビルドで NVIDIA のファイルをダウンロード。他の GPU では TAA）
+AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)
+	Radeon RX 6000 / 7000 / 9000 では AMD FSR 4.1、Ryzen AI 300 / 400 と Z2 携帯機では FSR 4.1 Lite（モデルは AMD の DLL が GPU に応じて選択。ファイルは初回のみダウンロード。他の GPU では FSR 3.1）
+AMD FSR 3.1 (temporal; AMD's DLL)
+	AMD FSR 3.1（テンポラル。AMD の DLL）
+AMD FSR 3.1 (temporal)
+	AMD FSR 3.1（テンポラル）
+Invincible party on / off: your party takes no damage
+	パーティー無敵 オン / オフ：パーティーはダメージを受けません
+Max CP on / off: 999,999 CP; your own CP (still earned) comes back when off
+	最大 CP オン / オフ：999,999 CP。オフにすると元の CP（その間に獲得した分も含む）に戻ります
+Game-data mods (Console DLC, Translation): in the APK.
+	ゲームデータ Mod（コンソール版 DLC、翻訳）：APK 内。
+Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?
+	%s を書き込めません（%s）：リンクに必要です。ディスクがいっぱいか、フォルダーがウイルス対策ソフトにブロックされていませんか？
+Android 10 or newer, 64-bit ARM, Vulkan: an APK to install
+	Android 10 以降、64 ビット ARM、Vulkan：インストール用の APK
+%s is the cutscene audio mod's installer (Cutscene Installer Modern): AlbaRecomp does its work itself and does not need it. What it needs is the mod's sound tracks -- the audio_tracks folders of WAV files (<name>_us/<name>_us_track0.wav ...) the installer reads: Import ZIP... a ZIP of those (Features & Mods > Cutscenes > Cutscene Audio).
+	%s はカットシーン音声 Mod のインストーラー（Cutscene Installer Modern）です：AlbaRecomp はその処理を自身で行うため、これは不要です。必要なのは Mod のサウンドトラック -- インストーラーが読み込む WAV ファイルの audio_tracks フォルダー（<name>_us/<name>_us_track0.wav ...）です：それらの ZIP を「ZIP をインポート…」でインポートしてください（機能と Mod > カットシーン > カットシーン音声）。
+Pick the game's folder first (Home).
+	先にゲームのフォルダーを選んでください（ホーム）。
+FFmpeg is needed (Home: Install Dependencies).
+	FFmpeg が必要です（ホーム：依存関係をインストール）。
+%s is no ZIP this launcher reads (%s).
+	%s はこのランチャーが読み込める ZIP ではありません（%s）。
+%s has no cutscene sound tracks in it (folders <name>, files <name>_track0.wav ...: the Better Quality audio for Pre rendered cutscenes mod's audio_tracks).
+	%s にカットシーンのサウンドトラックがありません（フォルダー <name>、ファイル <name>_track0.wav ...：Better Quality audio for Pre rendered cutscenes Mod の audio_tracks）。
+%d cutscenes' sound tracks in %s
+	カットシーン %d 本のサウンドトラック（%s 内）
+%d places in the game's archives for them (the install's%s)
+	ゲームのアーカイブ内の配置先 %d 箇所（インストール先%s）
+Stopped.
+	中止しました。
+%s: %d sound tracks, not 4 or 8: skipped
+	%s：サウンドトラックが %d 本（4 本でも 8 本でもありません）：スキップ
+Cutscene Audio: %s (%s)
+	カットシーン音声：%s（%s）
+%s: cannot unpack %s (%s)
+	%s：%s を展開できません（%s）
+Cannot rename %s (%v): is the game running?
+	%s の名前を変更できません（%v）：ゲームが実行中ではありませんか？
+%s: FFmpeg could not make %s (exit %d): the PC sound kept
+	%s：FFmpeg が %s を作成できませんでした（終了コード %d）：PC 版の音声のまま
+Cannot rename %s (%v)
+	%s の名前を変更できません（%v）
+%s: the PS3 sound in %s
+	%s：%s 内の PS3 版の音声
+Could not write %s
+	%s を書き込めませんでした
+None of these cutscenes has its MP4 yet: Convert Movies first (Home), with Cutscene Files: MP4 (Options), then Import again.
+	これらのカットシーンにはまだ MP4 がありません：先に「カットシーンファイル：MP4」（オプション）で「ムービーを変換」（ホーム）を行い、再インポートしてください。
+Cutscene Audio: %d cutscene MP4s with the PS3 sound%s%s.
+	カットシーン音声：PS3 版の音声付きカットシーン MP4 %d 本%s%s。
+, %d not converted yet (Convert Movies, then Import again)
+	、%d 本は未変換（「ムービーを変換」の後、再インポートしてください）
+, %d failed
+	、%d 件失敗
+Nothing to restore.
+	復元するものはありません。
+Cutscene Audio: the PC sound back in %d cutscene MP4s.
+	カットシーン音声：カットシーン MP4 %d 本を PC 版の音声に戻しました。
+Beside the launcher: %s
+	ランチャーの隣：%s
+Chosen: %s
+	選択：%s
+From an earlier version: %s (Change... moves it)
+	以前のバージョンから：%s（「変更…」で移動します）
+The launcher's folder cannot be written, so: %s
+	ランチャーのフォルダーに書き込めないため：%s
+RecompLauncher's: %s
+	RecompLauncher のもの：%s
+Move Data Folder
+	データフォルダーを移動
+Cannot read %s (%s).
+	%s を読み込めません（%s）。
+Cannot make the link %s again (-> %s): skipped.
+	リンク %s を再作成できません（-> %s）：スキップ。
+Cannot copy %s to %s (%s).
+	%s を %s にコピーできません（%s）。
+Copying: %.1f of %.1f GB
+	コピー中：%.1f / %.1f GB
+The data folder could not be moved.
+	データフォルダーを移動できませんでした。
+Close the game first: it uses the data folder (its saves).
+	先にゲームを終了してください：ゲームがデータフォルダー（セーブ）を使用しています。
+RecompLauncher chooses this folder: change it there.
+	このフォルダーは RecompLauncher が選択します：変更はそちらで行ってください。
+The data folder is already %s.
+	データフォルダーはすでに %s です。
+Nothing to move
+	移動するものはありません
+%s is inside the data folder itself: choose a folder outside %s.
+	%s はデータフォルダー自体の中にあります：%s の外にあるフォルダーを選択してください。
+%s is not empty: choose an empty folder, or one to put a new %s folder in.
+	%s は空ではありません：空のフォルダーか、新しい %s フォルダーを作成するフォルダーを選択してください。
+Cannot write in %s (no permission there?).
+	%s に書き込めません（権限がありませんか？）。
+Moving the data folder (%d files, %.1f GB) from %s to %s.
+	データフォルダー（%d ファイル、%.1f GB）を %s から %s に移動中。
+Moved (renamed).
+	移動しました（名前の変更）。
+The data folder stays at %s.
+	データフォルダーは %s のままです。
+Cancelled: the data folder stays at %s.
+	キャンセルしました：データフォルダーは %s のままです。
+The copy does not match (%d files, %d bytes; the folder has %d, %d): the data folder stays at %s.
+	コピーが一致しません（%d ファイル、%d バイト。フォルダーは %d、%d）：データフォルダーは %s のままです。
+Copied %d files (%.1f GB) and checked them.
+	%d ファイル（%.1f GB）をコピーして確認しました。
+Could not write %s beside the launcher (or in %s): the launcher would not find the new folder. Moving back.
+	%s をランチャーの隣（または %s 内）に書き込めませんでした：ランチャーが新しいフォルダーを見つけられなくなるため、元に戻します。
+%d settings that named files in it now name the new place.
+	その中のファイルを指していた設定 %d 件を、新しい場所を指すように変更しました。
+%s rewritten: the game finds its saves and imports in the new place.
+	%s を書き換えました：ゲームは新しい場所でセーブとインポートしたファイルを見つけます。
+Could not rewrite %s: Build once to update it.
+	%s を書き換えられませんでした：更新するには一度ビルドしてください。
+The old folder %s could not be deleted entirely (a file in use?): delete it yourself once the game runs fine. The launcher uses the new one.
+	古いフォルダー %s を完全には削除できませんでした（使用中のファイル？）：ゲームが正常に動作したら手動で削除してください。ランチャーは新しいフォルダーを使用します。
+The old folder %s is deleted.
+	古いフォルダー %s を削除しました。
+The data folder is now %s.
+	データフォルダーは %s になりました。
+Data folder moved
+	データフォルダーを移動しました
+the host address 7fff0000 is taken
+	ホストアドレス 7fff0000 は使用中です
+FF XIII-2 HD:
+	FF XIII-2 HD：
+Get downloads the mod's ZIP (Nexus Mods: FF XIII-2 HD); Import ZIP… puts its textures and models beside the game's (about 30 GB free needed while it runs)
+	「入手」で Mod の ZIP をダウンロードします（Nexus Mods：FF XIII-2 HD）。「ZIP をインポート…」でテクスチャとモデルをゲームのファイルの隣に配置します（処理中は約 30 GB の空きが必要）
+Imported from %s (%s textures); the game's own files are unchanged
+	%s からインポート済み（テクスチャ %s 個）。ゲーム本体のファイルは変更されていません
+4K GUI:
+	4K GUI：
+Get downloads the mod's ZIP (Nexus Mods: HD Fonts and GUI, standalone version); Import ZIP… unpacks its textures (about 0.6 GB) beside the game's
+	「入手」で Mod の ZIP をダウンロードします（Nexus Mods：HD Fonts and GUI、スタンドアロン版）。「ZIP をインポート…」でテクスチャ（約 0.6 GB）をゲームのファイルの隣に展開します
+Imported from %s (%s files): 4K fonts, menus, maps and portraits
+	%s からインポート済み（%s ファイル）：4K のフォント、メニュー、マップ、ポートレート
+the FF XIII-2 HD and the 4K GUI textures
+	FF XIII-2 HD と 4K GUI テクスチャ
+the FF XIII-2 HD textures and models
+	FF XIII-2 HD のテクスチャとモデル
+the 4K GUI textures
+	4K GUI テクスチャ
+Status:
+	状態：
+Verify HD
+	HD を検証
+Verify
+	検証
+Importing
+	インポート中
+Cutscene Audio:
+	カットシーン音声：
+Restore
+	復元
+Cutscene Audio
+	カットシーン音声
+The PS3 version's sound in the converted cutscenes (Restore: the PC sound back)
+	変換したカットシーンに PS3 版の音声を使用（復元：PC 版の音声に戻す）
+The PS3 sound for 28 cutscenes (needs Cutscene Files: MP4). Get: the audio mod's page; Import ZIP…: its sound tracks
+	カットシーン 28 本の PS3 版の音声（「カットシーンファイル：MP4」が必要）。入手：音声 Mod のページ。ZIP をインポート…：そのサウンドトラック
+Folders with save files (.dat) for the game to take in too; the newest copy of each save wins
+	ゲームが取り込むセーブファイル（.dat）のあるフォルダー。各セーブは最も新しいコピーが優先されます
+not an encrypted file list
+	暗号化されたファイルリストではありません
+a damaged file list (its size)
+	破損したファイルリスト（サイズ）
+a file list that does not decrypt (another game version?)
+	復号できないファイルリスト（別のバージョンのゲーム？）
+a damaged file list
+	破損したファイルリスト
+a damaged file list (its header)
+	破損したファイルリスト（ヘッダー）
+a damaged file list (its chunk table)
+	破損したファイルリスト（チャンクテーブル）
+a damaged file list (a chunk)
+	破損したファイルリスト（チャンク）
+a damaged file list (a chunk does not decompress)
+	破損したファイルリスト（チャンクを展開できない）
+a damaged file list (an entry)
+	破損したファイルリスト（エントリー）
+a damaged file list (entry '%s')
+	破損したファイルリスト（エントリー '%s'）
+a file list chunk would be too big
+	ファイルリストのチャンクが大きすぎます
+Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)
+	Mod のアーカイブを選択（HD Project の .zip、HD Fonts and GUI の .rar、Console Button Prompts の .zip、翻訳の .zip）
+Choose where the launcher's data folder goes (an empty folder, or one to make it in)
+	ランチャーのデータフォルダーの場所を選択（空のフォルダー、またはその中に作成するフォルダー）
+Mod archives (.zip, .rar, .7z)
+	Mod アーカイブ（.zip、.rar、.7z）
+|Mod archives
+	|Mod アーカイブ
+%d .dat file%s in this folder.
+	このフォルダーに .dat ファイル %d 個%s。
+%s, SHA-256 %s…. This launcher needs the Steam release's own ffxiii2img.exe: in Steam, Properties > Installed Files > Verify integrity of game files, and do not patch it again (AlbaRecomp has its own 4GB mode)
+	%s、SHA-256 %s…。このランチャーには Steam 版本来の ffxiii2img.exe が必要です：Steam で プロパティ > インストール済みファイル > ゲームファイルの整合性を確認 を行い、再びパッチを当てないでください（AlbaRecomp には独自の 4GB モードがあります）
+%s could not start: %s
+	%s を起動できませんでした：%s
+This Mac/PC's graphics driver (Vulkan; on macOS MoltenVK) refused what the launcher needs. Please report it with this text (also in %s).
+	この Mac/PC のグラフィックドライバー（Vulkan、macOS では MoltenVK）が、ランチャーに必要な機能を拒否しました。このテキスト（%s にもあります）を添えて報告してください。
+HD Textures -- failed
+	HD テクスチャ -- 失敗
+Mega Patch (DLC)
+	Mega Patch（DLC）
+%s(exit %d, %.1f s%s)
+	%s（終了コード %d、%.1f 秒%s）
+, STOPPED: took too long
+	、停止：時間がかかりすぎました
+%s is a 7z archive: no mod this launcher imports comes as one.
+	%s は 7z アーカイブです：このランチャーがインポートする Mod に 7z で配布されるものはありません。
+%s is neither the FF XIII-2 HD mod (%s), the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s), nor the Mega Patch's Console Content Patch. Get their ZIPs with Get.
+	%s は FF XIII-2 HD Mod（%s）でも、FINAL FANTASY XIII-2 用の HD Fonts and GUI Mod（%s）でも、Mega Patch の Console Content Patch でもありません。「入手」でそれぞれの ZIP を入手してください。
+Close the game first: the import replaces the HD files it reads.
+	先にゲームを終了してください：インポートは、ゲームが読み込む HD ファイルを置き換えます。
+Checking the textures against hash_database.txt
+	テクスチャを hash_database.txt と照合中
+%s's hash_database.txt has no texture in it: not the HD Fonts and GUI mod, or damaged. Nothing was changed.
+	%s の hash_database.txt にテクスチャがありません：HD Fonts and GUI Mod ではないか、破損しています。何も変更されていません。
+hash_database.txt: %d textures%s.
+	hash_database.txt：テクスチャ %d 個%s。
+, %d of them not in the archive (those stay the game's)
+	、うち %d 個はアーカイブにありません（それらはゲーム本来のまま）
+, all there
+	、すべてあります
+Imported and checked
+	インポートして確認しました
+Deleted the FF XIII-2 HD mod's files in %s (its 4K GUI textures kept)
+	%s 内の FF XIII-2 HD Mod のファイルを削除しました（4K GUI テクスチャは保持）
+no filelist there
+	そこにファイルリストがありません
+it did not say it finished
+	完了したと報告しませんでした
+still encrypted
+	暗号化されたままです
+still not encrypted
+	暗号化されていないままです
+Cannot move %s aside (is a program using it? close the game and Explorer windows there).
+	%s を退避できません（使用中のプログラムはありませんか？ゲームと、そこを開いているエクスプローラーのウィンドウを閉じてください）。
+Cannot move the new files to %s.
+	新しいファイルを %s に移動できません。
+Could not delete %s: delete it by hand.
+	%s を削除できませんでした：手動で削除してください。
+imported, but not in the game
+	インポート済みですが、ゲームにありません
+%s is not the FF XIII-2 HD mod's ZIP (it has no %s). Get it with Get, from %s.
+	%s は FF XIII-2 HD Mod の ZIP ではありません（%s がありません）。%s から「入手」で入手してください。
+The game has no alba_data/sys/%s%s.win32.bin.
+	ゲームに alba_data/sys/%s%s.win32.bin がありません。
+Importing %s (%d textures) into %s
+	%s（テクスチャ %d 個）を %s にインポート中
+This takes a while and needs about 30 GB free while it runs (about 10 GB stay). The game's own files are not changed.
+	時間がかかり、処理中は約 30 GB の空きが必要です（約 10 GB が残ります）。ゲーム本体のファイルは変更されません。
+FF XIII-2 HD import: %s -> %s (region %s)
+	FF XIII-2 HD のインポート：%s -> %s（地域 %s）
+Copying the game's white_img%s
+	ゲームの white_img%s をコピー中
+ffxiiicrypt could not decrypt the game's %s (see the import log).
+	ffxiiicrypt がゲームの %s を復号できませんでした（インポートログを参照）。
+Unpacking white_img%s (a few minutes)
+	white_img%s を展開中（数分かかります）
+ff13tool could not unpack white_img%s (see the import log).
+	ff13tool が white_img%s を展開できませんでした（インポートログを参照）。
+The game's character files are not the original ones (another mod's, or damaged: %s). Have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Import again.
+	ゲームのキャラクターファイルが元のものではありません（別の Mod のもの、または破損：%s）。Steam でゲームのファイルを検証してから（プロパティ > インストール済みファイル > 整合性を確認）、再インポートしてください。
+The disk of %s is almost full (%.1f GB free): stopped. Free some space and Import again.
+	%s のディスクがほぼいっぱいです（空き %.1f GB）：中止しました。空き容量を確保してから再インポートしてください。
+zone %s: not in the game
+	ゾーン %s：ゲームにありません
+Zone %s could not be unpacked (see the import log): it keeps the game's textures.
+	ゾーン %s を展開できませんでした（インポートログを参照）：ゲーム本来のテクスチャのままです。
+HD textures for the models: %d of %d
+	モデル用の HD テクスチャ：%d / %d
+HD models: %s
+	HD モデル：%s
+Error %d with model %s
+	エラー %d（モデル %s）
+Packing white_img%s again (a few minutes)
+	white_img%s を再パック中（数分かかります）
+ff13tool could not pack white_img again (see the import log).
+	ff13tool が white_img を再パックできませんでした（インポートログを参照）。
+Zone %s: copying its archive
+	ゾーン %s：アーカイブをコピー中
+Zone %s: its filelist could not be decrypted (see the import log): it keeps the game's textures.
+	ゾーン %s：ファイルリストを復号できませんでした（インポートログを参照）：ゲーム本来のテクスチャのままです。
+Zone %s: %d of %d blocks
+	ゾーン %s：%d / %d ブロック
+Error loading %s%s%s
+	%s%s%s の読み込みエラー
+%s textures updated: %d%s
+	%s のテクスチャを更新：%d%s
+Zone %s: ff13tool could not put a block in (see the import log): it keeps the game's textures.
+	ゾーン %s：ff13tool がブロックを入れられませんでした（インポートログを参照）：ゲーム本来のテクスチャのままです。
+Zone %s: its filelist could not be encrypted again (see the import log): it keeps the game's textures.
+	ゾーン %s：ファイルリストを再暗号化できませんでした（インポートログを参照）：ゲーム本来のテクスチャのままです。
+Could not put zone %s's filelist into white_img (see the import log).
+	ゾーン %s のファイルリストを white_img に入れられませんでした（インポートログを参照）。
+ffxiiicrypt could not encrypt %s again (see the import log).
+	ffxiiicrypt が %s を再暗号化できませんでした（インポートログを参照）。
+kept the earlier import's %d archives for the %s voices
+	以前のインポートのアーカイブ %d 個を保持（%s 音声用）
+Checking the new archives against the game's own:
+	新しいアーカイブをゲーム本来のものと照合中：
+The new archives cannot be used (%s): nothing was changed. See %s.
+	新しいアーカイブを使用できません（%s）：何も変更されていません。%s を参照してください。
+No new archive differs from the game's: nothing was changed. See %s.
+	ゲームのものと異なる新しいアーカイブはありません：何も変更されていません。%s を参照してください。
+Could not keep the 4K GUI textures: import that mod's ZIP again.
+	4K GUI テクスチャを保持できませんでした：その Mod の ZIP を再インポートしてください。
+FF XIII-2 HD imported: %d textures, %d models and %d zones, in %s. HD Textures is On.
+	FF XIII-2 HD をインポートしました：テクスチャ %d 個、モデル %d 個、ゾーン %d 個（%s）。HD テクスチャはオンです。
+%d of the mod's steps reported an error (as its own install can; %d of them stuck and stopped): see %s.
+	Mod の手順のうち %d 件でエラーが報告されました（Mod 本来のインストールでも起こり得ます。うち %d 件は応答がなくなり停止しました）：%s を参照してください。
+imported, but the game shows the old textures
+	インポート済みですが、ゲームは古いテクスチャを表示します
+Checking %s against the game's
+	%s をゲームのものと照合中
+%s cannot be read (or is empty): not used.
+	%s を読み込めません（または空です）：使用しません。
+%s cannot be read
+	%s を読み込めません
+%s: the game's size -- comparing all of it
+	%s：ゲームと同じサイズ -- 全体を比較中
+%s is %s: the game could not read it.
+	%s は%s：ゲームが読み込めませんでした。
+not encrypted
+	暗号化されていません
+not a filelist
+	ファイルリストではありません
+%s is not encrypted
+	%s は暗号化されていません
+%s is the same as the game's own: the HD textures were not put in.
+	%s はゲーム本来のものと同じです：HD テクスチャは適用されませんでした。
+%s is the game's own
+	%s はゲーム本来のものです
+%s is the same as the game's own: not used.
+	%s はゲーム本来のものと同じです：使用しません。
+%s: %.1f MB (the game's own is not there: discarded)
+	%s：%.1f MB（ゲーム本来のものがないため破棄）
+%s: %.1f MB, the game's %.1f MB -- another file (fingerprint %016x, the game's %016x)
+	%s：%.1f MB、ゲームのものは %.1f MB -- 別のファイルです（フィンガープリント %016x、ゲームのもの %016x）
+AlbaRecomp.cfg does not point at the HD folder yet: written when the game closes, start it again then
+	AlbaRecomp.cfg はまだ HD フォルダーを指していません：ゲームの終了時に書き込まれるので、その後もう一度起動してください
+Cannot write XRC_HD_DIR in %s
+	%s に XRC_HD_DIR を書き込めません
+No HD mod imported
+	HD Mod 未インポート
+the FF XIII-2 HD archives were never checked: press Verify
+	FF XIII-2 HD アーカイブは一度も確認されていません：「検証」を押してください
+%d HD archive%s missing or damaged: Import ZIP Again
+	HD アーカイブ %d 個%s見つからないか破損しています：「ZIP を再インポート」してください
+s are
+	が
+the game's own archives changed since the import (an update or another mod): Import ZIP Again
+	インポート後にゲーム本来のアーカイブが変更されています（アップデートまたは別の Mod）：「ZIP を再インポート」してください
+no HD archive is left: Import ZIP Again
+	HD アーカイブが残っていません：「ZIP を再インポート」してください
+HD archives (%s%d zones) checked -- not the game's own
+	HD アーカイブ（%s%d ゾーン）を確認 -- ゲーム本来のものではありません
+made for the other voices: these voices read the game's own archives
+	別の音声用に作成：この音声ではゲーム本来のアーカイブを読み込みます
+the 4K GUI textures' hash_database.txt is missing: Import ZIP Again
+	4K GUI テクスチャの hash_database.txt がありません：「ZIP を再インポート」してください
+%d GUI textures
+	GUI テクスチャ %d 個
+%d of the GUI textures are missing: Import ZIP Again
+	GUI テクスチャのうち %d 個がありません：「ZIP を再インポート」してください
+HD Textures is Off: the game uses its own textures
+	HD テクスチャはオフです：ゲームは本来のテクスチャを使用します
+OK: %s; %s
+	OK：%s。%s
+the game reads them (XRC_HD_DIR in AlbaRecomp.cfg)
+	ゲームが読み込みます（AlbaRecomp.cfg の XRC_HD_DIR）
+Build to use them
+	使用するにはビルドしてください
+No HD mod is imported.
+	HD Mod はインポートされていません。
+Checking the HD folder %s
+	HD フォルダー %s を確認中
+%s is not the file the import made (%d bytes, made %d): Import ZIP Again.
+	%s はインポートで作成されたファイルではありません（%d バイト、作成時 %d）：「ZIP を再インポート」してください。
+The game's own %s changed since the import: Import ZIP Again.
+	インポート後にゲーム本来の %s が変更されています：「ZIP を再インポート」してください。
+%s is missing: Import ZIP Again.
+	%s がありません：「ZIP を再インポート」してください。
+Wrote %s (the import was made before these checks).
+	%s を書き込みました（インポートはこれらのチェックより前に行われたものです）。
+The FF XIII-2 HD archives cannot be used (%s): Import ZIP Again.
+	FF XIII-2 HD アーカイブを使用できません（%s）：「ZIP を再インポート」してください。
+Made for the %s voices: with the voices chosen the game reads its own archives.
+	%s 音声用に作成されています：現在の音声ではゲームは本来のアーカイブを読み込みます。
+Checking the 4K GUI textures
+	4K GUI テクスチャを確認中
+The 4K GUI textures' hash_database.txt is missing or empty: Import ZIP Again.
+	4K GUI テクスチャの hash_database.txt がないか空です：「ZIP を再インポート」してください。
+4K GUI: %d textures in hash_database.txt%s
+	4K GUI：hash_database.txt にテクスチャ %d 個%s
+, %d of them not there (the mod's database names a few it does not have: those stay the game's)
+	、うち %d 個はありません（Mod のデータベースには Mod に含まれないものがいくつか記載されています：それらはゲーム本来のまま）
+Checking %s.cfg
+	%s.cfg を確認中
+HD Textures Off
+	HD テクスチャ オフ
+No game built yet: Build writes XRC_HD_DIR into its .cfg.
+	ゲームはまだビルドされていません：「ビルド」で .cfg に XRC_HD_DIR が書き込まれます。
+%d problem%s (above).
+	問題 %d 件%s（上記）。
+Problems found
+	問題が見つかりました
+HD Textures checked: no problem.
+	HD テクスチャを確認しました：問題ありません。
+Checked
+	確認済み
+No game built yet: Build (Home) makes it, and its .cfg points at the HD folder.
+	ゲームはまだビルドされていません：「ビルド」（ホーム）で作成され、その .cfg が HD フォルダーを指します。
+The game is running: its .cfg is written when it closes -- start it again then.
+	ゲームが実行中です：.cfg はゲームの終了時に書き込まれます -- その後もう一度起動してください。
+%s: XRC_HD_DIR=%s -- the game reads the HD files from there.
+	%s：XRC_HD_DIR=%s -- ゲームはそこから HD ファイルを読み込みます。
+%s does not point at the HD folder %s (XRC_HD_DIR=%s): press Build.
+	%s が HD フォルダー %s を指していません（XRC_HD_DIR=%s）：「ビルド」を押してください。
+Scan Saves
+	セーブをスキャン
+Import Saves
+	セーブをインポート
+no renderer works on this computer
+	このコンピューターで動作するレンダラーがありません
+its fonts could not be made (the renderer makes no textures)
+	フォントを作成できませんでした（レンダラーがテクスチャを作成しません）
+FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (in the movie archives of alba_data/movie, and a few in alba_data/zone). Only the kinds your game folder has are offered.
+	FINAL FANTASY XIII-2 のカットシーンは Bink 2 動画です（alba_data/movie のムービーアーカイブ内と、一部は alba_data/zone 内）。ゲームフォルダーにある種類のみが選択肢に表示されます。
+MP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 plays from Bink2. Discard Movies cuts the movie archives down afterwards, leaving MP4 the only choice for those.
+	MP4：「ムービーを変換」で作成した MP4 を、FFmpeg（Windows、Linux、macOS）またはシステムのデコーダー（Android）で再生します。MP4 のないカットシーンは Bink2 で再生されます。その後「ムービーを破棄」でムービーアーカイブを切り詰めると、それらのカットシーンは MP4 だけが選択肢になります。
+Neither there (the movie archives discarded or missing, and no MP4s): every cutscene is skipped. Have Steam verify the game's files to get them back.
+	どちらもありません（ムービーアーカイブが破棄または欠落しており、MP4 もありません）：すべてのカットシーンがスキップされます。元に戻すには、Steam でゲームのファイルを検証してください。
+Saves
+	セーブ
+Original Game's Saves:
+	元のゲームのセーブ：
+Close the game first: it uses its save folder.
+	先にゲームを終了してください：ゲームがセーブフォルダーを使用しています。
+Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).
+	「セーブをスキャン」は元のゲームのセーブ（Steam Cloud のものと本来のセーブフォルダーにあるもの）を数えます。「セーブをインポート」はそれらをこのゲームのセーブフォルダーにコピーします。元のファイルは変更されません。名前と内容が同じセーブがすでにある場合はスキップし、新しいものはこのゲームのセーブを置き換えます（先にバックアップフォルダーに保存）。
+This Game's Saves:
+	このゲームのセーブ：
+Open Save Folder
+	セーブフォルダーを開く
+1 save, in the data folder
+	セーブ 1 件（データフォルダー内）
+%d saves, in the data folder
+	セーブ %d 件（データフォルダー内）
+The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).
+	ゲームが読み書きする唯一のセーブフォルダー（データフォルダー内：オプション > ランチャー > データフォルダー）。
+Resolution
+	解像度
+Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed
+	ウルトラワイド：3D は横幅いっぱい、メニューと HUD は中央に 16:9 で表示。ビルド不要
+This %s GPU, whatever the scores; no Build needed
+	スコアに関係なくこの %s GPU を使用。ビルド不要
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
+	NVIDIA DLSS 4、プリセット J：K と同じ負荷で、一部のシーンでゴーストが少ない
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
+	NVIDIA DLSS 4、プリセット K：DLSS 4 の既定。RTX 20 / 30 シリーズの GPU で軽い
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
+	NVIDIA DLSS 4.5、プリセット L：最高画質。M より少し重い
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
+	NVIDIA DLSS 4.5、プリセット M：L に近い画質でより軽い。草木がちらつくことがあります
+The story so far...
+	これまでのあらすじ...
+Launcher
+	ランチャー
+Data Folder:
+	データフォルダー：
+Change…
+	変更…
+Open
+	開く
+RecompLauncher chooses this folder.
+	このフォルダーは RecompLauncher が選択します。
+Close the game first: it uses this folder (its saves).
+	先にゲームを終了してください：ゲームがこのフォルダー（セーブ）を使用しています。
+The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.
+	ランチャー自身のファイル：展開したソースとコンパイル済みオブジェクト、ツール、インポートした Mod、ゲームのセーブと設定。「変更…」でこれらすべてを別のフォルダーに移動します。
+%d Bink movie archives (alba_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.
+	すべてのカットシーンに MP4 がある Bink ムービーアーカイブ %d 個（alba_data/movie）をヘッダーだけに切り詰め、%.1f GB を解放します。ゲームは引き続き MP4 を再生します。元に戻すには、Steam でゲームのファイルを検証してください。
+%s %d movies without an MP4 are kept whole.
+	%s MP4 のないムービー %d 本はそのまま残されます。
+unpack the archive (7-Zip, WinRAR) and import the unpacked patch's Readme.txt, or make a ZIP of it
+	アーカイブを展開し（7-Zip、WinRAR）、展開したパッチの Readme.txt をインポートするか、その ZIP を作成してください
+cannot copy %s: %s
+	%s をコピーできません：%s
+packed in a way this launcher cannot read, or damaged: %s
+	このランチャーが読み込めない方式で圧縮されているか、破損しています：%s
+cannot write %s: %s
+	%s を書き込めません：%s
+It is the FF XIII-2 HD mod: import it on the HD Textures row (Features & Mods > HD Textures > Import ZIP…).
+	FF XIII-2 HD Mod です：「HD テクスチャ」の行でインポートしてください（機能と Mod > HD テクスチャ > ZIP をインポート…）。
+It is the HD Fonts and GUI mod: import it on the 4K GUI row (Features & Mods > HD Textures).
+	HD Fonts and GUI Mod です：「4K GUI」の行でインポートしてください（機能と Mod > HD テクスチャ）。
+It is the Console Button Prompts mod: import it on the Button Icons row.
+	Console Button Prompts Mod です：「ボタンアイコン」の行でインポートしてください。
+It is a translation pack: import it on the Language page (Features & Mods > Language).
+	翻訳パックです：「言語」ページでインポートしてください（機能と Mod > 言語）。
+It has a Console Content Patch folder, but without %s: an incomplete copy, or another version than the one this launcher knows (2.0.1). Download the Mega fix pack again.
+	Console Content Patch フォルダーはありますが、%s がありません：不完全なコピーか、このランチャーが対応するバージョン（2.0.1）とは別のバージョンです。Mega fix pack をもう一度ダウンロードしてください。
+It has neither the Console Content Patch's Mod/Patch/white_imgu.win32.xdelta nor its Mod/Data/db/resident/wdbpack.bin. Pick the Final Fantasy XIII2 Mega fix pack's ZIP (Get), or the Console Content Patch (v2.0.1) alone, as an archive or unpacked (its Readme.txt).
+	Console Content Patch の Mod/Patch/white_imgu.win32.xdelta も Mod/Data/db/resident/wdbpack.bin もありません。Final Fantasy XIII2 Mega fix pack の ZIP（入手）か、Console Content Patch（v2.0.1）単体をアーカイブまたは展開済み（その Readme.txt）で選んでください。
+%s has no Console Content Patch in it (Mod/Patch/white_imgu.win32.xdelta and Mod/Data/db/resident/wdbpack.bin).
+	%s に Console Content Patch が含まれていません（Mod/Patch/white_imgu.win32.xdelta と Mod/Data/db/resident/wdbpack.bin）。
+Cannot open %s: %s.
+	%s を開けません：%s。
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged): unpack it with WinRAR or 7-Zip and import the unpacked patch's Readme.txt.
+	%s はこのランチャーで読み込めない RAR アーカイブです（暗号化、分割、または破損）：WinRAR か 7-Zip で展開し、展開したパッチの Readme.txt をインポートしてください。
+%s: %s. Unpack it with 7-Zip and import the unpacked patch's Readme.txt (in its Console Content Patch (v2.0.1) folder), or make a ZIP of that folder.
+	%s：%s。7-Zip で展開し、展開したパッチの Readme.txt（Console Content Patch (v2.0.1) フォルダー内）をインポートするか、そのフォルダーの ZIP を作成してください。
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and import the unpacked patch's Readme.txt.
+	%s は古い RAR（RAR 4）アーカイブです：7-Zip か WinRAR で展開し、展開したパッチの Readme.txt をインポートしてください。
+%s is a ZIP whose list of files cannot be read: it is damaged or cut short. Download it again.
+	%s は ZIP ですが、ファイル一覧を読み込めません：破損しているか途中で切れています。もう一度ダウンロードしてください。
+%s is not an archive, and no Console Content Patch is in its folder. Pick the Mega fix pack's ZIP (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch (v2.0.1).
+	%s はアーカイブではなく、そのフォルダーに Console Content Patch もありません。Mega fix pack の ZIP（または .7z / .rar）か、展開した Console Content Patch（v2.0.1）の Readme.txt を選んでください。
+Mega Patch (DLC): unpacking %s from %s
+	Mega Patch（DLC）：%s を %s から展開中
+Cannot unpack %s from %s: %s.
+	%s を %s から展開できません：%s。
+(The patch is in %s, inside %s: read from there.)
+	（パッチは %s 内、%s の中にあります：そこから読み込みました。）
+%s is not the Mega Patch (the Console Content Patch). %s
+	%s は Mega Patch（Console Content Patch）ではありません。%s
+Mega Patch (DLC): reading %s
+	Mega Patch（DLC）：%s を読み込み中
+(The patch read from a %s: %s.)
+	（パッチを %s から読み込みました：%s。）
+Choose the game's folder first (Home).
+	先にゲームのフォルダーを選択してください（ホーム）。
+The game's folder (%s) has no alba_data/sys: choose the FINAL FANTASY XIII-2 folder on Home.
+	ゲームのフォルダー（%s）に alba_data/sys がありません：「ホーム」で FINAL FANTASY XIII-2 のフォルダーを選んでください。
+Only %d MB are free on the drive of %s: the import needs about %d MB there. Free some space and Import again.
+	空きが %d MB しかありません（%s のドライブ）：インポートにはそこに約 %d MB 必要です。空き容量を確保してから再インポートしてください。
+%s has no %s.
+	%s に %s がありません。
+(The patch has nothing for the %s voices' archive: skipped.)
+	（パッチには %s 音声のアーカイブ用のものがありません：スキップ。）
+The game's original archives (alba_data/sys/white_imgu / white_imgc) were deleted by HD Textures' Discard Old Assets, and the patch is made for them. In Steam: the game's Properties > Installed Files > Verify integrity of game files brings them back; then Import again (and Discard Old Assets again if you like).
+	ゲームの元のアーカイブ（alba_data/sys/white_imgu / white_imgc）は HD テクスチャの「古いアセットを破棄」で削除されていますが、パッチはそれらを対象に作られています。Steam で ゲームのプロパティ > インストール済みファイル > ゲームファイルの整合性を確認 を行うと元に戻ります。その後、再インポートしてください（必要なら再度「古いアセットを破棄」してください）。
+%s has no white_imgu.win32.bin / filelistu.win32.bin (nor the Japanese voices' white_imgc / filelistc): is the game's folder right (Home), and are its files all there (Steam: Verify integrity of game files)?
+	%s に white_imgu.win32.bin / filelistu.win32.bin（日本語音声の white_imgc / filelistc も）がありません：ゲームのフォルダーは正しいですか（ホーム）？ファイルはすべて揃っていますか（Steam：ゲームファイルの整合性を確認）？
+Cannot write in %s: %s.
+	%s に書き込めません：%s。
+English and Japanese
+	英語と日本語
+Mega Patch (DLC): the console versions' DLC imported (%d files, %s voices). It is on (Features & Mods); the game's own files are unchanged.
+	Mega Patch（DLC）：コンソール版の DLC をインポートしました（%d ファイル、%s 音声）。オンになっています（機能と Mod）。ゲーム本体のファイルは変更されていません。
+Mega Patch (DLC) imported
+	Mega Patch（DLC）をインポートしました
+The game's %s voices' files already have the Console Content Patch in them (its own "- Patch" .bat files changed %s and %s): the DLC is in the game already, so there is nothing to import. To use the launcher's import instead (the game's own files unchanged, the DLC switchable in Features & Mods), first get the original files back -- in Steam: the game's Properties > Installed Files > Verify integrity of game files -- then Import again.
+	ゲームの %s 音声のファイルにはすでに Console Content Patch が適用されています（Patch 自身の「- Patch」.bat ファイルが %s と %s を変更しました）：DLC はすでにゲームに入っているため、インポートするものはありません。代わりにランチャーのインポートを使う（ゲーム本体のファイルは変更せず、DLC を「機能と Mod」で切り替え可能）には、まず元のファイルに戻し -- Steam で ゲームのプロパティ > インストール済みファイル > ゲームファイルの整合性を確認 -- その後、再インポートしてください。
+%d MB, the patch reads %d MB of it
+	%d MB、パッチはそのうち %d MB を読み込みます
+%d bytes, the patch reads %d
+	%d バイト、パッチが読み込むのは %d
+The game's %s is not the file the patch was made for (%s): another mod's installer changed it (the Mega Patch's own .bat files, the FF XIII-2 HD mod's own installer, a translation patch...), or it is not the Steam version of the game. In Steam, the game's Properties > Installed Files > Verify integrity of game files brings the original back (the launcher's own imports -- HD Textures, translations, this one -- never change the game's files); then Import again.
+	ゲームの %s は、パッチの対象のファイルではありません（%s）：別の Mod のインストーラーが変更したか（Mega Patch 自身の .bat ファイル、FF XIII-2 HD Mod 自身のインストーラー、翻訳パッチ...）、Steam 版のゲームではありません。Steam で ゲームのプロパティ > インストール済みファイル > ゲームファイルの整合性を確認 を行うと元のファイルに戻ります（ランチャー自身のインポート -- HD テクスチャ、翻訳、このインポート -- はゲームのファイルを変更しません）。その後、再インポートしてください。
+another version of the game
+	別のバージョンのゲーム
+it does not give what the patch makes
+	パッチが作成するものと一致しません
+The patch for %s cannot be applied: %s. The Mega Patch's archive is damaged or of another kind: download it again.
+	%s 用のパッチを適用できません：%s。Mega Patch のアーカイブが破損しているか、別の種類です：もう一度ダウンロードしてください。
+Cannot read %s: %s.
+	%s を読み込めません：%s。
+The patched %s voices' file list cannot be read (%s): the Mega Patch's archive is damaged or of another kind -- download it again.
+	パッチ適用後の %s 音声のファイルリストを読み込めません（%s）：Mega Patch のアーカイブが破損しているか、別の種類です -- もう一度ダウンロードしてください。
+it lists %d files, the patch expects %d
+	%d ファイルが記載されていますが、パッチは %d を想定しています
+its files are not the ones the patch expects
+	ファイルがパッチの想定するものではありません
+Mega Patch (DLC): %s the %s voices' archive, %d%%
+	Mega Patch（DLC）：%s：%s 音声のアーカイブ、%d%%
+(The patch also changes %s: taken.)
+	（パッチは %s も変更します：取り込みました。）
+The patched archive is cut short at %s.
+	パッチ適用後のアーカイブが %s で途切れています。
+The patch changes nothing in the %s voices' archive.
+	パッチは %s 音声のアーカイブを何も変更しません。
+Cannot write %s in %s: %s.
+	%s を %s に書き込めません：%s。
+Mega Patch (DLC): %d DLC files for the %s voices.
+	Mega Patch（DLC）：DLC ファイル %d 個（%s 音声用）。
+the game's archives were not found
+	ゲームのアーカイブが見つかりませんでした
+Looking for cutscenes in %s (%d%%)
+	%s 内でカットシーンを検索中（%d%%）
+Looking for cutscenes in %d zone archives (%.1f GB, once)
+	ゾーンアーカイブ %d 個の中からカットシーンを検索中（%.1f GB、初回のみ）
+Could not read %s: skipped
+	%s を読み込めませんでした：スキップ
+Found %d cutscenes in the zone archives
+	ゾーンアーカイブ内にカットシーンが %d 本見つかりました
+Converting %d cutscenes (all of them, English and Japanese voices; it can be cancelled and continued later)
+	カットシーン %d 本を変換中（英語音声と日本語音声のすべて。キャンセルして後で続きから再開できます）
+AlbaRecomp needs SDL2 for its window, and SDL2 is not installed.
+	AlbaRecomp はウィンドウに SDL2 を必要としますが、SDL2 がインストールされていません。
+Install it yourself, then start AlbaRecomp again:
+	自分でインストールしてから、AlbaRecomp をもう一度起動してください：
+SDL2 is not installed. Install it, then start AlbaRecomp again:
+	SDL2 がインストールされていません。インストールしてから、AlbaRecomp をもう一度起動してください：
+AlbaRecomp could not open its window.
+	AlbaRecomp はウィンドウを開けませんでした。
+cannot read %s
+	%s を読み込めません
+the build failed
+	ビルドに失敗しました
+Not scanned yet: Scan Saves looks for the original game's saves (Steam Cloud's and its own save folder)
+	未スキャン：「セーブをスキャン」で元のゲームのセーブ（Steam Cloud のものと本来のセーブフォルダーのもの）を探します
+No saves of the original game found (Steam Cloud's folders and its own save folder)
+	元のゲームのセーブが見つかりません（Steam Cloud のフォルダーと本来のセーブフォルダー）
+Found %d saves: %d files in Steam Cloud's folders, %d in the original game's save folder
+	セーブが %d 件見つかりました：Steam Cloud のフォルダーに %d ファイル、元のゲームのセーブフォルダーに %d ファイル
+Cannot copy %s (%s).
+	%s をコピーできません（%s）。
+The copy of %s does not match it: not imported.
+	%s のコピーが元と一致しません：インポートしませんでした。
+Cannot put %s in place (%s).
+	%s を配置できません（%s）。
+Cannot make the game's save folder %s.
+	ゲームのセーブフォルダー %s を作成できません。
+The game's save folder: %s
+	ゲームのセーブフォルダー：%s
+No saves of the original game found.
+	元のゲームのセーブが見つかりません。
+No saves to import
+	インポートするセーブがありません
+No saves of the original game found
+	元のゲームのセーブが見つかりません
+Importing saves: %d of %d
+	セーブをインポート中：%d / %d
+the original game's save folder
+	元のゲームのセーブフォルダー
+%s: an older copy (%s, %s) skipped: a newer one was just imported.
+	%s：古いコピー（%s、%s）をスキップ：新しいものをインポートしたばかりです。
+%s: the game's is newer than %s's (%s): kept.
+	%s：ゲームのものが %s のもの（%s）より新しいため保持。
+%s: cannot keep the game's copy in %s first: not replaced.
+	%s：先にゲームのコピーを %s に保存できません：置き換えません。
+%s: replaced by %s's newer one (%s); the game's earlier one kept as %s.
+	%s：%s の新しいもの（%s）で置き換えました。ゲームの以前のものは %s として保持。
+%s: imported from %s (%s).
+	%s：%s からインポート（%s）。
+%d imported, %d replaced by newer ones, %d already here, %d kept (the game's newer), %d failed.
+	インポート %d 件、新しいもので置き換え %d 件、既存 %d 件、保持 %d 件（ゲーム側が新しい）、失敗 %d 件。
+Last import: %d imported, %d replaced, %d already here, %d kept, %d failed
+	前回のインポート：インポート %d、置き換え %d、既存 %d、保持 %d、失敗 %d
+Some saves could not be imported
+	一部のセーブをインポートできませんでした
+Saves imported
+	セーブをインポートしました
+%s (%d folders looked in).
+	%s（%d 個のフォルダーを検索）。
+Saves scanned
+	セーブをスキャンしました
+Saves of the original game found
+	元のゲームのセーブが見つかりました
+%d saves: %d files in Steam Cloud's folders, %d in the original game's save folder.
+	セーブ %d 件：Steam Cloud のフォルダーに %d ファイル、元のゲームのセーブフォルダーに %d ファイル。
+This game only uses its own save folder. Import copies these saves into it (the originals are not changed). You can import later too: Options > Saves.
+	このゲームは自身のセーブフォルダーのみを使用します。インポートすると、これらのセーブがそこにコピーされます（元のファイルは変更されません）。後でインポートすることもできます：オプション > セーブ。
+Not Now
+	後で
+The data folder was not moved
+	データフォルダーは移動されませんでした
+It stays where it was: %s
+	元の場所のままです：%s
+cannot read it
+	読み込めません
+too big for a mod's archive
+	Mod のアーカイブとしては大きすぎます
+not a 7z archive
+	7z アーカイブではありません
+a damaged 7z archive (cut short?)
+	破損した 7z アーカイブ（途中で切れている？）
+a damaged 7z archive (its header)
+	破損した 7z アーカイブ（ヘッダー）
+a 7z header packed in a way the launcher cannot read
+	ランチャーが読み込めない方式で圧縮された 7z ヘッダー
+a damaged 7z archive (its file list)
+	破損した 7z アーカイブ（ファイル一覧）
+a damaged 7z archive (more files than data)
+	破損した 7z アーカイブ（ファイル数がデータより多い）
+Replaces the %s text%s%s
+	%s のテキストを置き換えます%s%s
+, by 
+	、作成者： 
+not a VCDIFF file
+	VCDIFF ファイルではありません
+secondary compression is not supported
+	二次圧縮には対応していません
+a code table of its own is not supported
+	独自のコードテーブルには対応していません
+a window with both a source and a target segment
+	ソースとターゲットの両方のセグメントを持つウィンドウ
+a window copying from the target (not supported)
+	ターゲットからコピーするウィンドウ（未対応）
+a compressed section (secondary compression) is not supported
+	圧縮セクション（二次圧縮）には対応していません
+a damaged window
+	破損したウィンドウ
+the original file is too short (another version of the game?)
+	元のファイルが短すぎます（別のバージョンのゲーム？）
+a damaged window (its instructions)
+	破損したウィンドウ（命令）
+a damaged window (a copy from ahead)
+	破損したウィンドウ（前方からのコピー）
+a damaged window (its data)
+	破損したウィンドウ（データ）
+a damaged window (its size)
+	破損したウィンドウ（サイズ）
+the result is not what the patch makes (another version of the game?)
+	結果がパッチの作成するものと一致しません（別のバージョンのゲーム？）
+the result could not be written
+	結果を書き込めませんでした
+the patch is cut short
+	パッチが途中で切れています
+Needs LLVM's linker, lld (e.g. brew install lld).
+	LLVM のリンカー lld が必要です（例：brew install lld）。
+The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed
+	ゲーム本編の明るさ（カットシーンは別）。ゲイン調整で黒は黒のまま。ビルド不要
+The game's contrast about mid-gray; no Build needed
+	ゲーム本編のコントラスト（中間グレー基準）。ビルド不要
+The game's color strength: above 100% for richer colors; no Build needed
+	ゲーム本編の色の濃さ：100% 超でより鮮やかに。ビルド不要
+Display:
+	ディスプレイ:
+Primary (Default)
+	メイン（既定）
+Display 1
+	ディスプレイ 1
+Display 2
+	ディスプレイ 2
+Display 3
+	ディスプレイ 3
+Display 4
+	ディスプレイ 4
+Last Used
+	前回の場所
+Opens where the window was when the game last closed
+	前回ゲームを終了したときのウィンドウの位置で開きます
+Opens on that display (the primary if it is not connected); fullscreen there too
+	そのディスプレイで開きます（接続されていなければメイン）。フルスクリーンもそこで
+Opens on the system's main display
+	システムのメインディスプレイで開きます
+Keep Mouse in Window:
+	マウスをウィンドウ内に留める:
+The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)
+	ゲームのウィンドウがアクティブな間、ポインターはウィンドウの外に出ません（Alt+Tab は使えます）
+The pointer moves freely to other displays
+	ポインターは他のディスプレイへ自由に移動します
+Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)
+	%d / %d 個のファイルをコンパイル中、同時に %d 個（%d コアですが、空きメモリは %d MB）
+Files that stopped compiling without a message: %d -- compiling them again, one at a time
+	メッセージなしでコンパイルが止まったファイル: %d -- 1 つずつ再コンパイルします
+Compiling again: %d of %d (%s)
+	再コンパイル中: %d / %d（%s）
+The computer ran out of memory: close other programs, or make the page file larger, and Build again.
+	メモリが不足しました: 他のプログラムを閉じるか、ページファイルを大きくしてから、もう一度ビルドしてください。
+The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).
+	コンパイラがクラッシュしました: もう一度ビルドしてください。繰り返す場合はキャッシュを消去してからビルドしてください（必要ならコンパイラを再インストールします）。
+A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.
+	コンパイラに必要なファイルがありません（セキュリティソフトが削除した可能性があります）: キャッシュを消去してからビルドしてください。
+It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.
+	停止されました（または終了を待てませんでした）。セキュリティソフトが止めた可能性があります: ランチャーのフォルダーを許可してから、もう一度ビルドしてください。
+Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.
+	おそらくメモリ不足か、セキュリティソフトが止めました: 他のプログラムを閉じて、もう一度ビルドしてください。
+FFmpeg: unpacked the launcher's own again (%s): it was missing or changed
+	FFmpeg: ランチャー同梱のものを再展開しました（%s）: 見つからないか変更されていました
+FFmpeg: the launcher's own could not be written to %s. Is the disk full, or did a security program block it? Allow that folder in it, then try again.
+	FFmpeg: ランチャー同梱のものを %s に書き込めませんでした。ディスクがいっぱいか、セキュリティソフトがブロックしていませんか？ そのフォルダーを許可してから、もう一度お試しください。
+FFmpeg: %s cannot do this (it lacks an encoder or decoder needed)
+	FFmpeg: %s ではできません（必要なエンコーダーかデコーダーがありません）
+FFmpeg: using %s instead
+	FFmpeg: 代わりに %s を使います
+FFmpeg: none found. Install FFmpeg (Home > Requirements), then try again.
+	FFmpeg: 見つかりません。FFmpeg をインストールしてから（ホーム > 必要なもの）、もう一度お試しください。
+FFmpeg: none of these could be used: %s. Install FFmpeg (Home > Requirements: Install it for me), or allow the launcher's folder in your security program, then try again.
+	FFmpeg: どれも使えませんでした: %s。FFmpeg をインストールするか（ホーム > 必要なもの: 自動でインストール）、セキュリティソフトでランチャーのフォルダーを許可してから、もう一度お試しください。
+FFmpeg could not be started: %s%s. If a security program (antivirus) blocked or removed it, allow that file or the launcher's folder, then try again.
+	FFmpeg を起動できませんでした: %s%s。セキュリティソフト（ウイルス対策）がブロックまたは削除した場合は、そのファイルかランチャーのフォルダーを許可してから、もう一度お試しください。
+FFmpeg (%s) stopped at once (exit code %d).
+	FFmpeg（%s）がすぐに終了しました（終了コード %d）。
+FFmpeg (%s) stopped at once under Wine (exit code %d).
+	FFmpeg（%s）が Wine 上ですぐに終了しました（終了コード %d）。
+FFmpeg ready: %s
+	FFmpeg の準備完了: %s
+Wine cannot run FFmpeg (%s; exit code %d).
+	Wine で FFmpeg を実行できません（%s、終了コード %d）。
+Saves per Steam Account: each account's Steam Cloud saves go into its own folder (steam_<account>) in %s
+	Steam アカウントごとのセーブ: 各アカウントの Steam クラウドのセーブは %s 内のそれぞれのフォルダー（steam_<アカウント>）に入ります
+21:9, 32:9 and 48:9: the 3D drawn across the whole width
+	21:9、32:9、48:9: 3D を横幅いっぱいに描画

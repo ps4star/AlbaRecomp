@@ -280,6 +280,15 @@ convert_task :: proc(t: ^Task) {
 		return
 	}
 	if bundle_extract(t, data_dir, {"tools/"}) < 0 {t.failed = true; return}
+	ffp := ff.path
+	when ODIN_OS == .Windows { 	// (started once first: a security program's block named with its path -- ffmpeg_ready)
+		ffp = ffmpeg_ready(t, proc(t: ^Task, p: string) -> bool {
+			out := strings.builder_make(context.temp_allocator)
+			code, started := run(t, {p, "-hide_banner", "-encoders"}, mode = .Quiet, capture = &out)
+			return started && code == 0 && strings.contains(strings.to_string(out), " libx264 ") && strings.contains(strings.to_string(out), " aac ")
+		})
+		if ffp == "" {t.failed = true; return}
+	}
 	if !zone_scan(t, game) {return} // (cancelled)
 	todo, old := 0, 0
 	movies := list_movies(game)
@@ -314,7 +323,7 @@ convert_task :: proc(t: ^Task) {
 			return
 		}
 	}
-	args := []string{"--dll", win_path(dll), "--ffmpeg", win_path(ff.path), "--threads", threads, "list", win_path(list_path)}
+	args := []string{"--dll", win_path(dll), "--ffmpeg", win_path(ffp), "--threads", threads, "list", win_path(list_path)}
 	cmd: []string
 	wine := ""
 	when ODIN_OS == .Windows {

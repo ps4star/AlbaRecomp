@@ -1837,3 +1837,817 @@ Skip Recaps:
 	«Ранее...» после загрузки сохранения пропускается
 "The story so far..." plays after loading a save, as in the game
 	«Ранее...» показывается после загрузки сохранения, как в игре
+Output Resolution:
+	Выходное разрешение:
+Internal Resolution:
+	Внутреннее разрешение:
+Native (the Output Resolution)
+	Родное (выходное разрешение)
+The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed
+	Игра рисуется в %d x %d, %s масштабирует до %d x %d: быстрее, чуть мягче; сборка не нужна
+DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed
+	DLSS / FSR в выходном разрешении: только сглаживание; ниже — быстрее; сборка не нужна
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4, пресет J: та же нагрузка, что у K, в некоторых сценах меньше шлейфов (GPU RTX; следующая сборка скачает файлы NVIDIA; на других GPU — TAA)
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4, пресет K: DLSS 4 по умолчанию, легче для GPU RTX 20 и 30 (GPU RTX; следующая сборка скачает файлы NVIDIA; на других GPU — TAA)
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5, пресет L: лучшее качество, чуть тяжелее M (GPU RTX; следующая сборка скачает файлы NVIDIA; на других GPU — TAA)
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage (RTX GPUs; the next Build downloads NVIDIA's files; TAA elsewhere)
+	NVIDIA DLSS 4.5, пресет M: близко к L, но легче, может мерцать на листве (GPU RTX; следующая сборка скачает файлы NVIDIA; на других GPU — TAA)
+AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)
+	AMD FSR 4.1 на Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite на Ryzen AI 300 / 400 и портативах Z2 (модель выбирает DLL AMD по GPU; файлы скачиваются один раз; на других GPU — FSR 3.1)
+AMD FSR 3.1 (temporal; AMD's DLL)
+	AMD FSR 3.1 (временной; DLL AMD)
+AMD FSR 3.1 (temporal)
+	AMD FSR 3.1 (временной)
+Invincible party on / off: your party takes no damage
+	Неуязвимость отряда вкл. / выкл.: ваш отряд не получает урона
+Max CP on / off: 999,999 CP; your own CP (still earned) comes back when off
+	Макс. CP вкл. / выкл.: 999 999 CP; после выключения ваши собственные CP (которые продолжают начисляться) возвращаются
+Game-data mods (Console DLC, Translation): in the APK.
+	Моды игровых данных (консольные DLC, перевод): в APK.
+Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?
+	Не удалось записать %s (%s): он нужен для ссылки. Диск заполнен или папка заблокирована антивирусом?
+Android 10 or newer, 64-bit ARM, Vulkan: an APK to install
+	Android 10 или новее, 64-битный ARM, Vulkan: APK для установки
+%s is the cutscene audio mod's installer (Cutscene Installer Modern): AlbaRecomp does its work itself and does not need it. What it needs is the mod's sound tracks -- the audio_tracks folders of WAV files (<name>_us/<name>_us_track0.wav ...) the installer reads: Import ZIP... a ZIP of those (Features & Mods > Cutscenes > Cutscene Audio).
+	%s — установщик мода звука роликов (Cutscene Installer Modern): AlbaRecomp выполняет его работу сам, и он не нужен. Нужны звуковые дорожки мода -- папки audio_tracks с файлами WAV (<name>_us/<name>_us_track0.wav ...), которые читает установщик: «Импортировать ZIP...» с ZIP-архивом этих папок («Функции и моды» > «Ролики» > «Звук роликов»).
+Pick the game's folder first (Home).
+	Сначала выберите папку игры («Главная»).
+FFmpeg is needed (Home: Install Dependencies).
+	Нужен FFmpeg («Главная»: «Установить зависимости»).
+%s is no ZIP this launcher reads (%s).
+	%s — не ZIP, который читает этот лаунчер (%s).
+%s has no cutscene sound tracks in it (folders <name>, files <name>_track0.wav ...: the Better Quality audio for Pre rendered cutscenes mod's audio_tracks).
+	В %s нет звуковых дорожек роликов (папки <name>, файлы <name>_track0.wav ...: audio_tracks мода Better Quality audio for Pre rendered cutscenes).
+%d cutscenes' sound tracks in %s
+	Звуковые дорожки роликов (%d) в %s
+%d places in the game's archives for them (the install's%s)
+	Мест для них в архивах игры: %d (установки%s)
+Stopped.
+	Остановлено.
+%s: %d sound tracks, not 4 or 8: skipped
+	%s: звуковых дорожек %d, а не 4 или 8: пропущено
+Cutscene Audio: %s (%s)
+	Звук роликов: %s (%s)
+%s: cannot unpack %s (%s)
+	%s: не удалось распаковать %s (%s)
+Cannot rename %s (%v): is the game running?
+	Не удалось переименовать %s (%v): игра запущена?
+%s: FFmpeg could not make %s (exit %d): the PC sound kept
+	%s: FFmpeg не смог создать %s (код выхода %d): оставлен звук PC
+Cannot rename %s (%v)
+	Не удалось переименовать %s (%v)
+%s: the PS3 sound in %s
+	%s: звук PS3 в %s
+Could not write %s
+	Не удалось записать %s
+None of these cutscenes has its MP4 yet: Convert Movies first (Home), with Cutscene Files: MP4 (Options), then Import again.
+	Ни у одного из этих роликов ещё нет MP4: сначала нажмите «Конвертировать видео» («Главная») с «Файлы роликов: MP4» («Параметры»), затем импортируйте снова.
+Cutscene Audio: %d cutscene MP4s with the PS3 sound%s%s.
+	Звук роликов: MP4 роликов со звуком PS3: %d%s%s.
+, %d not converted yet (Convert Movies, then Import again)
+	, ещё не сконвертировано: %d («Конвертировать видео», затем импортируйте снова)
+, %d failed
+	, ошибок: %d
+Nothing to restore.
+	Нечего восстанавливать.
+Cutscene Audio: the PC sound back in %d cutscene MP4s.
+	Звук роликов: звук PC возвращён в MP4 роликов: %d.
+Beside the launcher: %s
+	Рядом с лаунчером: %s
+Chosen: %s
+	Выбрано: %s
+From an earlier version: %s (Change... moves it)
+	От более ранней версии: %s («Изменить...» переместит её)
+The launcher's folder cannot be written, so: %s
+	В папку лаунчера нельзя записывать, поэтому: %s
+RecompLauncher's: %s
+	От RecompLauncher: %s
+Move Data Folder
+	Переместить папку данных
+Cannot read %s (%s).
+	Не удалось прочитать %s (%s).
+Cannot make the link %s again (-> %s): skipped.
+	Не удалось заново создать ссылку %s (-> %s): пропущено.
+Cannot copy %s to %s (%s).
+	Не удалось скопировать %s в %s (%s).
+Copying: %.1f of %.1f GB
+	Копирование: %.1f из %.1f ГБ
+The data folder could not be moved.
+	Не удалось переместить папку данных.
+Close the game first: it uses the data folder (its saves).
+	Сначала закройте игру: она использует папку данных (свои сохранения).
+RecompLauncher chooses this folder: change it there.
+	Эту папку выбирает RecompLauncher: меняйте её там.
+The data folder is already %s.
+	Папка данных уже находится в %s.
+Nothing to move
+	Нечего перемещать
+%s is inside the data folder itself: choose a folder outside %s.
+	%s находится внутри самой папки данных: выберите папку вне %s.
+%s is not empty: choose an empty folder, or one to put a new %s folder in.
+	Папка %s не пуста: выберите пустую папку или папку, в которой будет создана новая папка %s.
+Cannot write in %s (no permission there?).
+	Не удалось записать в %s (нет прав на запись?).
+Moving the data folder (%d files, %.1f GB) from %s to %s.
+	Перемещение папки данных (файлов: %d, %.1f ГБ) из %s в %s.
+Moved (renamed).
+	Перемещено (переименовано).
+The data folder stays at %s.
+	Папка данных остаётся в %s.
+Cancelled: the data folder stays at %s.
+	Отменено: папка данных остаётся в %s.
+The copy does not match (%d files, %d bytes; the folder has %d, %d): the data folder stays at %s.
+	Копия не совпадает (файлов: %d, байт: %d; в папке: %d, %d): папка данных остаётся в %s.
+Copied %d files (%.1f GB) and checked them.
+	Скопировано и проверено файлов: %d (%.1f ГБ).
+Could not write %s beside the launcher (or in %s): the launcher would not find the new folder. Moving back.
+	Не удалось записать %s рядом с лаунчером (или в %s): лаунчер не нашёл бы новую папку. Перемещение обратно.
+%d settings that named files in it now name the new place.
+	Настройки, указывавшие на файлы в ней (%d), теперь указывают на новое место.
+%s rewritten: the game finds its saves and imports in the new place.
+	%s перезаписан: игра найдёт свои сохранения и импорты в новом месте.
+Could not rewrite %s: Build once to update it.
+	Не удалось перезаписать %s: выполните сборку один раз, чтобы обновить его.
+The old folder %s could not be deleted entirely (a file in use?): delete it yourself once the game runs fine. The launcher uses the new one.
+	Старую папку %s не удалось удалить полностью (файл используется?): удалите её сами, когда убедитесь, что игра работает. Лаунчер использует новую.
+The old folder %s is deleted.
+	Старая папка %s удалена.
+The data folder is now %s.
+	Теперь папка данных: %s.
+Data folder moved
+	Папка данных перемещена
+the host address 7fff0000 is taken
+	адрес хоста 7fff0000 занят
+Get downloads the mod's ZIP (Nexus Mods: FF XIII-2 HD); Import ZIP… puts its textures and models beside the game's (about 30 GB free needed while it runs)
+	«Скачать» загружает ZIP мода (Nexus Mods: FF XIII-2 HD); «Импортировать ZIP…» размещает его текстуры и модели рядом с файлами игры (на время работы нужно около 30 ГБ свободного места)
+Imported from %s (%s textures); the game's own files are unchanged
+	Импортировано из %s (текстур: %s); собственные файлы игры не изменены
+Get downloads the mod's ZIP (Nexus Mods: HD Fonts and GUI, standalone version); Import ZIP… unpacks its textures (about 0.6 GB) beside the game's
+	«Скачать» загружает ZIP мода (Nexus Mods: HD Fonts and GUI, автономная версия); «Импортировать ZIP…» распаковывает его текстуры (около 0,6 ГБ) рядом с файлами игры
+Imported from %s (%s files): 4K fonts, menus, maps and portraits
+	Импортировано из %s (файлов: %s): шрифты, меню, карты и портреты в 4K
+the FF XIII-2 HD and the 4K GUI textures
+	текстуры FF XIII-2 HD и 4K GUI
+the FF XIII-2 HD textures and models
+	текстуры и модели FF XIII-2 HD
+the 4K GUI textures
+	текстуры 4K GUI
+Status:
+	Состояние:
+Verify HD
+	Проверка HD
+Verify
+	Проверить
+Importing
+	Импорт
+Cutscene Audio:
+	Звук роликов:
+Restore
+	Восстановить
+Cutscene Audio
+	Звук роликов
+The PS3 version's sound in the converted cutscenes (Restore: the PC sound back)
+	Звук версии для PS3 в сконвертированных роликах («Восстановить»: вернуть звук PC)
+The PS3 sound for 28 cutscenes (needs Cutscene Files: MP4). Get: the audio mod's page; Import ZIP…: its sound tracks
+	Звук PS3 для 28 роликов (нужно «Файлы роликов: MP4»). «Скачать»: страница звукового мода; «Импортировать ZIP…»: его звуковые дорожки
+Folders with save files (.dat) for the game to take in too; the newest copy of each save wins
+	Папки с файлами сохранений (.dat), которые игра тоже подхватит; побеждает самая новая копия каждого сохранения
+not an encrypted file list
+	не зашифрованный список файлов
+a damaged file list (its size)
+	повреждённый список файлов (его размер)
+a file list that does not decrypt (another game version?)
+	список файлов не расшифровывается (другая версия игры?)
+a damaged file list
+	повреждённый список файлов
+a damaged file list (its header)
+	повреждённый список файлов (его заголовок)
+a damaged file list (its chunk table)
+	повреждённый список файлов (его таблица блоков)
+a damaged file list (a chunk)
+	повреждённый список файлов (блок)
+a damaged file list (a chunk does not decompress)
+	повреждённый список файлов (блок не распаковывается)
+a damaged file list (an entry)
+	повреждённый список файлов (запись)
+a damaged file list (entry '%s')
+	повреждённый список файлов (запись '%s')
+a file list chunk would be too big
+	блок списка файлов оказался бы слишком большим
+Choose a mod's archive (the HD Project's .zip, HD Fonts and GUI's .rar, Console Button Prompts' .zip, a translation's .zip)
+	Выберите архив мода (.zip от HD Project, .rar от HD Fonts and GUI, .zip от Console Button Prompts, .zip перевода)
+Choose where the launcher's data folder goes (an empty folder, or one to make it in)
+	Выберите, где будет папка данных лаунчера (пустая папка или папка, в которой её создать)
+Mod archives (.zip, .rar, .7z)
+	Архивы модов (.zip, .rar, .7z)
+|Mod archives
+	|Архивы модов
+%d .dat file%s in this folder.
+	В этой папке файлов .dat: %d%s.
+%s, SHA-256 %s…. This launcher needs the Steam release's own ffxiii2img.exe: in Steam, Properties > Installed Files > Verify integrity of game files, and do not patch it again (AlbaRecomp has its own 4GB mode)
+	%s, SHA-256 %s…. Этому лаунчеру нужен оригинальный ffxiii2img.exe из версии Steam: в Steam выберите Свойства > Установленные файлы > Проверить целостность файлов игры и больше не патчите его (у AlbaRecomp есть собственный режим 4GB)
+%s could not start: %s
+	Не удалось запустить %s: %s
+This Mac/PC's graphics driver (Vulkan; on macOS MoltenVK) refused what the launcher needs. Please report it with this text (also in %s).
+	Графический драйвер этого Mac/ПК (Vulkan; в macOS — MoltenVK) отказал в том, что нужно лаунчеру. Пожалуйста, сообщите об этом, приложив этот текст (он также в %s).
+HD Textures -- failed
+	HD-текстуры -- ошибка
+cannot unpack
+	не удалось распаковать
+%s(exit %d, %.1f s%s)
+	%s(код выхода %d, %.1f с%s)
+, STOPPED: took too long
+	, ОСТАНОВЛЕНО: слишком долго
+%s is a 7z archive: no mod this launcher imports comes as one.
+	%s — архив 7z: ни один мод, который импортирует этот лаунчер, не распространяется в таком виде.
+%s is neither the FF XIII-2 HD mod (%s), the HD Fonts and GUI mod for FINAL FANTASY XIII-2 (%s), nor the Mega Patch's Console Content Patch. Get their ZIPs with Get.
+	%s — это не мод FF XIII-2 HD (%s), не мод HD Fonts and GUI для FINAL FANTASY XIII-2 (%s) и не Console Content Patch из Mega Patch. Скачайте их ZIP кнопкой «Скачать».
+Close the game first: the import replaces the HD files it reads.
+	Сначала закройте игру: импорт заменяет HD-файлы, которые она читает.
+Checking the textures against hash_database.txt
+	Сверка текстур с hash_database.txt
+%s's hash_database.txt has no texture in it: not the HD Fonts and GUI mod, or damaged. Nothing was changed.
+	В hash_database.txt из %s нет ни одной текстуры: это не мод HD Fonts and GUI, или он повреждён. Ничего не изменено.
+hash_database.txt: %d textures%s.
+	hash_database.txt: текстур: %d%s.
+, %d of them not in the archive (those stay the game's)
+	, из них нет в архиве: %d (для них остаются файлы игры)
+, all there
+	, все на месте
+Imported and checked
+	Импортировано и проверено
+Deleted the FF XIII-2 HD mod's files in %s (its 4K GUI textures kept)
+	Файлы мода FF XIII-2 HD в %s удалены (его текстуры 4K GUI сохранены)
+no filelist there
+	там нет filelist
+it did not say it finished
+	он не сообщил о завершении
+still encrypted
+	всё ещё зашифрован
+still not encrypted
+	всё ещё не зашифрован
+Cannot move %s aside (is a program using it? close the game and Explorer windows there).
+	Не удалось переместить %s в сторону (его использует какая-то программа? Закройте игру и окна Проводника в этой папке).
+Cannot move the new files to %s.
+	Не удалось переместить новые файлы в %s.
+Could not delete %s: delete it by hand.
+	Не удалось удалить %s: удалите его вручную.
+imported, but not in the game
+	импортировано, но в игре не видно
+%s is not the FF XIII-2 HD mod's ZIP (it has no %s). Get it with Get, from %s.
+	%s — не ZIP мода FF XIII-2 HD (в нём нет %s). Скачайте его кнопкой «Скачать» с %s.
+The game has no alba_data/sys/%s%s.win32.bin.
+	В игре нет alba_data/sys/%s%s.win32.bin.
+Importing %s (%d textures) into %s
+	Импорт %s (текстур: %d) в %s
+This takes a while and needs about 30 GB free while it runs (about 10 GB stay). The game's own files are not changed.
+	Это займёт время; на время работы нужно около 30 ГБ свободного места (останется около 10 ГБ). Собственные файлы игры не изменяются.
+FF XIII-2 HD import: %s -> %s (region %s)
+	Импорт FF XIII-2 HD: %s -> %s (регион %s)
+Copying the game's white_img%s
+	Копирование white_img%s игры
+ffxiiicrypt could not decrypt the game's %s (see the import log).
+	ffxiiicrypt не смог расшифровать %s игры (см. журнал импорта).
+Unpacking white_img%s (a few minutes)
+	Распаковка white_img%s (несколько минут)
+ff13tool could not unpack white_img%s (see the import log).
+	ff13tool не смог распаковать white_img%s (см. журнал импорта).
+The game's character files are not the original ones (another mod's, or damaged: %s). Have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Import again.
+	Файлы персонажей игры не оригинальные (от другого мода или повреждены: %s). Проверьте файлы игры в Steam (Свойства > Установленные файлы > Проверить целостность файлов игры), затем импортируйте снова.
+The disk of %s is almost full (%.1f GB free): stopped. Free some space and Import again.
+	Диск %s почти заполнен (свободно %.1f ГБ): остановлено. Освободите место и импортируйте снова.
+zone %s: not in the game
+	зона %s: нет в игре
+Zone %s could not be unpacked (see the import log): it keeps the game's textures.
+	Не удалось распаковать зону %s (см. журнал импорта): в ней остаются текстуры игры.
+HD textures for the models: %d of %d
+	HD-текстуры для моделей: %d из %d
+HD models: %s
+	HD-модели: %s
+Error %d with model %s
+	Ошибка %d с моделью %s
+Packing white_img%s again (a few minutes)
+	Повторная упаковка white_img%s (несколько минут)
+ff13tool could not pack white_img again (see the import log).
+	ff13tool не смог снова упаковать white_img (см. журнал импорта).
+Zone %s: copying its archive
+	Зона %s: копирование архива
+Zone %s: its filelist could not be decrypted (see the import log): it keeps the game's textures.
+	Зона %s: не удалось расшифровать её filelist (см. журнал импорта): в ней остаются текстуры игры.
+Zone %s: %d of %d blocks
+	Зона %s: %d из %d блоков
+Error loading %s%s%s
+	Ошибка загрузки %s%s%s
+%s textures updated: %d%s
+	%s: обновлено текстур: %d%s
+Zone %s: ff13tool could not put a block in (see the import log): it keeps the game's textures.
+	Зона %s: ff13tool не смог добавить блок (см. журнал импорта): в ней остаются текстуры игры.
+Zone %s: its filelist could not be encrypted again (see the import log): it keeps the game's textures.
+	Зона %s: не удалось снова зашифровать её filelist (см. журнал импорта): в ней остаются текстуры игры.
+Could not put zone %s's filelist into white_img (see the import log).
+	Не удалось поместить filelist зоны %s в white_img (см. журнал импорта).
+ffxiiicrypt could not encrypt %s again (see the import log).
+	ffxiiicrypt не смог снова зашифровать %s (см. журнал импорта).
+kept the earlier import's %d archives for the %s voices
+	сохранены архивы прошлого импорта (%d) для озвучки %s
+Checking the new archives against the game's own:
+	Сравнение новых архивов с собственными архивами игры:
+The new archives cannot be used (%s): nothing was changed. See %s.
+	Новые архивы нельзя использовать (%s): ничего не изменено. См. %s.
+No new archive differs from the game's: nothing was changed. See %s.
+	Ни один новый архив не отличается от архивов игры: ничего не изменено. См. %s.
+Could not keep the 4K GUI textures: import that mod's ZIP again.
+	Не удалось сохранить текстуры 4K GUI: импортируйте ZIP этого мода снова.
+FF XIII-2 HD imported: %d textures, %d models and %d zones, in %s. HD Textures is On.
+	FF XIII-2 HD импортирован: текстур — %d, моделей — %d, зон — %d, в %s. HD-текстуры: «Вкл.».
+%d of the mod's steps reported an error (as its own install can; %d of them stuck and stopped): see %s.
+	Шагов мода, сообщивших об ошибке: %d (как может быть и при его собственной установке; из них зависли и были остановлены: %d): см. %s.
+imported, but the game shows the old textures
+	импортировано, но игра показывает старые текстуры
+Checking %s against the game's
+	Сравнение %s с файлом игры
+%s cannot be read (or is empty): not used.
+	%s не удаётся прочитать (или он пуст): не используется.
+%s cannot be read
+	%s не удаётся прочитать
+%s: the game's size -- comparing all of it
+	%s: размер как у файла игры -- сравнивается целиком
+%s is %s: the game could not read it.
+	%s — %s: игра не смогла его прочитать.
+not encrypted
+	не зашифрован
+not a filelist
+	не filelist
+%s is not encrypted
+	%s не зашифрован
+%s is the same as the game's own: the HD textures were not put in.
+	%s совпадает с собственным файлом игры: HD-текстуры не были добавлены.
+%s is the game's own
+	%s — собственный файл игры
+%s is the same as the game's own: not used.
+	%s совпадает с собственным файлом игры: не используется.
+%s: %.1f MB (the game's own is not there: discarded)
+	%s: %.1f МБ (собственного файла игры нет: удалён)
+%s: %.1f MB, the game's %.1f MB -- another file (fingerprint %016x, the game's %016x)
+	%s: %.1f МБ, у игры %.1f МБ -- другой файл (отпечаток %016x, у игры %016x)
+AlbaRecomp.cfg does not point at the HD folder yet: written when the game closes, start it again then
+	AlbaRecomp.cfg пока не указывает на HD-папку: он записывается при закрытии игры, тогда запустите её снова
+Cannot write XRC_HD_DIR in %s
+	Не удалось записать XRC_HD_DIR в %s
+No HD mod imported
+	HD-мод не импортирован
+the FF XIII-2 HD archives were never checked: press Verify
+	архивы FF XIII-2 HD ещё ни разу не проверялись: нажмите «Проверить»
+%d HD archive%s missing or damaged: Import ZIP Again
+	Отсутствуют или повреждены HD-архивы (%d%s): нажмите «Импортировать ZIP снова»
+the game's own archives changed since the import (an update or another mod): Import ZIP Again
+	собственные архивы игры изменились после импорта (обновление или другой мод): нажмите «Импортировать ZIP снова»
+no HD archive is left: Import ZIP Again
+	не осталось ни одного HD-архива: нажмите «Импортировать ZIP снова»
+HD archives (%s%d zones) checked -- not the game's own
+	HD-архивы (%s%d зон) проверены -- это не собственные архивы игры
+white_img and 
+	white_img и 
+made for the other voices: these voices read the game's own archives
+	создано для другой озвучки: с этой озвучкой читаются собственные архивы игры
+the 4K GUI textures' hash_database.txt is missing: Import ZIP Again
+	отсутствует hash_database.txt текстур 4K GUI: нажмите «Импортировать ZIP снова»
+%d GUI textures
+	Текстур GUI: %d
+%d of the GUI textures are missing: Import ZIP Again
+	Отсутствует текстур GUI: %d — нажмите «Импортировать ZIP снова»
+HD Textures is Off: the game uses its own textures
+	HD-текстуры выключены: игра использует собственные текстуры
+the game reads them (XRC_HD_DIR in AlbaRecomp.cfg)
+	игра их читает (XRC_HD_DIR в AlbaRecomp.cfg)
+Build to use them
+	Соберите игру, чтобы их использовать
+No HD mod is imported.
+	HD-мод не импортирован.
+Checking the HD folder %s
+	Проверка HD-папки %s
+%s is not the file the import made (%d bytes, made %d): Import ZIP Again.
+	%s — не тот файл, который создал импорт (%d байт, а было создано %d): нажмите «Импортировать ZIP снова».
+The game's own %s changed since the import: Import ZIP Again.
+	Собственный %s игры изменился после импорта: нажмите «Импортировать ZIP снова».
+%s is missing: Import ZIP Again.
+	%s отсутствует: нажмите «Импортировать ZIP снова».
+Wrote %s (the import was made before these checks).
+	Записан %s (импорт был выполнен до этих проверок).
+The FF XIII-2 HD archives cannot be used (%s): Import ZIP Again.
+	Архивы FF XIII-2 HD нельзя использовать (%s): нажмите «Импортировать ZIP снова».
+Made for the %s voices: with the voices chosen the game reads its own archives.
+	Создано для озвучки %s: с выбранной озвучкой игра читает собственные архивы.
+Checking the 4K GUI textures
+	Проверка текстур 4K GUI
+The 4K GUI textures' hash_database.txt is missing or empty: Import ZIP Again.
+	hash_database.txt текстур 4K GUI отсутствует или пуст: нажмите «Импортировать ZIP снова».
+4K GUI: %d textures in hash_database.txt%s
+	4K GUI: текстур в hash_database.txt: %d%s
+, %d of them not there (the mod's database names a few it does not have: those stay the game's)
+	, из них отсутствуют: %d (база данных мода называет несколько файлов, которых в нём нет: для них остаются файлы игры)
+Checking %s.cfg
+	Проверка %s.cfg
+HD Textures Off
+	HD-текстуры выключены
+No game built yet: Build writes XRC_HD_DIR into its .cfg.
+	Игра ещё не собрана: «Собрать» запишет XRC_HD_DIR в её .cfg.
+%d problem%s (above).
+	Проблем: %d%s (см. выше).
+Problems found
+	Найдены проблемы
+HD Textures checked: no problem.
+	HD-текстуры проверены: проблем нет.
+Checked
+	Проверено
+No game built yet: Build (Home) makes it, and its .cfg points at the HD folder.
+	Игра ещё не собрана: «Собрать» («Главная») создаст её, и её .cfg будет указывать на HD-папку.
+The game is running: its .cfg is written when it closes -- start it again then.
+	Игра запущена: её .cfg записывается при закрытии -- тогда запустите её снова.
+%s: XRC_HD_DIR=%s -- the game reads the HD files from there.
+	%s: XRC_HD_DIR=%s -- игра читает HD-файлы оттуда.
+%s does not point at the HD folder %s (XRC_HD_DIR=%s): press Build.
+	%s не указывает на HD-папку %s (XRC_HD_DIR=%s): нажмите «Собрать».
+Scan Saves
+	Найти сохранения
+Import Saves
+	Импортировать сохранения
+no renderer works on this computer
+	на этом компьютере не работает ни один рендерер
+its fonts could not be made (the renderer makes no textures)
+	не удалось создать его шрифты (рендерер не создаёт текстуры)
+FINAL FANTASY XIII-2's cutscenes are Bink 2 videos (in the movie archives of alba_data/movie, and a few in alba_data/zone). Only the kinds your game folder has are offered.
+	Ролики FINAL FANTASY XIII-2 — это видео Bink 2 (в архивах видео alba_data/movie и несколько в alba_data/zone). Предлагаются только те виды, которые есть в папке вашей игры.
+MP4: the MP4s Convert Movies made from them, played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 plays from Bink2. Discard Movies cuts the movie archives down afterwards, leaving MP4 the only choice for those.
+	MP4: файлы MP4, созданные из них «Конвертировать видео», воспроизводятся через FFmpeg (Windows, Linux, macOS) или системный декодер (Android); ролик без MP4 воспроизводится из Bink2. «Удалить видео» затем урезает архивы видео, и для этих роликов MP4 остаётся единственным вариантом.
+Neither there (the movie archives discarded or missing, and no MP4s): every cutscene is skipped. Have Steam verify the game's files to get them back.
+	Нет ни того, ни другого (архивы видео удалены или отсутствуют, MP4 нет): все ролики пропускаются. Чтобы вернуть их, проверьте файлы игры в Steam.
+Saves
+	Сохранения
+Original Game's Saves:
+	Сохранения оригинальной игры:
+Close the game first: it uses its save folder.
+	Сначала закройте игру: она использует свою папку сохранений.
+Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).
+	«Найти сохранения» подсчитывает сохранения оригинальной игры: в Steam Cloud и в её собственной папке сохранений. «Импортировать сохранения» копирует их в папку сохранений этой игры; оригиналы не изменяются. Сохранение, которое уже есть здесь с тем же именем и содержимым, пропускается; более новое заменяет сохранение этой игры (которое сначала копируется в резервную папку).
+This Game's Saves:
+	Сохранения этой игры:
+Open Save Folder
+	Открыть папку сохранений
+1 save, in the data folder
+	1 сохранение, в папке данных
+%d saves, in the data folder
+	Сохранений: %d, в папке данных
+The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).
+	Единственная папка сохранений, которую игра читает и записывает (в папке данных: «Параметры» > «Лаунчер» > «Папка данных»).
+Resolution
+	Разрешение
+Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed
+	Сверхширокий экран: 3D на всю ширину, меню и HUD 16:9 по центру; сборка не нужна
+This %s GPU, whatever the scores; no Build needed
+	Этот GPU (%s), независимо от оценок; сборка не нужна
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
+	NVIDIA DLSS 4, пресет J: та же нагрузка, что у K, меньше шлейфов в некоторых сценах
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
+	NVIDIA DLSS 4, пресет K: DLSS 4 по умолчанию, легче для GPU RTX 20 и 30
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
+	NVIDIA DLSS 4.5, пресет L: лучшее качество, чуть тяжелее, чем M
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
+	NVIDIA DLSS 4.5, пресет M: близко к L при меньшей нагрузке, возможно мерцание листвы
+Launcher
+	Лаунчер
+Data Folder:
+	Папка данных:
+Change…
+	Изменить…
+Open
+	Открыть
+RecompLauncher chooses this folder.
+	Эту папку выбирает RecompLauncher.
+Close the game first: it uses this folder (its saves).
+	Сначала закройте игру: она использует эту папку (свои сохранения).
+The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.
+	Собственные файлы лаунчера: распакованные исходники и объектные файлы, инструменты, импортированные моды, а также сохранения и настройки игры. «Изменить…» перемещает всё это в другую папку.
+%d Bink movie archives (alba_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.
+	Архивы видео Bink (alba_data/movie), у всех роликов которых есть MP4 (%d шт.), будут урезаны до заголовка; освободится %.1f ГБ. Игра продолжит воспроизводить MP4; чтобы вернуть оригиналы, проверьте файлы игры в Steam.
+%s %d movies without an MP4 are kept whole.
+	%s Видео без MP4 (%d шт.) сохраняются целиком.
+unpack the archive (7-Zip, WinRAR) and import the unpacked patch's Readme.txt, or make a ZIP of it
+	распакуйте архив (7-Zip, WinRAR) и импортируйте Readme.txt распакованного патча или упакуйте его в ZIP
+cannot copy %s: %s
+	не удалось скопировать %s: %s
+packed in a way this launcher cannot read, or damaged: %s
+	упакован способом, который этот лаунчер не читает, или повреждён: %s
+cannot write %s: %s
+	не удалось записать %s: %s
+It is the FF XIII-2 HD mod: import it on the HD Textures row (Features & Mods > HD Textures > Import ZIP…).
+	Это мод FF XIII-2 HD: импортируйте его в строке «HD-текстуры» («Функции и моды» > «HD-текстуры» > «Импортировать ZIP…»).
+It is the HD Fonts and GUI mod: import it on the 4K GUI row (Features & Mods > HD Textures).
+	Это мод HD Fonts and GUI: импортируйте его в строке «4K GUI» («Функции и моды» > «HD-текстуры»).
+It is the Console Button Prompts mod: import it on the Button Icons row.
+	Это мод Console Button Prompts: импортируйте его в строке «Значки кнопок».
+It is a translation pack: import it on the Language page (Features & Mods > Language).
+	Это пакет перевода: импортируйте его на странице «Язык» («Функции и моды» > «Язык»).
+It has a Console Content Patch folder, but without %s: an incomplete copy, or another version than the one this launcher knows (2.0.1). Download the Mega fix pack again.
+	В нём есть папка Console Content Patch, но без %s: неполная копия или не та версия, которую знает этот лаунчер (2.0.1). Скачайте Mega fix pack снова.
+It has neither the Console Content Patch's Mod/Patch/white_imgu.win32.xdelta nor its Mod/Data/db/resident/wdbpack.bin. Pick the Final Fantasy XIII2 Mega fix pack's ZIP (Get), or the Console Content Patch (v2.0.1) alone, as an archive or unpacked (its Readme.txt).
+	В нём нет ни Mod/Patch/white_imgu.win32.xdelta, ни Mod/Data/db/resident/wdbpack.bin из Console Content Patch. Выберите ZIP Final Fantasy XIII2 Mega fix pack («Скачать») или только Console Content Patch (v2.0.1) — в архиве или распакованный (его Readme.txt).
+%s has no Console Content Patch in it (Mod/Patch/white_imgu.win32.xdelta and Mod/Data/db/resident/wdbpack.bin).
+	В %s нет Console Content Patch (Mod/Patch/white_imgu.win32.xdelta и Mod/Data/db/resident/wdbpack.bin).
+Cannot open %s: %s.
+	Не удалось открыть %s: %s.
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged): unpack it with WinRAR or 7-Zip and import the unpacked patch's Readme.txt.
+	%s — архив RAR, который этот лаунчер не может прочитать (зашифрован, многотомный или повреждён): распакуйте его с помощью WinRAR или 7-Zip и импортируйте Readme.txt распакованного патча.
+%s: %s. Unpack it with 7-Zip and import the unpacked patch's Readme.txt (in its Console Content Patch (v2.0.1) folder), or make a ZIP of that folder.
+	%s: %s. Распакуйте его с помощью 7-Zip и импортируйте Readme.txt распакованного патча (в его папке Console Content Patch (v2.0.1)) или упакуйте эту папку в ZIP.
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and import the unpacked patch's Readme.txt.
+	%s — старый архив RAR (RAR 4): распакуйте его с помощью 7-Zip или WinRAR и импортируйте Readme.txt распакованного патча.
+%s is a ZIP whose list of files cannot be read: it is damaged or cut short. Download it again.
+	%s — ZIP, список файлов которого не читается: он повреждён или обрезан. Скачайте его снова.
+%s is not an archive, and no Console Content Patch is in its folder. Pick the Mega fix pack's ZIP (or .7z / .rar), or the Readme.txt of the unpacked Console Content Patch (v2.0.1).
+	%s — не архив, и в его папке нет Console Content Patch. Выберите ZIP Mega fix pack (или .7z / .rar) либо Readme.txt распакованного Console Content Patch (v2.0.1).
+Mega Patch (DLC): unpacking %s from %s
+	Mega Patch (DLC): распаковка %s из %s
+Cannot unpack %s from %s: %s.
+	Не удалось распаковать %s из %s: %s.
+(The patch is in %s, inside %s: read from there.)
+	(Патч находится в %s внутри %s: прочитан оттуда.)
+%s is not the Mega Patch (the Console Content Patch). %s
+	%s — не Mega Patch (Console Content Patch). %s
+Mega Patch (DLC): reading %s
+	Mega Patch (DLC): чтение %s
+(The patch read from a %s: %s.)
+	(Патч прочитан из %s: %s.)
+Choose the game's folder first (Home).
+	Сначала выберите папку игры («Главная»).
+The game's folder (%s) has no alba_data/sys: choose the FINAL FANTASY XIII-2 folder on Home.
+	В папке игры (%s) нет alba_data/sys: выберите папку FINAL FANTASY XIII-2 на вкладке «Главная».
+Only %d MB are free on the drive of %s: the import needs about %d MB there. Free some space and Import again.
+	Свободно только %d МБ на диске %s: импорту нужно там около %d МБ. Освободите место и импортируйте снова.
+%s has no %s.
+	В %s нет %s.
+(The patch has nothing for the %s voices' archive: skipped.)
+	(В патче нет ничего для архива озвучки %s: пропущено.)
+The game's original archives (alba_data/sys/white_imgu / white_imgc) were deleted by HD Textures' Discard Old Assets, and the patch is made for them. In Steam: the game's Properties > Installed Files > Verify integrity of game files brings them back; then Import again (and Discard Old Assets again if you like).
+	Оригинальные архивы игры (alba_data/sys/white_imgu / white_imgc) удалены функцией «Удалить старые ресурсы» HD-текстур, а патч создан для них. В Steam: Свойства игры > Установленные файлы > Проверить целостность файлов игры вернёт их; затем импортируйте снова (и при желании снова нажмите «Удалить старые ресурсы»).
+%s has no white_imgu.win32.bin / filelistu.win32.bin (nor the Japanese voices' white_imgc / filelistc): is the game's folder right (Home), and are its files all there (Steam: Verify integrity of game files)?
+	В %s нет white_imgu.win32.bin / filelistu.win32.bin (и white_imgc / filelistc японской озвучки): правильно ли выбрана папка игры («Главная») и все ли её файлы на месте (Steam: Проверить целостность файлов игры)?
+Cannot write in %s: %s.
+	Не удалось записать в %s: %s.
+English and Japanese
+	английская и японская
+Mega Patch (DLC): the console versions' DLC imported (%d files, %s voices). It is on (Features & Mods); the game's own files are unchanged.
+	Mega Patch (DLC): DLC консольных версий импортированы (файлов: %d, озвучка: %s). Они включены («Функции и моды»); собственные файлы игры не изменены.
+Mega Patch (DLC) imported
+	Mega Patch (DLC) импортирован
+The game's %s voices' files already have the Console Content Patch in them (its own "- Patch" .bat files changed %s and %s): the DLC is in the game already, so there is nothing to import. To use the launcher's import instead (the game's own files unchanged, the DLC switchable in Features & Mods), first get the original files back -- in Steam: the game's Properties > Installed Files > Verify integrity of game files -- then Import again.
+	В файлах озвучки %s игры уже есть Console Content Patch (его собственные .bat-файлы "- Patch" изменили %s и %s): DLC уже в игре, поэтому импортировать нечего. Чтобы вместо этого использовать импорт лаунчера (собственные файлы игры не изменяются, DLC включается и выключается в «Функции и моды»), сначала верните оригинальные файлы -- в Steam: Свойства игры > Установленные файлы > Проверить целостность файлов игры -- затем импортируйте снова.
+%d MB, the patch reads %d MB of it
+	%d МБ, патч читает из него %d МБ
+%d bytes, the patch reads %d
+	%d байт, патч читает %d
+The game's %s is not the file the patch was made for (%s): another mod's installer changed it (the Mega Patch's own .bat files, the FF XIII-2 HD mod's own installer, a translation patch...), or it is not the Steam version of the game. In Steam, the game's Properties > Installed Files > Verify integrity of game files brings the original back (the launcher's own imports -- HD Textures, translations, this one -- never change the game's files); then Import again.
+	%s игры — не тот файл, для которого создан патч (%s): его изменил установщик другого мода (собственные .bat-файлы Mega Patch, собственный установщик мода FF XIII-2 HD, патч перевода...), или это не версия игры из Steam. В Steam пункт Свойства игры > Установленные файлы > Проверить целостность файлов игры вернёт оригинал (собственные импорты лаунчера -- HD-текстуры, переводы, этот -- никогда не меняют файлы игры); затем импортируйте снова.
+it does not give what the patch makes
+	он не даёт того, что создаёт патч
+The patch for %s cannot be applied: %s. The Mega Patch's archive is damaged or of another kind: download it again.
+	Патч для %s нельзя применить: %s. Архив Mega Patch повреждён или другого вида: скачайте его снова.
+Cannot read %s: %s.
+	Не удалось прочитать %s: %s.
+The patched %s voices' file list cannot be read (%s): the Mega Patch's archive is damaged or of another kind -- download it again.
+	Пропатченный список файлов озвучки %s не читается (%s): архив Mega Patch повреждён или другого вида -- скачайте его снова.
+it lists %d files, the patch expects %d
+	в нём %d файлов, а патч ожидает %d
+its files are not the ones the patch expects
+	его файлы не те, которые ожидает патч
+Mega Patch (DLC): %s the %s voices' archive, %d%%
+	Mega Patch (DLC): %s архив озвучки %s, %d%%
+(The patch also changes %s: taken.)
+	(Патч также изменяет %s: взято.)
+The patched archive is cut short at %s.
+	Пропатченный архив обрывается на %s.
+The patch changes nothing in the %s voices' archive.
+	Патч ничего не меняет в архиве озвучки %s.
+Cannot write %s in %s: %s.
+	Не удалось записать %s в %s: %s.
+Mega Patch (DLC): %d DLC files for the %s voices.
+	Mega Patch (DLC): %d файлов DLC для озвучки %s.
+the game's archives were not found
+	архивы игры не найдены
+Looking for cutscenes in %s (%d%%)
+	Поиск роликов в %s (%d%%)
+Looking for cutscenes in %d zone archives (%.1f GB, once)
+	Поиск роликов в архивах зон: %d (%.1f ГБ, один раз)
+Could not read %s: skipped
+	Не удалось прочитать %s: пропущено
+Found %d cutscenes in the zone archives
+	В архивах зон найдено роликов: %d
+Converting %d cutscenes (all of them, English and Japanese voices; it can be cancelled and continued later)
+	Конвертация роликов: %d (все, с английской и японской озвучкой; можно отменить и продолжить позже)
+AlbaRecomp needs SDL2 for its window, and SDL2 is not installed.
+	AlbaRecomp нужен SDL2 для окна, а SDL2 не установлен.
+Install it yourself, then start AlbaRecomp again:
+	Установите его самостоятельно, затем снова запустите AlbaRecomp:
+SDL2 is not installed. Install it, then start AlbaRecomp again:
+	SDL2 не установлен. Установите его, затем снова запустите AlbaRecomp:
+AlbaRecomp could not open its window.
+	AlbaRecomp не смог открыть своё окно.
+Ultrawide
+	Сверхширокий экран
+cannot read %s
+	не удалось прочитать %s
+the build failed
+	сборка не удалась
+the launcher's default
+	значение лаунчера по умолчанию
+what an absent key means
+	что означает отсутствующий ключ
+Not scanned yet: Scan Saves looks for the original game's saves (Steam Cloud's and its own save folder)
+	Поиск ещё не выполнялся: «Найти сохранения» ищет сохранения оригинальной игры (в Steam Cloud и в её собственной папке сохранений)
+No saves of the original game found (Steam Cloud's folders and its own save folder)
+	Сохранения оригинальной игры не найдены (папки Steam Cloud и её собственная папка сохранений)
+Found %d saves: %d files in Steam Cloud's folders, %d in the original game's save folder
+	Найдено сохранений: %d: файлов в папках Steam Cloud — %d, в папке сохранений оригинальной игры — %d
+Cannot copy %s (%s).
+	Не удалось скопировать %s (%s).
+The copy of %s does not match it: not imported.
+	Копия %s не совпадает с ним: не импортировано.
+Cannot put %s in place (%s).
+	Не удалось поставить %s на место (%s).
+Cannot make the game's save folder %s.
+	Не удалось создать папку сохранений игры %s.
+The game's save folder: %s
+	Папка сохранений игры: %s
+No saves of the original game found.
+	Сохранения оригинальной игры не найдены.
+No saves to import
+	Нет сохранений для импорта
+No saves of the original game found
+	Сохранения оригинальной игры не найдены
+Importing saves: %d of %d
+	Импорт сохранений: %d из %d
+the original game's save folder
+	папка сохранений оригинальной игры
+%s: an older copy (%s, %s) skipped: a newer one was just imported.
+	%s: более старая копия (%s, %s) пропущена: только что импортирована более новая.
+%s: the game's is newer than %s's (%s): kept.
+	%s: файл игры новее, чем из %s (%s): оставлен.
+%s: cannot keep the game's copy in %s first: not replaced.
+	%s: не удалось сначала сохранить копию игры в %s: не заменено.
+%s: replaced by %s's newer one (%s); the game's earlier one kept as %s.
+	%s: заменено более новым из %s (%s); прежний файл игры сохранён как %s.
+%s: imported from %s (%s).
+	%s: импортировано из %s (%s).
+%d imported, %d replaced by newer ones, %d already here, %d kept (the game's newer), %d failed.
+	Импортировано: %d, заменено более новыми: %d, уже были здесь: %d, оставлено (у игры новее): %d, ошибок: %d.
+Last import: %d imported, %d replaced, %d already here, %d kept, %d failed
+	Последний импорт: импортировано %d, заменено %d, уже были здесь %d, оставлено %d, ошибок %d
+Some saves could not be imported
+	Некоторые сохранения не удалось импортировать
+Saves imported
+	Сохранения импортированы
+%s (%d folders looked in).
+	%s (просмотрено папок: %d).
+Saves scanned
+	Поиск сохранений выполнен
+Saves of the original game found
+	Найдены сохранения оригинальной игры
+%d saves: %d files in Steam Cloud's folders, %d in the original game's save folder.
+	Сохранений: %d: файлов в папках Steam Cloud — %d, в папке сохранений оригинальной игры — %d.
+This game only uses its own save folder. Import copies these saves into it (the originals are not changed). You can import later too: Options > Saves.
+	Эта игра использует только собственную папку сохранений. «Импортировать» копирует в неё эти сохранения (оригиналы не изменяются). Импортировать можно и позже: «Параметры» > «Сохранения».
+Not Now
+	Не сейчас
+The data folder was not moved
+	Папка данных не перемещена
+It stays where it was: %s
+	Она остаётся на прежнем месте: %s
+cannot read it
+	не удаётся прочитать
+too big for a mod's archive
+	слишком велик для архива мода
+not a 7z archive
+	не архив 7z
+a damaged 7z archive (cut short?)
+	повреждённый архив 7z (обрезан?)
+a damaged 7z archive (its header)
+	повреждённый архив 7z (его заголовок)
+a 7z header packed in a way the launcher cannot read
+	заголовок 7z упакован способом, который лаунчер не читает
+a damaged 7z archive (its file list)
+	повреждённый архив 7z (его список файлов)
+a damaged 7z archive (more files than data)
+	повреждённый архив 7z (файлов больше, чем данных)
+Replaces the %s text%s%s
+	Заменяет текст (%s)%s%s
+, by 
+	, автор: 
+not a VCDIFF file
+	не файл VCDIFF
+secondary compression is not supported
+	вторичное сжатие не поддерживается
+a code table of its own is not supported
+	собственная таблица кодов не поддерживается
+a window with both a source and a target segment
+	окно с сегментами и источника, и цели
+a window copying from the target (not supported)
+	окно с копированием из целевого файла (не поддерживается)
+a compressed section (secondary compression) is not supported
+	сжатый раздел (вторичное сжатие) не поддерживается
+a damaged window
+	повреждённое окно
+the original file is too short (another version of the game?)
+	оригинальный файл слишком короткий (другая версия игры?)
+a damaged window (its instructions)
+	повреждённое окно (его инструкции)
+a damaged window (a copy from ahead)
+	повреждённое окно (копирование с опережением)
+a damaged window (its data)
+	повреждённое окно (его данные)
+a damaged window (its size)
+	повреждённое окно (его размер)
+the result is not what the patch makes (another version of the game?)
+	результат не тот, что создаёт патч (другая версия игры?)
+the result could not be written
+	не удалось записать результат
+the patch is cut short
+	патч обрезан
+Needs LLVM's linker, lld (e.g. brew install lld).
+	Нужен компоновщик LLVM, lld (например, brew install lld).
+The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed
+	Яркость самой игры, не роликов (усиление: чёрное остаётся чёрным); сборка не нужна
+The game's contrast about mid-gray; no Build needed
+	Контраст самой игры относительно среднего серого; сборка не нужна
+The game's color strength: above 100% for richer colors; no Build needed
+	Насыщенность цветов игры: выше 100% — более сочные цвета; сборка не нужна
+Display:
+	Экран:
+Primary (Default)
+	Основной (по умолчанию)
+Display 1
+	Экран 1
+Display 2
+	Экран 2
+Display 3
+	Экран 3
+Display 4
+	Экран 4
+Last Used
+	Последний
+Opens where the window was when the game last closed
+	Открывается там, где было окно при последнем закрытии игры
+Opens on that display (the primary if it is not connected); fullscreen there too
+	Открывается на этом экране (на основном, если он не подключён); полноэкранный режим тоже там
+Opens on the system's main display
+	Открывается на основном экране системы
+Keep Mouse in Window:
+	Удерживать мышь в окне:
+The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)
+	Указатель не может покинуть окно игры, пока оно активно (Alt+Tab по-прежнему работает)
+The pointer moves freely to other displays
+	Указатель свободно переходит на другие экраны
+Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)
+	Компиляция %d из %d файлов, по %d одновременно (%d ядер, но свободно только %d МБ памяти)
+Files that stopped compiling without a message: %d -- compiling them again, one at a time
+	Файлы, компиляция которых прервалась без сообщения: %d -- компилируем их снова, по одному
+Compiling again: %d of %d (%s)
+	Повторная компиляция: %d из %d (%s)
+The computer ran out of memory: close other programs, or make the page file larger, and Build again.
+	Компьютеру не хватило памяти: закройте другие программы или увеличьте файл подкачки и снова нажмите «Собрать».
+The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).
+	Компилятор аварийно завершился: соберите снова; если это повторяется, очистите кэш и соберите (при необходимости компилятор будет установлен заново).
+A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.
+	Не хватает файла, нужного компилятору (его могла удалить программа защиты): очистите кэш и соберите.
+It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.
+	Процесс был остановлен (или его не удалось дождаться). Возможно, его остановила программа защиты: разрешите папку лаунчера и соберите снова.
+Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.
+	Скорее всего, не хватило памяти или его остановила программа защиты: закройте другие программы и соберите снова.
+FFmpeg: unpacked the launcher's own again (%s): it was missing or changed
+	FFmpeg: встроенный в лаунчер заново распакован (%s): он отсутствовал или был изменён
+FFmpeg: the launcher's own could not be written to %s. Is the disk full, or did a security program block it? Allow that folder in it, then try again.
+	FFmpeg: не удалось записать встроенный в лаунчер в %s. Диск заполнен или его заблокировала программа защиты? Разрешите эту папку в ней и попробуйте снова.
+FFmpeg: %s cannot do this (it lacks an encoder or decoder needed)
+	FFmpeg: %s не подходит (нет нужного кодировщика или декодера)
+FFmpeg: using %s instead
+	FFmpeg: вместо него используется %s
+FFmpeg: none found. Install FFmpeg (Home > Requirements), then try again.
+	FFmpeg: не найден. Установите FFmpeg («Главная» > «Требования») и попробуйте снова.
+FFmpeg: none of these could be used: %s. Install FFmpeg (Home > Requirements: Install it for me), or allow the launcher's folder in your security program, then try again.
+	FFmpeg: ни один из них не подошёл: %s. Установите FFmpeg («Главная» > «Требования»: «Установить автоматически») или разрешите папку лаунчера в программе защиты и попробуйте снова.
+FFmpeg could not be started: %s%s. If a security program (antivirus) blocked or removed it, allow that file or the launcher's folder, then try again.
+	Не удалось запустить FFmpeg: %s%s. Если его заблокировала или удалила программа защиты (антивирус), разрешите этот файл или папку лаунчера и попробуйте снова.
+FFmpeg (%s) stopped at once (exit code %d).
+	FFmpeg (%s) сразу завершился (код выхода %d).
+FFmpeg (%s) stopped at once under Wine (exit code %d).
+	FFmpeg (%s) сразу завершился под Wine (код выхода %d).
+FFmpeg ready: %s
+	FFmpeg готов: %s
+Wine cannot run FFmpeg (%s; exit code %d).
+	Wine не может запустить FFmpeg (%s; код выхода %d).
+Saves per Steam Account: each account's Steam Cloud saves go into its own folder (steam_<account>) in %s
+	Сохранения для каждого аккаунта Steam: облачные сохранения Steam каждого аккаунта попадают в его папку (steam_<аккаунт>) в %s
+21:9, 32:9 and 48:9: the 3D drawn across the whole width
+	21:9, 32:9 и 48:9: 3D на всю ширину

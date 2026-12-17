@@ -2737,3 +2737,55 @@ The compiler found before (%s) is no longer there: looking again.
 	O compilador encontrado antes (%s) não está mais lá: procurando novamente.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	Baixando o LLVM-MinGW novamente (o compilador do próprio launcher, que foi excluído).
+Game in the App:
+	Jogo no app:
+Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
+	Sua pasta do jogo vai para os APKs (o app e seus APKs de dados): nada para copiar no celular
+Your game folder goes into the app: nothing to copy to the iPhone / iPad
+	Sua pasta do jogo vai para o app: nada para copiar no iPhone / iPad
+Off: only the program; copy the game folder to the device yourself (README.txt)
+	Desligado: só o programa; copie você mesmo a pasta do jogo para o aparelho (README.txt)
+Cutscenes in the App:
+	Cenas no app:
+Off: no cutscenes (a much smaller app)
+	Desligado: sem cenas (um app bem menor)
+The converted cutscenes (Convert Movies, Home tab) go in too
+	As cenas convertidas (Converter vídeos, aba Início) também vão
+The game's own movie files go in whole (a much bigger app)
+	Os arquivos de vídeo originais do jogo vão inteiros (um app bem maior)
+Cannot read %s back.
+	Não é possível reler %s.
+%s would pass 4 GB.
+	%s passaria de 4 GB.
+%s: %.1f of %.1f GB
+	%s: %.1f de %.1f GB
+No APK files for Android in the data folder.
+	Não há arquivos APK para Android na pasta de dados.
+This launcher's APK manifest cannot be read (its package and version): no data APKs.
+	Não é possível ler o manifesto APK deste launcher (pacote e versão): sem APKs de dados.
+No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.
+	Não há cenas convertidas (Converter vídeos, aba Início) na pasta do jogo: o app não terá nenhuma.
+The game's files are as at the last Build: its %d data APK(s) kept.
+	Os arquivos do jogo estão como na última compilação: seus %d APKs de dados foram mantidos.
+Writing the game's files into %d data APK(s): %.1f GB
+	Gravando os arquivos do jogo em %d APKs de dados: %.1f GB
+Writing the game into the APKs
+	Gravando o jogo nos APKs
+Writing the .ipa
+	Gravando o .ipa
+Signing the game's files
+	Assinando os arquivos do jogo
+The game's files go into the app: %d files, %.1f GB%s
+	Os arquivos do jogo vão para o app: %d arquivos, %.1f GB%s
+(no cutscenes)
+	(sem cenas)
+No %s in %s: is the game folder right (Home tab)?
+	Não há %s em %s: a pasta do jogo está certa (aba Início)?
+Cannot read the folder %s.
+	Não é possível ler a pasta %s.
+cannot read the game's files (or stopped)
+	não é possível ler os arquivos do jogo (ou foi interrompido)
+cannot write _CodeSignature/CodeResources
+	não é possível gravar _CodeSignature/CodeResources
+cannot write the .ipa (or stopped)
+	não é possível gravar o .ipa (ou foi interrompido)

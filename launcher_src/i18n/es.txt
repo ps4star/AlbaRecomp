@@ -2753,3 +2753,55 @@ The compiler found before (%s) is no longer there: looking again.
 	El compilador encontrado antes (%s) ya no está: buscando de nuevo.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	Descargando LLVM-MinGW de nuevo (el compilador propio del lanzador, que se eliminó).
+Game in the App:
+	Juego en la app:
+Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
+	Tu carpeta del juego va dentro de los APK (la app y sus APK de datos): no hay que copiar nada al teléfono
+Your game folder goes into the app: nothing to copy to the iPhone / iPad
+	Tu carpeta del juego va dentro de la app: no hay que copiar nada al iPhone / iPad
+Off: only the program; copy the game folder to the device yourself (README.txt)
+	Desactivado: solo el programa; copia tú la carpeta del juego al dispositivo (README.txt)
+Cutscenes in the App:
+	Cinemáticas en la app:
+Off: no cutscenes (a much smaller app)
+	Desactivado: sin cinemáticas (una app mucho más pequeña)
+The converted cutscenes (Convert Movies, Home tab) go in too
+	Las cinemáticas convertidas (Convertir videos, pestaña Inicio) también van dentro
+The game's own movie files go in whole (a much bigger app)
+	Los archivos de video originales del juego van enteros (una app mucho más grande)
+Cannot read %s back.
+	No se puede volver a leer %s.
+%s would pass 4 GB.
+	%s superaría los 4 GB.
+%s: %.1f of %.1f GB
+	%s: %.1f de %.1f GB
+No APK files for Android in the data folder.
+	No hay archivos APK para Android en la carpeta de datos.
+This launcher's APK manifest cannot be read (its package and version): no data APKs.
+	No se puede leer el manifiesto APK de este launcher (paquete y versión): sin APK de datos.
+No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.
+	No hay cinemáticas convertidas (Convertir videos, pestaña Inicio) en la carpeta del juego: la app no tendrá.
+The game's files are as at the last Build: its %d data APK(s) kept.
+	Los archivos del juego están como en la última compilación: se conservan sus %d APK de datos.
+Writing the game's files into %d data APK(s): %.1f GB
+	Escribiendo los archivos del juego en %d APK de datos: %.1f GB
+Writing the game into the APKs
+	Escribiendo el juego en los APK
+Writing the .ipa
+	Escribiendo el .ipa
+Signing the game's files
+	Firmando los archivos del juego
+The game's files go into the app: %d files, %.1f GB%s
+	Los archivos del juego van dentro de la app: %d archivos, %.1f GB%s
+(no cutscenes)
+	(sin cinemáticas)
+No %s in %s: is the game folder right (Home tab)?
+	No hay %s en %s: ¿es correcta la carpeta del juego (pestaña Inicio)?
+Cannot read the folder %s.
+	No se puede leer la carpeta %s.
+cannot read the game's files (or stopped)
+	no se pueden leer los archivos del juego (o se detuvo)
+cannot write _CodeSignature/CodeResources
+	no se puede escribir _CodeSignature/CodeResources
+cannot write the .ipa (or stopped)
+	no se puede escribir el .ipa (o se detuvo)

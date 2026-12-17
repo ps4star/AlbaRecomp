@@ -357,6 +357,23 @@ main :: proc() {
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
 		}
+		if a == "--mobile-data" { 	// (--mobile-data DIR [movies=0|1] [ios]: the Android Build's data APKs into DIR alone, without a
+			// window or a build: the base APK's manifest the launcher's -- apk.odin; ios: DIR/game.ipa, the game's files as the
+			// iOS Build puts them in, no program, unsigned -- ios_build.odin)
+			dir := ""
+			for b, i in os.args {
+				if b == "--mobile-data" && i + 1 < len(os.args) {dir = os.args[i + 1]}
+				if b == "movies=0" || b == "movies=1" {settings.mobile_movies = b == "movies=1"}
+			}
+			if dir == "" {fmt.eprintln("usage: --mobile-data DIR [movies=0|1] [ios]"); os.exit(2)}
+			mobile_data_dir = dir
+			ios := false
+			for b in os.args {if b == "ios" {ios = true}}
+			if ios {task_start("Game in an .ipa", proc(t: ^Task) {ios_data_only(t, mobile_data_dir)})} else {task_start("Data APKs", proc(t: ^Task) {android_data_only(t, mobile_data_dir)})}
+			thread_join_task()
+			for l in task.log {fmt.println(l)}
+			os.exit(task.failed ? 1 : 0)
+		}
 		if a == "--cross-build" { 	// (--cross-build [target]: the Cross-Compile tab's Build)
 			for b, i in os.args {if b == "--cross-build" && i + 1 < len(os.args) {settings.cross_target = os.args[i + 1]}}
 			task_start("Checking", check_all_task)

@@ -2791,3 +2791,55 @@ The compiler found before (%s) is no longer there: looking again.
 	以前見つかったコンパイラ(%s)がなくなっています。もう一度探します。
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	LLVM-MinGW を再度ダウンロードしています(削除されたランチャー専用のコンパイラ)。
+Game in the App:
+	ゲームをアプリに同梱:
+Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
+	ゲームフォルダーを APK（アプリ本体とデータ APK）に入れます：スマートフォンへのコピーは不要です
+Your game folder goes into the app: nothing to copy to the iPhone / iPad
+	ゲームフォルダーをアプリに入れます：iPhone / iPad へのコピーは不要です
+Off: only the program; copy the game folder to the device yourself (README.txt)
+	オフ：プログラムのみ。ゲームフォルダーは自分で端末にコピーします（README.txt）
+Cutscenes in the App:
+	カットシーンを同梱:
+Off: no cutscenes (a much smaller app)
+	オフ：カットシーンなし（アプリがかなり小さくなります）
+The converted cutscenes (Convert Movies, Home tab) go in too
+	変換済みのカットシーン（ホームタブの「ムービーを変換」）も入れます
+The game's own movie files go in whole (a much bigger app)
+	ゲーム本来のムービーファイルをそのまま入れます（アプリがかなり大きくなります）
+Cannot read %s back.
+	%s を読み戻せません。
+%s would pass 4 GB.
+	%s が 4 GB を超えてしまいます。
+%s: %.1f of %.1f GB
+	%s：%.1f / %.1f GB
+No APK files for Android in the data folder.
+	データフォルダーに Android 用の APK ファイルがありません。
+This launcher's APK manifest cannot be read (its package and version): no data APKs.
+	このランチャーの APK マニフェスト（パッケージとバージョン）を読み取れません：データ APK は作られません。
+No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.
+	ゲームフォルダーに変換済みのカットシーン（ホームタブの「ムービーを変換」）がありません：アプリにはカットシーンが入りません。
+The game's files are as at the last Build: its %d data APK(s) kept.
+	ゲームのファイルは前回のビルドから変わっていません：データ APK %d 個をそのまま使います。
+Writing the game's files into %d data APK(s): %.1f GB
+	ゲームのファイルをデータ APK %d 個に書き込み中：%.1f GB
+Writing the game into the APKs
+	ゲームを APK に書き込み中
+Writing the .ipa
+	.ipa を書き込み中
+Signing the game's files
+	ゲームのファイルに署名中
+The game's files go into the app: %d files, %.1f GB%s
+	ゲームのファイルをアプリに入れます：%d 個、%.1f GB%s
+(no cutscenes)
+	（カットシーンなし）
+No %s in %s: is the game folder right (Home tab)?
+	%s が %s にありません：ゲームフォルダーは正しいですか（ホームタブ）？
+Cannot read the folder %s.
+	フォルダー %s を読み取れません。
+cannot read the game's files (or stopped)
+	ゲームのファイルを読み取れません（または中止されました）
+cannot write _CodeSignature/CodeResources
+	_CodeSignature/CodeResources を書き込めません
+cannot write the .ipa (or stopped)
+	.ipa を書き込めません（または中止されました）

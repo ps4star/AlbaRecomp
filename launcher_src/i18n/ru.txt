@@ -2757,3 +2757,55 @@ The compiler found before (%s) is no longer there: looking again.
 	Найденный ранее компилятор (%s) больше не существует: повторный поиск.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	Повторная загрузка LLVM-MinGW (собственного компилятора лаунчера, который был удалён).
+Game in the App:
+	Игра в приложении:
+Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
+	Папка игры помещается в APK (приложение и его APK с данными): на телефон ничего копировать не нужно
+Your game folder goes into the app: nothing to copy to the iPhone / iPad
+	Папка игры помещается в приложение: на iPhone / iPad ничего копировать не нужно
+Off: only the program; copy the game folder to the device yourself (README.txt)
+	Выкл.: только программа; папку игры скопируйте на устройство сами (README.txt)
+Cutscenes in the App:
+	Ролики в приложении:
+Off: no cutscenes (a much smaller app)
+	Выкл.: без роликов (приложение намного меньше)
+The converted cutscenes (Convert Movies, Home tab) go in too
+	Конвертированные ролики (Конвертировать видео, вкладка «Главная») тоже помещаются
+The game's own movie files go in whole (a much bigger app)
+	Собственные видеофайлы игры помещаются целиком (приложение намного больше)
+Cannot read %s back.
+	Не удаётся прочитать %s обратно.
+%s would pass 4 GB.
+	%s превысил бы 4 ГБ.
+%s: %.1f of %.1f GB
+	%s: %.1f из %.1f ГБ
+No APK files for Android in the data folder.
+	В папке данных нет файлов APK для Android.
+This launcher's APK manifest cannot be read (its package and version): no data APKs.
+	Манифест APK этого лаунчера (пакет и версия) не читается: APK с данными не создаются.
+No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.
+	В папке игры нет конвертированных роликов (Конвертировать видео, вкладка «Главная»): в приложении их не будет.
+The game's files are as at the last Build: its %d data APK(s) kept.
+	Файлы игры те же, что при прошлой сборке: APK с данными (%d) сохранены.
+Writing the game's files into %d data APK(s): %.1f GB
+	Запись файлов игры в APK с данными (%d): %.1f ГБ
+Writing the game into the APKs
+	Запись игры в APK
+Writing the .ipa
+	Запись .ipa
+Signing the game's files
+	Подпись файлов игры
+The game's files go into the app: %d files, %.1f GB%s
+	Файлы игры помещаются в приложение: файлов — %d, %.1f ГБ%s
+(no cutscenes)
+	(без роликов)
+No %s in %s: is the game folder right (Home tab)?
+	Нет %s в %s: правильно ли указана папка игры (вкладка «Главная»)?
+Cannot read the folder %s.
+	Не удаётся прочитать папку %s.
+cannot read the game's files (or stopped)
+	не удаётся прочитать файлы игры (или остановлено)
+cannot write _CodeSignature/CodeResources
+	не удаётся записать _CodeSignature/CodeResources
+cannot write the .ipa (or stopped)
+	не удаётся записать .ipa (или остановлено)

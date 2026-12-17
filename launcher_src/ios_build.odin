@@ -90,6 +90,38 @@ ios_link_libs :: proc(spec: Build_Spec) -> []string {
 	return l[:]
 }
 
+IOS_GAME_PREFIX :: "game/" // (the game's files in the app: <App>.app/game/<data folder>/... -- xrc_ios.c find_game)
+
+// --mobile-data ios: dir/game.ipa -- Payload/<App>.app/Info.plist and the game's files, as the Build writes them (unsigned:
+// a check of the writer, zip64 and all)
+ios_data_only :: proc(t: ^Task, dir: string) {
+	app := pjoin({dir, "ipa", GAME_NAME + ".app"}, context.temp_allocator)
+	if !make_dirs(app) {logf(t, "Cannot make %s.", app); t.failed = true; return}
+	// (an app already there, e.g. unpacked from an earlier .ipa: it is signed with the game, as a Build does)
+	signed := os.exists(pjoin({app, GAME_NAME}, context.temp_allocator))
+	if !signed {_ = os.write_entire_file(pjoin({app, "Info.plist"}, context.temp_allocator), ios_info_plist(GAME_NAME, ios_bundle_id(), "1.0", "1"))}
+	red := make(map[string]string, 16, context.temp_allocator)
+	when #defined(reduce_for_app) {
+		if settings.mobile_reduce {
+			r, rok := reduce_for_app(t)
+			if !rok {t.failed = true; return}
+			red = r
+		}
+	}
+	game, total, _, fok := mobile_pack_files(t, Pack_Opts{ios = true, movies = settings.mobile_movies, reduced = red})
+	defer delete(game)
+	if !fok {t.failed = true; return}
+	if signed {
+		hp := Pack_Progress{t = t, total = total, what = "Signing the game's files"}
+		ents := IOS_GAME_ENTS
+		if _, e := ios_sign_bundle(app, GAME_NAME, ios_bundle_id(), ents[:], true, game[:], IOS_GAME_PREFIX, pack_progress, &hp); e != "" {logf(t, "Cannot sign the app: %s", e); t.failed = true; return}
+	}
+	wp := Pack_Progress{t = t, total = total, what = "Writing the .ipa"}
+	ipa := pjoin({dir, "game.ipa"}, context.temp_allocator)
+	if e := ios_write_ipa(app, GAME_NAME, ipa, game[:], IOS_GAME_PREFIX, pack_progress, &wp); e != "" {logf(t, "%s", e); t.failed = true; return}
+	logf(t, "%s: %d game files, %.1f GB", ipa, len(game), f64(total) / 1e9)
+}
+
 // the iOS Build's output: dir/<App>.ipa (from exe, the linked program) and dir/README.txt
 ios_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, exe: string) -> bool {
 	src := data_path("cross", "ios_arm64")
@@ -116,10 +148,24 @@ ios_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, exe: string) -> bool {
 	fmt.sbprintf(&b, "# A %s.cfg in the app's own folder (Files app > On My iPhone / iPad > %s) overrides any of them.\n", GAME_NAME, GAME_NAME)
 	cfg_game_lines(&b, {cross = x})
 	if os.write_entire_file(pjoin({app, GAME_NAME + ".cfg"}, context.temp_allocator), b.buf[:]) != nil {return false}
+	// the game's own files in the app (Game in the App, the Cross-Compile tab: <App>.app/game/..., pack.odin): hashed for
+	// the signature and copied into the .ipa from the game folder itself (or the Asset Reducer's copies)
+	game: [dynamic]Pack_File
+	defer delete(game)
+	total: i64
+	if settings.mobile_game {
+		nmov: int
+		fok: bool
+		game, total, nmov, fok = mobile_pack_files(t, Pack_Opts{ios = true, movies = settings.mobile_movies})
+		if !fok {return false}
+		logf(t, "The game's files go into the app: %d files, %.1f GB%s", len(game), f64(total) / 1e9, settings.mobile_movies ? "" : fmt.tprintf(" %s", tr("(no cutscenes)")))
+	}
 	ents := IOS_GAME_ENTS
-	if _, e := ios_sign_bundle(app, GAME_NAME, ios_bundle_id(), ents[:], true); e != "" {logf(t, "Cannot sign the app: %s", e); return false}
+	hp := Pack_Progress{t = t, total = total, what = "Signing the game's files"}
+	if _, e := ios_sign_bundle(app, GAME_NAME, ios_bundle_id(), ents[:], true, game[:], IOS_GAME_PREFIX, pack_progress, &hp); e != "" {logf(t, "Cannot sign the app: %s", e); return false}
 	ipa := pjoin({dir, GAME_NAME + ".ipa"}, context.temp_allocator)
-	if e := ios_write_ipa(app, GAME_NAME, ipa); e != "" {logf(t, "Cannot write %s: %s", ipa, e); return false}
+	wp := Pack_Progress{t = t, total = total, what = "Writing the .ipa"}
+	if e := ios_write_ipa(app, GAME_NAME, ipa, game[:], IOS_GAME_PREFIX, pack_progress, &wp); e != "" {_ = os.remove(ipa); logf(t, "Cannot write %s: %s", ipa, e); return false}
 	_ = os.remove_all(pjoin({dir, "ipa"}, context.temp_allocator))
 	r := strings.builder_make(context.temp_allocator)
 	fmt.sbprintf(&r, "%s for iPhone / iPad\n", GAME_NAME)
@@ -133,10 +179,15 @@ ios_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, exe: string) -> bool {
 	fmt.sbprintf(&r, "   second the game uses a smaller 2 GB memory layout; without the first it may be closed for using too much memory).\n")
 	fmt.sbprintf(&r, "   iOS 16 and later: turn on Developer Mode (Settings > Privacy & Security), and trust your Apple ID\n")
 	fmt.sbprintf(&r, "   (Settings > General > VPN & Device Management) the first time.\n")
-	fmt.sbprintf(&r, "2. Open the app once (it makes its folder), then copy your %s folder (as on the PC, with its data folder in it)\n", GAME_FOLDER)
-	fmt.sbprintf(&r, "   into the app's folder: Files app > On My iPhone (iPad) > %s -- or from a computer: Finder on a Mac, or Apple\n", GAME_NAME)
-	fmt.sbprintf(&r, "   Devices / iTunes on Windows, the device's Files (File Sharing). The game starts by itself once it is there.\n")
-	fmt.sbprintf(&r, "   Cutscenes: the game's own movie files are played (Bink2): keep them whole (no Discard Movies).\n\n")
+	if settings.mobile_game {
+		fmt.sbprintf(&r, "2. Start it: the game itself is in the app (your %s folder's files: %.1f GB), nothing to copy.\n", GAME_FOLDER, f64(total) / 1e9)
+		fmt.sbprintf(&r, "   The device needs room for the .ipa and, while it installs, about as much again.%s\n\n", settings.mobile_movies ? "" : " (Built without the cutscenes.)")
+	} else {
+		fmt.sbprintf(&r, "2. Open the app once (it makes its folder), then copy your %s folder (as on the PC, with its data folder in it)\n", GAME_FOLDER)
+		fmt.sbprintf(&r, "   into the app's folder: Files app > On My iPhone (iPad) > %s -- or from a computer: Finder on a Mac, or Apple\n", GAME_NAME)
+		fmt.sbprintf(&r, "   Devices / iTunes on Windows, the device's Files (File Sharing). The game starts by itself once it is there.\n")
+		fmt.sbprintf(&r, "   Cutscenes: the game's own movie files are played (Bink2): keep them whole (no Discard Movies).\n\n")
+	}
 	fmt.sbprintf(&r, "Controls: the touch controls (LB LT / RB RT at the top corners, the A B X Y diamond at the bottom right, the sticks\n")
 	fmt.sbprintf(&r, "wherever a thumb lands on the left / right half); a game controller (Xbox, PlayStation, MFi) hides them. The options\n")
 	// (Input Map > Options Menu: XRC_MENU_COMBO -- inputmap.odin; LB + RB is held a moment, and only on a controller)

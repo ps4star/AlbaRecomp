@@ -19,7 +19,6 @@ import "core:crypto/legacy/sha1"
 import "core:crypto/sha2"
 import "core:encoding/base64"
 import "core:fmt"
-import hc "core:hash"
 import "core:os"
 import "core:slice"
 import "core:strings"
@@ -253,10 +252,39 @@ b64 :: proc(d: []u8) -> string {return base64.encode(d, allocator = context.temp
 
 // _CodeSignature/CodeResources of the bundle at dir (its program exe and its nested bundles -- path -> CodeDirectory hash -- apart)
 @(private = "file")
-code_resources :: proc(dir, exe: string, nested: map[string][20]u8) -> []u8 {
+code_resources :: proc(dir, exe: string, nested: map[string][20]u8, extra: []Pack_File = nil, extra_prefix := "", progress: proc(ud: rawptr, n: i64) -> bool = nil, ud: rawptr = nil) -> (res: []u8, ok: bool) {
 	b := strings.builder_make(context.temp_allocator)
 	strings.write_string(&b, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n")
 	files := sorted_files(dir)
+	// (the extra files -- the game's, not copied into the bundle folder: the .ipa takes them from where they are -- among
+	// the bundle's, by path; their hashes once)
+	Hashed :: struct {
+		h1: [20]u8,
+		h2: [32]u8,
+	}
+	xh := make(map[string]Hashed, len(extra), context.temp_allocator)
+	if len(extra) > 0 {
+		all := make([dynamic]Ios_File, 0, len(files) + len(extra), context.temp_allocator)
+		append(&all, ..files)
+		buf := make([]u8, 4 << 20)
+		defer delete(buf)
+		for f in extra {
+			rel := strings.concatenate({extra_prefix, f.rel}, context.temp_allocator)
+			append(&all, Ios_File{rel, "", false})
+			h1, h2, hok := file_sha(f, buf)
+			if !hok {return}
+			xh[rel] = Hashed{h1, h2}
+			if progress != nil && !progress(ud, f.size) {return}
+		}
+		slice.sort_by(all[:], proc(a, b: Ios_File) -> bool {return a.rel < b.rel})
+		files = all[:]
+	}
+	hashes :: proc(f: Ios_File, xh: map[string]Hashed) -> (h1: [20]u8, h2: [32]u8, ok: bool) {
+		if x, has := xh[f.rel]; has {return x.h1, x.h2, true}
+		d, err := os.read_entire_file(f.full, context.temp_allocator)
+		if err != nil {return}
+		return sha_1(d), sha256(d), true
+	}
 	in_nested :: proc(rel: string, nested: map[string][20]u8) -> (string, bool) {
 		for k in nested {if rel == k || strings.has_prefix(rel, strings.concatenate({k, "/"}, context.temp_allocator)) {return k, true}}
 		return "", false
@@ -265,9 +293,8 @@ code_resources :: proc(dir, exe: string, nested: map[string][20]u8) -> []u8 {
 	strings.write_string(&b, "\t<key>files</key>\n\t<dict>\n")
 	for f in files {
 		if f.dir || skip(f.rel, exe) {continue}
-		d, err := os.read_entire_file(f.full, context.temp_allocator)
-		if err != nil {continue}
-		h := sha_1(d)
+		h, _, hok := hashes(f, xh)
+		if !hok {continue}
 		fmt.sbprintf(&b, "\t\t<key>%s</key>\n\t\t<data>\n\t\t%s\n\t\t</data>\n", f.rel, b64(h[:]))
 	}
 	strings.write_string(&b, "\t</dict>\n\t<key>files2</key>\n\t<dict>\n")
@@ -283,9 +310,8 @@ code_resources :: proc(dir, exe: string, nested: map[string][20]u8) -> []u8 {
 			continue
 		}
 		if f.dir {continue}
-		d, err := os.read_entire_file(f.full, context.temp_allocator)
-		if err != nil {continue}
-		h1, h2 := sha_1(d), sha256(d)
+		h1, h2, hok := hashes(f, xh)
+		if !hok {continue}
 		fmt.sbprintf(&b, "\t\t<key>%s</key>\n\t\t<dict>\n\t\t\t<key>hash</key>\n\t\t\t<data>\n\t\t\t%s\n\t\t\t</data>\n\t\t\t<key>hash2</key>\n\t\t\t<data>\n\t\t\t%s\n\t\t\t</data>\n\t\t</dict>\n", f.rel, b64(h1[:]), b64(h2[:]))
 	}
 	strings.write_string(&b, "\t</dict>\n")
@@ -378,12 +404,14 @@ code_resources :: proc(dir, exe: string, nested: map[string][20]u8) -> []u8 {
 </dict>
 </plist>
 `)
-	return transmute([]u8)strings.to_string(b)
+	return transmute([]u8)strings.to_string(b), true
 }
 
 // ---- a bundle signed: its frameworks first (each by its own name), then its CodeResources, then its program exe.
 // ents: the program's entitlements (none for a framework). The bundle's CodeDirectory hash back.
-ios_sign_bundle :: proc(dir, exe, ident: string, ents: []Ios_Ent, main: bool) -> (cdhash: [20]u8, err: string) {
+// extra: files that are in the bundle at extra_prefix + their rel without being in dir (the game's: ios_write_ipa puts
+// them in); progress: as they are hashed (false: stop)
+ios_sign_bundle :: proc(dir, exe, ident: string, ents: []Ios_Ent, main: bool, extra: []Pack_File = nil, extra_prefix := "", progress: proc(ud: rawptr, n: i64) -> bool = nil, ud: rawptr = nil) -> (cdhash: [20]u8, err: string) {
 	nested := make(map[string][20]u8, 8, context.temp_allocator)
 	fw_dir := strings.concatenate({dir, "/Frameworks"}, context.temp_allocator)
 	if fws, ferr := os.read_all_directory_by_path(fw_dir, context.temp_allocator); ferr == nil {
@@ -395,10 +423,11 @@ ios_sign_bundle :: proc(dir, exe, ident: string, ents: []Ios_Ent, main: bool) ->
 			nested[strings.concatenate({"Frameworks/", f.name}, context.temp_allocator)] = h
 		}
 	}
-	res := code_resources(dir, exe, nested)
+	res, rok := code_resources(dir, exe, nested, extra, extra_prefix, progress, ud)
+	if !rok {return cdhash, tr("cannot read the game's files (or stopped)")}
 	cs_dir := strings.concatenate({dir, "/_CodeSignature"}, context.temp_allocator)
 	os.make_directory(cs_dir) // (there already: fine)
-	if os.write_entire_file(strings.concatenate({cs_dir, "/CodeResources"}, context.temp_allocator), res) != nil {return cdhash, "cannot write _CodeSignature/CodeResources"}
+	if os.write_entire_file(strings.concatenate({cs_dir, "/CodeResources"}, context.temp_allocator), res) != nil {return cdhash, tr("cannot write _CodeSignature/CodeResources")}
 	info, ierr := os.read_entire_file(strings.concatenate({dir, "/Info.plist"}, context.temp_allocator), context.temp_allocator)
 	if ierr != nil {info = nil}
 	exe_path := strings.concatenate({dir, "/", exe}, context.temp_allocator)
@@ -414,6 +443,8 @@ ios_sign_bundle :: proc(dir, exe, ident: string, ents: []Ios_Ent, main: bool) ->
 // Landscape, full screen, iOS 15 or newer, iPhone and iPad (arm64, Metal); UILaunchScreen (without a launch screen iOS
 // runs an app in an old iPhone's size); the Files app sees its Documents (UIFileSharingEnabled,
 // LSSupportsOpeningDocumentsInPlace: the game's folder is copied there); game controllers (extended gamepads).
+// The UIScene life cycle (2026-12-15: an app built with the iOS 27 SDK must have one -- v0.0.40 did not start): one
+// window scene, its delegate src/runtime/xrc_ios.c XrcSceneDelegate.
 // The icons: IOS_ICONS, in the bundle's top folder.
 IOS_ICONS :: [4]struct {
 	file: string,
@@ -448,6 +479,8 @@ ios_info_plist :: proc(name, bid, version, build: string) -> string {
 	<key>UIStatusBarHidden</key><true/>
 	<key>UIViewControllerBasedStatusBarAppearance</key><true/>
 	<key>UILaunchScreen</key><dict/>
+	<key>UIApplicationSupportsIndirectInputEvents</key><true/>
+	<key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/><key>UISceneConfigurations</key><dict><key>UIWindowSceneSessionRoleApplication</key><array><dict><key>UISceneConfigurationName</key><string>Default Configuration</string><key>UISceneDelegateClassName</key><string>XrcSceneDelegate</string></dict></array></dict></dict>
 	<key>UIFileSharingEnabled</key><true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key><true/>
 	<key>UISupportsDocumentBrowser</key><false/>
@@ -459,60 +492,59 @@ ios_info_plist :: proc(name, bid, version, build: string) -> string {
 `, name, name, bid, name, version, build, IOS_MIN_OS)
 }
 
-// ---- the .ipa: app_dir (an <App>.app folder) as Payload/<App>.app/..., stored; programs (Mach-O files) mode 755
-ios_write_ipa :: proc(app_dir, app_name, out_path: string) -> string {
-	Cd :: struct {
-		name:          string,
-		crc, size:     u32,
-		offset:        u32,
-		mode:          u32,
-	}
-	f, err := os.open(out_path, os.O_WRONLY | os.O_CREATE | os.O_TRUNC, os.Permissions_Default_File)
-	if err != nil {return fmt.tprintf("cannot write %s", out_path)}
-	defer os.close(f)
-	cds := make([dynamic]Cd, context.temp_allocator)
-	pos := 0
-	add :: proc(f: ^os.File, cds: ^[dynamic]Cd, pos: ^int, name: string, data: []u8, mode: u32) -> bool {
-		if pos^ + len(data) > 0xffffffff - 0x10000 {return false} // (no zip64 here: an .ipa under 4 GB)
-		h := make([dynamic]u8, 0, 30 + len(name), context.temp_allocator)
-		crc := hc.crc32(data)
-		put32(&h, 0x04034b50); put16(&h, 10); put16(&h, 0x800); put16(&h, 0); put16(&h, 0); put16(&h, 0x21)
-		put32(&h, crc); put32(&h, u32(len(data))); put32(&h, u32(len(data)))
-		put16(&h, u16(len(name))); put16(&h, 0)
-		append(&h, ..transmute([]u8)name)
-		if _, e := os.write(f, h[:]); e != nil {return false}
-		if len(data) > 0 {if _, e := os.write(f, data); e != nil {return false}}
-		append(cds, Cd{name, crc, u32(len(data)), u32(pos^), mode})
-		pos^ += len(h) + len(data)
-		return true
-	}
+// ---- the .ipa: app_dir (an <App>.app folder) as Payload/<App>.app/..., stored; programs (Mach-O files) mode 755;
+// extra files at Payload/<App>.app/<extra_prefix><rel> (the game's: read from where they are). Written as it goes,
+// zip64 past 4 GB
+ios_write_ipa :: proc(app_dir, app_name, out_path: string, extra: []Pack_File = nil, extra_prefix := "", progress: proc(ud: rawptr, n: i64) -> bool = nil, ud: rawptr = nil) -> string {
+	z, zok := zip_out_open(out_path, true)
+	if !zok {return fmt.tprintf("cannot write %s", out_path)}
 	root := strings.concatenate({"Payload/", app_name, ".app"}, context.temp_allocator)
-	if !add(f, &cds, &pos, "Payload/", nil, 0o40755) || !add(f, &cds, &pos, strings.concatenate({root, "/"}, context.temp_allocator), nil, 0o40755) {return "cannot write the .ipa"}
+	Ent :: struct {
+		name: string,
+		f:    Pack_File,
+		dir:  bool,
+	}
+	ents := make([dynamic]Ent, context.temp_allocator)
+	append(&ents, Ent{name = "Payload/", dir = true}, Ent{name = strings.concatenate({root, "/"}, context.temp_allocator), dir = true})
+	seen := make(map[string]bool, 64, context.temp_allocator)
 	for fl in sorted_files(app_dir) {
 		name := strings.concatenate({root, "/", fl.rel}, context.temp_allocator)
 		if fl.dir {
-			if !add(f, &cds, &pos, strings.concatenate({name, "/"}, context.temp_allocator), nil, 0o40755) {return "cannot write the .ipa"}
+			d := strings.concatenate({name, "/"}, context.temp_allocator)
+			seen[d] = true
+			append(&ents, Ent{name = d, dir = true})
 			continue
 		}
-		data, rerr := os.read_entire_file(fl.full, context.allocator)
-		if rerr != nil {return fmt.tprintf("cannot read %s", fl.full)}
+		st, serr := os.stat(fl.full, context.temp_allocator)
+		if serr != nil {_, _ = zip_out_close(&z); return fmt.tprintf("cannot read %s", fl.full)}
+		append(&ents, Ent{name = name, f = Pack_File{rel = fl.rel, src = fl.full, size = st.size}})
+	}
+	for f in extra {
+		name := strings.concatenate({root, "/", extra_prefix, f.rel}, context.temp_allocator)
+		// (its folders first, once each)
+		for k := len(root) + 1; k < len(name); k += 1 {
+			if name[k] != '/' {continue}
+			d := name[:k + 1]
+			if !seen[d] {seen[d] = true; append(&ents, Ent{name = d, dir = true})}
+		}
+		append(&ents, Ent{name = name, f = f})
+	}
+	for &e in ents {
+		if e.dir {
+			if !zip_out_add(&z, e.name, nil, 1, 0o40755) {break}
+			continue
+		}
 		mode: u32 = 0o100644
-		if len(data) >= 4 && (le32(data, 0) == 0xfeedfacf || le32(data, 0) == 0xbebafeca) {mode = 0o100755}
-		ok := add(f, &cds, &pos, name, data, mode)
-		delete(data)
-		if !ok {return "cannot write the .ipa (too big for a zip without zip64?)"}
+		if e.f.data == nil && e.f.size >= 4 {
+			if h, herr := os.open(e.f.src); herr == nil {
+				m: [4]u8
+				if n, _ := os.read_at(h, m[:], 0); n == 4 && (le32(m[:], 0) == 0xfeedfacf || le32(m[:], 0) == 0xbebafeca) {mode = 0o100755}
+				os.close(h)
+			}
+		}
+		if !zip_out_add(&z, e.name, &e.f, 1, mode, progress, ud) {break}
 	}
-	cd := make([dynamic]u8, context.temp_allocator)
-	for e in cds {
-		put32(&cd, 0x02014b50); put16(&cd, 0x031e); put16(&cd, 10); put16(&cd, 0x800); put16(&cd, 0); put16(&cd, 0); put16(&cd, 0x21)
-		put32(&cd, e.crc); put32(&cd, e.size); put32(&cd, e.size)
-		put16(&cd, u16(len(e.name))); put16(&cd, 0); put16(&cd, 0); put16(&cd, 0); put16(&cd, 0)
-		put32(&cd, e.mode << 16); put32(&cd, e.offset)
-		append(&cd, ..transmute([]u8)e.name)
-	}
-	cd_size := len(cd)
-	put32(&cd, 0x06054b50); put16(&cd, 0); put16(&cd, 0); put16(&cd, u16(len(cds))); put16(&cd, u16(len(cds)))
-	put32(&cd, u32(cd_size)); put32(&cd, u32(pos)); put16(&cd, 0)
-	if _, e := os.write(f, cd[:]); e != nil {return "cannot write the .ipa"}
+	failed := z.err
+	if _, cok := zip_out_close(&z); failed || !cok {return tr("cannot write the .ipa (or stopped)")}
 	return ""
 }

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Final Fantasy XIII-2",
+  "wikidata": "Q1416043",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "original": {
+    "region": "World",
+    "revision": "Steam",
+    "serial": "292140"
+  },
+  "project": "AlbaRecomp",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Steam Deck",
+    "Android",
+    "iOS",
+    "Windows on ARM"
+  ],
+  "toolchain": "XRC",
+  "approach": "Static recompilation of the Steam executable (x86 to C) with a high-level runtime: Direct3D 9 to Vulkan, XAudio2, DirectInput, Bink; the launcher builds it from the player's own install.",
+  "maintainers": [
+    {
+      "name": "ps4star",
+      "link": "https://github.com/ps4star"
+    }
+  ],
+  "links": [
+    {
+      "label": "XRC (the recompiler)",
+      "url": "https://github.com/ps4star/XRC"
+    }
+  ],
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "format": "RecompLauncher"
+    }
+  ]
+}

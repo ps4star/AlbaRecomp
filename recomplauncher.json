@@ -154,6 +154,36 @@
      }
     },
     {
+     "label": "1560x720 (19.5:9)",
+     "set": {
+      "XRC_RESOLUTION": "1560x720"
+     }
+    },
+    {
+     "label": "2340x1080 (19.5:9)",
+     "set": {
+      "XRC_RESOLUTION": "2340x1080"
+     }
+    },
+    {
+     "label": "2400x1080 (20:9)",
+     "set": {
+      "XRC_RESOLUTION": "2400x1080"
+     }
+    },
+    {
+     "label": "3120x1440 (19.5:9)",
+     "set": {
+      "XRC_RESOLUTION": "3120x1440"
+     }
+    },
+    {
+     "label": "3200x1440 (20:9)",
+     "set": {
+      "XRC_RESOLUTION": "3200x1440"
+     }
+    },
+    {
      "label": "740x312 (21:9)",
      "set": {
       "XRC_RESOLUTION": "740x312"

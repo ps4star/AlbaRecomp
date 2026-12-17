@@ -280,6 +280,8 @@ cross_write_windows :: proc(t: ^Task, x: ^Cross_Target, dir: string) -> bool {
 	fmt.sbprintf(&r, "  1. Copy this whole folder to that PC.\n")
 	fmt.sbprintf(&r, "  2. Put your FINAL FANTASY XIII-2 folder inside it, named \"FINAL FANTASY XIII-2\"\n")
 	fmt.sbprintf(&r, "     (or change XRC_GAME_DIR and XRC_EXE in %s.cfg to where it is, e.g. your Steam library's).\n", GAME_NAME)
+	fmt.sbprintf(&r, "     A shortcut there doesn't work: copy the folder itself. If the game is installed with Steam on that PC,\n")
+	fmt.sbprintf(&r, "     there is nothing to copy: when the folder here is missing, the game uses Steam's.\n")
 	fmt.sbprintf(&r, "     Cutscenes play from the game's own movie files (Bink2): nothing to convert.\n")
 	fmt.sbprintf(&r, "  3. Run %s.exe. It needs the PC's Vulkan driver (Snapdragon X PCs have one; on older ones install\n", GAME_NAME)
 	fmt.sbprintf(&r, "     Qualcomm's latest graphics driver, or Microsoft's \"OpenCL, OpenGL, and Vulkan Compatibility Pack\").\n\n")
@@ -423,6 +425,21 @@ draw_cross :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		} else {
 			label(g, g.font, "Found", ctrl, GOOD)
 			label(g, g.small, sdk, note, DIM)
+		}
+	}
+	// (Android / iOS: the game folder's files in the app itself -- pack.odin)
+	if x.android || x.ios {
+		{
+			ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "Game in the App:")
+			if on, ch := toggle(g, ctrl, settings.mobile_game, active); ch {settings.mobile_game = on; changed = true}
+			label(g, g.small, settings.mobile_game ? (x.android ? "Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone" : "Your game folder goes into the app: nothing to copy to the iPhone / iPad") : "Off: only the program; copy the game folder to the device yourself (README.txt)", note, DIM)
+		}
+		if settings.mobile_game {
+			{
+				ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "Cutscenes in the App:")
+				if on, ch := toggle(g, ctrl, settings.mobile_movies, active); ch {settings.mobile_movies = on; changed = true}
+				label(g, g.small, !settings.mobile_movies ? "Off: no cutscenes (a much smaller app)" : x.android ? "The converted cutscenes (Convert Movies, Home tab) go in too" : "The game's own movie files go in whole (a much bigger app)", note, DIM)
+			}
 		}
 	}
 	// Output

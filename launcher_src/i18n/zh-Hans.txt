@@ -2825,3 +2825,55 @@ The compiler found before (%s) is no longer there: looking again.
 	之前找到的编译器(%s)已不存在:正在重新查找。
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	正在重新下载 LLVM-MinGW(启动器自带的编译器,已被删除)。
+Game in the App:
+	游戏内置于 App:
+Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
+	游戏文件夹会放进 APK（App 本体及其数据 APK）：无需再复制到手机
+Your game folder goes into the app: nothing to copy to the iPhone / iPad
+	游戏文件夹会放进 App：无需再复制到 iPhone / iPad
+Off: only the program; copy the game folder to the device yourself (README.txt)
+	关闭：只有程序；游戏文件夹需自行复制到设备（README.txt）
+Cutscenes in the App:
+	过场动画内置于 App:
+Off: no cutscenes (a much smaller app)
+	关闭：没有过场动画（App 小很多）
+The converted cutscenes (Convert Movies, Home tab) go in too
+	转换后的过场动画（主页标签的“转换视频”）也会放进去
+The game's own movie files go in whole (a much bigger app)
+	游戏原本的视频文件会整个放进去（App 大很多）
+Cannot read %s back.
+	无法读回 %s。
+%s would pass 4 GB.
+	%s 会超过 4 GB。
+%s: %.1f of %.1f GB
+	%s：%.1f / %.1f GB
+No APK files for Android in the data folder.
+	数据文件夹中没有 Android 的 APK 文件。
+This launcher's APK manifest cannot be read (its package and version): no data APKs.
+	无法读取此启动器的 APK 清单（包名与版本）：不会生成数据 APK。
+No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.
+	游戏文件夹中没有转换后的过场动画（主页标签的“转换视频”）：App 不含过场动画。
+The game's files are as at the last Build: its %d data APK(s) kept.
+	游戏文件与上次构建时相同：保留 %d 个数据 APK。
+Writing the game's files into %d data APK(s): %.1f GB
+	正在把游戏文件写入 %d 个数据 APK：%.1f GB
+Writing the game into the APKs
+	正在把游戏写入 APK
+Writing the .ipa
+	正在写入 .ipa
+Signing the game's files
+	正在签名游戏文件
+The game's files go into the app: %d files, %.1f GB%s
+	游戏文件会放进 App：%d 个文件，%.1f GB%s
+(no cutscenes)
+	（无过场动画）
+No %s in %s: is the game folder right (Home tab)?
+	%s 不在 %s 中：游戏文件夹正确吗（主页标签）？
+Cannot read the folder %s.
+	无法读取文件夹 %s。
+cannot read the game's files (or stopped)
+	无法读取游戏文件（或已停止）
+cannot write _CodeSignature/CodeResources
+	无法写入 _CodeSignature/CodeResources
+cannot write the .ipa (or stopped)
+	无法写入 .ipa（或已停止）

@@ -2711,3 +2711,55 @@ The compiler found before (%s) is no longer there: looking again.
 	Der zuvor gefundene Compiler (%s) ist nicht mehr da: es wird erneut gesucht.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	LLVM-MinGW wird erneut heruntergeladen (der eigene Compiler des Launchers, der gelöscht wurde).
+Game in the App:
+	Spiel in der App:
+Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
+	Ihr Spielordner kommt in die APKs (die App und ihre Daten-APKs): nichts muss aufs Handy kopiert werden
+Your game folder goes into the app: nothing to copy to the iPhone / iPad
+	Ihr Spielordner kommt in die App: nichts muss aufs iPhone / iPad kopiert werden
+Off: only the program; copy the game folder to the device yourself (README.txt)
+	Aus: nur das Programm; den Spielordner selbst aufs Gerät kopieren (README.txt)
+Cutscenes in the App:
+	Zwischensequenzen in der App:
+Off: no cutscenes (a much smaller app)
+	Aus: keine Zwischensequenzen (eine viel kleinere App)
+The converted cutscenes (Convert Movies, Home tab) go in too
+	Die konvertierten Zwischensequenzen (Filme konvertieren, Start-Tab) kommen mit hinein
+The game's own movie files go in whole (a much bigger app)
+	Die Filmdateien des Spiels selbst kommen vollständig hinein (eine viel größere App)
+Cannot read %s back.
+	%s kann nicht zurückgelesen werden.
+%s would pass 4 GB.
+	%s würde 4 GB überschreiten.
+%s: %.1f of %.1f GB
+	%s: %.1f von %.1f GB
+No APK files for Android in the data folder.
+	Im Datenordner sind keine APK-Dateien für Android.
+This launcher's APK manifest cannot be read (its package and version): no data APKs.
+	Das APK-Manifest dieses Launchers (Paket und Version) kann nicht gelesen werden: keine Daten-APKs.
+No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.
+	Keine konvertierten Zwischensequenzen (Filme konvertieren, Start-Tab) im Spielordner: die App hat keine.
+The game's files are as at the last Build: its %d data APK(s) kept.
+	Die Spieldateien sind wie beim letzten Erstellen: die %d Daten-APK(s) bleiben.
+Writing the game's files into %d data APK(s): %.1f GB
+	Die Spieldateien werden in %d Daten-APK(s) geschrieben: %.1f GB
+Writing the game into the APKs
+	Das Spiel wird in die APKs geschrieben
+Writing the .ipa
+	.ipa wird geschrieben
+Signing the game's files
+	Die Spieldateien werden signiert
+The game's files go into the app: %d files, %.1f GB%s
+	Die Spieldateien kommen in die App: %d Dateien, %.1f GB%s
+(no cutscenes)
+	(ohne Zwischensequenzen)
+No %s in %s: is the game folder right (Home tab)?
+	Kein %s in %s: Ist der Spielordner richtig (Start-Tab)?
+Cannot read the folder %s.
+	Der Ordner %s kann nicht gelesen werden.
+cannot read the game's files (or stopped)
+	die Spieldateien können nicht gelesen werden (oder abgebrochen)
+cannot write _CodeSignature/CodeResources
+	_CodeSignature/CodeResources kann nicht geschrieben werden
+cannot write the .ipa (or stopped)
+	die .ipa kann nicht geschrieben werden (oder abgebrochen)

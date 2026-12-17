@@ -2767,3 +2767,55 @@ The compiler found before (%s) is no longer there: looking again.
 	이전에 찾은 컴파일러(%s)가 더 이상 없습니다: 다시 찾는 중입니다.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	LLVM-MinGW를 다시 다운로드하는 중입니다(삭제된 런처 전용 컴파일러).
+Game in the App:
+	앱에 게임 포함:
+Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
+	게임 폴더가 APK(앱과 데이터 APK)에 들어갑니다: 휴대폰으로 복사할 필요가 없습니다
+Your game folder goes into the app: nothing to copy to the iPhone / iPad
+	게임 폴더가 앱에 들어갑니다: iPhone / iPad로 복사할 필요가 없습니다
+Off: only the program; copy the game folder to the device yourself (README.txt)
+	끄기: 프로그램만. 게임 폴더는 직접 기기에 복사합니다 (README.txt)
+Cutscenes in the App:
+	앱에 컷신 포함:
+Off: no cutscenes (a much smaller app)
+	끄기: 컷신 없음 (앱이 훨씬 작아짐)
+The converted cutscenes (Convert Movies, Home tab) go in too
+	변환된 컷신(홈 탭의 동영상 변환)도 들어갑니다
+The game's own movie files go in whole (a much bigger app)
+	게임 원본 동영상 파일이 통째로 들어갑니다 (앱이 훨씬 커짐)
+Cannot read %s back.
+	%s을(를) 다시 읽을 수 없습니다.
+%s would pass 4 GB.
+	%s이(가) 4 GB를 넘게 됩니다.
+%s: %.1f of %.1f GB
+	%s: %.1f / %.1f GB
+No APK files for Android in the data folder.
+	데이터 폴더에 Android용 APK 파일이 없습니다.
+This launcher's APK manifest cannot be read (its package and version): no data APKs.
+	이 런처의 APK 매니페스트(패키지와 버전)를 읽을 수 없습니다: 데이터 APK를 만들지 않습니다.
+No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.
+	게임 폴더에 변환된 컷신(홈 탭의 동영상 변환)이 없습니다: 앱에 컷신이 없습니다.
+The game's files are as at the last Build: its %d data APK(s) kept.
+	게임 파일이 지난 빌드와 같습니다: 데이터 APK %d개를 그대로 둡니다.
+Writing the game's files into %d data APK(s): %.1f GB
+	게임 파일을 데이터 APK %d개에 쓰는 중: %.1f GB
+Writing the game into the APKs
+	게임을 APK에 쓰는 중
+Writing the .ipa
+	.ipa 쓰는 중
+Signing the game's files
+	게임 파일 서명 중
+The game's files go into the app: %d files, %.1f GB%s
+	게임 파일이 앱에 들어갑니다: 파일 %d개, %.1f GB%s
+(no cutscenes)
+	(컷신 없음)
+No %s in %s: is the game folder right (Home tab)?
+	%s이(가) %s에 없습니다: 게임 폴더가 맞습니까 (홈 탭)?
+Cannot read the folder %s.
+	폴더 %s을(를) 읽을 수 없습니다.
+cannot read the game's files (or stopped)
+	게임 파일을 읽을 수 없습니다 (또는 중지됨)
+cannot write _CodeSignature/CodeResources
+	_CodeSignature/CodeResources을(를) 쓸 수 없습니다
+cannot write the .ipa (or stopped)
+	.ipa를 쓸 수 없습니다 (또는 중지됨)

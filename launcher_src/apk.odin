@@ -19,8 +19,8 @@ import "core:crypto/ecdsa"
 import "core:crypto/sha2"
 import "core:encoding/asn1"
 import "core:fmt"
-import hc "core:hash"
 import "core:os"
+import "core:strconv"
 import "core:strings"
 import dt "core:time"
 
@@ -131,119 +131,18 @@ apk_key :: proc(t: ^Task, priv: ^ecdsa.Private_Key) -> (cert: []u8, ok: bool) {
 
 @(private = "file")
 Zip_Entry :: struct {
-	name:   string,
-	data:   []u8,
-	align:  int,
-	crc:    u32,
-	offset: int,
+	name:  string,
+	data:  []u8,
+	align: int,
 }
 
-// the zip of the entries (stored, aligned): its bytes, and where its central directory starts
+// the APK Signing Block (APK Signature Scheme v2) of a content digest: the signer (the digest, the certificate, no
+// attributes), its ECDSA signature, the public key
 @(private = "file")
-zip_stored :: proc(entries: []Zip_Entry) -> (out: [dynamic]u8, cd_off: int) {
-	total := 0
-	for e in entries {total += len(e.data) + 30 + len(e.name) + 16384 + 64}
-	out = make([dynamic]u8, 0, total + 4096, context.temp_allocator)
-	for &e in entries {
-		e.crc = hc.crc32(e.data)
-		e.offset = len(out)
-		// the extra field pads the data to its alignment (zipalign's: id 0xd935, the alignment, then zeros)
-		start := len(out) + 30 + len(e.name)
-		pad := 6
-		for (start + pad) % e.align != 0 {pad += 1}
-		put_u32(&out, 0x04034b50)
-		put_u16(&out, 10) // (version needed: stored)
-		put_u16(&out, 0) // (flags)
-		put_u16(&out, 0) // (stored)
-		put_u16(&out, 0) // (time)
-		put_u16(&out, 0x21) // (date: 1980-01-01)
-		put_u32(&out, e.crc)
-		put_u32(&out, u32(len(e.data)))
-		put_u32(&out, u32(len(e.data)))
-		put_u16(&out, u16(len(e.name)))
-		put_u16(&out, u16(pad))
-		append(&out, ..transmute([]u8)e.name)
-		put_u16(&out, 0xd935)
-		put_u16(&out, u16(pad - 4))
-		put_u16(&out, u16(e.align))
-		for _ in 6 ..< pad {append(&out, 0)}
-		append(&out, ..e.data)
-	}
-	cd_off = len(out)
-	for e in entries {
-		put_u32(&out, 0x02014b50)
-		put_u16(&out, 20) // (made by)
-		put_u16(&out, 10)
-		put_u16(&out, 0)
-		put_u16(&out, 0)
-		put_u16(&out, 0)
-		put_u16(&out, 0x21)
-		put_u32(&out, e.crc)
-		put_u32(&out, u32(len(e.data)))
-		put_u32(&out, u32(len(e.data)))
-		put_u16(&out, u16(len(e.name)))
-		put_u16(&out, 0) // (extra)
-		put_u16(&out, 0) // (comment)
-		put_u16(&out, 0) // (disk)
-		put_u16(&out, 0) // (internal attributes)
-		put_u32(&out, 0) // (external attributes)
-		put_u32(&out, u32(e.offset))
-		append(&out, ..transmute([]u8)e.name)
-	}
-	cd_size := len(out) - cd_off
-	put_u32(&out, 0x06054b50)
-	put_u16(&out, 0)
-	put_u16(&out, 0)
-	put_u16(&out, u16(len(entries)))
-	put_u16(&out, u16(len(entries)))
-	put_u32(&out, u32(cd_size))
-	put_u32(&out, u32(cd_off))
-	put_u16(&out, 0)
-	return
-}
-
-// APK Signature Scheme v2's content digest: SHA-256 over 1 MB chunks of the entries, the central directory and the
-// end record (its central directory offset the signing block's, which is where the central directory starts now)
-@(private = "file")
-apk_digest :: proc(zip: []u8, cd_off: int) -> (d: [32]u8) {
-	sections := [3][]u8{zip[:cd_off], zip[cd_off:len(zip) - 22], zip[len(zip) - 22:]}
-	digests := make([dynamic]u8, context.temp_allocator)
-	n := 0
-	for sec in sections {
-		for at := 0; at < len(sec); at += 1 << 20 {
-			chunk := sec[at:min(at + (1 << 20), len(sec))]
-			c: sha2.Context_256
-			sha2.init_256(&c)
-			hdr := [dynamic]u8{}
-			defer delete(hdr)
-			append(&hdr, 0xa5)
-			put_u32(&hdr, u32(len(chunk)))
-			sha2.update(&c, hdr[:])
-			sha2.update(&c, chunk)
-			h: [32]u8
-			sha2.final(&c, h[:])
-			append(&digests, ..h[:])
-			n += 1
-		}
-	}
-	c: sha2.Context_256
-	sha2.init_256(&c)
-	hdr := [dynamic]u8{}
-	defer delete(hdr)
-	append(&hdr, 0x5a)
-	put_u32(&hdr, u32(n))
-	sha2.update(&c, hdr[:])
-	sha2.update(&c, digests[:])
-	sha2.final(&c, d[:])
-	return
-}
-
-// the signed APK of the entries, at path
-@(private = "file")
-apk_write :: proc(t: ^Task, path: string, entries: []Zip_Entry) -> bool {
+apk_sig_block :: proc(t: ^Task, digest: [32]u8) -> (block: []u8, ok: bool) {
 	priv: ecdsa.Private_Key
-	cert, ok := apk_key(t, &priv)
-	if !ok {return false}
+	cert, kok := apk_key(t, &priv)
+	if !kok {return}
 	pub: ecdsa.Public_Key
 	ecdsa.public_key_set_priv(&pub, &priv)
 	pk: [65]u8
@@ -253,12 +152,8 @@ apk_write :: proc(t: ^Task, path: string, entries: []Zip_Entry) -> bool {
 	spki_algo_kids := [2]asn1.Value{asn1.object_identifier(OID_EC_PUBKEY), asn1.object_identifier(OID_P256)}
 	spki_kids := [2]asn1.Value{asn1.sequence(spki_algo_kids[:]), asn1.bit_string_octets(pk[:])}
 	spki, serr := asn1.marshal(asn1.sequence(spki_kids[:]), context.temp_allocator)
-	if serr != .None {return false}
-
-	zip, cd_off := zip_stored(entries)
-	digest := apk_digest(zip[:], cd_off)
-
-	// the signer: signed data (the digest, the certificate, no attributes), its signature, the public key
+	if serr != .None {return}
+	digest := digest
 	signed := make([dynamic]u8, context.temp_allocator)
 	{
 		one := make([dynamic]u8, context.temp_allocator)
@@ -273,7 +168,7 @@ apk_write :: proc(t: ^Task, path: string, entries: []Zip_Entry) -> bool {
 		put_u32(&signed, 0) // (no additional attributes)
 	}
 	sig, sok := ecdsa.sign_asn1(&priv, .SHA256, signed[:], context.temp_allocator)
-	if !sok {log_line(t, "Cannot sign the APK."); return false}
+	if !sok {log_line(t, "Cannot sign the APK."); return}
 	signer := make([dynamic]u8, context.temp_allocator)
 	put_lp(&signer, signed[:])
 	{
@@ -289,30 +184,310 @@ apk_write :: proc(t: ^Task, path: string, entries: []Zip_Entry) -> bool {
 	put_lp(&signers, signer[:])
 	value := make([dynamic]u8, context.temp_allocator)
 	put_lp(&value, signers[:])
-
-	// the APK Signing Block, between the entries and the central directory
-	block := make([dynamic]u8, context.temp_allocator)
+	b := make([dynamic]u8, context.temp_allocator)
 	pair_len := u64(4 + len(value))
 	size := u64(8 + pair_len + 8 + 16) // (the block's size, its first size field left out)
-	put_u64(&block, size)
-	put_u64(&block, pair_len)
-	put_u32(&block, APK_V2_ID)
-	append(&block, ..value[:])
-	put_u64(&block, size)
-	append(&block, ..transmute([]u8)string("APK Sig Block 42"))
+	put_u64(&b, size)
+	put_u64(&b, pair_len)
+	put_u32(&b, APK_V2_ID)
+	append(&b, ..value[:])
+	put_u64(&b, size)
+	append(&b, ..transmute([]u8)string("APK Sig Block 42"))
+	return b[:], true
+}
 
-	out := make([dynamic]u8, 0, len(zip) + len(block), context.temp_allocator)
-	append(&out, ..zip[:cd_off])
-	append(&out, ..block[:])
-	append(&out, ..zip[cd_off:])
-	// (the end record's central directory offset: past the block now)
-	new_cd := u32(cd_off + len(block))
-	eocd := len(out) - 22
-	out[eocd + 16], out[eocd + 17], out[eocd + 18], out[eocd + 19] = u8(new_cd), u8(new_cd >> 8), u8(new_cd >> 16), u8(new_cd >> 24)
-	if err := os.write_entire_file(path, out[:]); err != nil {logf(t, "Cannot write %s.", path); return false}
+// the zip at path (written by Zip_Out, its central directory at cd_off) signed: APK Signature Scheme v2's content
+// digest -- SHA-256 over 1 MB chunks of the entries, the central directory and the end record (its central directory
+// offset the signing block's: where the central directory starts now) -- read back from the file, the signing block
+// put in before the central directory
+@(private = "file")
+apk_sign_file :: proc(t: ^Task, path: string, cd_off: i64) -> bool {
+	f, err := os.open(path, {.Read, .Write})
+	if err != nil {logf(t, "Cannot open %s.", path); return false}
+	defer os.close(f)
+	st, serr := os.stat(path, context.temp_allocator)
+	if serr != nil || st.size < cd_off + 22 {return false}
+	tail := make([]u8, st.size - cd_off, context.temp_allocator)
+	if n, _ := os.read_at(f, tail, cd_off); n != len(tail) {return false}
+	eocd := len(tail) - 22 // (no comment: Zip_Out writes none)
+	if tail[eocd] != 0x50 || tail[eocd + 1] != 0x4b || tail[eocd + 2] != 5 || tail[eocd + 3] != 6 {return false}
+	digests := make([dynamic]u8, context.temp_allocator)
+	nchunks := 0
+	chunk_digest :: proc(digests: ^[dynamic]u8, chunk: []u8) {
+		c: sha2.Context_256
+		sha2.init_256(&c)
+		hdr := [5]u8{0xa5, u8(len(chunk)), u8(len(chunk) >> 8), u8(len(chunk) >> 16), u8(len(chunk) >> 24)}
+		sha2.update(&c, hdr[:])
+		sha2.update(&c, chunk)
+		h: [32]u8
+		sha2.final(&c, h[:])
+		append(digests, ..h[:])
+	}
+	buf := make([]u8, 1 << 20)
+	defer delete(buf)
+	for at: i64 = 0; at < cd_off; at += 1 << 20 {
+		n := int(min(i64(1 << 20), cd_off - at))
+		if got, _ := os.read_at(f, buf[:n], at); got != n {logf(t, "Cannot read %s back.", path); return false}
+		chunk_digest(&digests, buf[:n])
+		nchunks += 1
+		if cancelled(t) {return false}
+	}
+	for at := 0; at < eocd; at += 1 << 20 {
+		chunk_digest(&digests, tail[at:min(at + (1 << 20), eocd)])
+		nchunks += 1
+	}
+	chunk_digest(&digests, tail[eocd:])
+	nchunks += 1
+	digest: [32]u8
+	{
+		c: sha2.Context_256
+		sha2.init_256(&c)
+		hdr := [5]u8{0x5a, u8(nchunks), u8(nchunks >> 8), u8(nchunks >> 16), u8(nchunks >> 24)}
+		sha2.update(&c, hdr[:])
+		sha2.update(&c, digests[:])
+		sha2.final(&c, digest[:])
+	}
+	block, bok := apk_sig_block(t, digest)
+	if !bok {return false}
+	if cd_off + i64(len(block)) + i64(len(tail)) > 0xffffffff {logf(t, "%s would pass 4 GB.", path); return false}
+	new_cd := u32(cd_off + i64(len(block)))
+	tail[eocd + 16], tail[eocd + 17], tail[eocd + 18], tail[eocd + 19] = u8(new_cd), u8(new_cd >> 8), u8(new_cd >> 16), u8(new_cd >> 24)
+	if n, e := os.write_at(f, block, cd_off); e != nil || n != len(block) {logf(t, "Cannot write %s.", path); return false}
+	if n, e := os.write_at(f, tail, cd_off + i64(len(block))); e != nil || n != len(tail) {logf(t, "Cannot write %s.", path); return false}
 	return true
 }
 
+// the progress of a long write (the game's files into the APKs / the .app): bytes done of total, the Build's status
+Pack_Progress :: struct {
+	t:           ^Task,
+	done, total: i64,
+	what:        string,
+	last:        dt.Tick,
+}
+pack_progress :: proc(ud: rawptr, n: i64) -> bool {
+	p := (^Pack_Progress)(ud)
+	p.done += n
+	if dt.tick_since(p.last) > 250 * dt.Millisecond {
+		p.last = dt.tick_now()
+		set_status(p.t, p.total > 0 ? f32(f64(p.done) / f64(p.total)) : 0, "%s: %.1f of %.1f GB", tr(p.what), f64(p.done) / 1e9, f64(p.total) / 1e9)
+	}
+	return !cancelled(p.t)
+}
+
+// the signed APK at path: the entries (in memory), then files (the game's: named prefix + their path, 4 KB aligned).
+// Written to path.part first: a stopped Build leaves no half APK
+@(private = "file")
+apk_write :: proc(t: ^Task, path: string, entries: []Zip_Entry, files: []Pack_File = nil, prefix := "", prog: ^Pack_Progress = nil) -> bool {
+	tmp := strings.concatenate({path, ".part"}, context.temp_allocator)
+	z, zok := zip_out_open(tmp, false)
+	if !zok {logf(t, "Cannot write %s.", tmp); return false}
+	ok := true
+	for e in entries {
+		pf := Pack_File{data = e.data, size = i64(len(e.data))}
+		if !zip_out_add(&z, e.name, &pf, e.align) {ok = false; break}
+	}
+	for &f in files {
+		if !ok {break}
+		if !zip_out_add(&z, strings.concatenate({prefix, f.rel}, context.temp_allocator), &f, 4096, 0, prog != nil ? pack_progress : nil, prog) {ok = false}
+	}
+	cd_off, cok := zip_out_close(&z)
+	if !ok || !cok {
+		_ = os.remove(tmp)
+		if !cancelled(t) {logf(t, "Cannot write %s.", path)}
+		return false
+	}
+	if !apk_sign_file(t, tmp, cd_off) {_ = os.remove(tmp); return false}
+	_ = os.remove(path)
+	if os.rename(tmp, path) != nil {logf(t, "Cannot write %s.", path); return false}
+	return true
+}
+
+// ---- Android's binary XML: the manifest of a split APK -- <manifest package="..." split="data1"
+// android:versionCode=".." android:versionName=".."><application android:hasCode="false"/></manifest> (a "config"
+// split: only files, its assets the base app's; the same package and version as the base APK's manifest)
+@(private = "file")
+axml_split_manifest :: proc(pkg, split, vname: string, vcode, min_sdk, target_sdk: u32) -> []u8 {
+	strs := [?]string{"versionCode", "versionName", "hasCode", "minSdkVersion", "targetSdkVersion", "android", "http://schemas.android.com/apk/res/android", "manifest", "package", "split", "application", "uses-sdk", pkg, split, vname}
+	ids := [?]u32{0x0101021b, 0x0101021c, 0x0101000c, 0x0101020c, 0x01010270}
+	// (string indexes: the attribute names first, as their resource ids)
+	S_VCODE, S_VNAME, S_HASCODE, S_MIN, S_TARGET, S_ANDROID, S_NS, S_MANIFEST, S_PACKAGE, S_SPLIT, S_APP, S_USES, S_PKG, S_SPLITV, S_VNAMEV :: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
+	NS :: u32(S_NS)
+	NONE :: u32(0xffffffff)
+	pool := make([dynamic]u8, context.temp_allocator)
+	{
+		data := make([dynamic]u8, context.temp_allocator)
+		offs := make([dynamic]u32, context.temp_allocator)
+		for s in strs {
+			append(&offs, u32(len(data)))
+			put_u16(&data, u16(len(s)))
+			for c in transmute([]u8)s {put_u16(&data, u16(c))}
+			put_u16(&data, 0)
+		}
+		for len(data) % 4 != 0 {append(&data, 0)}
+		hsize := 28
+		start := hsize + 4 * len(strs)
+		put_u16(&pool, 0x0001); put_u16(&pool, u16(hsize)); put_u32(&pool, u32(start + len(data)))
+		put_u32(&pool, u32(len(strs))); put_u32(&pool, 0); put_u32(&pool, 0); put_u32(&pool, u32(start)); put_u32(&pool, 0)
+		for o in offs {put_u32(&pool, o)}
+		append(&pool, ..data[:])
+	}
+	b := make([dynamic]u8, context.temp_allocator)
+	put_u16(&b, 0x0003); put_u16(&b, 8); put_u32(&b, 0) // (its size: at the end)
+	append(&b, ..pool[:])
+	put_u16(&b, 0x0180); put_u16(&b, 8); put_u32(&b, u32(8 + 4 * len(ids)))
+	for id in ids {put_u32(&b, id)}
+	node :: proc(b: ^[dynamic]u8, kind: u16, size: int) {put_u16(b, kind); put_u16(b, 16); put_u32(b, u32(size)); put_u32(b, 1); put_u32(b, NONE)}
+	attr :: proc(b: ^[dynamic]u8, ns, name, raw: u32, kind: u8, data: u32) {put_u32(b, ns); put_u32(b, name); put_u32(b, raw); put_u16(b, 8); append(b, 0, kind); put_u32(b, data)}
+	start :: proc(b: ^[dynamic]u8, name: u32, nattr: int) {
+		node(b, 0x0102, 16 + 20 + 20 * nattr)
+		put_u32(b, NONE); put_u32(b, name); put_u16(b, 20); put_u16(b, 20); put_u16(b, u16(nattr)); put_u16(b, 0); put_u16(b, 0); put_u16(b, 0)
+	}
+	end :: proc(b: ^[dynamic]u8, name: u32) {node(b, 0x0103, 24); put_u32(b, NONE); put_u32(b, name)}
+	node(&b, 0x0100, 24); put_u32(&b, S_ANDROID); put_u32(&b, NS) // (xmlns:android)
+	start(&b, S_MANIFEST, 4)
+	attr(&b, NS, S_VCODE, NONE, 0x10, vcode) // (android:versionCode: an int)
+	attr(&b, NS, S_VNAME, S_VNAMEV, 0x03, S_VNAMEV) // (android:versionName: a string)
+	attr(&b, NONE, S_PACKAGE, S_PKG, 0x03, S_PKG) // (package)
+	attr(&b, NONE, S_SPLIT, S_SPLITV, 0x03, S_SPLITV) // (split)
+	start(&b, S_USES, 2) // (<uses-sdk>: the base APK's -- tools such as apksigner judge the signing by it)
+	attr(&b, NS, S_MIN, NONE, 0x10, min_sdk)
+	attr(&b, NS, S_TARGET, NONE, 0x10, target_sdk)
+	end(&b, S_USES)
+	start(&b, S_APP, 1)
+	attr(&b, NS, S_HASCODE, NONE, 0x12, 0) // (android:hasCode="false")
+	end(&b, S_APP)
+	end(&b, S_MANIFEST)
+	node(&b, 0x0101, 24); put_u32(&b, S_ANDROID); put_u32(&b, NS)
+	n := len(b)
+	b[4], b[5], b[6], b[7] = u8(n), u8(n >> 8), u8(n >> 16), u8(n >> 24)
+	return b[:]
+}
+
+// the base APK's manifest (binary XML): its package, android:versionCode and android:versionName
+@(private = "file")
+axml_manifest_info :: proc(x: []u8) -> (pkg: string, vcode: u32, vname: string, min_sdk, target_sdk: u32, ok: bool) {
+	r16 :: proc(b: []u8, o: int) -> int {return int(b[o]) | int(b[o + 1]) << 8}
+	r32 :: proc(b: []u8, o: int) -> u32 {return u32(b[o]) | u32(b[o + 1]) << 8 | u32(b[o + 2]) << 16 | u32(b[o + 3]) << 24}
+	if len(x) < 16 || r16(x, 0) != 3 {return}
+	strs := make([dynamic]string, context.temp_allocator)
+	at := r16(x, 2)
+	for at + 8 <= len(x) {
+		kind, hs, size := r16(x, at), r16(x, at + 2), int(r32(x, at + 4))
+		if size < 8 || at + size > len(x) {return}
+		if kind == 0x0001 && len(strs) == 0 { 	// (the string pool: UTF-8 or UTF-16)
+			n, flags, sstart := int(r32(x, at + 8)), r32(x, at + 16), int(r32(x, at + 20))
+			for i in 0 ..< n {
+				o := at + sstart + int(r32(x, at + hs + 4 * i))
+				if o >= at + size {return}
+				if flags & 0x100 != 0 {
+					o += (x[o] & 0x80) != 0 ? 2 : 1 // (its length in characters)
+					l := int(x[o])
+					if l & 0x80 != 0 {l = (l & 0x7f) << 8 | int(x[o + 1]); o += 2} else {o += 1}
+					append(&strs, string(x[o:o + l]))
+				} else {
+					l := r16(x, o)
+					o += 2
+					sb := strings.builder_make(context.temp_allocator)
+					for k in 0 ..< l {strings.write_byte(&sb, u8(r16(x, o + 2 * k)))}
+					append(&strs, strings.to_string(sb))
+				}
+			}
+		} else if kind == 0x0102 { 	// (an element: <manifest>'s attributes, <uses-sdk>'s)
+			ename := r32(x, at + 16 + 4)
+			el := int(ename) < len(strs) ? strs[ename] : ""
+			ast, asz, n := r16(x, at + 16 + 8), r16(x, at + 16 + 10), r16(x, at + 16 + 12)
+			for i in 0 ..< n {
+				a := at + 16 + ast + asz * i
+				name := r32(x, a + 4)
+				if int(name) >= len(strs) {continue}
+				raw, dtype, data := r32(x, a + 8), x[a + 15], r32(x, a + 16)
+				sval := int(raw) < len(strs) ? strs[raw] : ""
+				num := data
+				if !(dtype >= 0x10 && dtype <= 0x11) {v, _ := strconv.parse_int(sval); num = u32(v)}
+				switch {
+				case el == "manifest" && strs[name] == "package": pkg = sval
+				case el == "manifest" && strs[name] == "versionCode": vcode = num
+				case el == "manifest" && strs[name] == "versionName": vname = sval
+				case el == "uses-sdk" && strs[name] == "minSdkVersion": min_sdk = num
+				case el == "uses-sdk" && strs[name] == "targetSdkVersion": target_sdk = num
+				}
+			}
+		}
+		at += size
+	}
+	if target_sdk == 0 {target_sdk = min_sdk}
+	return pkg, vcode, vname, min_sdk, target_sdk, pkg != "" && min_sdk > 0
+}
+
+mobile_data_dir: string // (--mobile-data's folder: main.odin)
+// --mobile-data: the data APKs alone, into dir (the Android target's manifest)
+android_data_only :: proc(t: ^Task, dir: string) {
+	manifest, merr := os.read_entire_file(data_path("cross", "android_arm64", "apk", "AndroidManifest.xml"), context.temp_allocator)
+	if merr != nil {log_line(t, "No APK files for Android in the data folder."); t.failed = true; return}
+	if !make_dirs(dir) {logf(t, "Cannot make %s.", dir); t.failed = true; return}
+	names, ok := android_write_data(t, dir, manifest)
+	if !ok {t.failed = true; return}
+	for n in names {logf(t, "  %s", n)}
+}
+
+// the game's files into data split APKs beside the app's: <App>-data1.apk ... (each under 4 GB; Android installs
+// them with the base APK, adb install-multiple). Kept when nothing changed since the last Build (<App>-data.key: the
+// files' names, sizes and times, the options, the signing key). names: the APKs' file names
+@(private = "file")
+android_write_data :: proc(t: ^Task, dir: string, manifest: []u8) -> (names: [dynamic]string, ok: bool) {
+	names = make([dynamic]string, context.temp_allocator)
+	pkg, vcode, vname, min_sdk, target_sdk, mok := axml_manifest_info(manifest)
+	if !mok {log_line(t, "This launcher's APK manifest cannot be read (its package and version): no data APKs."); return}
+	files, total, nmov, fok := mobile_pack_files(t, Pack_Opts{ios = false, movies = settings.mobile_movies})
+	if !fok {return}
+	if settings.mobile_movies && nmov == 0 {log_line(t, "No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.")}
+	priv: ecdsa.Private_Key
+	cert, kok := apk_key(t, &priv)
+	if !kok {return}
+	ch: [32]u8
+	{
+		c: sha2.Context_256
+		sha2.init_256(&c)
+		sha2.update(&c, cert)
+		sha2.final(&c, ch[:])
+	}
+	key := pack_key(files[:], fmt.tprintf("apk-data 2 %s %d %s %x", pkg, vcode, vname, ch[:8]))
+	// the splits: files in order, each APK up to APK_DATA_MAX
+	APK_DATA_MAX :: i64(3_900_000_000)
+	groups := make([dynamic][2]int, context.temp_allocator) // (files [a, b))
+	{
+		a, cur := 0, i64(4096)
+		for f, i in files {
+			cost := f.size + 30 + 2 * i64(len(f.rel) + 12) + 46 + 4096
+			if cur + cost > APK_DATA_MAX && i > a {append(&groups, [2]int{a, i}); a, cur = i, 4096}
+			cur += cost
+		}
+		if len(files) > a {append(&groups, [2]int{a, len(files)})}
+	}
+	for _, i in groups {append(&names, fmt.tprintf("%s-data%d.apk", GAME_NAME, i + 1))}
+	key_path := pjoin({dir, GAME_NAME + "-data.key"}, context.temp_allocator)
+	same := false
+	if old, err := os.read_entire_file(key_path, context.temp_allocator); err == nil && string(old) == key {
+		same = true
+		for n in names {if !file_exists(pjoin({dir, n}, context.temp_allocator)) {same = false}}
+	}
+	// (an earlier Build's splits past these: gone)
+	for k := len(names) + 1; k < 64; k += 1 {_ = os.remove(pjoin({dir, fmt.tprintf("%s-data%d.apk", GAME_NAME, k)}, context.temp_allocator))}
+	if same {
+		logf(t, "The game's files are as at the last Build: its %d data APK(s) kept.", len(names))
+		return names, true
+	}
+	_ = os.remove(key_path)
+	logf(t, "Writing the game's files into %d data APK(s): %.1f GB", len(names), f64(total) / 1e9)
+	prog := Pack_Progress{t = t, total = total, what = "Writing the game into the APKs"}
+	for g, i in groups {
+		m := axml_split_manifest(pkg, fmt.tprintf("data%d", i + 1), vname, vcode, min_sdk, target_sdk)
+		ents := []Zip_Entry{{name = "AndroidManifest.xml", data = m, align = 4}}
+		if !apk_write(t, pjoin({dir, names[i]}, context.temp_allocator), ents, files[g[0]:g[1]], "assets/game/", &prog) {return}
+	}
+	_ = os.write_entire_file(key_path, transmute([]u8)key)
+	return names, true
+}
 // every file under dir, as zip entries named prefix/... (the APK's res/: the files its resource table names)
 @(private = "file")
 apk_add_dir :: proc(list: ^[dynamic]Zip_Entry, dir, prefix: string) {
@@ -357,6 +532,15 @@ android_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string) -> bo
 	set_status(t, 0.96, "Writing the APK")
 	apk := pjoin({dir, cross_out_file(x)}, context.temp_allocator)
 	if !apk_write(t, apk, entries) {return false}
+	// the game's own files: data APKs beside it (Game in the App, the Cross-Compile tab: pack.odin)
+	data_apks: [dynamic]string
+	if settings.mobile_game {
+		dok: bool
+		if data_apks, dok = android_write_data(t, dir, manifest); !dok {return false}
+	} else {
+		for k in 1 ..< 64 {_ = os.remove(pjoin({dir, fmt.tprintf("%s-data%d.apk", GAME_NAME, k)}, context.temp_allocator))}
+		_ = os.remove(pjoin({dir, GAME_NAME + "-data.key"}, context.temp_allocator))
+	}
 
 	r := strings.builder_make(context.temp_allocator)
 	fmt.sbprintf(&r, "AlbaRecomp for Android (ARM64)\n")
@@ -365,6 +549,22 @@ android_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string) -> bo
 	fmt.sbprintf(&r, "device with Vulkan graphics. It has on-screen touch controls (A, B, 0 = pause, 1 = select / skip, and an\n")
 	fmt.sbprintf(&r, "analog stick wherever a finger goes down: left half to move, right half for the camera); a game controller,\n")
 	fmt.sbprintf(&r, "or a keyboard and mouse, work too. Cutscenes play from the game's own movie files (Bink 2): nothing to convert.\n\n")
+	if len(data_apks) > 0 {
+		all := strings.builder_make(context.temp_allocator)
+		fmt.sbprintf(&all, "%s", cross_out_file(x))
+		for n in data_apks {fmt.sbprintf(&all, " %s", n)}
+		fmt.sbprintf(&r, "The game itself is in the app: your FINAL FANTASY XIII-2 folder's files are in the data APKs beside %s\n", cross_out_file(x))
+		fmt.sbprintf(&r, "(%s ... %s: each under 4 GB, the most one APK may hold). Nothing to copy to the phone.\n\n", data_apks[0], data_apks[len(data_apks) - 1])
+		fmt.sbprintf(&r, "1. Install them ALL TOGETHER, as one app (they are its \"split APKs\"):\n")
+		fmt.sbprintf(&r, "   - from a computer with adb (USB debugging on):\n")
+		fmt.sbprintf(&r, "       adb install-multiple -r %s\n", strings.to_string(all))
+		fmt.sbprintf(&r, "   - or on the phone with a split-APK installer (SAI, App Manager, ...): copy every one of these APK files to\n")
+		fmt.sbprintf(&r, "     the phone, open the installer and pick them all at once.\n")
+		fmt.sbprintf(&r, "   (Opening %s alone installs the program without the game.) The phone needs room for them (and\n", cross_out_file(x))
+		fmt.sbprintf(&r, "   about as much again while it installs). A new build installs over the old one (the same key signs it:\n")
+		fmt.sbprintf(&r, "   the launcher keeps it); after a Build that only changed the program, the data APKs are the same files.\n\n")
+		fmt.sbprintf(&r, "2. Start %s. (A game folder on the phone's storage is not needed: the one in the app comes first.)\n\n", GAME_NAME)
+	} else {
 	fmt.sbprintf(&r, "1. Install %s on the device: copy it there and open it (allow installing apps from that source when\n", cross_out_file(x))
 	fmt.sbprintf(&r, "   Android asks), or from a computer with adb:   adb install -r %s\n", cross_out_file(x))
 	fmt.sbprintf(&r, "   A new build installs over the old one (it is signed with the same key: the launcher keeps it).\n\n")
@@ -377,8 +577,9 @@ android_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string) -> bo
 	fmt.sbprintf(&r, "   manage all files\" -- turn it on, then go back to the app). It then finds the game and starts.\n")
 	fmt.sbprintf(&r, "   (Or, without that permission: put the game folder in Android/data/com.albarecomp.ff13/files/ instead,\n")
 	fmt.sbprintf(&r, "   e.g. adb push \"FINAL FANTASY XIII-2\" /sdcard/Android/data/com.albarecomp.ff13/files/ after starting it once.)\n\n")
+	}
 	fmt.sbprintf(&r, "Saves: the game keeps a copy of every save in the folder \"AlbaRecomp Saves\" at the top of the phone's internal\n")
-	fmt.sbprintf(&r, "storage (with the access to your files from step 3), for copying off the phone. To bring saves from a PC (ff13_2-00.dat,\n")
+	fmt.sbprintf(&r, "storage (%s), for copying off the phone. To bring saves from a PC (ff13_2-00.dat,\n", len(data_apks) > 0 ? fmt.tprintf("once it may reach your files: the game in the app does not ask, so allow it in Android's Settings > Apps > %s > Permissions > Files", GAME_NAME) : "with the access to your files from step 3")
 	fmt.sbprintf(&r, "ff13_2-01.dat ... from the launcher's save folder or Steam's), put them in that folder, at the top of the internal\n")
 	fmt.sbprintf(&r, "storage or in Download: the next time the game starts it takes in each one newer than its own (the one it replaces\n")
 	fmt.sbprintf(&r, "is kept in Android/data/com.albarecomp.ff13/files/cdrive/.../save_cloud_backup).\n")

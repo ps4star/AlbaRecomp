@@ -2797,3 +2797,55 @@ The compiler found before (%s) is no longer there: looking again.
 	先前找到的編譯器(%s)已不存在:正在重新尋找。
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	正在重新下載 LLVM-MinGW(啟動器自帶的編譯器,已被刪除)。
+Game in the App:
+	遊戲內建於 App:
+Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
+	遊戲資料夾會放進 APK（App 本體與其資料 APK）：不必再複製到手機
+Your game folder goes into the app: nothing to copy to the iPhone / iPad
+	遊戲資料夾會放進 App：不必再複製到 iPhone / iPad
+Off: only the program; copy the game folder to the device yourself (README.txt)
+	關閉：只有程式；遊戲資料夾需自行複製到裝置（README.txt）
+Cutscenes in the App:
+	過場動畫內建於 App:
+Off: no cutscenes (a much smaller app)
+	關閉：沒有過場動畫（App 小很多）
+The converted cutscenes (Convert Movies, Home tab) go in too
+	轉換後的過場動畫（首頁分頁的「轉換影片」）也會放進去
+The game's own movie files go in whole (a much bigger app)
+	遊戲原本的影片檔會整個放進去（App 大很多）
+Cannot read %s back.
+	無法讀回 %s。
+%s would pass 4 GB.
+	%s 會超過 4 GB。
+%s: %.1f of %.1f GB
+	%s：%.1f / %.1f GB
+No APK files for Android in the data folder.
+	資料夾中沒有 Android 的 APK 檔案。
+This launcher's APK manifest cannot be read (its package and version): no data APKs.
+	無法讀取此啟動器的 APK 資訊清單（套件與版本）：不會產生資料 APK。
+No converted cutscenes (Convert Movies, Home tab) in the game folder: the app has none.
+	遊戲資料夾中沒有轉換後的過場動畫（首頁分頁的「轉換影片」）：App 不含過場動畫。
+The game's files are as at the last Build: its %d data APK(s) kept.
+	遊戲檔案與上次建置時相同：保留 %d 個資料 APK。
+Writing the game's files into %d data APK(s): %.1f GB
+	正在把遊戲檔案寫入 %d 個資料 APK：%.1f GB
+Writing the game into the APKs
+	正在把遊戲寫入 APK
+Writing the .ipa
+	正在寫入 .ipa
+Signing the game's files
+	正在簽署遊戲檔案
+The game's files go into the app: %d files, %.1f GB%s
+	遊戲檔案會放進 App：%d 個檔案，%.1f GB%s
+(no cutscenes)
+	（無過場動畫）
+No %s in %s: is the game folder right (Home tab)?
+	%s 不在 %s 中：遊戲資料夾正確嗎（首頁分頁）？
+Cannot read the folder %s.
+	無法讀取資料夾 %s。
+cannot read the game's files (or stopped)
+	無法讀取遊戲檔案（或已停止）
+cannot write _CodeSignature/CodeResources
+	無法寫入 _CodeSignature/CodeResources
+cannot write the .ipa (or stopped)
+	無法寫入 .ipa（或已停止）

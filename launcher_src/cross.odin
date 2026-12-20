@@ -430,7 +430,7 @@ draw_cross :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	// (Android / iOS: the game folder's files in the app itself -- pack.odin)
 	if x.android || x.ios {
 		{
-			ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "Game in the App:")
+			ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "Game Data in App:")
 			if on, ch := toggle(g, ctrl, settings.mobile_game, active); ch {settings.mobile_game = on; changed = true}
 			label(g, g.small, settings.mobile_game ? (x.android ? "Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone" : "Your game folder goes into the app: nothing to copy to the iPhone / iPad") : "Off: only the program; copy the game folder to the device yourself (README.txt)", note, DIM)
 		}
@@ -441,6 +441,12 @@ draw_cross :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 				label(g, g.small, !settings.mobile_movies ? "Off: no cutscenes (a much smaller app)" : x.android ? "The converted cutscenes (Convert Movies, Home tab) go in too" : "The game's own movie files go in whole (a much bigger app)", note, DIM)
 			}
 		}
+	}
+	// (Android: the GPU driver -- Mesa's Turnip for Qualcomm Adreno GPUs in the APK, or the phone's own: apk.odin, src/runtime/xrc_android.c)
+	if x.android {
+		ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "Turnip Driver:")
+		if on, ch := toggle(g, ctrl, settings.android_turnip, active); ch {settings.android_turnip = on; changed = true}
+		label(g, g.small, settings.android_turnip ? "Mesa's Turnip for Adreno GPUs (Qualcomm, 6xx and newer) in place of the phone's own; other phones keep theirs" : "Off: the phone's own Vulkan driver", note, DIM)
 	}
 	// Output
 	out := cross_out_dir(x)

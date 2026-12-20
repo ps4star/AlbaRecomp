@@ -87,9 +87,39 @@ archives() {
 	rm -rf "$W"
 	ARCHIVES="build/AlbaRecomp-$TAG-windows-x64.zip build/AlbaRecomp-$TAG-linux-x64.tar.gz build/AlbaRecomp-$TAG-linux-arm64.tar.gz"
 }
+# gate / gate_macos: before anything is uploaded, every launcher (and build/bundle_macos.bin) checked against the current
+# sources byte for byte, with the gen it was built from (build/launcher_gen_<target>.txt, launcher/build.sh), all from one
+# gen, and the Windows one's C compiled with every option set (launcher/bundle_sources.sh bundle_check: ff13decomp2's
+# tools/bundle_verify/release_check.sh). A launcher built before a source changed is refused: build it again
+# (2026-12-17: WeissRecomp v11 went out with a hle_steam_api.c that did not compile).
+gate_one() { # TARGET FILE
+	[ -f "build/launcher_gen_$1.txt" ] || { echo "publish: build/launcher_gen_$1.txt is missing: build $2 again (launcher/build.sh $1)"; exit 1; }
+	g=$(cat "build/launcher_gen_$1.txt")
+	[ -z "$GATE_GEN" ] || [ "$g" = "$GATE_GEN" ] || { echo "publish: $2 was built from $g, the other launchers from $GATE_GEN"; exit 1; }
+	GATE_GEN=$g
+	c=""; [ "$1" = windows ] && c=--compile
+	bundle_check $c "$2" "$g" || { echo "publish: $2 is not the current sources -- nothing was published"; exit 1; }
+}
+gate() {
+	. launcher/bundle_sources.sh
+	GATE_GEN=""
+	gate_one windows build/AlbaRecompLauncher_windows.exe
+	gate_one linux build/AlbaRecompLauncher_linux
+	gate_one linux_arm64 build/AlbaRecompLauncher_linux_arm64
+	[ ! -f build/bundle_macos.bin ] || gate_one macos build/bundle_macos.bin
+}
+gate_macos() {
+	. launcher/bundle_sources.sh
+	GATE_GEN=""
+	[ ! -f build/bundle_macos.bin ] || gate_one macos build/bundle_macos.bin
+}
 if [ "${1:-}" = update ]; then
 	TAG=${2:?usage: launcher/publish.sh update TAG [REPO]}
 	REPO=${3:-/mnt/c/Users/psivstar/Documents/proj/AlbaRecomp-repo}
+	# a launcher replaced under the same tag never reaches RecompLauncher's players (it knows a release by its tag) nor anyone
+	# who downloaded TAG before: a fix goes out as a new tag. UPDATE_SAME_TAG=1 replaces them anyway (2026-12-17)
+	[ "${UPDATE_SAME_TAG:-}" = 1 ] || { echo "publish: update replaces $TAG's launchers in place, and players who already have $TAG never get them: publish a new tag (launcher/publish.sh release vN), or UPDATE_SAME_TAG=1"; exit 1; }
+	gate
 	for f in build/AlbaRecompLauncher_windows.exe build/AlbaRecompLauncher_linux build/AlbaRecompLauncher_linux_arm64; do
 		[ -f "$f" ] || { echo "publish: $f is missing (launcher/build.sh windows / linux / linux_arm64)"; exit 1; }
 	done
@@ -127,6 +157,7 @@ if [ "${1:-}" = update ]; then
 fi
 if [ "${1:-}" = macos ]; then
 	TAG=${2:?usage: launcher/publish.sh macos TAG}
+	gate_macos
 	gh_token
 	ID=$(curl -s -H "Authorization: Bearer $TOKEN" "https://api.github.com/repos/$GH_REPO/releases/tags/$TAG" | sed -n 's/^  "id": \([0-9]*\),$/\1/p' | head -1)
 	[ -n "$ID" ] || { echo "publish: no release $TAG"; exit 1; }
@@ -136,6 +167,7 @@ fi
 if [ "${1:-}" = release ]; then
 	TAG=${2:?usage: launcher/publish.sh release TAG [REPO]}
 	REPO=${3:-/mnt/c/Users/psivstar/Documents/proj/AlbaRecomp-repo}
+	gate
 	for f in build/AlbaRecompLauncher_windows.exe build/AlbaRecompLauncher_linux build/AlbaRecompLauncher_linux_arm64; do
 		[ -f "$f" ] || { echo "publish: $f is missing (launcher/build.sh all, launcher/build.sh linux_arm64)"; exit 1; }
 	done

@@ -2297,10 +2297,10 @@ NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
 	NVIDIA DLSS 4, preset J: ten sam koszt co K, mniej smużenia w niektórych scenach
 NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
 	NVIDIA DLSS 4, preset K: domyślny DLSS 4, lżejszy dla GPU RTX 20 i 30
-NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
-	NVIDIA DLSS 4.5, preset L: najlepsza jakość, nieco bardziej kosztowny niż M
-NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
-	NVIDIA DLSS 4.5, preset M: bliski L mniejszym kosztem, może migotać w roślinności
+NVIDIA DLSS 4.5, preset L: the best quality; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5, preset L: najlepsza jakość; na GPU RTX 20 i 30 znacznie wolniejszy niż K
+NVIDIA DLSS 4.5, preset M: close to L for less; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5, preset M: blisko L mniejszym kosztem; na GPU RTX 20 i 30 znacznie wolniejszy niż K
 Data Folder:
 	Folder danych:
 Change…
@@ -2737,8 +2737,8 @@ The compiler found before (%s) is no longer there: looking again.
 	Wcześniej znaleziony kompilator (%s) już nie istnieje: ponowne wyszukiwanie.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	Ponowne pobieranie LLVM-MinGW (własnego kompilatora launchera, który został usunięty).
-Game in the App:
-	Gra w aplikacji:
+Game Data in App:
+	Dane gry w aplikacji:
 Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
 	Folder gry trafia do plików APK (aplikacji i jej APK z danymi): nic nie trzeba kopiować na telefon
 Your game folder goes into the app: nothing to copy to the iPhone / iPad
@@ -2789,3 +2789,145 @@ cannot write _CodeSignature/CodeResources
 	nie można zapisać _CodeSignature/CodeResources
 cannot write the .ipa (or stopped)
 	nie można zapisać pliku .ipa (lub przerwano)
+%s has no %s: not the Serah Sculpting version this launcher knows (4.1.0.5).
+	%s nie zawiera %s: to nie jest wersja Serah Sculpting znana temu launcherowi (4.1.0.5).
+%s has no Data/FFXIII2_Sculpt.bin.
+	%s nie zawiera Data/FFXIII2_Sculpt.bin.
+Serah Sculpting imported. Pick the shapes on Features & Mods, then Apply Sculpting.
+	Zaimportowano Serah Sculpting. Wybierz kształty w Funkcje i mody, a potem Zastosuj rzeźbienie.
+Serah Sculpting imported
+	Zaimportowano Serah Sculpting
+Cannot read %s (import Serah Sculpting again).
+	Nie można odczytać %s (zaimportuj Serah Sculpting ponownie).
+Cannot read the mod's Data/%s (import Serah Sculpting again).
+	Nie można odczytać Data/%s moda (zaimportuj Serah Sculpting ponownie).
+%s has no call :INQUIRE
+	%s nie zawiera call :INQUIRE
+Serah's %s could not be sculpted (the mod's Data/%s has no SCULPTING line).
+	Nie udało się wyrzeźbić stroju Serah: %s (Data/%s moda nie ma wiersza SCULPTING).
+Import Serah Sculpting's ZIP first.
+	Najpierw zaimportuj ZIP Serah Sculpting.
+Copying Serah Sculpting's files
+	Kopiowanie plików Serah Sculpting
+Cannot copy the mod's files into %s.
+	Nie można skopiować plików moda do %s.
+The mod's Textures/pc folder is missing: import Serah Sculpting again.
+	Brak folderu Textures/pc moda: zaimportuj Serah Sculpting ponownie.
+Cannot read the game's %s.
+	Nie można odczytać %s gry.
+The game's %s: %s.
+	%s gry: %s.
+Cannot open the game's %s.
+	Nie można otworzyć %s gry.
+Cannot read %s from the game's white_img%s.
+	Nie można odczytać %s z white_img%s gry.
+The game's white_img%s does not have Serah's models.
+	white_img%s gry nie zawiera modeli Serah.
+The mod's textures for Serah's %s are missing: import Serah Sculpting again.
+	Brak tekstur moda dla stroju Serah: %s. Zaimportuj Serah Sculpting ponownie.
+The models tool could not make Serah's %s (Data/%s: exit %d). Log: %s
+	Narzędzie modeli nie utworzyło stroju Serah: %s (Data/%s: kod %d). Log: %s
+The models tool made no %s for Serah's %s. Log: %s
+	Narzędzie modeli nie utworzyło %s dla stroju Serah: %s. Log: %s
+No outfit is chosen: the game's models are used.
+	Nie wybrano stroju: gra używa swoich modeli.
+Serah Sculpting applied. The game uses the sculpted models the next time it starts.
+	Zastosowano Serah Sculpting. Gra użyje wyrzeźbionych modeli przy następnym uruchomieniu.
+Serah Sculpting applied
+	Zastosowano Serah Sculpting
+Two-piece (the mod's)
+	Dwuczęściowe (z moda)
+One-piece (As Is)
+	Jednoczęściowe (bez zmian)
+Default Outfit
+	Strój domyślny
+Stomach/Abs
+	Brzuch/Mięśnie brzucha
+Beachwear
+	Strój plażowy
+Serah Sculpting Files:
+	Pliki Serah Sculpting:
+Imported. Pick the shapes below, then Apply Sculpting; the game's own files are unchanged
+	Zaimportowano. Wybierz kształty poniżej, a potem Zastosuj rzeźbienie; pliki gry pozostają bez zmian
+Import ZIP… takes the Serah Sculpting mod's files (its ZIP as downloaded)
+	Importuj ZIP… pobiera pliki moda Serah Sculpting (jego ZIP w postaci pobranej)
+The game uses Serah's sculpted models
+	Gra używa wyrzeźbionych modeli Serah
+The game's models
+	Modele gry
+Outfit:
+	Strój:
+Not sculpted: this outfit keeps the game's model
+	Bez rzeźbienia: ten strój zachowuje model gry
+Its sculpted model matches these choices
+	Jego wyrzeźbiony model odpowiada tym wyborom
+Sculpt This Outfit:
+	Rzeźbij ten strój:
+Apply Sculpting makes this outfit's model with the shapes below
+	Zastosuj rzeźbienie tworzy model tego stroju z kształtami poniżej
+Off: the game's model
+	Wyłączone: model gry
+Changed: Apply runs the mod's models tool for the chosen outfits (a minute or two)
+	Zmieniono: Zastosuj uruchamia narzędzie modeli moda dla wybranych strojów (minuta lub dwie)
+%s has no SupportFiles/FF XIII HD Models.exe.
+	W %s brak SupportFiles/FF XIII HD Models.exe.
+an if the launcher does not read: %s %s %s
+	if, którego launcher nie odczytuje: %s %s %s
+the model file %s is not there
+	brak pliku modelu %s
+an echo into another file: %q
+	echo do innego pliku: %q
+a call to a missing label :%s
+	call do brakującej etykiety :%s
+a question the launcher does not know: %q
+	pytanie, którego launcher nie zna: %q
+%q is not one of %q's keys
+	%q nie jest jednym z kluczy %q
+a set /A the launcher does not read: %q
+	set /A, którego launcher nie odczytuje: %q
+a set the launcher does not read: %q
+	set, którego launcher nie odczytuje: %q
+a command the launcher does not run: %q
+	polecenie, którego launcher nie uruchamia: %q
+a goto to a missing label :%s
+	goto do brakującej etykiety :%s
+Reading the game's models
+	Odczytywanie modeli gry
+The models tool is a Windows program: install Wine (Home tab: Check) and Apply again.
+	Narzędzie modeli to program dla Windows: zainstaluj Wine (karta Start: Sprawdź) i zastosuj ponownie.
+1 (Smaller)
+	1 (mniejsze)
+9 (Larger)
+	9 (większe)
+Hips
+	Biodra
+Legs
+	Nogi
+Waist
+	Talia
+Butt
+	Pośladki
+Bust
+	Biust
+Arms
+	Ramiona
+Neck
+	Szyja
+Apply Sculpting below first
+	Najpierw kliknij Zastosuj rzeźbienie poniżej
+Changed: Apply Sculpting below makes its model
+	Zmieniono: Zastosuj rzeźbienie poniżej utworzy jej model
+Apply Sculpting
+	Zastosuj rzeźbienie
+Applied: the models match these shapes
+	Zastosowano: modele odpowiadają tym kształtom
+Turnip Driver:
+	Sterownik Turnip:
+Mesa's Turnip for Adreno GPUs (Qualcomm, 6xx and newer) in place of the phone's own; other phones keep theirs
+	Turnip z Mesy dla GPU Adreno (Qualcomm, 6xx i nowsze) zamiast sterownika telefonu; inne telefony zachowują własny
+Off: the phone's own Vulkan driver
+	Wyłączone: własny sterownik Vulkan telefonu
+Handheld
+	Przenośne
+Handheld and tablet screens (3:2, 1:1, 8:7, iPad): the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)
+	Ekrany konsol przenośnych i tabletów (3:2, 1:1, 8:7, iPad): cały ekran, widok wyższy niż przy 16:9 (HUD zachowuje proporcje 16:9; filmy z czarnymi pasami)

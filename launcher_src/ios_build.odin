@@ -148,7 +148,7 @@ ios_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, exe: string) -> bool {
 	fmt.sbprintf(&b, "# A %s.cfg in the app's own folder (Files app > On My iPhone / iPad > %s) overrides any of them.\n", GAME_NAME, GAME_NAME)
 	cfg_game_lines(&b, {cross = x})
 	if os.write_entire_file(pjoin({app, GAME_NAME + ".cfg"}, context.temp_allocator), b.buf[:]) != nil {return false}
-	// the game's own files in the app (Game in the App, the Cross-Compile tab: <App>.app/game/..., pack.odin): hashed for
+	// the game's own files in the app (Game Data in App, the Cross-Compile tab: <App>.app/game/..., pack.odin): hashed for
 	// the signature and copied into the .ipa from the game folder itself (or the Asset Reducer's copies)
 	game: [dynamic]Pack_File
 	defer delete(game)

@@ -177,6 +177,9 @@ Settings :: struct {
 	rando_mode:      [RF_N]u8, // and its choice (kept while it is off)
 	rando_on:        bool, // its switch
 	rando_seed:      u32, // its seed (shown in hex; 0: none yet -- one is made when it is switched on)
+	serah:           [2][9]u8, // Features & Mods > Serah Sculpting: each outfit's answers (serah.odin SERAH_OUTFITS; 0: the default)
+	serah_use:       [2]bool, // each outfit sculpted (else the game's model)
+	serah_on:        bool, // its switch (the models Apply Sculpting made: XRC_MOD_DIR, megapatch.odin)
 	megapatch:       bool, // Features & Mods > Console DLC: On (XRC_MOD_DIR: megapatch.odin), once the Mega Patch's ZIP has been imported
 	button_icons:    bool, // Features & Mods > Better Button Icons: On (XRC_BUTTON_ICONS in the .cfg: buttons.odin), once the mod is imported
 	force_buttons:   int,  // Features & Mods > Force Console Buttons: 0 Auto (by the controllers), 1 Keyboard, 2 Generic Buttons (the game's own), 3 PS Buttons, 4 XB Buttons (XRC_FORCE_BUTTONS; hle_d3d9.c bbi_*)
@@ -194,17 +197,20 @@ Settings :: struct {
 	menu_combo:       u8, // Input Map > Options Menu: 0 Start + Select (default), 1 LB + RB (XIII-2: held 600 ms) -- XRC_MENU_COMBO
 	pad_map:          [16]u8, // Input Map > Controller: the game's input k from the controller's button pad_map[k] - 1 (0: its own; inputmap.odin)
 	key_map:          [256]u8, // Input Map > Keyboard: the key p (SDL scancode) acts as the game's key key_map[p] (0: itself)
+	boost_hot:        [11]u16, // Input Map > Booster Hotkeys: HOT_IDS[i]'s key or button -- 0 its default, HOT_NONE none, else a binding (inputmap.odin)
+	speed_mode:       u8, // Input Map > Booster Hotkeys > Speedhack Mode: SPEED_MODES (0 Always) -- XRC_SPEED_MODE
 	boost:            bool, // Features & Mods > Boosters: F1-F4, F8 in the game turn each booster on and off (XRC_BOOST=1; ovr_game.c)
 	cross_target:    string, // the Cross-Compile tab's Target (cross.odin: a Cross_Target key; "": the first)
 	cross_cpu:       string, // its CPU (-mcpu=; "": the target's first, generic)
 	appimage:        bool, // Home tab's "As AppImage" (Linux launchers): the game as AlbaRecomp-<arch>.AppImage (appimage.odin)
 	cross_appimage:  bool, // the Cross-Compile tab's, for its Linux targets
-	mobile_game:     bool, // the Cross-Compile tab's Android / iOS "Game in the App": the game folder's files go into the APKs / .app (pack.odin; default on)
+	mobile_game:     bool, // the Cross-Compile tab's Android / iOS "Game Data in App": the game folder's files go into the APKs / .app (pack.odin; default off since 2026-12-17 -- saved as mobile_game_data, so the old default-on "mobile_game 1" every earlier launcher saved is not read)
+	android_turnip:  bool, // the Cross-Compile tab's Android "Turnip Driver": Mesa's Turnip and its loader in the APK, for Adreno GPUs (apk.odin, src/runtime/xrc_android.c; default off)
 	mobile_movies:   bool, // its "Cutscenes in the App": Android the converted MP4s, iOS the .wmp movies whole (default on)
 }
 settings := Settings {
 	opt_level       = 1,
-	mobile_game     = true,
+	mobile_game     = false,
 	mobile_movies   = true,
 	audio           = true,
 	cutscene_blur   = true,
@@ -308,6 +314,10 @@ load_settings :: proc() {
 			pad_map_parse(v)
 		case "key_map":
 			key_map_parse(v)
+		case "boost_hot":
+			hot_parse(v)
+		case "speed_mode":
+			speed_mode_parse(v)
 		case "boost":
 			settings.boost = v == "1"
 		case "pad_once":
@@ -367,6 +377,12 @@ load_settings :: proc() {
 			settings.hd_on = n_ok && n == 1
 		case "megapatch":
 			settings.megapatch = n_ok && n == 1
+		case "serah":
+			serah_parse(v)
+		case "serah_use":
+			settings.serah_use = {len(v) > 0 && v[0] == '1', len(v) > 1 && v[1] == '1'}
+		case "serah_on":
+			settings.serah_on = n_ok && n == 1
 		case "rando":
 			rando_parse(v)
 		case "button_icons":
@@ -383,8 +399,10 @@ load_settings :: proc() {
 			settings.cross_cpu = strings.clone(v)
 		case "appimage":
 			settings.appimage = v == "1"
-		case "mobile_game":
+		case "mobile_game_data":
 			settings.mobile_game = v == "1"
+		case "android_turnip":
+			settings.android_turnip = v == "1"
 		case "mobile_movies":
 			settings.mobile_movies = v == "1"
 		case "cross_appimage":
@@ -428,6 +446,8 @@ settings_text :: proc() -> string {
 	if settings.menu_combo != 0 {fmt.sbprintf(&b, "menu_combo %d\n", settings.menu_combo)}
 	if t := pad_map_text(settings); t != "" {fmt.sbprintf(&b, "pad_map %s\n", t)}
 	if t := key_map_text(settings); t != "" {fmt.sbprintf(&b, "key_map %s\n", t)}
+	if t := hot_text(settings, false); t != "" {fmt.sbprintf(&b, "boost_hot %s\n", t)}
+	if settings.speed_mode != 0 {ids := SPEED_MODE_IDS; fmt.sbprintf(&b, "speed_mode %s\n", ids[min(int(settings.speed_mode), 3)])}
 	fmt.sbprintf(&b, "pad_once %d\n", settings.pad_once ? 1 : 0)
 	fmt.sbprintf(&b, "cutscene_blur %d\n", settings.cutscene_blur ? 1 : 0)
 	fmt.sbprintf(&b, "skip_recap %d\n", settings.skip_recap ? 1 : 0)
@@ -469,6 +489,9 @@ settings_text :: proc() -> string {
 	if settings.saves_asked {fmt.sbprintf(&b, "saves_asked 1\n")}
 	fmt.sbprintf(&b, "hd %d\n", settings.hd_on ? 1 : 0)
 	fmt.sbprintf(&b, "megapatch %d\n", settings.megapatch ? 1 : 0)
+	fmt.sbprintf(&b, "serah %s\n", serah_text(settings))
+	fmt.sbprintf(&b, "serah_use %d%d\n", settings.serah_use[0] ? 1 : 0, settings.serah_use[1] ? 1 : 0)
+	fmt.sbprintf(&b, "serah_on %d\n", settings.serah_on ? 1 : 0)
 	fmt.sbprintf(&b, "rando %s\n", rando_text(settings))
 	fmt.sbprintf(&b, "button_icons %d\n", settings.button_icons ? 1 : 0)
 	fmt.sbprintf(&b, "force_buttons %s\n", FORCE_BUTTON_IDS[clamp(settings.force_buttons, 0, len(FORCE_BUTTON_IDS) - 1)])
@@ -476,7 +499,8 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "cross_cpu %s\n", settings.cross_cpu)
 	fmt.sbprintf(&b, "appimage %d\n", settings.appimage ? 1 : 0)
 	fmt.sbprintf(&b, "cross_appimage %d\n", settings.cross_appimage ? 1 : 0)
-	fmt.sbprintf(&b, "mobile_game %d\n", settings.mobile_game ? 1 : 0)
+	fmt.sbprintf(&b, "mobile_game_data %d\n", settings.mobile_game ? 1 : 0)
+	fmt.sbprintf(&b, "android_turnip %d\n", settings.android_turnip ? 1 : 0)
 	fmt.sbprintf(&b, "mobile_movies %d\n", settings.mobile_movies ? 1 : 0)
 	return strings.to_string(b)
 }

@@ -1039,6 +1039,7 @@ hd_import_any :: proc(t: ^Task, path: string) {
 	}
 	if entries, ok := zip_entries(f, context.temp_allocator); ok {
 		when !ALBA {if bb_is_mod(entries[:]) {defer os.close(f); bb_import(t, path, f, entries[:]); return}} // (Better Button Icons: buttons.odin)
+		when ALBA {if serah_is_mod(entries[:]) {defer os.close(f); serah_import(t, path, f, entries[:]); return}} // (Serah Sculpting: serah.odin)
 		when ALBA {if hd2_is_mod(entries[:]) {defer os.close(f); hd2_import_task(t, path, f, entries[:]); return}} // (the FF XIII-2 HD mod: hd2.odin)
 		when ALBA {if ca_is_tracks_zip(entries[:]) {os.close(f); cutaudio_import(t, path); return}} // (the cutscene sound tracks: cutaudio.odin)
 		when ALBA {if ca_is_installer_zip(entries[:]) {os.close(f); ca_installer_note(t, path); return}} // (the audio mod's own installer, without the tracks)

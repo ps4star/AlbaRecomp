@@ -33,6 +33,32 @@ ALBA_BOOST_KEYS := [5][2]string {
 boost_key_list :: proc() -> [][2]string {
 	when ALBA {return ALBA_BOOST_KEYS[:]} else {return FF13_BOOST_KEYS[:]}
 }
+// the Booster hotkeys (Input Map, inputmap.odin): XIII-2's, and FF13's
+ALBA_HOT_ROWS := [7]Hot_Row {
+	{10, "Speedhack Button"},
+	{0, "Game Speed Up"},
+	{1, "Game Speed Down"},
+	{4, "Invincible Party"},
+	{5, "Max Gil"},
+	{6, "One-Hit Kills"},
+	{7, "Max CP"},
+}
+FF13_HOT_ROWS := [9]Hot_Row {
+	{10, "Speedhack Button"},
+	{0, "Game Speed Up"},
+	{1, "Game Speed Down"},
+	{4, "Max Stats"},
+	{5, "Max Gil"},
+	{6, "One-Hit Kills"},
+	{7, "Max CP"},
+	{8, "CP Multiplier"},
+	{9, "Item Drops"},
+}
+hot_rows :: proc() -> []Hot_Row {
+	when ALBA {return ALBA_HOT_ROWS[:]} else {return FF13_HOT_ROWS[:]}
+}
+// a booster_key_list row's hotkey (HOT_IDS index; -1 none): row 0 the speed (the F1 menu), then b1, b2, ...
+boost_row_hot :: proc(i: int) -> int {return i == 0 ? -1 : 3 + i}
 
 alba_cfg_lines :: proc(b: ^strings.Builder, s: Settings, spec: Build_Spec) {
 	fmt.sbprintf(b, "XRC_GAME_ARGS=%s\n", game_args(s))

@@ -112,6 +112,12 @@
      }
     },
     {
+     "label": "1334x750",
+     "set": {
+      "XRC_RESOLUTION": "1334x750"
+     }
+    },
+    {
      "label": "1600x900",
      "set": {
       "XRC_RESOLUTION": "1600x900"
@@ -142,6 +148,18 @@
      }
     },
     {
+     "label": "7680x4320 (8K)",
+     "set": {
+      "XRC_RESOLUTION": "7680x4320"
+     }
+    },
+    {
+     "label": "640x360",
+     "set": {
+      "XRC_RESOLUTION": "640x360"
+     }
+    },
+    {
      "label": "854x480",
      "set": {
       "XRC_RESOLUTION": "854x480"
@@ -151,6 +169,12 @@
      "label": "960x540",
      "set": {
       "XRC_RESOLUTION": "960x540"
+     }
+    },
+    {
+     "label": "960x544",
+     "set": {
+      "XRC_RESOLUTION": "960x544"
      }
     },
     {
@@ -169,6 +193,36 @@
      "label": "2400x1080 (20:9)",
      "set": {
       "XRC_RESOLUTION": "2400x1080"
+     }
+    },
+    {
+     "label": "2532x1170 (19.5:9)",
+     "set": {
+      "XRC_RESOLUTION": "2532x1170"
+     }
+    },
+    {
+     "label": "2556x1179 (19.5:9)",
+     "set": {
+      "XRC_RESOLUTION": "2556x1179"
+     }
+    },
+    {
+     "label": "2622x1206 (19.5:9)",
+     "set": {
+      "XRC_RESOLUTION": "2622x1206"
+     }
+    },
+    {
+     "label": "2796x1290 (19.5:9)",
+     "set": {
+      "XRC_RESOLUTION": "2796x1290"
+     }
+    },
+    {
+     "label": "2868x1320 (19.5:9)",
+     "set": {
+      "XRC_RESOLUTION": "2868x1320"
      }
     },
     {
@@ -268,6 +322,12 @@
      }
     },
     {
+     "label": "7680x2160 (32:9)",
+     "set": {
+      "XRC_RESOLUTION": "7680x2160"
+     }
+    },
+    {
      "label": "1108x208 (48:9)",
      "set": {
       "XRC_RESOLUTION": "1108x208"
@@ -364,6 +424,12 @@
      }
     },
     {
+     "label": "2400x1504 (16:10)",
+     "set": {
+      "XRC_RESOLUTION": "2400x1504"
+     }
+    },
+    {
      "label": "2560x1600 (16:10)",
      "set": {
       "XRC_RESOLUTION": "2560x1600"
@@ -394,6 +460,12 @@
      }
     },
     {
+     "label": "750x560 (4:3)",
+     "set": {
+      "XRC_RESOLUTION": "750x560"
+     }
+    },
+    {
      "label": "800x600 (4:3)",
      "set": {
       "XRC_RESOLUTION": "800x600"
@@ -412,6 +484,12 @@
      }
     },
     {
+     "label": "1280x960 (4:3)",
+     "set": {
+      "XRC_RESOLUTION": "1280x960"
+     }
+    },
+    {
      "label": "1440x1080 (4:3)",
      "set": {
       "XRC_RESOLUTION": "1440x1080"
@@ -421,6 +499,78 @@
      "label": "1600x1200 (4:3)",
      "set": {
       "XRC_RESOLUTION": "1600x1200"
+     }
+    },
+    {
+     "label": "1920x1440 (4:3)",
+     "set": {
+      "XRC_RESOLUTION": "1920x1440"
+     }
+    },
+    {
+     "label": "2048x1536 (4:3)",
+     "set": {
+      "XRC_RESOLUTION": "2048x1536"
+     }
+    },
+    {
+     "label": "2732x2048 (4:3)",
+     "set": {
+      "XRC_RESOLUTION": "2732x2048"
+     }
+    },
+    {
+     "label": "2752x2064 (4:3)",
+     "set": {
+      "XRC_RESOLUTION": "2752x2064"
+     }
+    },
+    {
+     "label": "720x480 (3:2)",
+     "set": {
+      "XRC_RESOLUTION": "720x480"
+     }
+    },
+    {
+     "label": "960x640 (3:2)",
+     "set": {
+      "XRC_RESOLUTION": "960x640"
+     }
+    },
+    {
+     "label": "720x720 (1:1)",
+     "set": {
+      "XRC_RESOLUTION": "720x720"
+     }
+    },
+    {
+     "label": "1240x1080 (8:7)",
+     "set": {
+      "XRC_RESOLUTION": "1240x1080"
+     }
+    },
+    {
+     "label": "2266x1488 (3:2)",
+     "set": {
+      "XRC_RESOLUTION": "2266x1488"
+     }
+    },
+    {
+     "label": "2360x1640 (iPad)",
+     "set": {
+      "XRC_RESOLUTION": "2360x1640"
+     }
+    },
+    {
+     "label": "2388x1668 (iPad)",
+     "set": {
+      "XRC_RESOLUTION": "2388x1668"
+     }
+    },
+    {
+     "label": "2420x1668 (iPad)",
+     "set": {
+      "XRC_RESOLUTION": "2420x1668"
      }
     }
    ],

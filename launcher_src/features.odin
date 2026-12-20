@@ -76,6 +76,7 @@ feat_scroll_n: int
 feat_h: int // (the rows' height as drawn last frame: the card's height and its scroll range -- 0: not drawn yet)
 feat_drag: bool
 feat_grab: int
+serah_outfit: int // (Serah Sculpting: the outfit whose shapes show)
 
 draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	running := sync.atomic_load(&task.running)
@@ -253,6 +254,42 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			if ready && settings.megapatch && mp_error != "" { // (mp_cfg_line could not apply it: the reason, from its log)
 				note_text(g, fmt.tprintf("%s %s", tr("Not applied:"), mp_error), note, WARN)
 			} else {note_text(g, !ready ? "Import the Mega Patch first" : settings.megapatch ? "The console versions' DLC costumes and weapons are in the game" : "The PC version's content only", note, DIM)}
+		}
+		section(g, oi, &row, &first, "Serah Sculpting")
+		{ // (the Serah Sculpting mod: Serah's default outfit and beachwear reshaped by its models tool -- serah.odin)
+			ready := serah_ready()
+			ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Serah Sculpting Files:")
+			if button(g, ctrl, ready ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			note_text(g, ready ? "Imported. Pick the shapes below, then Apply Sculpting; the game's own files are unchanged" : "Import ZIP… takes the Serah Sculpting mod's files (its ZIP as downloaded)", note, DIM)
+			if ready {
+				applied := serah_any_applied()
+				ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Serah Sculpting:")
+				if on, ch := toggle(g, ctrl, settings.serah_on, active && applied); ch {settings.serah_on = on; changed = true}
+				if settings.serah_on && mp_error != "" {
+					note_text(g, fmt.tprintf("%s %s", tr("Not applied:"), mp_error), note, WARN)
+				} else {note_text(g, !applied ? "Apply Sculpting below first" : settings.serah_on ? "The game uses Serah's sculpted models" : "The game's models", note, DIM)}
+				ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Outfit:")
+				on_: [len(SERAH_OUTFITS)]string
+				for o, k in SERAH_OUTFITS {on_[k] = o.name}
+				if n, ch := dropdown(g, "serah_outfit", ctrl, on_[:], serah_outfit, active = active); ch {serah_outfit = n}
+				sw := serah_want(settings, serah_outfit)
+				note_text(g, sw == "" ? "Not sculpted: this outfit keeps the game's model" : serah_applied(serah_outfit) == sw ? "Its sculpted model matches these choices" : "Changed: Apply Sculpting below makes its model", note, DIM)
+				ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Sculpt This Outfit:")
+				if on, ch := toggle(g, ctrl, settings.serah_use[serah_outfit], active); ch {settings.serah_use[serah_outfit] = on; changed = true}
+				note_text(g, settings.serah_use[serah_outfit] ? "Apply Sculpting makes this outfit's model with the shapes below" : "Off: the game's model", note, DIM)
+				if settings.serah_use[serah_outfit] {
+					for o, p in SERAH_OUTFITS[serah_outfit].opts {
+						ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, fmt.tprintf("%s:", tr(o.name)))
+						vals := make([]string, len(o.vals), context.temp_allocator)
+						for v, k in o.vals {vals[k] = tr(v)}
+						if n, ch := dropdown(g, fmt.tprintf("serah_%d_%d", serah_outfit, p), ctrl, vals, serah_value(settings, serah_outfit, p) - 1, active = active); ch {settings.serah[serah_outfit][p] = u8(n + 1); changed = true}
+					}
+				}
+				ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "")
+				stale := serah_stale(settings)
+				if button(g, ctrl, "Apply Sculpting", active && stale) {serah_apply_start()}
+				note_text(g, stale ? "Changed: Apply runs the mod's models tool for the chosen outfits (a minute or two)" : "Applied: the models match these shapes", note, stale ? TEXT : DIM)
+			}
 		}
 		section(g, oi, &row, &first, "Randomizer")
 		{ // (the game's tables shuffled from a seed at each write of the .cfg, never the install -- rando.odin)
@@ -518,10 +555,10 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	{ // (for a quicker or easier playthrough: XRC_BOOST=1 in the .cfg; in the game F1-F4 turn each booster on and off -- ovr_game.c)
 		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Boosters:")
 		if on, ch := toggle(g, ctrl, settings.boost, active); ch {settings.boost = on; changed = true}
-		note_text(g, settings.boost ? "In the game these keys turn each one on and off (all start off; the state shows at the top left):" : "Off: F1-F4 and F8-F10 do what the game makes them do", note, DIM)
+		note_text(g, settings.boost ? "In the game these keys (Input Map > Booster Hotkeys) turn each one on and off (all start off; the state shows at the top left):" : "Off: the hotkeys (Input Map > Booster Hotkeys) do what the game makes them do", note, DIM)
 		if settings.boost {
-			for k in boost_keys {
-				kc, kn := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, k[0])
+			for k, i in boost_keys {
+				kc, kn := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, boost_row_hot(i) >= 0 ? boost_row_key(boost_row_hot(i)) : k[0]) // (the Input Map's hotkey)
 				label(g, g.font, k[1], {kc.x, kc.y, kc.w + kn.w + px(g, 16), kc.h}, TEXT)
 			}
 		}

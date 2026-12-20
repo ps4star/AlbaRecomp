@@ -2323,10 +2323,10 @@ NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
 	NVIDIA DLSS 4, 프리셋 J: K와 같은 부담, 일부 장면에서 잔상이 적음
 NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
 	NVIDIA DLSS 4, 프리셋 K: 기본 DLSS 4, RTX 20 및 30 GPU에서 더 가벼움
-NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
-	NVIDIA DLSS 4.5, 프리셋 L: 최고 품질, M보다 약간 무거움
-NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
-	NVIDIA DLSS 4.5, 프리셋 M: 더 적은 부담으로 L에 가까움, 수풀에서 깜빡일 수 있음
+NVIDIA DLSS 4.5, preset L: the best quality; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5, 프리셋 L: 최고 품질, RTX 20 및 30 GPU에서는 K보다 훨씬 무거움
+NVIDIA DLSS 4.5, preset M: close to L for less; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5, 프리셋 M: L에 가까운 품질에 더 가벼움, RTX 20 및 30 GPU에서는 K보다 훨씬 무거움
 Launcher
 	런처
 Data Folder:
@@ -2767,8 +2767,8 @@ The compiler found before (%s) is no longer there: looking again.
 	이전에 찾은 컴파일러(%s)가 더 이상 없습니다: 다시 찾는 중입니다.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	LLVM-MinGW를 다시 다운로드하는 중입니다(삭제된 런처 전용 컴파일러).
-Game in the App:
-	앱에 게임 포함:
+Game Data in App:
+	앱에 게임 데이터 포함:
 Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
 	게임 폴더가 APK(앱과 데이터 APK)에 들어갑니다: 휴대폰으로 복사할 필요가 없습니다
 Your game folder goes into the app: nothing to copy to the iPhone / iPad
@@ -2819,3 +2819,147 @@ cannot write _CodeSignature/CodeResources
 	_CodeSignature/CodeResources을(를) 쓸 수 없습니다
 cannot write the .ipa (or stopped)
 	.ipa를 쓸 수 없습니다 (또는 중지됨)
+%s has no %s: not the Serah Sculpting version this launcher knows (4.1.0.5).
+	%s에 %s이(가) 없습니다: 이 런처가 아는 Serah Sculpting 버전(4.1.0.5)이 아닙니다.
+%s has no Data/FFXIII2_Sculpt.bin.
+	%s에 Data/FFXIII2_Sculpt.bin이 없습니다.
+Serah Sculpting imported. Pick the shapes on Features & Mods, then Apply Sculpting.
+	Serah Sculpting을 가져왔습니다. 기능 및 모드에서 체형을 고른 뒤 체형 적용을 누르세요.
+Serah Sculpting imported
+	Serah Sculpting을 가져왔습니다
+Cannot read %s (import Serah Sculpting again).
+	%s을(를) 읽을 수 없습니다(Serah Sculpting을 다시 가져오세요).
+Cannot read the mod's Data/%s (import Serah Sculpting again).
+	모드의 Data/%s을(를) 읽을 수 없습니다(Serah Sculpting을 다시 가져오세요).
+%s has no call :INQUIRE
+	%s에 call :INQUIRE가 없습니다
+Serah's %s could not be sculpted (the mod's Data/%s has no SCULPTING line).
+	세라의 %s 체형을 조정할 수 없습니다(모드의 Data/%s에 SCULPTING 줄이 없음).
+Import Serah Sculpting's ZIP first.
+	먼저 Serah Sculpting의 ZIP을 가져오세요.
+Copying Serah Sculpting's files
+	Serah Sculpting 파일 복사 중
+Cannot copy the mod's files into %s.
+	모드의 파일을 %s에 복사할 수 없습니다.
+The mod's Textures/pc folder is missing: import Serah Sculpting again.
+	모드의 Textures/pc 폴더가 없습니다: Serah Sculpting을 다시 가져오세요.
+Cannot read the game's %s.
+	게임의 %s을(를) 읽을 수 없습니다.
+The game's %s: %s.
+	게임의 %s: %s.
+Cannot open the game's %s.
+	게임의 %s을(를) 열 수 없습니다.
+Cannot read %s from the game's white_img%s.
+	%s을(를) 게임의 white_img%s에서 읽을 수 없습니다.
+The game's white_img%s does not have Serah's models.
+	게임의 white_img%s에 세라의 모델이 없습니다.
+The mod's textures for Serah's %s are missing: import Serah Sculpting again.
+	세라의 %s용 모드 텍스처가 없습니다: Serah Sculpting을 다시 가져오세요.
+The models tool could not make Serah's %s (Data/%s: exit %d). Log: %s
+	모델 도구가 세라의 %s을(를) 만들지 못했습니다(Data/%s: 종료 코드 %d). 로그: %s
+The models tool made no %s for Serah's %s. Log: %s
+	모델 도구가 %s을(를) 만들지 않았습니다(세라의 %s). 로그: %s
+No outfit is chosen: the game's models are used.
+	선택한 의상이 없습니다: 게임의 모델을 사용합니다.
+Serah Sculpting applied. The game uses the sculpted models the next time it starts.
+	Serah Sculpting을 적용했습니다. 다음 실행부터 체형이 조정된 모델을 사용합니다.
+Serah Sculpting applied
+	Serah Sculpting 적용됨
+Two-piece (the mod's)
+	투피스(모드의 것)
+One-piece (As Is)
+	원피스(원래대로)
+Default Outfit
+	기본 의상
+Stomach/Abs
+	배/복근
+Beachwear
+	수영복
+Bikini
+	비키니
+Serah Sculpting Files:
+	Serah Sculpting 파일:
+Imported. Pick the shapes below, then Apply Sculpting; the game's own files are unchanged
+	가져왔습니다. 아래에서 체형을 고른 뒤 체형 적용을 누르세요. 게임의 파일은 바뀌지 않습니다
+Import ZIP… takes the Serah Sculpting mod's files (its ZIP as downloaded)
+	ZIP 가져오기…는 Serah Sculpting 모드의 파일(다운로드한 ZIP 그대로)을 가져옵니다
+The game uses Serah's sculpted models
+	게임에서 세라의 체형이 조정된 모델 사용
+The game's models
+	게임의 모델
+Outfit:
+	의상:
+Not sculpted: this outfit keeps the game's model
+	조정 안 함: 이 의상은 게임의 모델을 그대로 사용
+Its sculpted model matches these choices
+	조정된 모델이 이 선택과 일치합니다
+Sculpt This Outfit:
+	이 의상 조정:
+Apply Sculpting makes this outfit's model with the shapes below
+	체형 적용은 아래 체형으로 이 의상의 모델을 만듭니다
+Off: the game's model
+	끔: 게임의 모델
+Changed: Apply runs the mod's models tool for the chosen outfits (a minute or two)
+	변경됨: 적용하면 선택한 의상에 모드의 모델 도구를 실행합니다(1~2분)
+%s has no SupportFiles/FF XIII HD Models.exe.
+	%s에 SupportFiles/FF XIII HD Models.exe가 없습니다.
+an if the launcher does not read: %s %s %s
+	런처가 읽지 못하는 if: %s %s %s
+the model file %s is not there
+	모델 파일 %s이(가) 없습니다
+an echo into another file: %q
+	다른 파일로의 echo: %q
+a call to a missing label :%s
+	없는 레이블 :%s에 대한 call
+a question the launcher does not know: %q
+	런처가 모르는 질문: %q
+%q is not one of %q's keys
+	%q은(는) %q의 키가 아닙니다
+a set /A the launcher does not read: %q
+	런처가 읽지 못하는 set /A: %q
+a set the launcher does not read: %q
+	런처가 읽지 못하는 set: %q
+a command the launcher does not run: %q
+	런처가 실행하지 않는 명령: %q
+a goto to a missing label :%s
+	없는 레이블 :%s(으)로의 goto
+Reading the game's models
+	게임 모델 읽는 중
+The models tool is a Windows program: install Wine (Home tab: Check) and Apply again.
+	모델 도구는 Windows 프로그램입니다: Wine을 설치하고(홈 탭: [다시 확인]) 다시 적용하세요.
+1 (Smaller)
+	1 (작게)
+9 (Larger)
+	9 (크게)
+Hips
+	골반
+Legs
+	다리
+Waist
+	허리
+Butt
+	엉덩이
+Bust
+	가슴
+Arms
+	팔
+Neck
+	목
+Apply Sculpting below first
+	먼저 아래의 [체형 적용]을 실행하세요
+Changed: Apply Sculpting below makes its model
+	변경됨: 아래의 [체형 적용]으로 모델을 만듭니다
+Apply Sculpting
+	체형 적용
+Applied: the models match these shapes
+	적용됨: 모델이 현재 체형과 일치합니다
+Turnip Driver:
+	Turnip 드라이버:
+Mesa's Turnip for Adreno GPUs (Qualcomm, 6xx and newer) in place of the phone's own; other phones keep theirs
+	Adreno GPU(Qualcomm, 6xx 이상)에서는 휴대폰 자체 드라이버 대신 Mesa의 Turnip 사용; 다른 휴대폰은 자체 드라이버 그대로
+Off: the phone's own Vulkan driver
+	끄기: 휴대폰 자체 Vulkan 드라이버
+Handheld
+	휴대용
+Handheld and tablet screens (3:2, 1:1, 8:7, iPad): the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)
+	휴대용 기기·태블릿 화면(3:2, 1:1, 8:7, iPad): 화면 전체 사용, 16:9보다 세로로 넓은 시야(HUD는 16:9 비율 유지, 동영상은 레터박스)

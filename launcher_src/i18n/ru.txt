@@ -2313,10 +2313,10 @@ NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
 	NVIDIA DLSS 4, пресет J: та же нагрузка, что у K, меньше шлейфов в некоторых сценах
 NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
 	NVIDIA DLSS 4, пресет K: DLSS 4 по умолчанию, легче для GPU RTX 20 и 30
-NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
-	NVIDIA DLSS 4.5, пресет L: лучшее качество, чуть тяжелее, чем M
-NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
-	NVIDIA DLSS 4.5, пресет M: близко к L при меньшей нагрузке, возможно мерцание листвы
+NVIDIA DLSS 4.5, preset L: the best quality; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5, пресет L: лучшее качество; на GPU RTX 20 и 30 намного тяжелее, чем K
+NVIDIA DLSS 4.5, preset M: close to L for less; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5, пресет M: близко к L, но легче; на GPU RTX 20 и 30 намного тяжелее, чем K
 Launcher
 	Лаунчер
 Data Folder:
@@ -2757,8 +2757,8 @@ The compiler found before (%s) is no longer there: looking again.
 	Найденный ранее компилятор (%s) больше не существует: повторный поиск.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	Повторная загрузка LLVM-MinGW (собственного компилятора лаунчера, который был удалён).
-Game in the App:
-	Игра в приложении:
+Game Data in App:
+	Данные игры в приложении:
 Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
 	Папка игры помещается в APK (приложение и его APK с данными): на телефон ничего копировать не нужно
 Your game folder goes into the app: nothing to copy to the iPhone / iPad
@@ -2809,3 +2809,147 @@ cannot write _CodeSignature/CodeResources
 	не удаётся записать _CodeSignature/CodeResources
 cannot write the .ipa (or stopped)
 	не удаётся записать .ipa (или остановлено)
+%s has no %s: not the Serah Sculpting version this launcher knows (4.1.0.5).
+	В %s нет %s: это не та версия Serah Sculpting, которую знает этот лаунчер (4.1.0.5).
+%s has no Data/FFXIII2_Sculpt.bin.
+	В %s нет Data/FFXIII2_Sculpt.bin.
+Serah Sculpting imported. Pick the shapes on Features & Mods, then Apply Sculpting.
+	Serah Sculpting импортирован. Выберите формы в разделе «Функции и моды», затем «Применить скульптинг».
+Serah Sculpting imported
+	Serah Sculpting импортирован
+Cannot read %s (import Serah Sculpting again).
+	Не удаётся прочитать %s (импортируйте Serah Sculpting заново).
+Cannot read the mod's Data/%s (import Serah Sculpting again).
+	Не удаётся прочитать Data/%s мода (импортируйте Serah Sculpting заново).
+%s has no call :INQUIRE
+	В %s нет call :INQUIRE
+Serah's %s could not be sculpted (the mod's Data/%s has no SCULPTING line).
+	Не удалось изменить наряд Серы «%s» (в Data/%s мода нет строки SCULPTING).
+Import Serah Sculpting's ZIP first.
+	Сначала импортируйте ZIP Serah Sculpting.
+Copying Serah Sculpting's files
+	Копирование файлов Serah Sculpting
+Cannot copy the mod's files into %s.
+	Не удаётся скопировать файлы мода в %s.
+The mod's Textures/pc folder is missing: import Serah Sculpting again.
+	Нет папки Textures/pc мода: импортируйте Serah Sculpting заново.
+Cannot read the game's %s.
+	Не удаётся прочитать %s игры.
+The game's %s: %s.
+	%s игры: %s.
+Cannot open the game's %s.
+	Не удаётся открыть %s игры.
+Cannot read %s from the game's white_img%s.
+	Не удаётся прочитать %s из white_img%s игры.
+The game's white_img%s does not have Serah's models.
+	В white_img%s игры нет моделей Серы.
+The mod's textures for Serah's %s are missing: import Serah Sculpting again.
+	Нет текстур мода для наряда Серы «%s»: импортируйте Serah Sculpting заново.
+The models tool could not make Serah's %s (Data/%s: exit %d). Log: %s
+	Инструмент моделей не смог создать наряд Серы «%s» (Data/%s: код %d). Журнал: %s
+The models tool made no %s for Serah's %s. Log: %s
+	Инструмент моделей не создал %s для наряда Серы «%s». Журнал: %s
+No outfit is chosen: the game's models are used.
+	Наряд не выбран: игра использует свои модели.
+Serah Sculpting applied. The game uses the sculpted models the next time it starts.
+	Serah Sculpting применён. Игра использует изменённые модели при следующем запуске.
+Serah Sculpting applied
+	Serah Sculpting применён
+Two-piece (the mod's)
+	Раздельный (из мода)
+One-piece (As Is)
+	Слитный (без изменений)
+Default Outfit
+	Обычный наряд
+Stomach/Abs
+	Живот/Пресс
+Beachwear
+	Пляжный наряд
+Bikini
+	Бикини
+Serah Sculpting Files:
+	Файлы Serah Sculpting:
+Imported. Pick the shapes below, then Apply Sculpting; the game's own files are unchanged
+	Импортировано. Выберите формы ниже, затем «Применить скульптинг»; файлы игры не меняются
+Import ZIP… takes the Serah Sculpting mod's files (its ZIP as downloaded)
+	«Импортировать ZIP…» берёт файлы мода Serah Sculpting (его ZIP в скачанном виде)
+The game uses Serah's sculpted models
+	Игра использует изменённые модели Серы
+The game's models
+	Модели игры
+Outfit:
+	Наряд:
+Not sculpted: this outfit keeps the game's model
+	Без изменений: этот наряд сохраняет модель игры
+Its sculpted model matches these choices
+	Его изменённая модель соответствует этому выбору
+Sculpt This Outfit:
+	Изменить этот наряд:
+Apply Sculpting makes this outfit's model with the shapes below
+	«Применить скульптинг» создаёт модель этого наряда с формами ниже
+Off: the game's model
+	Выкл.: модель игры
+Changed: Apply runs the mod's models tool for the chosen outfits (a minute or two)
+	Изменено: «Применить» запускает инструмент моделей мода для выбранных нарядов (минуту-две)
+%s has no SupportFiles/FF XIII HD Models.exe.
+	В %s нет SupportFiles/FF XIII HD Models.exe.
+an if the launcher does not read: %s %s %s
+	if, который лаунчер не читает: %s %s %s
+the model file %s is not there
+	файла модели %s нет
+an echo into another file: %q
+	echo в другой файл: %q
+a call to a missing label :%s
+	call к отсутствующей метке :%s
+a question the launcher does not know: %q
+	вопрос, который лаунчер не знает: %q
+%q is not one of %q's keys
+	%q не входит в ключи %q
+a set /A the launcher does not read: %q
+	set /A, который лаунчер не читает: %q
+a set the launcher does not read: %q
+	set, который лаунчер не читает: %q
+a command the launcher does not run: %q
+	команда, которую лаунчер не выполняет: %q
+a goto to a missing label :%s
+	goto к отсутствующей метке :%s
+Reading the game's models
+	Чтение моделей игры
+The models tool is a Windows program: install Wine (Home tab: Check) and Apply again.
+	Инструмент моделей — программа для Windows: установите Wine (вкладка «Главная»: «Проверить») и примените снова.
+1 (Smaller)
+	1 (меньше)
+9 (Larger)
+	9 (больше)
+Hips
+	Бёдра
+Legs
+	Ноги
+Waist
+	Талия
+Butt
+	Ягодицы
+Bust
+	Грудь
+Arms
+	Руки
+Neck
+	Шея
+Apply Sculpting below first
+	Сначала нажмите «Применить скульптинг» ниже
+Changed: Apply Sculpting below makes its model
+	Изменено: «Применить скульптинг» ниже создаст его модель
+Apply Sculpting
+	Применить скульптинг
+Applied: the models match these shapes
+	Применено: модели соответствуют этим формам
+Turnip Driver:
+	Драйвер Turnip:
+Mesa's Turnip for Adreno GPUs (Qualcomm, 6xx and newer) in place of the phone's own; other phones keep theirs
+	Turnip из Mesa для GPU Adreno (Qualcomm, 6xx и новее) вместо драйвера телефона; другие телефоны используют свой
+Off: the phone's own Vulkan driver
+	Выкл.: собственный драйвер Vulkan телефона
+Handheld
+	Портативные
+Handheld and tablet screens (3:2, 1:1, 8:7, iPad): the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)
+	Экраны портативных консолей и планшетов (3:2, 1:1, 8:7, iPad): весь экран, обзор выше, чем при 16:9 (HUD сохраняет пропорции 16:9; у видео полосы сверху и снизу)

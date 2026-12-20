@@ -2345,10 +2345,10 @@ NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
 	NVIDIA DLSS 4、プリセット J：K と同じ負荷で、一部のシーンでゴーストが少ない
 NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
 	NVIDIA DLSS 4、プリセット K：DLSS 4 の既定。RTX 20 / 30 シリーズの GPU で軽い
-NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
-	NVIDIA DLSS 4.5、プリセット L：最高画質。M より少し重い
-NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
-	NVIDIA DLSS 4.5、プリセット M：L に近い画質でより軽い。草木がちらつくことがあります
+NVIDIA DLSS 4.5, preset L: the best quality; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5、プリセット L：最高画質。RTX 20 / 30 では K よりかなり重い
+NVIDIA DLSS 4.5, preset M: close to L for less; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5、プリセット M：L に近い画質でより軽い。RTX 20 / 30 では K よりかなり重い
 The story so far...
 	これまでのあらすじ...
 Launcher
@@ -2791,8 +2791,8 @@ The compiler found before (%s) is no longer there: looking again.
 	以前見つかったコンパイラ(%s)がなくなっています。もう一度探します。
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	LLVM-MinGW を再度ダウンロードしています(削除されたランチャー専用のコンパイラ)。
-Game in the App:
-	ゲームをアプリに同梱:
+Game Data in App:
+	ゲームデータをアプリに同梱:
 Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
 	ゲームフォルダーを APK（アプリ本体とデータ APK）に入れます：スマートフォンへのコピーは不要です
 Your game folder goes into the app: nothing to copy to the iPhone / iPad
@@ -2843,3 +2843,149 @@ cannot write _CodeSignature/CodeResources
 	_CodeSignature/CodeResources を書き込めません
 cannot write the .ipa (or stopped)
 	.ipa を書き込めません（または中止されました）
+%s has no %s: not the Serah Sculpting version this launcher knows (4.1.0.5).
+	%s に %s がありません：このランチャーが対応する Serah Sculpting のバージョン（4.1.0.5）ではありません。
+%s has no Data/FFXIII2_Sculpt.bin.
+	%s に Data/FFXIII2_Sculpt.bin がありません。
+Serah Sculpting imported. Pick the shapes on Features & Mods, then Apply Sculpting.
+	Serah Sculpting をインポートしました。「機能と Mod」で形を選び、「スカルプトを適用」を押してください。
+Serah Sculpting imported
+	Serah Sculpting をインポートしました
+Cannot read %s (import Serah Sculpting again).
+	%s を読み込めません（Serah Sculpting をもう一度インポートしてください）。
+Cannot read the mod's Data/%s (import Serah Sculpting again).
+	Mod の Data/%s を読み込めません（Serah Sculpting をもう一度インポートしてください）。
+%s has no call :INQUIRE
+	%s に call :INQUIRE がありません
+Serah's %s could not be sculpted (the mod's Data/%s has no SCULPTING line).
+	セラの %s をスカルプトできませんでした（Mod の Data/%s に SCULPTING 行がありません）。
+Import Serah Sculpting's ZIP first.
+	先に Serah Sculpting の ZIP をインポートしてください。
+Copying Serah Sculpting's files
+	Serah Sculpting のファイルをコピー中
+Cannot copy the mod's files into %s.
+	Mod のファイルを %s にコピーできません。
+The mod's Textures/pc folder is missing: import Serah Sculpting again.
+	Mod の Textures/pc フォルダーがありません：Serah Sculpting をもう一度インポートしてください。
+Cannot read the game's %s.
+	ゲームの %s を読み込めません。
+The game's %s: %s.
+	ゲームの %s：%s。
+Cannot open the game's %s.
+	ゲームの %s を開けません。
+Cannot read %s from the game's white_img%s.
+	%s をゲームの white_img%s から読み込めません。
+The game's white_img%s does not have Serah's models.
+	ゲームの white_img%s にセラのモデルがありません。
+The mod's textures for Serah's %s are missing: import Serah Sculpting again.
+	セラの %s 用の Mod のテクスチャがありません：Serah Sculpting をもう一度インポートしてください。
+The models tool could not make Serah's %s (Data/%s: exit %d). Log: %s
+	モデルツールがセラの %s を作成できませんでした（Data/%s：終了コード %d）。ログ：%s
+The models tool made no %s for Serah's %s. Log: %s
+	モデルツールは %s を作成しませんでした（セラの %s）。ログ：%s
+No outfit is chosen: the game's models are used.
+	衣装が選ばれていません：ゲームのモデルを使用します。
+Serah Sculpting applied. The game uses the sculpted models the next time it starts.
+	Serah Sculpting を適用しました。次回の起動からスカルプト済みのモデルを使用します。
+Serah Sculpting applied
+	Serah Sculpting を適用しました
+Two-piece (the mod's)
+	セパレート（Mod のもの）
+One-piece (As Is)
+	ワンピース（変更なし）
+Default Outfit
+	通常の衣装
+Stomach/Abs
+	お腹／腹筋
+Beachwear
+	水着
+Bikini
+	ビキニ
+Serah Sculpting Files:
+	Serah Sculpting のファイル：
+Imported. Pick the shapes below, then Apply Sculpting; the game's own files are unchanged
+	インポート済み。下で形を選び、「スカルプトを適用」を押してください。ゲームのファイルは変更されません
+Import ZIP… takes the Serah Sculpting mod's files (its ZIP as downloaded)
+	「ZIP をインポート…」で Serah Sculpting Mod のファイル（ダウンロードしたままの ZIP）を取り込みます
+Serah Sculpting:
+	Serah Sculpting：
+The game uses Serah's sculpted models
+	ゲームで使用：セラのスカルプト済みのモデル
+The game's models
+	ゲームのモデル
+Outfit:
+	衣装：
+Not sculpted: this outfit keeps the game's model
+	スカルプトなし：この衣装はゲームのモデルのまま
+Its sculpted model matches these choices
+	スカルプト済みのモデルはこの選択と一致しています
+Sculpt This Outfit:
+	この衣装をスカルプト：
+Apply Sculpting makes this outfit's model with the shapes below
+	「スカルプトを適用」で、下の形でこの衣装のモデルを作成します
+Off: the game's model
+	オフ：ゲームのモデル
+Changed: Apply runs the mod's models tool for the chosen outfits (a minute or two)
+	変更あり：「適用」で、選んだ衣装に Mod のモデルツールを実行します（1～2 分）
+%s has no SupportFiles/FF XIII HD Models.exe.
+	%s に SupportFiles/FF XIII HD Models.exe がありません。
+an if the launcher does not read: %s %s %s
+	ランチャーが読み取れない if：%s %s %s
+the model file %s is not there
+	モデルファイル %s がありません
+an echo into another file: %q
+	別ファイルへの echo：%q
+a call to a missing label :%s
+	存在しないラベル :%s への call
+a question the launcher does not know: %q
+	ランチャーが知らない質問：%q
+%q is not one of %q's keys
+	%q は %q のキーのいずれでもありません
+a set /A the launcher does not read: %q
+	ランチャーが読み取れない set /A：%q
+a set the launcher does not read: %q
+	ランチャーが読み取れない set：%q
+a command the launcher does not run: %q
+	ランチャーが実行しないコマンド：%q
+a goto to a missing label :%s
+	存在しないラベル :%s への goto
+Reading the game's models
+	ゲームのモデルを読み込み中
+The models tool is a Windows program: install Wine (Home tab: Check) and Apply again.
+	モデルツールは Windows プログラムです：Wine をインストールして（「ホーム」タブの「再確認」）、もう一度適用してください。
+1 (Smaller)
+	1（小さく）
+9 (Larger)
+	9（大きく）
+Hips
+	腰回り
+Legs
+	脚
+Waist
+	ウエスト
+Butt
+	ヒップ
+Bust
+	バスト
+Arms
+	腕
+Neck
+	首
+Apply Sculpting below first
+	先に下の「スカルプトを適用」を押してください
+Changed: Apply Sculpting below makes its model
+	変更あり：下の「スカルプトを適用」でモデルが作成されます
+Apply Sculpting
+	スカルプトを適用
+Applied: the models match these shapes
+	適用済み：モデルはこの体型と一致しています
+Turnip Driver:
+	Turnipドライバー:
+Mesa's Turnip for Adreno GPUs (Qualcomm, 6xx and newer) in place of the phone's own; other phones keep theirs
+	Adreno GPU（Qualcomm、6xx以降）では端末のドライバーの代わりにMesaのTurnipを使用。ほかの端末は自分のドライバーのまま
+Off: the phone's own Vulkan driver
+	オフ：端末のVulkanドライバー
+Handheld
+	携帯機
+Handheld and tablet screens (3:2, 1:1, 8:7, iPad): the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)
+	携帯機・タブレットの画面（3:2、1:1、8:7、iPad）：画面全体を使用し、16:9 より縦に広い視野（HUD は 16:9 の比率を維持。ムービーはレターボックス表示）

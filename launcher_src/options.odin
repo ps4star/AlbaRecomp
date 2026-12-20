@@ -252,25 +252,34 @@ Resolution :: struct {w, h: int}
 // 1920 x 360 .. 7680 x 1440) with the ultrawide ones, and every shape down to the pixels of 640 x 360 (230,400): 21:9 740 x
 // 312, 32:9 904 x 254, 48:9 1108 x 208, 16:10 608 x 380, 4:3 554 x 416 -- even sizes; the runtime's floor is 200 lines
 // (hle_d3d9.c xrc_widescreen, hle_kernel32.c XRC_RESOLUTION). 1280 x 800 (the Steam Deck's) too.
-RESOLUTIONS :: [65]Resolution{{854, 480}, {960, 540}, {1280, 720}, {1600, 900}, {1920, 1080}, {2560, 1440}, {3200, 1800}, {3840, 2160}, {5760, 3240}, {7680, 4320},
-	{1560, 720}, {2340, 1080}, {2400, 1080}, {3120, 1440}, {3200, 1440},
+// 2026-12-18: 4:3 1280 x 960 (960p); then the handhelds' and tablets' screens (Linux / Android / iOS): 960 x 544 (Anbernic
+// RG505), 1334 x 750 (Retroid Pocket 4 / 4 Pro); iPhones 2532 x 1170 .. 2868 x 1320 (19.5:9); 2400 x 1504 (AYANEO NEXT II,
+// 16:10); 750 x 560 (Miyoo Mini v4), iPads 2048 x 1536 / 2732 x 2048 / 2752 x 2064 (4:3); and the Handheld group: 3:2
+// 720 x 480 (Anbernic RG34XX) / 960 x 640 (AYANEO Pocket Micro) / 2266 x 1488 (iPad mini), 1:1 720 x 720 (RG Cube,
+// Powkiddy RGB30), 8:7 1240 x 1080 (Retroid Pocket Mini V2 / Classic, AYANEO Pocket DMG, AYN Thor's lower screen), the
+// iPads 2360 x 1640 / 2388 x 1668 / 2420 x 1668
+RESOLUTIONS :: [87]Resolution{{640, 360}, {854, 480}, {960, 540}, {960, 544}, {1280, 720}, {1334, 750}, {1600, 900}, {1920, 1080}, {2560, 1440}, {3200, 1800}, {3840, 2160}, {5760, 3240}, {7680, 4320},
+	{1560, 720}, {2340, 1080}, {2400, 1080}, {2532, 1170}, {2556, 1179}, {2622, 1206}, {2796, 1290}, {2868, 1320}, {3120, 1440}, {3200, 1440},
 	{740, 312}, {854, 360}, {1024, 432}, {1280, 540}, {2560, 1080}, {3440, 1440}, {3840, 1600}, {5120, 2160}, {5760, 2400}, {7680, 3200},
 	{904, 254}, {1280, 360}, {1920, 540}, {2560, 720}, {3840, 1080}, {5120, 1440}, {5760, 1620}, {7680, 2160},
 	{1108, 208}, {1920, 360}, {2880, 540}, {3840, 720}, {5760, 1080}, {7680, 1440},
-	{608, 380}, {768, 480}, {960, 600}, {1024, 640}, {1152, 720}, {1200, 750}, {1280, 800}, {1440, 900}, {1680, 1050}, {1920, 1200}, {2560, 1600}, {2880, 1800}, {3840, 2400}, {5760, 3600}, {7680, 4800},
-	{554, 416}, {640, 480}, {800, 600}, {960, 720}, {1024, 768}, {1440, 1080}, {1600, 1200}, {1920, 1440}, {2880, 2160}, {4320, 3240}, {5760, 4320}}
-RES_ULTRAWIDE :: 10 // (the first ultrawide one: the phones' 19.5:9 / 20:9, then 21:9, 32:9, 48:9)
-RES_16_10 :: 39 // (the first 16:10 one)
-RES_4_3 :: 54 // (the first 4:3 one: as 16:10, the runtime's "narrower than 16:9" -- 3D Vert+, the HUD 16:9 centred, movies letterboxed)
-RES_DEFAULT :: 2 // (1280x720)
+	{608, 380}, {768, 480}, {960, 600}, {1024, 640}, {1152, 720}, {1200, 750}, {1280, 800}, {1440, 900}, {1680, 1050}, {1920, 1200}, {2400, 1504}, {2560, 1600}, {2880, 1800}, {3840, 2400}, {5760, 3600}, {7680, 4800},
+	{554, 416}, {640, 480}, {750, 560}, {800, 600}, {960, 720}, {1024, 768}, {1280, 960}, {1440, 1080}, {1600, 1200}, {1920, 1440}, {2048, 1536}, {2732, 2048}, {2752, 2064}, {2880, 2160}, {4320, 3240}, {5760, 4320},
+	{720, 480}, {960, 640}, {720, 720}, {1240, 1080}, {2266, 1488}, {2360, 1640}, {2388, 1668}, {2420, 1668}}
+RES_ULTRAWIDE :: 13 // (the first ultrawide one: the phones' 19.5:9 / 20:9, then 21:9, 32:9, 48:9)
+RES_16_10 :: 47 // (the first 16:10 one)
+RES_4_3 :: 63 // (the first 4:3 one: as 16:10, the runtime's "narrower than 16:9" -- 3D Vert+, the HUD 16:9 centred, movies letterboxed)
+RES_HANDHELD :: 79 // (the first handheld one, 2026-12-18: 3:2, 1:1, 8:7 and the iPads -- narrower than 16:9, as 4:3)
+RES_DEFAULT :: 4 // (1280x720)
 
 // Aspect Ratio: the groups of RESOLUTIONS (not saved: the resolution decides it)
 ASPECT_16_9 :: 0
 ASPECT_16_10 :: 1
 ASPECT_ULTRAWIDE :: 2
 ASPECT_4_3 :: 3
-ASPECT_NAMES :: [4]string{"16:9", "16:10", "Ultrawide", "4:3"}
-res_aspect :: proc(i: int) -> int {return i >= RES_4_3 ? ASPECT_4_3 : i >= RES_16_10 ? ASPECT_16_10 : i >= RES_ULTRAWIDE ? ASPECT_ULTRAWIDE : ASPECT_16_9}
+ASPECT_HANDHELD :: 4
+ASPECT_NAMES :: [5]string{"16:9", "16:10", "Ultrawide", "4:3", "Handheld"}
+res_aspect :: proc(i: int) -> int {return i >= RES_HANDHELD ? ASPECT_HANDHELD : i >= RES_4_3 ? ASPECT_4_3 : i >= RES_16_10 ? ASPECT_16_10 : i >= RES_ULTRAWIDE ? ASPECT_ULTRAWIDE : ASPECT_16_9}
 
 // an aspect ratio picked: the resolution of that group nearest in height to the current one (16:9 from another: the
 // default, 1280x720, unless the current one is taller)
@@ -290,6 +299,7 @@ res_for_aspect :: proc(a, cur: int) -> int {
 // an ultrawide resolution's shape, for the dropdown: 19.5:9 / 20:9 (phones: 2.17 / 2.22), 21:9 (2.33..2.5), 32:9, 48:9
 res_wide_name :: proc(r: Resolution) -> string {
 	a := f32(r.w) / f32(r.h)
+	if a < 1.7 {return a < 1.05 ? "1:1" : a < 1.3 ? "8:7" : a < 1.48 ? "iPad" : "3:2"} // (the handheld group's shapes)
 	return a < 2.2 ? "19.5:9" : a < 2.3 ? "20:9" : a < 2.9 ? "21:9" : a < 4.4 ? "32:9" : "48:9"
 }
 SHADOW_CHOICES :: [6]int{0, 512, 1024, 2048, 4096, 8192} // (8192: the most the retail launcher offers)
@@ -397,7 +407,10 @@ cfg_import :: proc() {
 	if v, ok := kv["XRC_MOUSE_CONFINE"]; ok {settings.mouse_confine = flag(v)}
 	// (12-14: the keys RecompLauncher's game page has since -- WhiteRecomp #72: no Boosters there)
 	if v, ok := kv["XRC_BOOST"]; ok {settings.boost = flag(v)}
+	if v, ok := kv["XRC_BOOST_HOTKEYS"]; ok {hot_parse(v)}
+	if v, ok := kv["XRC_SPEED_MODE"]; ok {speed_mode_parse(v)}
 	if v, ok := kv["XRC_MENU_COMBO"]; ok {s := strings.trim_space(v); if s == "lbrbhold" || s == "lbrb" {settings.menu_combo = 1} else if s == "startselect" {settings.menu_combo = 0}}
+	hot_menu_combo_changed() // (the Options Menu buttons are no hotkeys: XRC_BOOST_HOTKEYS above was read before it)
 	if v, ok := kv["XRC_LANGUAGE"]; ok && recomplauncher() {
 		if _, tl := tl_chosen(settings); !tl {ids := SUBTITLE_IDS; s := strings.trim_space(v); for id, i in ids {if s == id && subtitle_for_game(i) == id {settings.subs = i}}} // (one this game offers; a translation pack's base language: not the menu's)
 	}

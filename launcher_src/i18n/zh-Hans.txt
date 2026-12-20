@@ -2371,10 +2371,10 @@ NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
 	NVIDIA DLSS 4，预设 J：开销与 K 相同，某些场景中拖影更少
 NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
 	NVIDIA DLSS 4，预设 K：默认的 DLSS 4，在 RTX 20 和 30 系列 GPU 上更轻量
-NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
-	NVIDIA DLSS 4.5，预设 L：画质最佳，开销比 M 略高
-NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
-	NVIDIA DLSS 4.5，预设 M：接近 L 但开销更低，植被可能闪烁
+NVIDIA DLSS 4.5, preset L: the best quality; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5，预设 L：画质最佳；在 RTX 20 和 30 系列 GPU 上开销远高于 K
+NVIDIA DLSS 4.5, preset M: close to L for less; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5，预设 M：接近 L 但开销更低；在 RTX 20 和 30 系列 GPU 上开销远高于 K
 Launcher
 	启动器
 Data Folder:
@@ -2825,8 +2825,8 @@ The compiler found before (%s) is no longer there: looking again.
 	之前找到的编译器(%s)已不存在:正在重新查找。
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	正在重新下载 LLVM-MinGW(启动器自带的编译器,已被删除)。
-Game in the App:
-	游戏内置于 App:
+Game Data in App:
+	游戏数据内置于 App:
 Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
 	游戏文件夹会放进 APK（App 本体及其数据 APK）：无需再复制到手机
 Your game folder goes into the app: nothing to copy to the iPhone / iPad
@@ -2877,3 +2877,149 @@ cannot write _CodeSignature/CodeResources
 	无法写入 _CodeSignature/CodeResources
 cannot write the .ipa (or stopped)
 	无法写入 .ipa（或已停止）
+%s has no %s: not the Serah Sculpting version this launcher knows (4.1.0.5).
+	%s 没有 %s：不是此启动器支持的 Serah Sculpting 版本（4.1.0.5）。
+%s has no Data/FFXIII2_Sculpt.bin.
+	%s 没有 Data/FFXIII2_Sculpt.bin。
+Serah Sculpting imported. Pick the shapes on Features & Mods, then Apply Sculpting.
+	已导入 Serah Sculpting。请在“功能与模组”中选择体型，然后点“应用塑形”。
+Serah Sculpting imported
+	已导入 Serah Sculpting
+Cannot read %s (import Serah Sculpting again).
+	无法读取 %s（请重新导入 Serah Sculpting）。
+Cannot read the mod's Data/%s (import Serah Sculpting again).
+	无法读取模组的 Data/%s（请重新导入 Serah Sculpting）。
+%s has no call :INQUIRE
+	%s 没有 call :INQUIRE
+Serah's %s could not be sculpted (the mod's Data/%s has no SCULPTING line).
+	无法塑形萨拉的%s（模组的 Data/%s 没有 SCULPTING 行）。
+Import Serah Sculpting's ZIP first.
+	请先导入 Serah Sculpting 的 ZIP。
+Copying Serah Sculpting's files
+	正在复制 Serah Sculpting 的文件
+Cannot copy the mod's files into %s.
+	无法将模组的文件复制到 %s。
+The mod's Textures/pc folder is missing: import Serah Sculpting again.
+	缺少模组的 Textures/pc 文件夹：请重新导入 Serah Sculpting。
+Cannot read the game's %s.
+	无法读取游戏的 %s。
+The game's %s: %s.
+	游戏的 %s：%s。
+Cannot open the game's %s.
+	无法打开游戏的 %s。
+Cannot read %s from the game's white_img%s.
+	无法读取 %s（游戏的 white_img%s）。
+The game's white_img%s does not have Serah's models.
+	游戏的 white_img%s 没有萨拉的模型。
+The mod's textures for Serah's %s are missing: import Serah Sculpting again.
+	缺少萨拉%s的模组纹理：请重新导入 Serah Sculpting。
+The models tool could not make Serah's %s (Data/%s: exit %d). Log: %s
+	模型工具无法制作萨拉的%s（Data/%s：退出代码 %d）。日志：%s
+The models tool made no %s for Serah's %s. Log: %s
+	模型工具没有生成 %s（萨拉的%s）。日志：%s
+No outfit is chosen: the game's models are used.
+	未选择服装：游戏使用原本的模型。
+Serah Sculpting applied. The game uses the sculpted models the next time it starts.
+	已应用 Serah Sculpting。游戏下次启动时会使用塑形后的模型。
+Serah Sculpting applied
+	已应用 Serah Sculpting
+Two-piece (the mod's)
+	两件式（模组的）
+One-piece (As Is)
+	连体式（原样）
+Default Outfit
+	默认服装
+Stomach/Abs
+	腹部／腹肌
+Beachwear
+	泳装
+Bikini
+	比基尼
+Serah Sculpting Files:
+	Serah Sculpting 文件：
+Imported. Pick the shapes below, then Apply Sculpting; the game's own files are unchanged
+	已导入。请在下方选择体型，然后点“应用塑形”；游戏自身的文件不会改变
+Import ZIP… takes the Serah Sculpting mod's files (its ZIP as downloaded)
+	“导入 ZIP…”会取用 Serah Sculpting 模组的文件（下载后的 ZIP 即可）
+Serah Sculpting:
+	Serah Sculpting：
+The game uses Serah's sculpted models
+	游戏使用萨拉塑形后的模型
+The game's models
+	游戏的模型
+Outfit:
+	服装：
+Not sculpted: this outfit keeps the game's model
+	未塑形：此服装保留游戏的模型
+Its sculpted model matches these choices
+	其塑形后的模型与这些选择一致
+Sculpt This Outfit:
+	塑形此服装：
+Apply Sculpting makes this outfit's model with the shapes below
+	“应用塑形”会用下方的体型制作此服装的模型
+Off: the game's model
+	关闭：游戏的模型
+Changed: Apply runs the mod's models tool for the chosen outfits (a minute or two)
+	已更改：“应用”会为所选服装运行模组的模型工具（约一两分钟）
+%s has no SupportFiles/FF XIII HD Models.exe.
+	%s 中没有 SupportFiles/FF XIII HD Models.exe。
+an if the launcher does not read: %s %s %s
+	启动器无法读取的 if：%s %s %s
+the model file %s is not there
+	模型文件 %s 不存在
+an echo into another file: %q
+	向其他文件输出的 echo：%q
+a call to a missing label :%s
+	调用了不存在的标签 :%s
+a question the launcher does not know: %q
+	启动器不认识的问题：%q
+%q is not one of %q's keys
+	%q 不是 %q 的可选键之一
+a set /A the launcher does not read: %q
+	启动器无法读取的 set /A：%q
+a set the launcher does not read: %q
+	启动器无法读取的 set：%q
+a command the launcher does not run: %q
+	启动器不会运行的命令：%q
+a goto to a missing label :%s
+	跳转到不存在的标签 :%s 的 goto
+Reading the game's models
+	正在读取游戏的模型
+The models tool is a Windows program: install Wine (Home tab: Check) and Apply again.
+	模型工具是 Windows 程序：请安装 Wine（“主页”选项卡：检查），然后重新应用。
+1 (Smaller)
+	1（较小）
+9 (Larger)
+	9（较大）
+Hips
+	髋部
+Legs
+	腿部
+Waist
+	腰部
+Butt
+	臀部
+Bust
+	胸部
+Arms
+	手臂
+Neck
+	颈部
+Apply Sculpting below first
+	请先点击下方的“应用塑形”
+Changed: Apply Sculpting below makes its model
+	已更改：下方的“应用塑形”会生成其模型
+Apply Sculpting
+	应用塑形
+Applied: the models match these shapes
+	已应用：模型与这些体形一致
+Turnip Driver:
+	Turnip 驱动：
+Mesa's Turnip for Adreno GPUs (Qualcomm, 6xx and newer) in place of the phone's own; other phones keep theirs
+	在 Adreno GPU（Qualcomm，6xx 及更新）上以 Mesa 的 Turnip 代替手机自己的驱动；其他手机仍用自己的
+Off: the phone's own Vulkan driver
+	关闭：手机自己的 Vulkan 驱动
+Handheld
+	掌机
+Handheld and tablet screens (3:2, 1:1, 8:7, iPad): the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)
+	掌机与平板屏幕（3:2、1:1、8:7、iPad）：全屏，画面比 16:9 时更高（HUD 保持 16:9 比例；视频加黑边）

@@ -2317,10 +2317,10 @@ NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
 	NVIDIA DLSS 4, préréglage J : même coût que K, moins d'images fantômes dans certaines scènes
 NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
 	NVIDIA DLSS 4, préréglage K : le DLSS 4 par défaut, plus léger sur les GPU RTX 20 et 30
-NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
-	NVIDIA DLSS 4.5, préréglage L : la meilleure qualité, un peu plus coûteux que M
-NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
-	NVIDIA DLSS 4.5, préréglage M : proche de L pour moins cher, peut scintiller dans le feuillage
+NVIDIA DLSS 4.5, preset L: the best quality; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5, préréglage L : la meilleure qualité ; sur les GPU RTX 20 et 30, bien plus lent que K
+NVIDIA DLSS 4.5, preset M: close to L for less; on RTX 20 and 30 GPUs far slower than K
+	NVIDIA DLSS 4.5, préréglage M : proche de L pour moins cher ; sur les GPU RTX 20 et 30, bien plus lent que K
 Launcher
 	Lanceur
 Data Folder:
@@ -2761,8 +2761,8 @@ The compiler found before (%s) is no longer there: looking again.
 	Le compilateur trouvé auparavant (%s) n'est plus là : nouvelle recherche.
 Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
 	Nouveau téléchargement de LLVM-MinGW (le compilateur du lanceur, qui a été supprimé).
-Game in the App:
-	Jeu dans l'app :
+Game Data in App:
+	Données du jeu dans l'app :
 Your game folder goes into the APKs (the app and its data APKs): nothing to copy to the phone
 	Votre dossier du jeu est placé dans les APK (l'app et ses APK de données) : rien à copier sur le téléphone
 Your game folder goes into the app: nothing to copy to the iPhone / iPad
@@ -2813,3 +2813,147 @@ cannot write _CodeSignature/CodeResources
 	impossible d'écrire _CodeSignature/CodeResources
 cannot write the .ipa (or stopped)
 	impossible d'écrire le .ipa (ou arrêté)
+%s has no %s: not the Serah Sculpting version this launcher knows (4.1.0.5).
+	%s n’a pas de %s : ce n’est pas la version de Serah Sculpting que ce lanceur connaît (4.1.0.5).
+%s has no Data/FFXIII2_Sculpt.bin.
+	%s n’a pas de Data/FFXIII2_Sculpt.bin.
+Serah Sculpting imported. Pick the shapes on Features & Mods, then Apply Sculpting.
+	Serah Sculpting importé. Choisissez les formes dans Fonctions et mods, puis Appliquer le sculpting.
+Serah Sculpting imported
+	Serah Sculpting importé
+Cannot read %s (import Serah Sculpting again).
+	Impossible de lire %s (importez à nouveau Serah Sculpting).
+Cannot read the mod's Data/%s (import Serah Sculpting again).
+	Impossible de lire Data/%s du mod (importez à nouveau Serah Sculpting).
+%s has no call :INQUIRE
+	%s n’a pas de call :INQUIRE
+Serah's %s could not be sculpted (the mod's Data/%s has no SCULPTING line).
+	%s de Serah n’a pas pu être remodelé (Data/%s du mod n’a pas de ligne SCULPTING).
+Import Serah Sculpting's ZIP first.
+	Importez d’abord le ZIP de Serah Sculpting.
+Copying Serah Sculpting's files
+	Copie des fichiers de Serah Sculpting
+Cannot copy the mod's files into %s.
+	Impossible de copier les fichiers du mod dans %s.
+The mod's Textures/pc folder is missing: import Serah Sculpting again.
+	Le dossier Textures/pc du mod est absent : importez à nouveau Serah Sculpting.
+Cannot read the game's %s.
+	Impossible de lire %s du jeu.
+The game's %s: %s.
+	%s du jeu : %s.
+Cannot open the game's %s.
+	Impossible d’ouvrir %s du jeu.
+Cannot read %s from the game's white_img%s.
+	Impossible de lire %s dans white_img%s du jeu.
+The game's white_img%s does not have Serah's models.
+	white_img%s du jeu ne contient pas les modèles de Serah.
+The mod's textures for Serah's %s are missing: import Serah Sculpting again.
+	Les textures du mod pour %s de Serah sont absentes : importez à nouveau Serah Sculpting.
+The models tool could not make Serah's %s (Data/%s: exit %d). Log: %s
+	L’outil de modèles n’a pas pu créer %s de Serah (Data/%s : code %d). Journal : %s
+The models tool made no %s for Serah's %s. Log: %s
+	L’outil de modèles n’a créé aucun %s pour %s de Serah. Journal : %s
+No outfit is chosen: the game's models are used.
+	Aucune tenue choisie : le jeu utilise ses modèles.
+Serah Sculpting applied. The game uses the sculpted models the next time it starts.
+	Serah Sculpting appliqué. Le jeu utilisera les modèles remodelés au prochain lancement.
+Serah Sculpting applied
+	Serah Sculpting appliqué
+Two-piece (the mod's)
+	Deux-pièces (celui du mod)
+One-piece (As Is)
+	Une pièce (d’origine)
+Default Outfit
+	Tenue par défaut
+Stomach/Abs
+	Ventre/Abdos
+Beachwear
+	Tenue de plage
+Serah Sculpting Files:
+	Fichiers de Serah Sculpting :
+Imported. Pick the shapes below, then Apply Sculpting; the game's own files are unchanged
+	Importé. Choisissez les formes ci-dessous, puis Appliquer le sculpting ; les fichiers du jeu restent inchangés
+Import ZIP… takes the Serah Sculpting mod's files (its ZIP as downloaded)
+	Importer le ZIP… prend les fichiers du mod Serah Sculpting (son ZIP tel que téléchargé)
+Serah Sculpting:
+	Serah Sculpting :
+The game uses Serah's sculpted models
+	Le jeu utilise les modèles remodelés de Serah
+The game's models
+	Les modèles du jeu
+Outfit:
+	Tenue :
+Not sculpted: this outfit keeps the game's model
+	Non remodelée : cette tenue garde le modèle du jeu
+Its sculpted model matches these choices
+	Son modèle remodelé correspond à ces choix
+Sculpt This Outfit:
+	Remodeler cette tenue :
+Apply Sculpting makes this outfit's model with the shapes below
+	Appliquer le sculpting crée le modèle de cette tenue avec les formes ci-dessous
+Off: the game's model
+	Désactivé : le modèle du jeu
+Changed: Apply runs the mod's models tool for the chosen outfits (a minute or two)
+	Modifié : Appliquer lance l’outil de modèles du mod pour les tenues choisies (une ou deux minutes)
+%s has no SupportFiles/FF XIII HD Models.exe.
+	%s n'a pas de SupportFiles/FF XIII HD Models.exe.
+an if the launcher does not read: %s %s %s
+	un if que le lanceur ne lit pas : %s %s %s
+the model file %s is not there
+	le fichier de modèle %s est absent
+an echo into another file: %q
+	un echo vers un autre fichier : %q
+a call to a missing label :%s
+	un call vers une étiquette absente :%s
+a question the launcher does not know: %q
+	une question que le lanceur ne connaît pas : %q
+%q is not one of %q's keys
+	%q ne fait pas partie des clés de %q
+a set /A the launcher does not read: %q
+	un set /A que le lanceur ne lit pas : %q
+a set the launcher does not read: %q
+	un set que le lanceur ne lit pas : %q
+a command the launcher does not run: %q
+	une commande que le lanceur n'exécute pas : %q
+a goto to a missing label :%s
+	un goto vers une étiquette absente :%s
+Reading the game's models
+	Lecture des modèles du jeu
+The models tool is a Windows program: install Wine (Home tab: Check) and Apply again.
+	L'outil de modèles est un programme Windows : installez Wine (onglet « Accueil » : « Vérifier ») et appliquez à nouveau.
+1 (Smaller)
+	1 (plus petit)
+9 (Larger)
+	9 (plus grand)
+Hips
+	Hanches
+Legs
+	Jambes
+Waist
+	Taille
+Butt
+	Fesses
+Bust
+	Poitrine
+Arms
+	Bras
+Neck
+	Cou
+Apply Sculpting below first
+	Cliquez d'abord sur « Appliquer le sculpting » ci-dessous
+Changed: Apply Sculpting below makes its model
+	Modifié : « Appliquer le sculpting » ci-dessous crée son modèle
+Apply Sculpting
+	Appliquer le sculpting
+Applied: the models match these shapes
+	Appliqué : les modèles correspondent à ces formes
+Turnip Driver:
+	Pilote Turnip :
+Mesa's Turnip for Adreno GPUs (Qualcomm, 6xx and newer) in place of the phone's own; other phones keep theirs
+	Turnip de Mesa pour les GPU Adreno (Qualcomm, 6xx et plus récents) à la place de celui du téléphone ; les autres téléphones gardent le leur
+Off: the phone's own Vulkan driver
+	Désactivé : le pilote Vulkan du téléphone
+Handheld
+	Portable
+Handheld and tablet screens (3:2, 1:1, 8:7, iPad): the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)
+	Écrans de consoles portables et de tablettes (3:2, 1:1, 8:7, iPad) : tout l'écran, l'image plus haute qu'en 16:9 (le HUD garde son format 16:9 ; vidéos avec bandes noires)

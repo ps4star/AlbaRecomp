@@ -516,6 +516,7 @@ android_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string) -> bo
 	fmt.sbprintf(&cfg, "# AlbaRecomp's settings for %s, written by the launcher's Cross-Compile Build.\n", x.name)
 	fmt.sbprintf(&cfg, "# (An ff13.cfg in the app's own folder on the device, Android/data/com.albarecomp.ff13/files, overrides it.)\n")
 	cfg_game_lines(&cfg, Build_Spec{cross = x})
+	if settings.android_turnip {fmt.sbprintf(&cfg, "XRC_VK_DRIVER=turnip\n")} // (the Turnip Driver: below)
 	list := make([dynamic]Zip_Entry, context.temp_allocator)
 	append(&list, Zip_Entry{name = "AndroidManifest.xml", data = manifest, align = 4}, Zip_Entry{name = "resources.arsc", data = arsc, align = 4})
 	apk_add_dir(&list, pjoin({src, "res"}, context.temp_allocator), "res") // (the launcher icon: compiled with the table)
@@ -528,11 +529,23 @@ android_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string) -> bo
 		} else if strings.builder_len(mlog) > 0 {logf(t, "%s", strings.trim_space(strings.to_string(mlog)))}
 	}
 	append(&list, Zip_Entry{name = "assets/AlbaRecomp.cfg", data = cfg.buf[:], align = 4}, Zip_Entry{name = "lib/arm64-v8a/libmain.so", data = so, align = 16384})
+	// (the Cross-Compile tab's Turnip Driver: Mesa's Turnip and libadrenotools' loader in assets/turnip/ -- the app copies them
+	// into its own folder and opens the system's Vulkan loader on that driver: src/runtime/xrc_android.c xrc_android_vulkan_lib.
+	// Not an Adreno 6xx or newer: the phone's own driver, as without it)
+	if settings.android_turnip {
+		tdir := data_path("cross", x.key, "turnip")
+		for n in ([]string{"libadrenotools.so", "libhook_impl.so", "libmain_hook.so", "libvulkan_freedreno.so", "MESA-LICENSE.txt", "adrenotools-LICENSE.txt", "linkernsbypass-LICENSE.txt"}) {
+			d, terr := os.read_entire_file(pjoin({tdir, n}, context.temp_allocator), context.temp_allocator)
+			if terr != nil {logf(t, "This launcher carries no Turnip driver (%s): turn Turnip Driver off, or use a launcher that has it.", pjoin({tdir, n}, context.temp_allocator)); return false}
+			append(&list, Zip_Entry{name = strings.concatenate({"assets/turnip/", n}, context.temp_allocator), data = d, align = 4})
+		}
+		logf(t, "Turnip Driver: Mesa's Turnip goes into the APK (used on Adreno 6xx and newer).")
+	}
 	entries := list[:]
 	set_status(t, 0.96, "Writing the APK")
 	apk := pjoin({dir, cross_out_file(x)}, context.temp_allocator)
 	if !apk_write(t, apk, entries) {return false}
-	// the game's own files: data APKs beside it (Game in the App, the Cross-Compile tab: pack.odin)
+	// the game's own files: data APKs beside it (Game Data in App, the Cross-Compile tab: pack.odin)
 	data_apks: [dynamic]string
 	if settings.mobile_game {
 		dok: bool

@@ -310,7 +310,7 @@ main :: proc() {
 			an := ASPECT_NAMES
 			for g in 0 ..< len(an) {
 				fmt.printf("%s:", an[g])
-				for r, i in RESOLUTIONS {if res_aspect(i) == g {fmt.printf(" %dx%d%s", r.w, r.h, g == ASPECT_ULTRAWIDE ? fmt.tprintf("(%s)", res_wide_name(r)) : "")}}
+				for r, i in RESOLUTIONS {if res_aspect(i) == g {fmt.printf(" %dx%d%s", r.w, r.h, g == ASPECT_ULTRAWIDE || g == ASPECT_HANDHELD ? fmt.tprintf("(%s)", res_wide_name(r)) : "")}}
 				fmt.println()
 			}
 			os.exit(0)
@@ -399,6 +399,14 @@ main :: proc() {
 			fmt.println("Status:", s)
 			os.exit(task.failed ? 1 : 0)
 		}}
+		if a == "--serah-apply" { 	// (--serah-apply ANSWERS: Serah Sculpting's Apply and the mods folder, without a window -- serah.odin)
+			i := 0
+			for x, k in os.args {if x == "--serah-apply" {i = k}}
+			if i + 1 >= len(os.args) {fmt.eprintln("usage: --serah-apply 55555555,555555555 (each outfit's part values 1-9; empty: the game's model)"); os.exit(2)}
+			task_start("Checking", check_all_task)
+			thread_join_task()
+			os.exit(serah_cli_apply(os.args[i + 1]) ? 0 : 1)
+		}
 		if a == "--hd-uninstall" { 	// (Features & Mods > FF XIII-2 HD's Uninstall, without a window -- the game folder from the settings alone)
 			task_start("Uninstall FF XIII-2 HD", hd_uninstall_task)
 			thread_join_task()
@@ -1054,7 +1062,7 @@ draw_options :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect, build: bool) {
 			asp := res_aspect(clamp(settings.resolution, 0, len(RESOLUTIONS) - 1))
 			an := ASPECT_NAMES
 			if n, ch := dropdown(g, "aspect", ctrl, an[:], asp, active = active); ch && n != asp {settings.resolution = res_for_aspect(n, settings.resolution); changed = true; game_changed = true}
-			note_text(g, asp == ASPECT_4_3 ? "4:3: the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)" : asp == ASPECT_16_10 ? "16:10: the whole screen, the view taller than at 16:9 (movies keep thin bars)" : asp == ASPECT_ULTRAWIDE ? "21:9, 32:9 and 48:9: the 3D drawn across the whole width" : "The game's own shape", note, DIM)
+			note_text(g, asp == ASPECT_HANDHELD ? "Handheld and tablet screens (3:2, 1:1, 8:7, iPad): the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)" : asp == ASPECT_4_3 ? "4:3: the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)" : asp == ASPECT_16_10 ? "16:10: the whole screen, the view taller than at 16:9 (movies keep thin bars)" : asp == ASPECT_ULTRAWIDE ? "21:9, 32:9 and 48:9: the 3D drawn across the whole width" : "The game's own shape", note, DIM)
 		}
 		// Output Resolution: the game's -Width= / -Height= (in its .cfg: no Build needed) -- those of the aspect ratio above;
 		// with DLSS / FSR and an Internal Resolution below it, what they upscale to (2026-12-09: "Resolution" before)
@@ -1070,7 +1078,7 @@ draw_options :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect, build: bool) {
 				if res_aspect(i) != asp {continue}
 				if i == cur {sel = len(idx)}
 				append(&idx, i)
-				append(&names, i == RES_DEFAULT ? fmt.tprintf("%d x %d (Default)", r.w, r.h) : asp == ASPECT_ULTRAWIDE ? fmt.tprintf("%d x %d (%s)", r.w, r.h, res_wide_name(r)) : fmt.tprintf("%d x %d", r.w, r.h))
+				append(&names, i == RES_DEFAULT ? fmt.tprintf("%d x %d (Default)", r.w, r.h) : asp == ASPECT_ULTRAWIDE || asp == ASPECT_HANDHELD ? fmt.tprintf("%d x %d (%s)", r.w, r.h, res_wide_name(r)) : fmt.tprintf("%d x %d", r.w, r.h))
 			}
 			if n, ch := dropdown(g, "resolution", ctrl, names[:], sel, active = active); ch {settings.resolution = idx[n]; changed = true; game_changed = true}
 			note_text(g, asp == ASPECT_ULTRAWIDE ? (ALBA ? "Ultrawide: the 3D across the whole width, the menus and HUD 16:9 in the middle; no Build needed" : "Ultrawide: in the game, F5 / F6 widen / narrow the field of view, F7 resets it; no Build needed") : cur == RES_DEFAULT ? "What the game renders at; the window can be resized; no Build needed" : cur < RES_DEFAULT ? "Lower is faster on the GPU, less sharp; the window can be resized; no Build needed" : "Higher costs GPU time; the window can be resized; no Build needed", note, DIM)
@@ -1296,8 +1304,8 @@ draw_options :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect, build: bool) {
 				#partial switch dl_m {
 				case .DLSS4J: aa_note = "NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes" + DLSS_TAIL
 				case .DLSS4K: aa_note = "NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs" + DLSS_TAIL
-				case .DLSS45L: aa_note = "NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M" + DLSS_TAIL
-				case: aa_note = "NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage" + DLSS_TAIL
+				case .DLSS45L: aa_note = "NVIDIA DLSS 4.5, preset L: the best quality; on RTX 20 and 30 GPUs far slower than K" + DLSS_TAIL
+				case: aa_note = "NVIDIA DLSS 4.5, preset M: close to L for less; on RTX 20 and 30 GPUs far slower than K" + DLSS_TAIL
 				}
 			} else {aa_note = settings.aa_fsr4 && FSR4_PLATFORM ? "AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs"}
 			note_text(g, aa_note, note, DIM)

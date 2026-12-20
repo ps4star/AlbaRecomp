@@ -98,6 +98,7 @@ gate_one() { # TARGET FILE
 	[ -z "$GATE_GEN" ] || [ "$g" = "$GATE_GEN" ] || { echo "publish: $2 was built from $g, the other launchers from $GATE_GEN"; exit 1; }
 	GATE_GEN=$g
 	c=""; [ "$1" = windows ] && c=--compile
+	RC_NOFF=""; [ "$1" = linux_arm64 ] && RC_NOFF=1; export RC_NOFF # (no FFmpeg program in that one)
 	bundle_check $c "$2" "$g" || { echo "publish: $2 is not the current sources -- nothing was published"; exit 1; }
 }
 gate() {

@@ -159,6 +159,7 @@ for T in $TARGETS; do
 	# which checks every launcher again before it uploads (2026-12-17: v11 of WeissRecomp shipped a runtime that did not compile)
 	. launcher/bundle_sources.sh
 	CC_CHECK=""; [ "$T" = windows ] && CC_CHECK=--compile
+	RC_NOFF=""; [ -n "$NOFF" ] && RC_NOFF=1; export RC_NOFF # (release_check: linux_arm64 carries no FFmpeg program)
 	bundle_check $CC_CHECK "$STAGE/launcher/bundle.bin" "$GEN" || { echo "launcher: the bundle is not the current sources, or does not compile (above)"; exit 1; }
 	readlink -f "$GEN" > "build/launcher_gen_$T.txt"
 	case $T in

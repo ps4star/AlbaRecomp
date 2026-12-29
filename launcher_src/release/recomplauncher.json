@@ -33,7 +33,6 @@
   "done": [
    "{data}/game/AlbaRecomp.build-id"
   ],
-  "keeps_copy": true,
   "options": [
    {
     "id": "compiler",
